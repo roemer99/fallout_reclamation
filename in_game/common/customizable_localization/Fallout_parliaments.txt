@@ -4,7 +4,7 @@
 	text = {
 		localization_key = country_flavor_parliament_council
 		trigger = {
-			culture = culture:vaultian_culture
+			is_vault_country = yes	# was culture = vaultian (2026-12-06)
 		}
 	}
 }

@@ -1,0 +1,45 @@
+﻿# =============================================================================
+# FALLOUT RECLAMATION - privileges of the Peasants (Vaults: the Inhabitants)
+# =============================================================================
+# Overrides the vanilla file: all vanilla peasant privileges are removed.
+# One generic privilege (all countries) + Vault privileges (is_vault_country).
+# Texts: localization/english/Fallout_privileges_l_english.yml
+# =============================================================================
+
+# --- generic ---
+peasants_common_rights = {
+	estate = peasants_estate
+
+	country_modifier = {
+		peasants_estate_target_satisfaction = medium_privilege_target_satisfaction
+		global_peasants_estate_power = 0.5
+		global_population_growth = 0.05
+	}
+}
+
+# --- Vault: fixed rations for every dweller, handed out as coupons ---
+vault_ration_coupons = {
+	estate = peasants_estate
+	potential = { is_vault_country = yes }
+	years = 1
+
+	country_modifier = {
+		peasants_estate_target_satisfaction = small_privilege_target_satisfaction
+		global_peasants_food_consumption = -0.1
+		global_laborers_food_consumption = -0.1
+		global_burghers_food_consumption = -0.05
+	}
+}
+
+# --- Vault: artificial daylight in the atrium and the living quarters ---
+vault_simu_sun_lighting = {
+	estate = peasants_estate
+	potential = { is_vault_country = yes }
+	years = 2
+
+	country_modifier = {
+		peasants_estate_target_satisfaction = medium_privilege_target_satisfaction
+		global_population_growth = 0.05
+		stability_cost_efficiency = 0.05
+	}
+}

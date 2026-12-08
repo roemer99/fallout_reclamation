@@ -25,4 +25,39 @@ dynasty_manager = {
 		}
 	}
 
+	# FACTIONS (2026-12-02)
+	maxson_dynasty = {
+		name = { name = maxson_dynasty }
+		home = tachi
+		dynasty_name_type = location
+		male_names = {
+			fo_name_roger
+		}
+		female_names = {
+			fo_name_roger
+		}
+	}
+	clay_dynasty = {
+		name = { name = clay_dynasty }
+		home = opequon
+		dynasty_name_type = location
+		male_names = {
+			fo_name_raleigh
+		}
+		female_names = {
+			fo_name_raleigh
+		}
+	}
+	house_dynasty = {
+		name = { name = house_dynasty }
+		home = sebit
+		dynasty_name_type = location
+		male_names = {
+			fo_name_robert
+		}
+		female_names = {
+			fo_name_robert
+		}
+	}
+
 }

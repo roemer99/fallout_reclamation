@@ -1,0 +1,6 @@
+﻿# Securitron PDQ-88b (FNV) as Mr. House's portrait, worn in the clothes slot. The human body is collapsed by the
+# body pose fo_robot_hidden (portrait_animations/poses.txt, item fo_mr_house_still); the head sits inside the
+# screen housing. Built in _work/securitron/ (build_securitron.py, make_securitron_tex.py, export_portrait.py).
+male_clothes_fo_securitron = {
+	entity = { required_tags = ""		shared_pose_entity = torso		entity = male_clothes_fo_securitron_entity }
+}

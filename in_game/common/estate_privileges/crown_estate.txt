@@ -1,0 +1,3 @@
+﻿# FALLOUT RECLAMATION: the Crown has no estate privileges in EU5 - its "privileges"
+# are the government reforms. The Overseer's privileges are now reforms:
+# in_game/common/government_reforms/common.txt

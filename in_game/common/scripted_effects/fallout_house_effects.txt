@@ -1,0 +1,16 @@
+﻿# Mr. House (character nvg_robert_house): life-support chamber = immortal.
+# Called from on_game_start and the global monthly pulse (common/on_action/fallout_on_actions.txt).
+fallout_house_life_support_effect = {
+	# DISABLED 2026-12-06 (crash bisect): body commented out, effect does nothing
+#	if = {
+#		limit = {
+#			exists = character:nvg_robert_house
+#			character:nvg_robert_house = {
+#				NOT = { has_character_modifier = fallout_house_life_support }
+#			}
+#		}
+#		character:nvg_robert_house = {
+#			add_character_modifier = { modifier = fallout_house_life_support days = -1 }
+#		}
+#	}
+}

@@ -1,0 +1,122 @@
+﻿# =============================================================================
+# FALLOUT RECLAMATION - location view (province view) of Vault locations
+# =============================================================================
+# A Vault lies underground: where a Vault Blast Door stands, the location view shows
+# no buildings on the surface - only the blast door (on the fortification layer).
+# Every layer picks its highest-priority picture whose trigger is true: these entries
+# (priority 100) win over all vanilla pictures (in_game/gfx/images/00_images_location.txt).
+# Hidden layers use the vanilla empty picture (alpha 0).
+# Kept as they are: ground, sky, topology, roads, farmland (landscape, no buildings).
+# =============================================================================
+
+vaults_hide_settlement1 = {
+	tag = "settlement1"
+	illustration_image = {
+		texture_file = "gfx/illustrations/assets/location_view/test/empty.dds"
+		priority = 100
+		scope = location
+		trigger = { has_building = building_type:vault_blast_door }
+	}
+}
+
+vaults_hide_settlement2 = {
+	tag = "settlement2"
+	illustration_image = {
+		texture_file = "gfx/illustrations/assets/location_view/test/empty.dds"
+		priority = 100
+		scope = location
+		trigger = { has_building = building_type:vault_blast_door }
+	}
+}
+
+vaults_hide_settlement3 = {
+	tag = "settlement3"
+	illustration_image = {
+		texture_file = "gfx/illustrations/assets/location_view/test/empty.dds"
+		priority = 100
+		scope = location
+		trigger = { has_building = building_type:vault_blast_door }
+	}
+}
+
+vaults_hide_wall = {
+	tag = "wall"
+	illustration_image = {
+		texture_file = "gfx/illustrations/assets/location_view/test/empty.dds"
+		priority = 100
+		scope = location
+		trigger = { has_building = building_type:vault_blast_door }
+	}
+}
+
+vaults_hide_dock = {
+	tag = "dock"
+	illustration_image = {
+		texture_file = "gfx/illustrations/assets/location_view/test/empty.dds"
+		priority = 100
+		scope = location
+		trigger = { has_building = building_type:vault_blast_door }
+	}
+}
+
+vaults_hide_factories = {
+	tag = "factories"
+	illustration_image = {
+		texture_file = "gfx/illustrations/assets/location_view/test/empty.dds"
+		priority = 100
+		scope = location
+		trigger = { has_building = building_type:vault_blast_door }
+	}
+}
+
+vaults_hide_religious_buildings = {
+	tag = "religious_buildings"
+	illustration_image = {
+		texture_file = "gfx/illustrations/assets/location_view/test/empty.dds"
+		priority = 100
+		scope = location
+		trigger = { has_building = building_type:vault_blast_door }
+	}
+}
+
+vaults_hide_monuments1 = {
+	tag = "monuments1"
+	illustration_image = {
+		texture_file = "gfx/illustrations/assets/location_view/test/empty.dds"
+		priority = 100
+		scope = location
+		trigger = { has_building = building_type:vault_blast_door }
+	}
+}
+
+vaults_hide_monuments2 = {
+	tag = "monuments2"
+	illustration_image = {
+		texture_file = "gfx/illustrations/assets/location_view/test/empty.dds"
+		priority = 100
+		scope = location
+		trigger = { has_building = building_type:vault_blast_door }
+	}
+}
+
+vaults_hide_monuments3 = {
+	tag = "monuments3"
+	illustration_image = {
+		texture_file = "gfx/illustrations/assets/location_view/test/empty.dds"
+		priority = 100
+		scope = location
+		trigger = { has_building = building_type:vault_blast_door }
+	}
+}
+
+# The Vault Blast Door (placeholder picture - replace the file with the final art,
+# same name and size 2654 x 440: the _metadata part tells the engine size and position)
+vaults_blast_door = {
+	tag = "fortifications"
+	illustration_image = {
+		texture_file = "gfx/interface/illustrations/location/fortifications/vaults/vaults_blast_door_metadata_os2654x440_d0x0.dds"
+		priority = 100
+		scope = location
+		trigger = { has_building = building_type:vault_blast_door }
+	}
+}

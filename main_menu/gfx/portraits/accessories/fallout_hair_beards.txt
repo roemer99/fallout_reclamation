@@ -1,0 +1,15 @@
+﻿# Fallout hair + beards. Used by in_game/common/genes/zz_fallout_genes_mr_house.txt (generated).
+# Work files: _work/portrait_mr_house/
+
+## Mr. House (FNV): pomaded, slicked back, side part ##
+male_hair_fo_house_slick = {
+	entity = { required_tags = "no_hair"					shared_pose_entity = head }
+	entity = { required_tags = "not(hair_covered)"			shared_pose_entity = head  entity = male_hair_fo_house_slick_entity }
+	entity = { required_tags = "hair_covered"				shared_pose_entity = head  entity = male_german_hat_hair_a_01_entity }
+}
+
+## Mr. House (FNV): short trimmed chevron mustache ##
+beard_fo_house_gable = {
+	entity = { required_tags = "no_beard"			shared_pose_entity = head }
+	entity = { required_tags = ""					shared_pose_entity = head   entity = beard_fo_house_gable_entity }
+}

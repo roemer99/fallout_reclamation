@@ -92,16 +92,27 @@ types FalloutCaravanCards
 		}
 	}
 
-	# --- card back of the chosen deck (vav_cv_deck, max 5 decks) ---
-	# To add a deck: put backs/back_N.dds in place and raise
-	# fallout_vav_cv_deck_count (common/script_values/fallout_vav_caravan_values.txt).
+	# --- card back of the chosen deck (vav_cv_deck, chosen in the Card Collection) ---
+	# Stacked like the card faces: all backs up to the deck number are visible, the top one wins.
 	type vcv_card_back = widget {
 		size = { 120 180 }
 		icon = { size = { 100% 100% } texture = "gfx/interface/fallout/caravan/backs/back_1.dds" }
-		# Decks 2-5: uncomment a line once its back_N.dds exists
-		#icon = { size = { 100% 100% } texture = "gfx/interface/fallout/caravan/backs/back_2.dds" visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_deck'), '(CFixedPoint)2')]" }
-		#icon = { size = { 100% 100% } texture = "gfx/interface/fallout/caravan/backs/back_3.dds" visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_deck'), '(CFixedPoint)3')]" }
-		#icon = { size = { 100% 100% } texture = "gfx/interface/fallout/caravan/backs/back_4.dds" visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_deck'), '(CFixedPoint)4')]" }
-		#icon = { size = { 100% 100% } texture = "gfx/interface/fallout/caravan/backs/back_5.dds" visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_deck'), '(CFixedPoint)5')]" }
+		icon = { size = { 100% 100% } texture = "gfx/interface/fallout/caravan/backs/back_2.dds" visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_deck'), '(CFixedPoint)2')]" }
+		icon = { size = { 100% 100% } texture = "gfx/interface/fallout/caravan/backs/back_3.dds" visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_deck'), '(CFixedPoint)3')]" }
+		icon = { size = { 100% 100% } texture = "gfx/interface/fallout/caravan/backs/back_4.dds" visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_deck'), '(CFixedPoint)4')]" }
+		icon = { size = { 100% 100% } texture = "gfx/interface/fallout/caravan/backs/back_5.dds" visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_deck'), '(CFixedPoint)5')]" }
+		icon = { size = { 100% 100% } texture = "gfx/interface/fallout/caravan/backs/back_6.dds" visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_deck'), '(CFixedPoint)6')]" }
+		icon = { size = { 100% 100% } texture = "gfx/interface/fallout/caravan/backs/back_7.dds" visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_deck'), '(CFixedPoint)7')]" }
+		icon = { size = { 100% 100% } texture = "gfx/interface/fallout/caravan/backs/back_8.dds" visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_deck'), '(CFixedPoint)8')]" }
+		icon = { size = { 100% 100% } texture = "gfx/interface/fallout/caravan/backs/back_9.dds" visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_deck'), '(CFixedPoint)9')]" }
 	}
+
+	# --- suit badge under the value in the top left corner of a card (90 x 135) ---
+	# 1 spades, 2 hearts, 3 diamonds, 4 clubs. Stacked like the card faces: all badges up
+	# to the suit value are visible, the top one wins (opaque badges).
+	# Textures: main_menu/gfx/interface/fallout/caravan/suits/suit_1-4.dds
+	type vcv_suit_1 = icon { size = { 20 20 } position = { 6 31 } texture = "gfx/interface/fallout/caravan/suits/suit_1.dds" alwaystransparent = yes }
+	type vcv_suit_2 = icon { size = { 20 20 } position = { 6 31 } texture = "gfx/interface/fallout/caravan/suits/suit_2.dds" alwaystransparent = yes }
+	type vcv_suit_3 = icon { size = { 20 20 } position = { 6 31 } texture = "gfx/interface/fallout/caravan/suits/suit_3.dds" alwaystransparent = yes }
+	type vcv_suit_4 = icon { size = { 20 20 } position = { 6 31 } texture = "gfx/interface/fallout/caravan/suits/suit_4.dds" alwaystransparent = yes }
 }

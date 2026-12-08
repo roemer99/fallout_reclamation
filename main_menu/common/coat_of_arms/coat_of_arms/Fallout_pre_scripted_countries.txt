@@ -1,4 +1,4 @@
-@ratio = 1.5 # how wide the flags are compared to their height
+﻿@ratio = 1.5 # how wide the flags are compared to their height
 @height = 512 
 @width =  @[height*ratio]
 
@@ -431,6 +431,2581 @@ VDD = {	#VAULT 81
 }
 
 # US ARMY
+VAB = {	#VAULT 1
+	pattern = "pattern_solid.dds"
+	color1 = "vault_tec_blue"
+	color2 = "vault_tec_gold"
+	color3 = "black"
+
+	colored_emblem = {
+		texture = "ce_vault_door.dds"
+		color1 = color2
+		color2 = color1
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_1.dds"
+		color1 = color3
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 } }
+	}
+}
+
+VAD = {	#VAULT 3
+	pattern = "pattern_solid.dds"
+	color1 = "vault_tec_blue"
+	color2 = "vault_tec_gold"
+	color3 = "black"
+
+	colored_emblem = {
+		texture = "ce_vault_door.dds"
+		color1 = color2
+		color2 = color1
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_3.dds"
+		color1 = color3
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 } }
+	}
+}
+
+VAE = {	#VAULT 4
+	pattern = "pattern_solid.dds"
+	color1 = "vault_tec_blue"
+	color2 = "vault_tec_gold"
+	color3 = "black"
+
+	colored_emblem = {
+		texture = "ce_vault_door.dds"
+		color1 = color2
+		color2 = color1
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_4.dds"
+		color1 = color3
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 } }
+	}
+}
+
+VAM = {	#VAULT 12
+	pattern = "pattern_solid.dds"
+	color1 = "vault_tec_blue"
+	color2 = "vault_tec_gold"
+	color3 = "black"
+
+	colored_emblem = {
+		texture = "ce_vault_door.dds"
+		color1 = color2
+		color2 = color1
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_1.dds"
+		color1 = color3
+		instance = { position = { 0.43 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_2.dds"
+		color1 = color3
+		instance = { position = { 0.57 0.5 } scale = { 1.0 1.0 } }
+	}
+}
+
+VAR = {	#VAULT 17
+	pattern = "pattern_solid.dds"
+	color1 = "vault_tec_blue"
+	color2 = "vault_tec_gold"
+	color3 = "black"
+
+	colored_emblem = {
+		texture = "ce_vault_door.dds"
+		color1 = color2
+		color2 = color1
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_1.dds"
+		color1 = color3
+		instance = { position = { 0.43 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_7.dds"
+		color1 = color3
+		instance = { position = { 0.57 0.5 } scale = { 1.0 1.0 } }
+	}
+}
+
+VAT = {	#VAULT 19
+	pattern = "pattern_solid.dds"
+	color1 = "vault_tec_blue"
+	color2 = "vault_tec_gold"
+	color3 = "black"
+
+	colored_emblem = {
+		texture = "ce_vault_door.dds"
+		color1 = color2
+		color2 = color1
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_1.dds"
+		color1 = color3
+		instance = { position = { 0.43 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_9.dds"
+		color1 = color3
+		instance = { position = { 0.57 0.5 } scale = { 1.0 1.0 } }
+	}
+}
+
+VAW = {	#VAULT 22
+	pattern = "pattern_solid.dds"
+	color1 = "vault_tec_blue"
+	color2 = "vault_tec_gold"
+	color3 = "black"
+
+	colored_emblem = {
+		texture = "ce_vault_door.dds"
+		color1 = color2
+		color2 = color1
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_2.dds"
+		color1 = color3
+		instance = { position = { 0.43 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_2.dds"
+		color1 = color3
+		instance = { position = { 0.57 0.5 } scale = { 1.0 1.0 } }
+	}
+}
+
+VAY = {	#VAULT 24
+	pattern = "pattern_solid.dds"
+	color1 = "vault_tec_blue"
+	color2 = "vault_tec_gold"
+	color3 = "black"
+
+	colored_emblem = {
+		texture = "ce_vault_door.dds"
+		color1 = color2
+		color2 = color1
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_2.dds"
+		color1 = color3
+		instance = { position = { 0.43 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_4.dds"
+		color1 = color3
+		instance = { position = { 0.57 0.5 } scale = { 1.0 1.0 } }
+	}
+}
+
+VBB = {	#VAULT 27
+	pattern = "pattern_solid.dds"
+	color1 = "vault_tec_blue"
+	color2 = "vault_tec_gold"
+	color3 = "black"
+
+	colored_emblem = {
+		texture = "ce_vault_door.dds"
+		color1 = color2
+		color2 = color1
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_2.dds"
+		color1 = color3
+		instance = { position = { 0.43 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_7.dds"
+		color1 = color3
+		instance = { position = { 0.57 0.5 } scale = { 1.0 1.0 } }
+	}
+}
+
+VBF = {	#VAULT 31
+	pattern = "pattern_solid.dds"
+	color1 = "vault_tec_blue"
+	color2 = "vault_tec_gold"
+	color3 = "black"
+
+	colored_emblem = {
+		texture = "ce_vault_door.dds"
+		color1 = color2
+		color2 = color1
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_3.dds"
+		color1 = color3
+		instance = { position = { 0.43 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_1.dds"
+		color1 = color3
+		instance = { position = { 0.57 0.5 } scale = { 1.0 1.0 } }
+	}
+}
+
+VBG = {	#VAULT 32
+	pattern = "pattern_solid.dds"
+	color1 = "vault_tec_blue"
+	color2 = "vault_tec_gold"
+	color3 = "black"
+
+	colored_emblem = {
+		texture = "ce_vault_door.dds"
+		color1 = color2
+		color2 = color1
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_3.dds"
+		color1 = color3
+		instance = { position = { 0.43 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_2.dds"
+		color1 = color3
+		instance = { position = { 0.57 0.5 } scale = { 1.0 1.0 } }
+	}
+}
+
+VBI = {	#VAULT 34
+	pattern = "pattern_solid.dds"
+	color1 = "vault_tec_blue"
+	color2 = "vault_tec_gold"
+	color3 = "black"
+
+	colored_emblem = {
+		texture = "ce_vault_door.dds"
+		color1 = color2
+		color2 = color1
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_3.dds"
+		color1 = color3
+		instance = { position = { 0.43 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_4.dds"
+		color1 = color3
+		instance = { position = { 0.57 0.5 } scale = { 1.0 1.0 } }
+	}
+}
+
+VBK = {	#VAULT 36
+	pattern = "pattern_solid.dds"
+	color1 = "vault_tec_blue"
+	color2 = "vault_tec_gold"
+	color3 = "black"
+
+	colored_emblem = {
+		texture = "ce_vault_door.dds"
+		color1 = color2
+		color2 = color1
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_3.dds"
+		color1 = color3
+		instance = { position = { 0.43 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_6.dds"
+		color1 = color3
+		instance = { position = { 0.57 0.5 } scale = { 1.0 1.0 } }
+	}
+}
+
+VBN = {	#VAULT 39
+	pattern = "pattern_solid.dds"
+	color1 = "vault_tec_blue"
+	color2 = "vault_tec_gold"
+	color3 = "black"
+
+	colored_emblem = {
+		texture = "ce_vault_door.dds"
+		color1 = color2
+		color2 = color1
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_3.dds"
+		color1 = color3
+		instance = { position = { 0.43 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_9.dds"
+		color1 = color3
+		instance = { position = { 0.57 0.5 } scale = { 1.0 1.0 } }
+	}
+}
+
+VBQ = {	#VAULT 42
+	pattern = "pattern_solid.dds"
+	color1 = "vault_tec_blue"
+	color2 = "vault_tec_gold"
+	color3 = "black"
+
+	colored_emblem = {
+		texture = "ce_vault_door.dds"
+		color1 = color2
+		color2 = color1
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_4.dds"
+		color1 = color3
+		instance = { position = { 0.43 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_2.dds"
+		color1 = color3
+		instance = { position = { 0.57 0.5 } scale = { 1.0 1.0 } }
+	}
+}
+
+VBR = {	#VAULT 43
+	pattern = "pattern_solid.dds"
+	color1 = "vault_tec_blue"
+	color2 = "vault_tec_gold"
+	color3 = "black"
+
+	colored_emblem = {
+		texture = "ce_vault_door.dds"
+		color1 = color2
+		color2 = color1
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_4.dds"
+		color1 = color3
+		instance = { position = { 0.43 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_3.dds"
+		color1 = color3
+		instance = { position = { 0.57 0.5 } scale = { 1.0 1.0 } }
+	}
+}
+
+VBZ = {	#VAULT 51
+	pattern = "pattern_solid.dds"
+	color1 = "vault_tec_blue"
+	color2 = "vault_tec_gold"
+	color3 = "black"
+
+	colored_emblem = {
+		texture = "ce_vault_door.dds"
+		color1 = color2
+		color2 = color1
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_5.dds"
+		color1 = color3
+		instance = { position = { 0.43 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_1.dds"
+		color1 = color3
+		instance = { position = { 0.57 0.5 } scale = { 1.0 1.0 } }
+	}
+}
+
+VCB = {	#VAULT 53
+	pattern = "pattern_solid.dds"
+	color1 = "vault_tec_blue"
+	color2 = "vault_tec_gold"
+	color3 = "black"
+
+	colored_emblem = {
+		texture = "ce_vault_door.dds"
+		color1 = color2
+		color2 = color1
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_5.dds"
+		color1 = color3
+		instance = { position = { 0.43 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_3.dds"
+		color1 = color3
+		instance = { position = { 0.57 0.5 } scale = { 1.0 1.0 } }
+	}
+}
+
+VCD = {	#VAULT 55
+	pattern = "pattern_solid.dds"
+	color1 = "vault_tec_blue"
+	color2 = "vault_tec_gold"
+	color3 = "black"
+
+	colored_emblem = {
+		texture = "ce_vault_door.dds"
+		color1 = color2
+		color2 = color1
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_5.dds"
+		color1 = color3
+		instance = { position = { 0.43 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_5.dds"
+		color1 = color3
+		instance = { position = { 0.57 0.5 } scale = { 1.0 1.0 } }
+	}
+}
+
+VCE = {	#VAULT 56
+	pattern = "pattern_solid.dds"
+	color1 = "vault_tec_blue"
+	color2 = "vault_tec_gold"
+	color3 = "black"
+
+	colored_emblem = {
+		texture = "ce_vault_door.dds"
+		color1 = color2
+		color2 = color1
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_5.dds"
+		color1 = color3
+		instance = { position = { 0.43 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_6.dds"
+		color1 = color3
+		instance = { position = { 0.57 0.5 } scale = { 1.0 1.0 } }
+	}
+}
+
+VCL = {	#VAULT 63
+	pattern = "pattern_solid.dds"
+	color1 = "vault_tec_blue"
+	color2 = "vault_tec_gold"
+	color3 = "black"
+
+	colored_emblem = {
+		texture = "ce_vault_door.dds"
+		color1 = color2
+		color2 = color1
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_6.dds"
+		color1 = color3
+		instance = { position = { 0.43 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_3.dds"
+		color1 = color3
+		instance = { position = { 0.57 0.5 } scale = { 1.0 1.0 } }
+	}
+}
+
+VCQ = {	#VAULT 68
+	pattern = "pattern_solid.dds"
+	color1 = "vault_tec_blue"
+	color2 = "vault_tec_gold"
+	color3 = "black"
+
+	colored_emblem = {
+		texture = "ce_vault_door.dds"
+		color1 = color2
+		color2 = color1
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_6.dds"
+		color1 = color3
+		instance = { position = { 0.43 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_8.dds"
+		color1 = color3
+		instance = { position = { 0.57 0.5 } scale = { 1.0 1.0 } }
+	}
+}
+
+VCR = {	#VAULT 69
+	pattern = "pattern_solid.dds"
+	color1 = "vault_tec_blue"
+	color2 = "vault_tec_gold"
+	color3 = "black"
+
+	colored_emblem = {
+		texture = "ce_vault_door.dds"
+		color1 = color2
+		color2 = color1
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_6.dds"
+		color1 = color3
+		instance = { position = { 0.43 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_9.dds"
+		color1 = color3
+		instance = { position = { 0.57 0.5 } scale = { 1.0 1.0 } }
+	}
+}
+
+VCX = {	#VAULT 75
+	pattern = "pattern_solid.dds"
+	color1 = "vault_tec_blue"
+	color2 = "vault_tec_gold"
+	color3 = "black"
+
+	colored_emblem = {
+		texture = "ce_vault_door.dds"
+		color1 = color2
+		color2 = color1
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_7.dds"
+		color1 = color3
+		instance = { position = { 0.43 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_5.dds"
+		color1 = color3
+		instance = { position = { 0.57 0.5 } scale = { 1.0 1.0 } }
+	}
+}
+
+VCZ = {	#VAULT 77
+	pattern = "pattern_solid.dds"
+	color1 = "vault_tec_blue"
+	color2 = "vault_tec_gold"
+	color3 = "black"
+
+	colored_emblem = {
+		texture = "ce_vault_door.dds"
+		color1 = color2
+		color2 = color1
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_7.dds"
+		color1 = color3
+		instance = { position = { 0.43 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_7.dds"
+		color1 = color3
+		instance = { position = { 0.57 0.5 } scale = { 1.0 1.0 } }
+	}
+}
+
+VDB = {	#VAULT 79
+	pattern = "pattern_solid.dds"
+	color1 = "vault_tec_blue"
+	color2 = "vault_tec_gold"
+	color3 = "black"
+
+	colored_emblem = {
+		texture = "ce_vault_door.dds"
+		color1 = color2
+		color2 = color1
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_7.dds"
+		color1 = color3
+		instance = { position = { 0.43 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_9.dds"
+		color1 = color3
+		instance = { position = { 0.57 0.5 } scale = { 1.0 1.0 } }
+	}
+}
+
+VDJ = {	#VAULT 87
+	pattern = "pattern_solid.dds"
+	color1 = "vault_tec_blue"
+	color2 = "vault_tec_gold"
+	color3 = "black"
+
+	colored_emblem = {
+		texture = "ce_vault_door.dds"
+		color1 = color2
+		color2 = color1
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_8.dds"
+		color1 = color3
+		instance = { position = { 0.43 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_7.dds"
+		color1 = color3
+		instance = { position = { 0.57 0.5 } scale = { 1.0 1.0 } }
+	}
+}
+
+VDK = {	#VAULT 88
+	pattern = "pattern_solid.dds"
+	color1 = "vault_tec_blue"
+	color2 = "vault_tec_gold"
+	color3 = "black"
+
+	colored_emblem = {
+		texture = "ce_vault_door.dds"
+		color1 = color2
+		color2 = color1
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_8.dds"
+		color1 = color3
+		instance = { position = { 0.43 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_8.dds"
+		color1 = color3
+		instance = { position = { 0.57 0.5 } scale = { 1.0 1.0 } }
+	}
+}
+
+VDO = {	#VAULT 92
+	pattern = "pattern_solid.dds"
+	color1 = "vault_tec_blue"
+	color2 = "vault_tec_gold"
+	color3 = "black"
+
+	colored_emblem = {
+		texture = "ce_vault_door.dds"
+		color1 = color2
+		color2 = color1
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_9.dds"
+		color1 = color3
+		instance = { position = { 0.43 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_2.dds"
+		color1 = color3
+		instance = { position = { 0.57 0.5 } scale = { 1.0 1.0 } }
+	}
+}
+
+VDQ = {	#VAULT 94
+	pattern = "pattern_solid.dds"
+	color1 = "vault_tec_blue"
+	color2 = "vault_tec_gold"
+	color3 = "black"
+
+	colored_emblem = {
+		texture = "ce_vault_door.dds"
+		color1 = color2
+		color2 = color1
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_9.dds"
+		color1 = color3
+		instance = { position = { 0.43 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_4.dds"
+		color1 = color3
+		instance = { position = { 0.57 0.5 } scale = { 1.0 1.0 } }
+	}
+}
+
+VDS = {	#VAULT 96
+	pattern = "pattern_solid.dds"
+	color1 = "vault_tec_blue"
+	color2 = "vault_tec_gold"
+	color3 = "black"
+
+	colored_emblem = {
+		texture = "ce_vault_door.dds"
+		color1 = color2
+		color2 = color1
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_9.dds"
+		color1 = color3
+		instance = { position = { 0.43 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_6.dds"
+		color1 = color3
+		instance = { position = { 0.57 0.5 } scale = { 1.0 1.0 } }
+	}
+}
+
+VEC = {	#VAULT 106
+	pattern = "pattern_solid.dds"
+	color1 = "vault_tec_blue"
+	color2 = "vault_tec_gold"
+	color3 = "black"
+
+	colored_emblem = {
+		texture = "ce_vault_door.dds"
+		color1 = color2
+		color2 = color1
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_1.dds"
+		color1 = color3
+		instance = { position = { 0.39 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_0.dds"
+		color1 = color3
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_6.dds"
+		color1 = color3
+		instance = { position = { 0.6 0.5 } scale = { 1.0 1.0 } }
+	}
+}
+
+VEE = {	#VAULT 108
+	pattern = "pattern_solid.dds"
+	color1 = "vault_tec_blue"
+	color2 = "vault_tec_gold"
+	color3 = "black"
+
+	colored_emblem = {
+		texture = "ce_vault_door.dds"
+		color1 = color2
+		color2 = color1
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_1.dds"
+		color1 = color3
+		instance = { position = { 0.39 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_0.dds"
+		color1 = color3
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_8.dds"
+		color1 = color3
+		instance = { position = { 0.6 0.5 } scale = { 1.0 1.0 } }
+	}
+}
+
+VEI = {	#VAULT 112
+	pattern = "pattern_solid.dds"
+	color1 = "vault_tec_blue"
+	color2 = "vault_tec_gold"
+	color3 = "black"
+
+	colored_emblem = {
+		texture = "ce_vault_door.dds"
+		color1 = color2
+		color2 = color1
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_1.dds"
+		color1 = color3
+		instance = { position = { 0.39 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_1.dds"
+		color1 = color3
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_2.dds"
+		color1 = color3
+		instance = { position = { 0.6 0.5 } scale = { 1.0 1.0 } }
+	}
+}
+
+VAC = {	#VAULT 2
+	pattern = "pattern_solid.dds"
+	color1 = "vault_tec_blue"
+	color2 = "vault_tec_gold"
+	color3 = "black"
+
+	colored_emblem = {
+		texture = "ce_vault_door.dds"
+		color1 = color2
+		color2 = color1
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_2.dds"
+		color1 = color3
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 } }
+	}
+}
+
+VAF = {	#VAULT 5
+	pattern = "pattern_solid.dds"
+	color1 = "vault_tec_blue"
+	color2 = "vault_tec_gold"
+	color3 = "black"
+
+	colored_emblem = {
+		texture = "ce_vault_door.dds"
+		color1 = color2
+		color2 = color1
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_5.dds"
+		color1 = color3
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 } }
+	}
+}
+
+VAH = {	#VAULT 7
+	pattern = "pattern_solid.dds"
+	color1 = "vault_tec_blue"
+	color2 = "vault_tec_gold"
+	color3 = "black"
+
+	colored_emblem = {
+		texture = "ce_vault_door.dds"
+		color1 = color2
+		color2 = color1
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_7.dds"
+		color1 = color3
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 } }
+	}
+}
+
+VAJ = {	#VAULT 9
+	pattern = "pattern_solid.dds"
+	color1 = "vault_tec_blue"
+	color2 = "vault_tec_gold"
+	color3 = "black"
+
+	colored_emblem = {
+		texture = "ce_vault_door.dds"
+		color1 = color2
+		color2 = color1
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_9.dds"
+		color1 = color3
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 } }
+	}
+}
+
+VAK = {	#VAULT 10
+	pattern = "pattern_solid.dds"
+	color1 = "vault_tec_blue"
+	color2 = "vault_tec_gold"
+	color3 = "black"
+
+	colored_emblem = {
+		texture = "ce_vault_door.dds"
+		color1 = color2
+		color2 = color1
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_1.dds"
+		color1 = color3
+		instance = { position = { 0.43 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_0.dds"
+		color1 = color3
+		instance = { position = { 0.57 0.5 } scale = { 1.0 1.0 } }
+	}
+}
+
+VAO = {	#VAULT 14
+	pattern = "pattern_solid.dds"
+	color1 = "vault_tec_blue"
+	color2 = "vault_tec_gold"
+	color3 = "black"
+
+	colored_emblem = {
+		texture = "ce_vault_door.dds"
+		color1 = color2
+		color2 = color1
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_1.dds"
+		color1 = color3
+		instance = { position = { 0.43 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_4.dds"
+		color1 = color3
+		instance = { position = { 0.57 0.5 } scale = { 1.0 1.0 } }
+	}
+}
+
+VAQ = {	#VAULT 16
+	pattern = "pattern_solid.dds"
+	color1 = "vault_tec_blue"
+	color2 = "vault_tec_gold"
+	color3 = "black"
+
+	colored_emblem = {
+		texture = "ce_vault_door.dds"
+		color1 = color2
+		color2 = color1
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_1.dds"
+		color1 = color3
+		instance = { position = { 0.43 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_6.dds"
+		color1 = color3
+		instance = { position = { 0.57 0.5 } scale = { 1.0 1.0 } }
+	}
+}
+
+VAS = {	#VAULT 18
+	pattern = "pattern_solid.dds"
+	color1 = "vault_tec_blue"
+	color2 = "vault_tec_gold"
+	color3 = "black"
+
+	colored_emblem = {
+		texture = "ce_vault_door.dds"
+		color1 = color2
+		color2 = color1
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_1.dds"
+		color1 = color3
+		instance = { position = { 0.43 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_8.dds"
+		color1 = color3
+		instance = { position = { 0.57 0.5 } scale = { 1.0 1.0 } }
+	}
+}
+
+VAU = {	#VAULT 20
+	pattern = "pattern_solid.dds"
+	color1 = "vault_tec_blue"
+	color2 = "vault_tec_gold"
+	color3 = "black"
+
+	colored_emblem = {
+		texture = "ce_vault_door.dds"
+		color1 = color2
+		color2 = color1
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_2.dds"
+		color1 = color3
+		instance = { position = { 0.43 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_0.dds"
+		color1 = color3
+		instance = { position = { 0.57 0.5 } scale = { 1.0 1.0 } }
+	}
+}
+
+VAX = {	#VAULT 23
+	pattern = "pattern_solid.dds"
+	color1 = "vault_tec_blue"
+	color2 = "vault_tec_gold"
+	color3 = "black"
+
+	colored_emblem = {
+		texture = "ce_vault_door.dds"
+		color1 = color2
+		color2 = color1
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_2.dds"
+		color1 = color3
+		instance = { position = { 0.43 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_3.dds"
+		color1 = color3
+		instance = { position = { 0.57 0.5 } scale = { 1.0 1.0 } }
+	}
+}
+
+VAZ = {	#VAULT 25
+	pattern = "pattern_solid.dds"
+	color1 = "vault_tec_blue"
+	color2 = "vault_tec_gold"
+	color3 = "black"
+
+	colored_emblem = {
+		texture = "ce_vault_door.dds"
+		color1 = color2
+		color2 = color1
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_2.dds"
+		color1 = color3
+		instance = { position = { 0.43 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_5.dds"
+		color1 = color3
+		instance = { position = { 0.57 0.5 } scale = { 1.0 1.0 } }
+	}
+}
+
+VBA = {	#VAULT 26
+	pattern = "pattern_solid.dds"
+	color1 = "vault_tec_blue"
+	color2 = "vault_tec_gold"
+	color3 = "black"
+
+	colored_emblem = {
+		texture = "ce_vault_door.dds"
+		color1 = color2
+		color2 = color1
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_2.dds"
+		color1 = color3
+		instance = { position = { 0.43 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_6.dds"
+		color1 = color3
+		instance = { position = { 0.57 0.5 } scale = { 1.0 1.0 } }
+	}
+}
+
+VBC = {	#VAULT 28
+	pattern = "pattern_solid.dds"
+	color1 = "vault_tec_blue"
+	color2 = "vault_tec_gold"
+	color3 = "black"
+
+	colored_emblem = {
+		texture = "ce_vault_door.dds"
+		color1 = color2
+		color2 = color1
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_2.dds"
+		color1 = color3
+		instance = { position = { 0.43 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_8.dds"
+		color1 = color3
+		instance = { position = { 0.57 0.5 } scale = { 1.0 1.0 } }
+	}
+}
+
+VBE = {	#VAULT 30
+	pattern = "pattern_solid.dds"
+	color1 = "vault_tec_blue"
+	color2 = "vault_tec_gold"
+	color3 = "black"
+
+	colored_emblem = {
+		texture = "ce_vault_door.dds"
+		color1 = color2
+		color2 = color1
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_3.dds"
+		color1 = color3
+		instance = { position = { 0.43 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_0.dds"
+		color1 = color3
+		instance = { position = { 0.57 0.5 } scale = { 1.0 1.0 } }
+	}
+}
+
+VBJ = {	#VAULT 35
+	pattern = "pattern_solid.dds"
+	color1 = "vault_tec_blue"
+	color2 = "vault_tec_gold"
+	color3 = "black"
+
+	colored_emblem = {
+		texture = "ce_vault_door.dds"
+		color1 = color2
+		color2 = color1
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_3.dds"
+		color1 = color3
+		instance = { position = { 0.43 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_5.dds"
+		color1 = color3
+		instance = { position = { 0.57 0.5 } scale = { 1.0 1.0 } }
+	}
+}
+
+VBL = {	#VAULT 37
+	pattern = "pattern_solid.dds"
+	color1 = "vault_tec_blue"
+	color2 = "vault_tec_gold"
+	color3 = "black"
+
+	colored_emblem = {
+		texture = "ce_vault_door.dds"
+		color1 = color2
+		color2 = color1
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_3.dds"
+		color1 = color3
+		instance = { position = { 0.43 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_7.dds"
+		color1 = color3
+		instance = { position = { 0.57 0.5 } scale = { 1.0 1.0 } }
+	}
+}
+
+VBM = {	#VAULT 38
+	pattern = "pattern_solid.dds"
+	color1 = "vault_tec_blue"
+	color2 = "vault_tec_gold"
+	color3 = "black"
+
+	colored_emblem = {
+		texture = "ce_vault_door.dds"
+		color1 = color2
+		color2 = color1
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_3.dds"
+		color1 = color3
+		instance = { position = { 0.43 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_8.dds"
+		color1 = color3
+		instance = { position = { 0.57 0.5 } scale = { 1.0 1.0 } }
+	}
+}
+
+VBO = {	#VAULT 40
+	pattern = "pattern_solid.dds"
+	color1 = "vault_tec_blue"
+	color2 = "vault_tec_gold"
+	color3 = "black"
+
+	colored_emblem = {
+		texture = "ce_vault_door.dds"
+		color1 = color2
+		color2 = color1
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_4.dds"
+		color1 = color3
+		instance = { position = { 0.43 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_0.dds"
+		color1 = color3
+		instance = { position = { 0.57 0.5 } scale = { 1.0 1.0 } }
+	}
+}
+
+VBP = {	#VAULT 41
+	pattern = "pattern_solid.dds"
+	color1 = "vault_tec_blue"
+	color2 = "vault_tec_gold"
+	color3 = "black"
+
+	colored_emblem = {
+		texture = "ce_vault_door.dds"
+		color1 = color2
+		color2 = color1
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_4.dds"
+		color1 = color3
+		instance = { position = { 0.43 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_1.dds"
+		color1 = color3
+		instance = { position = { 0.57 0.5 } scale = { 1.0 1.0 } }
+	}
+}
+
+VBS = {	#VAULT 44
+	pattern = "pattern_solid.dds"
+	color1 = "vault_tec_blue"
+	color2 = "vault_tec_gold"
+	color3 = "black"
+
+	colored_emblem = {
+		texture = "ce_vault_door.dds"
+		color1 = color2
+		color2 = color1
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_4.dds"
+		color1 = color3
+		instance = { position = { 0.43 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_4.dds"
+		color1 = color3
+		instance = { position = { 0.57 0.5 } scale = { 1.0 1.0 } }
+	}
+}
+
+VBT = {	#VAULT 45
+	pattern = "pattern_solid.dds"
+	color1 = "vault_tec_blue"
+	color2 = "vault_tec_gold"
+	color3 = "black"
+
+	colored_emblem = {
+		texture = "ce_vault_door.dds"
+		color1 = color2
+		color2 = color1
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_4.dds"
+		color1 = color3
+		instance = { position = { 0.43 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_5.dds"
+		color1 = color3
+		instance = { position = { 0.57 0.5 } scale = { 1.0 1.0 } }
+	}
+}
+
+VBU = {	#VAULT 46
+	pattern = "pattern_solid.dds"
+	color1 = "vault_tec_blue"
+	color2 = "vault_tec_gold"
+	color3 = "black"
+
+	colored_emblem = {
+		texture = "ce_vault_door.dds"
+		color1 = color2
+		color2 = color1
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_4.dds"
+		color1 = color3
+		instance = { position = { 0.43 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_6.dds"
+		color1 = color3
+		instance = { position = { 0.57 0.5 } scale = { 1.0 1.0 } }
+	}
+}
+
+VBV = {	#VAULT 47
+	pattern = "pattern_solid.dds"
+	color1 = "vault_tec_blue"
+	color2 = "vault_tec_gold"
+	color3 = "black"
+
+	colored_emblem = {
+		texture = "ce_vault_door.dds"
+		color1 = color2
+		color2 = color1
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_4.dds"
+		color1 = color3
+		instance = { position = { 0.43 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_7.dds"
+		color1 = color3
+		instance = { position = { 0.57 0.5 } scale = { 1.0 1.0 } }
+	}
+}
+
+VBW = {	#VAULT 48
+	pattern = "pattern_solid.dds"
+	color1 = "vault_tec_blue"
+	color2 = "vault_tec_gold"
+	color3 = "black"
+
+	colored_emblem = {
+		texture = "ce_vault_door.dds"
+		color1 = color2
+		color2 = color1
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_4.dds"
+		color1 = color3
+		instance = { position = { 0.43 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_8.dds"
+		color1 = color3
+		instance = { position = { 0.57 0.5 } scale = { 1.0 1.0 } }
+	}
+}
+
+VBX = {	#VAULT 49
+	pattern = "pattern_solid.dds"
+	color1 = "vault_tec_blue"
+	color2 = "vault_tec_gold"
+	color3 = "black"
+
+	colored_emblem = {
+		texture = "ce_vault_door.dds"
+		color1 = color2
+		color2 = color1
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_4.dds"
+		color1 = color3
+		instance = { position = { 0.43 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_9.dds"
+		color1 = color3
+		instance = { position = { 0.57 0.5 } scale = { 1.0 1.0 } }
+	}
+}
+
+VBY = {	#VAULT 50
+	pattern = "pattern_solid.dds"
+	color1 = "vault_tec_blue"
+	color2 = "vault_tec_gold"
+	color3 = "black"
+
+	colored_emblem = {
+		texture = "ce_vault_door.dds"
+		color1 = color2
+		color2 = color1
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_5.dds"
+		color1 = color3
+		instance = { position = { 0.43 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_0.dds"
+		color1 = color3
+		instance = { position = { 0.57 0.5 } scale = { 1.0 1.0 } }
+	}
+}
+
+VCA = {	#VAULT 52
+	pattern = "pattern_solid.dds"
+	color1 = "vault_tec_blue"
+	color2 = "vault_tec_gold"
+	color3 = "black"
+
+	colored_emblem = {
+		texture = "ce_vault_door.dds"
+		color1 = color2
+		color2 = color1
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_5.dds"
+		color1 = color3
+		instance = { position = { 0.43 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_2.dds"
+		color1 = color3
+		instance = { position = { 0.57 0.5 } scale = { 1.0 1.0 } }
+	}
+}
+
+VCC = {	#VAULT 54
+	pattern = "pattern_solid.dds"
+	color1 = "vault_tec_blue"
+	color2 = "vault_tec_gold"
+	color3 = "black"
+
+	colored_emblem = {
+		texture = "ce_vault_door.dds"
+		color1 = color2
+		color2 = color1
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_5.dds"
+		color1 = color3
+		instance = { position = { 0.43 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_4.dds"
+		color1 = color3
+		instance = { position = { 0.57 0.5 } scale = { 1.0 1.0 } }
+	}
+}
+
+VCF = {	#VAULT 57
+	pattern = "pattern_solid.dds"
+	color1 = "vault_tec_blue"
+	color2 = "vault_tec_gold"
+	color3 = "black"
+
+	colored_emblem = {
+		texture = "ce_vault_door.dds"
+		color1 = color2
+		color2 = color1
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_5.dds"
+		color1 = color3
+		instance = { position = { 0.43 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_7.dds"
+		color1 = color3
+		instance = { position = { 0.57 0.5 } scale = { 1.0 1.0 } }
+	}
+}
+
+VCG = {	#VAULT 58
+	pattern = "pattern_solid.dds"
+	color1 = "vault_tec_blue"
+	color2 = "vault_tec_gold"
+	color3 = "black"
+
+	colored_emblem = {
+		texture = "ce_vault_door.dds"
+		color1 = color2
+		color2 = color1
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_5.dds"
+		color1 = color3
+		instance = { position = { 0.43 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_8.dds"
+		color1 = color3
+		instance = { position = { 0.57 0.5 } scale = { 1.0 1.0 } }
+	}
+}
+
+VCH = {	#VAULT 59
+	pattern = "pattern_solid.dds"
+	color1 = "vault_tec_blue"
+	color2 = "vault_tec_gold"
+	color3 = "black"
+
+	colored_emblem = {
+		texture = "ce_vault_door.dds"
+		color1 = color2
+		color2 = color1
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_5.dds"
+		color1 = color3
+		instance = { position = { 0.43 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_9.dds"
+		color1 = color3
+		instance = { position = { 0.57 0.5 } scale = { 1.0 1.0 } }
+	}
+}
+
+VCI = {	#VAULT 60
+	pattern = "pattern_solid.dds"
+	color1 = "vault_tec_blue"
+	color2 = "vault_tec_gold"
+	color3 = "black"
+
+	colored_emblem = {
+		texture = "ce_vault_door.dds"
+		color1 = color2
+		color2 = color1
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_6.dds"
+		color1 = color3
+		instance = { position = { 0.43 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_0.dds"
+		color1 = color3
+		instance = { position = { 0.57 0.5 } scale = { 1.0 1.0 } }
+	}
+}
+
+VCJ = {	#VAULT 61
+	pattern = "pattern_solid.dds"
+	color1 = "vault_tec_blue"
+	color2 = "vault_tec_gold"
+	color3 = "black"
+
+	colored_emblem = {
+		texture = "ce_vault_door.dds"
+		color1 = color2
+		color2 = color1
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_6.dds"
+		color1 = color3
+		instance = { position = { 0.43 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_1.dds"
+		color1 = color3
+		instance = { position = { 0.57 0.5 } scale = { 1.0 1.0 } }
+	}
+}
+
+VCK = {	#VAULT 62
+	pattern = "pattern_solid.dds"
+	color1 = "vault_tec_blue"
+	color2 = "vault_tec_gold"
+	color3 = "black"
+
+	colored_emblem = {
+		texture = "ce_vault_door.dds"
+		color1 = color2
+		color2 = color1
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_6.dds"
+		color1 = color3
+		instance = { position = { 0.43 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_2.dds"
+		color1 = color3
+		instance = { position = { 0.57 0.5 } scale = { 1.0 1.0 } }
+	}
+}
+
+VCM = {	#VAULT 64
+	pattern = "pattern_solid.dds"
+	color1 = "vault_tec_blue"
+	color2 = "vault_tec_gold"
+	color3 = "black"
+
+	colored_emblem = {
+		texture = "ce_vault_door.dds"
+		color1 = color2
+		color2 = color1
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_6.dds"
+		color1 = color3
+		instance = { position = { 0.43 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_4.dds"
+		color1 = color3
+		instance = { position = { 0.57 0.5 } scale = { 1.0 1.0 } }
+	}
+}
+
+VCN = {	#VAULT 65
+	pattern = "pattern_solid.dds"
+	color1 = "vault_tec_blue"
+	color2 = "vault_tec_gold"
+	color3 = "black"
+
+	colored_emblem = {
+		texture = "ce_vault_door.dds"
+		color1 = color2
+		color2 = color1
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_6.dds"
+		color1 = color3
+		instance = { position = { 0.43 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_5.dds"
+		color1 = color3
+		instance = { position = { 0.57 0.5 } scale = { 1.0 1.0 } }
+	}
+}
+
+VCO = {	#VAULT 66
+	pattern = "pattern_solid.dds"
+	color1 = "vault_tec_blue"
+	color2 = "vault_tec_gold"
+	color3 = "black"
+
+	colored_emblem = {
+		texture = "ce_vault_door.dds"
+		color1 = color2
+		color2 = color1
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_6.dds"
+		color1 = color3
+		instance = { position = { 0.43 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_6.dds"
+		color1 = color3
+		instance = { position = { 0.57 0.5 } scale = { 1.0 1.0 } }
+	}
+}
+
+VCP = {	#VAULT 67
+	pattern = "pattern_solid.dds"
+	color1 = "vault_tec_blue"
+	color2 = "vault_tec_gold"
+	color3 = "black"
+
+	colored_emblem = {
+		texture = "ce_vault_door.dds"
+		color1 = color2
+		color2 = color1
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_6.dds"
+		color1 = color3
+		instance = { position = { 0.43 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_7.dds"
+		color1 = color3
+		instance = { position = { 0.57 0.5 } scale = { 1.0 1.0 } }
+	}
+}
+
+VCT = {	#VAULT 71
+	pattern = "pattern_solid.dds"
+	color1 = "vault_tec_blue"
+	color2 = "vault_tec_gold"
+	color3 = "black"
+
+	colored_emblem = {
+		texture = "ce_vault_door.dds"
+		color1 = color2
+		color2 = color1
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_7.dds"
+		color1 = color3
+		instance = { position = { 0.43 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_1.dds"
+		color1 = color3
+		instance = { position = { 0.57 0.5 } scale = { 1.0 1.0 } }
+	}
+}
+
+VCU = {	#VAULT 72
+	pattern = "pattern_solid.dds"
+	color1 = "vault_tec_blue"
+	color2 = "vault_tec_gold"
+	color3 = "black"
+
+	colored_emblem = {
+		texture = "ce_vault_door.dds"
+		color1 = color2
+		color2 = color1
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_7.dds"
+		color1 = color3
+		instance = { position = { 0.43 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_2.dds"
+		color1 = color3
+		instance = { position = { 0.57 0.5 } scale = { 1.0 1.0 } }
+	}
+}
+
+VCV = {	#VAULT 73
+	pattern = "pattern_solid.dds"
+	color1 = "vault_tec_blue"
+	color2 = "vault_tec_gold"
+	color3 = "black"
+
+	colored_emblem = {
+		texture = "ce_vault_door.dds"
+		color1 = color2
+		color2 = color1
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_7.dds"
+		color1 = color3
+		instance = { position = { 0.43 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_3.dds"
+		color1 = color3
+		instance = { position = { 0.57 0.5 } scale = { 1.0 1.0 } }
+	}
+}
+
+VCW = {	#VAULT 74
+	pattern = "pattern_solid.dds"
+	color1 = "vault_tec_blue"
+	color2 = "vault_tec_gold"
+	color3 = "black"
+
+	colored_emblem = {
+		texture = "ce_vault_door.dds"
+		color1 = color2
+		color2 = color1
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_7.dds"
+		color1 = color3
+		instance = { position = { 0.43 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_4.dds"
+		color1 = color3
+		instance = { position = { 0.57 0.5 } scale = { 1.0 1.0 } }
+	}
+}
+
+VDA = {	#VAULT 78
+	pattern = "pattern_solid.dds"
+	color1 = "vault_tec_blue"
+	color2 = "vault_tec_gold"
+	color3 = "black"
+
+	colored_emblem = {
+		texture = "ce_vault_door.dds"
+		color1 = color2
+		color2 = color1
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_7.dds"
+		color1 = color3
+		instance = { position = { 0.43 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_8.dds"
+		color1 = color3
+		instance = { position = { 0.57 0.5 } scale = { 1.0 1.0 } }
+	}
+}
+
+VDC = {	#VAULT 80
+	pattern = "pattern_solid.dds"
+	color1 = "vault_tec_blue"
+	color2 = "vault_tec_gold"
+	color3 = "black"
+
+	colored_emblem = {
+		texture = "ce_vault_door.dds"
+		color1 = color2
+		color2 = color1
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_8.dds"
+		color1 = color3
+		instance = { position = { 0.43 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_0.dds"
+		color1 = color3
+		instance = { position = { 0.57 0.5 } scale = { 1.0 1.0 } }
+	}
+}
+
+VDE = {	#VAULT 82
+	pattern = "pattern_solid.dds"
+	color1 = "vault_tec_blue"
+	color2 = "vault_tec_gold"
+	color3 = "black"
+
+	colored_emblem = {
+		texture = "ce_vault_door.dds"
+		color1 = color2
+		color2 = color1
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_8.dds"
+		color1 = color3
+		instance = { position = { 0.43 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_2.dds"
+		color1 = color3
+		instance = { position = { 0.57 0.5 } scale = { 1.0 1.0 } }
+	}
+}
+
+VDF = {	#VAULT 83
+	pattern = "pattern_solid.dds"
+	color1 = "vault_tec_blue"
+	color2 = "vault_tec_gold"
+	color3 = "black"
+
+	colored_emblem = {
+		texture = "ce_vault_door.dds"
+		color1 = color2
+		color2 = color1
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_8.dds"
+		color1 = color3
+		instance = { position = { 0.43 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_3.dds"
+		color1 = color3
+		instance = { position = { 0.57 0.5 } scale = { 1.0 1.0 } }
+	}
+}
+
+VDG = {	#VAULT 84
+	pattern = "pattern_solid.dds"
+	color1 = "vault_tec_blue"
+	color2 = "vault_tec_gold"
+	color3 = "black"
+
+	colored_emblem = {
+		texture = "ce_vault_door.dds"
+		color1 = color2
+		color2 = color1
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_8.dds"
+		color1 = color3
+		instance = { position = { 0.43 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_4.dds"
+		color1 = color3
+		instance = { position = { 0.57 0.5 } scale = { 1.0 1.0 } }
+	}
+}
+
+VDH = {	#VAULT 85
+	pattern = "pattern_solid.dds"
+	color1 = "vault_tec_blue"
+	color2 = "vault_tec_gold"
+	color3 = "black"
+
+	colored_emblem = {
+		texture = "ce_vault_door.dds"
+		color1 = color2
+		color2 = color1
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_8.dds"
+		color1 = color3
+		instance = { position = { 0.43 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_5.dds"
+		color1 = color3
+		instance = { position = { 0.57 0.5 } scale = { 1.0 1.0 } }
+	}
+}
+
+VDI = {	#VAULT 86
+	pattern = "pattern_solid.dds"
+	color1 = "vault_tec_blue"
+	color2 = "vault_tec_gold"
+	color3 = "black"
+
+	colored_emblem = {
+		texture = "ce_vault_door.dds"
+		color1 = color2
+		color2 = color1
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_8.dds"
+		color1 = color3
+		instance = { position = { 0.43 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_6.dds"
+		color1 = color3
+		instance = { position = { 0.57 0.5 } scale = { 1.0 1.0 } }
+	}
+}
+
+VDL = {	#VAULT 89
+	pattern = "pattern_solid.dds"
+	color1 = "vault_tec_blue"
+	color2 = "vault_tec_gold"
+	color3 = "black"
+
+	colored_emblem = {
+		texture = "ce_vault_door.dds"
+		color1 = color2
+		color2 = color1
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_8.dds"
+		color1 = color3
+		instance = { position = { 0.43 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_9.dds"
+		color1 = color3
+		instance = { position = { 0.57 0.5 } scale = { 1.0 1.0 } }
+	}
+}
+
+VDM = {	#VAULT 90
+	pattern = "pattern_solid.dds"
+	color1 = "vault_tec_blue"
+	color2 = "vault_tec_gold"
+	color3 = "black"
+
+	colored_emblem = {
+		texture = "ce_vault_door.dds"
+		color1 = color2
+		color2 = color1
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_9.dds"
+		color1 = color3
+		instance = { position = { 0.43 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_0.dds"
+		color1 = color3
+		instance = { position = { 0.57 0.5 } scale = { 1.0 1.0 } }
+	}
+}
+
+VDN = {	#VAULT 91
+	pattern = "pattern_solid.dds"
+	color1 = "vault_tec_blue"
+	color2 = "vault_tec_gold"
+	color3 = "black"
+
+	colored_emblem = {
+		texture = "ce_vault_door.dds"
+		color1 = color2
+		color2 = color1
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_9.dds"
+		color1 = color3
+		instance = { position = { 0.43 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_1.dds"
+		color1 = color3
+		instance = { position = { 0.57 0.5 } scale = { 1.0 1.0 } }
+	}
+}
+
+VDP = {	#VAULT 93
+	pattern = "pattern_solid.dds"
+	color1 = "vault_tec_blue"
+	color2 = "vault_tec_gold"
+	color3 = "black"
+
+	colored_emblem = {
+		texture = "ce_vault_door.dds"
+		color1 = color2
+		color2 = color1
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_9.dds"
+		color1 = color3
+		instance = { position = { 0.43 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_3.dds"
+		color1 = color3
+		instance = { position = { 0.57 0.5 } scale = { 1.0 1.0 } }
+	}
+}
+
+VDT = {	#VAULT 97
+	pattern = "pattern_solid.dds"
+	color1 = "vault_tec_blue"
+	color2 = "vault_tec_gold"
+	color3 = "black"
+
+	colored_emblem = {
+		texture = "ce_vault_door.dds"
+		color1 = color2
+		color2 = color1
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_9.dds"
+		color1 = color3
+		instance = { position = { 0.43 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_7.dds"
+		color1 = color3
+		instance = { position = { 0.57 0.5 } scale = { 1.0 1.0 } }
+	}
+}
+
+VDU = {	#VAULT 98
+	pattern = "pattern_solid.dds"
+	color1 = "vault_tec_blue"
+	color2 = "vault_tec_gold"
+	color3 = "black"
+
+	colored_emblem = {
+		texture = "ce_vault_door.dds"
+		color1 = color2
+		color2 = color1
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_9.dds"
+		color1 = color3
+		instance = { position = { 0.43 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_8.dds"
+		color1 = color3
+		instance = { position = { 0.57 0.5 } scale = { 1.0 1.0 } }
+	}
+}
+
+VDV = {	#VAULT 99
+	pattern = "pattern_solid.dds"
+	color1 = "vault_tec_blue"
+	color2 = "vault_tec_gold"
+	color3 = "black"
+
+	colored_emblem = {
+		texture = "ce_vault_door.dds"
+		color1 = color2
+		color2 = color1
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_9.dds"
+		color1 = color3
+		instance = { position = { 0.43 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_9.dds"
+		color1 = color3
+		instance = { position = { 0.57 0.5 } scale = { 1.0 1.0 } }
+	}
+}
+
+VDW = {	#VAULT 100
+	pattern = "pattern_solid.dds"
+	color1 = "vault_tec_blue"
+	color2 = "vault_tec_gold"
+	color3 = "black"
+
+	colored_emblem = {
+		texture = "ce_vault_door.dds"
+		color1 = color2
+		color2 = color1
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_1.dds"
+		color1 = color3
+		instance = { position = { 0.39 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_0.dds"
+		color1 = color3
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_0.dds"
+		color1 = color3
+		instance = { position = { 0.6 0.5 } scale = { 1.0 1.0 } }
+	}
+}
+
+VDY = {	#VAULT 102
+	pattern = "pattern_solid.dds"
+	color1 = "vault_tec_blue"
+	color2 = "vault_tec_gold"
+	color3 = "black"
+
+	colored_emblem = {
+		texture = "ce_vault_door.dds"
+		color1 = color2
+		color2 = color1
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_1.dds"
+		color1 = color3
+		instance = { position = { 0.39 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_0.dds"
+		color1 = color3
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_2.dds"
+		color1 = color3
+		instance = { position = { 0.6 0.5 } scale = { 1.0 1.0 } }
+	}
+}
+
+VDZ = {	#VAULT 103
+	pattern = "pattern_solid.dds"
+	color1 = "vault_tec_blue"
+	color2 = "vault_tec_gold"
+	color3 = "black"
+
+	colored_emblem = {
+		texture = "ce_vault_door.dds"
+		color1 = color2
+		color2 = color1
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_1.dds"
+		color1 = color3
+		instance = { position = { 0.39 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_0.dds"
+		color1 = color3
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_3.dds"
+		color1 = color3
+		instance = { position = { 0.6 0.5 } scale = { 1.0 1.0 } }
+	}
+}
+
+VEA = {	#VAULT 104
+	pattern = "pattern_solid.dds"
+	color1 = "vault_tec_blue"
+	color2 = "vault_tec_gold"
+	color3 = "black"
+
+	colored_emblem = {
+		texture = "ce_vault_door.dds"
+		color1 = color2
+		color2 = color1
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_1.dds"
+		color1 = color3
+		instance = { position = { 0.39 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_0.dds"
+		color1 = color3
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_4.dds"
+		color1 = color3
+		instance = { position = { 0.6 0.5 } scale = { 1.0 1.0 } }
+	}
+}
+
+VEB = {	#VAULT 105
+	pattern = "pattern_solid.dds"
+	color1 = "vault_tec_blue"
+	color2 = "vault_tec_gold"
+	color3 = "black"
+
+	colored_emblem = {
+		texture = "ce_vault_door.dds"
+		color1 = color2
+		color2 = color1
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_1.dds"
+		color1 = color3
+		instance = { position = { 0.39 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_0.dds"
+		color1 = color3
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_5.dds"
+		color1 = color3
+		instance = { position = { 0.6 0.5 } scale = { 1.0 1.0 } }
+	}
+}
+
+VED = {	#VAULT 107
+	pattern = "pattern_solid.dds"
+	color1 = "vault_tec_blue"
+	color2 = "vault_tec_gold"
+	color3 = "black"
+
+	colored_emblem = {
+		texture = "ce_vault_door.dds"
+		color1 = color2
+		color2 = color1
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_1.dds"
+		color1 = color3
+		instance = { position = { 0.39 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_0.dds"
+		color1 = color3
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_7.dds"
+		color1 = color3
+		instance = { position = { 0.6 0.5 } scale = { 1.0 1.0 } }
+	}
+}
+
+VEF = {	#VAULT 109
+	pattern = "pattern_solid.dds"
+	color1 = "vault_tec_blue"
+	color2 = "vault_tec_gold"
+	color3 = "black"
+
+	colored_emblem = {
+		texture = "ce_vault_door.dds"
+		color1 = color2
+		color2 = color1
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_1.dds"
+		color1 = color3
+		instance = { position = { 0.39 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_0.dds"
+		color1 = color3
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_9.dds"
+		color1 = color3
+		instance = { position = { 0.6 0.5 } scale = { 1.0 1.0 } }
+	}
+}
+
+VEG = {	#VAULT 110
+	pattern = "pattern_solid.dds"
+	color1 = "vault_tec_blue"
+	color2 = "vault_tec_gold"
+	color3 = "black"
+
+	colored_emblem = {
+		texture = "ce_vault_door.dds"
+		color1 = color2
+		color2 = color1
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_1.dds"
+		color1 = color3
+		instance = { position = { 0.39 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_1.dds"
+		color1 = color3
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_0.dds"
+		color1 = color3
+		instance = { position = { 0.6 0.5 } scale = { 1.0 1.0 } }
+	}
+}
+
+VEJ = {	#VAULT 113
+	pattern = "pattern_solid.dds"
+	color1 = "vault_tec_blue"
+	color2 = "vault_tec_gold"
+	color3 = "black"
+
+	colored_emblem = {
+		texture = "ce_vault_door.dds"
+		color1 = color2
+		color2 = color1
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_1.dds"
+		color1 = color3
+		instance = { position = { 0.39 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_1.dds"
+		color1 = color3
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_3.dds"
+		color1 = color3
+		instance = { position = { 0.6 0.5 } scale = { 1.0 1.0 } }
+	}
+}
+
+VEL = {	#VAULT 115
+	pattern = "pattern_solid.dds"
+	color1 = "vault_tec_blue"
+	color2 = "vault_tec_gold"
+	color3 = "black"
+
+	colored_emblem = {
+		texture = "ce_vault_door.dds"
+		color1 = color2
+		color2 = color1
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_1.dds"
+		color1 = color3
+		instance = { position = { 0.39 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_1.dds"
+		color1 = color3
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_5.dds"
+		color1 = color3
+		instance = { position = { 0.6 0.5 } scale = { 1.0 1.0 } }
+	}
+}
+
+VEM = {	#VAULT 116
+	pattern = "pattern_solid.dds"
+	color1 = "vault_tec_blue"
+	color2 = "vault_tec_gold"
+	color3 = "black"
+
+	colored_emblem = {
+		texture = "ce_vault_door.dds"
+		color1 = color2
+		color2 = color1
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_1.dds"
+		color1 = color3
+		instance = { position = { 0.39 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_1.dds"
+		color1 = color3
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_6.dds"
+		color1 = color3
+		instance = { position = { 0.6 0.5 } scale = { 1.0 1.0 } }
+	}
+}
+
+VEN = {	#VAULT 117
+	pattern = "pattern_solid.dds"
+	color1 = "vault_tec_blue"
+	color2 = "vault_tec_gold"
+	color3 = "black"
+
+	colored_emblem = {
+		texture = "ce_vault_door.dds"
+		color1 = color2
+		color2 = color1
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_1.dds"
+		color1 = color3
+		instance = { position = { 0.39 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_1.dds"
+		color1 = color3
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_7.dds"
+		color1 = color3
+		instance = { position = { 0.6 0.5 } scale = { 1.0 1.0 } }
+	}
+}
+
+VEP = {	#VAULT 119
+	pattern = "pattern_solid.dds"
+	color1 = "vault_tec_blue"
+	color2 = "vault_tec_gold"
+	color3 = "black"
+
+	colored_emblem = {
+		texture = "ce_vault_door.dds"
+		color1 = color2
+		color2 = color1
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_1.dds"
+		color1 = color3
+		instance = { position = { 0.39 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_1.dds"
+		color1 = color3
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_9.dds"
+		color1 = color3
+		instance = { position = { 0.6 0.5 } scale = { 1.0 1.0 } }
+	}
+}
+
+VEQ = {	#VAULT 120
+	pattern = "pattern_solid.dds"
+	color1 = "vault_tec_blue"
+	color2 = "vault_tec_gold"
+	color3 = "black"
+
+	colored_emblem = {
+		texture = "ce_vault_door.dds"
+		color1 = color2
+		color2 = color1
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_1.dds"
+		color1 = color3
+		instance = { position = { 0.39 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_2.dds"
+		color1 = color3
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_0.dds"
+		color1 = color3
+		instance = { position = { 0.6 0.5 } scale = { 1.0 1.0 } }
+	}
+}
+
+VER = {	#VAULT 121
+	pattern = "pattern_solid.dds"
+	color1 = "vault_tec_blue"
+	color2 = "vault_tec_gold"
+	color3 = "black"
+
+	colored_emblem = {
+		texture = "ce_vault_door.dds"
+		color1 = color2
+		color2 = color1
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_1.dds"
+		color1 = color3
+		instance = { position = { 0.39 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_2.dds"
+		color1 = color3
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_no_1.dds"
+		color1 = color3
+		instance = { position = { 0.6 0.5 } scale = { 1.0 1.0 } }
+	}
+}
+
 USA = {	#VAULT 81
 	pattern = "pattern_solid.dds"
 	color1 = "us_army_green"
@@ -492,3 +3067,127 @@ CCP = {	#COMMUNIST CHINA
 		instance = { position = { 0.25 0.25 } scale = { 0.4 0.4 } }			
 	}
 }
+
+# FACTIONS (2026-12-02, emblems: _work/factions/make_emblems.py)
+ENC = {	# Enclave
+	pattern = "pattern_solid.dds"
+	color1 = "red"
+	color2 = "white"
+	color3 = "blue"
+
+	colored_emblem = {
+		texture = "ce_bars_06.dds"
+		color1 = color2
+		color2 = color2
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_solid.dds"
+		color1 = color3
+		color2 = color3
+		instance = { position = { 0.25 @[ 1 / 13 * 7/2 ] } scale = { 0.5 @[ 1 / 13 * 7 ] } }
+	}
+	colored_emblem = {
+		texture = "ce_stars_circle_13.dds"
+		color1 = color2
+		color2 = color2
+		instance = { position = { 0.25 @[ 1 / 13 * 7/2 ] } scale = { 0.5 @[ 1 / 13 * 7 ] } }
+	}
+}
+
+CEG = {	# Charleston Emergency Government - 2026-12-04 user: "Seal of the Office of the Governor, Territory of Appalachia"
+	# on US state-flag blue (old responder-badge flag: ce_fo_responder_* emblems, see _docs/factions.md)
+	pattern = "pattern_solid.dds"
+	color1 = "old_glory_blue"
+
+	textured_emblem = {	# full-colour seal, made by _work/factions/make_ceg_seal.py
+		texture = "te_fo_ceg_governor_seal.dds"
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 } }
+	}
+}
+
+BHS = {	# Brotherhood of Steel
+	pattern = "pattern_solid.dds"
+	color1 = "bos_steel_grey"
+
+	colored_emblem = {
+		texture = "ce_fo_bos.dds"
+		color1 = "bos_gold"
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 } }
+	}
+}
+
+FST = {	# Free States
+	pattern = "pattern_solid.dds"
+	color1 = "freestates_blue"
+
+	colored_emblem = {
+		texture = "ce_fo_freestates_bands.dds"
+		color1 = "freestates_black"
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_fo_freestates_band_stars.dds"
+		color1 = "freestates_white"
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_fo_freestates_ring.dds"
+		color1 = "freestates_ring"
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_fo_freestates_disc.dds"
+		color1 = "freestates_white"
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_fo_freestates_star_blue.dds"
+		color1 = "freestates_blue"
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_fo_freestates_star_black.dds"
+		color1 = "freestates_black"
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 } }
+	}
+}
+
+NVG = {	# New Vegas
+	pattern = "pattern_solid.dds"
+	color1 = "house_black"
+
+	colored_emblem = {
+		texture = "ce_fo_house_red.dds"
+		color1 = "house_red"
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 } }
+	}
+	colored_emblem = {
+		texture = "ce_fo_house_gold.dds"
+		color1 = "house_gold"
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 } }
+	}
+}
+
+FND = {	# Fiends - PLACEHOLDER flag (2026-12-07)
+	pattern = "pattern_solid.dds"
+	color1 = "house_black"
+
+	colored_emblem = {
+		texture = "ce_fo_house_red.dds"
+		color1 = "house_red"
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 } }
+	}
+}
+
+CMW = {	# Commonwealth
+	pattern = "pattern_solid.dds"
+	color1 = "minutemen_blue"
+
+	colored_emblem = {
+		texture = "ce_fo_minutemen.dds"
+		color1 = "minutemen_white"
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 } }
+	}
+}
+

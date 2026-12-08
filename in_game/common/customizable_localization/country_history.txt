@@ -3,23 +3,133 @@
 
 	# Tag specific. Please keep alphabetical order
 	text = { localization_key = country_history_VAA trigger = { tag = VAA } } # Vault 0
+	text = { localization_key = country_history_VAB trigger = { tag = VAB } } # Vault 1
+	text = { localization_key = country_history_VAC trigger = { tag = VAC } } # Vault 2
+	text = { localization_key = country_history_VAD trigger = { tag = VAD } } # Vault 3
+	text = { localization_key = country_history_VAE trigger = { tag = VAE } } # Vault 4
+	text = { localization_key = country_history_VAF trigger = { tag = VAF } } # Vault 5
 	text = { localization_key = country_history_VAG trigger = { tag = VAG } } # Vault 6
+	text = { localization_key = country_history_VAH trigger = { tag = VAH } } # Vault 7
 	text = { localization_key = country_history_VAI trigger = { tag = VAI } } # Vault 8
+	text = { localization_key = country_history_VAJ trigger = { tag = VAJ } } # Vault 9
+	text = { localization_key = country_history_VAK trigger = { tag = VAK } } # Vault 10
 	text = { localization_key = country_history_VAL trigger = { tag = VAL } } # Vault 11
+	text = { localization_key = country_history_VAM trigger = { tag = VAM } } # Vault 12
 	text = { localization_key = country_history_VAN trigger = { tag = VAN } } # Vault 13
+	text = { localization_key = country_history_VAO trigger = { tag = VAO } } # Vault 14
 	text = { localization_key = country_history_VAP trigger = { tag = VAP } } # Vault 15
+	text = { localization_key = country_history_VAQ trigger = { tag = VAQ } } # Vault 16
+	text = { localization_key = country_history_VAR trigger = { tag = VAR } } # Vault 17
+	text = { localization_key = country_history_VAS trigger = { tag = VAS } } # Vault 18
 	text = { localization_key = country_history_VAT trigger = { tag = VAT } } # Vault 19
+	text = { localization_key = country_history_VAU trigger = { tag = VAU } } # Vault 20
 	text = { localization_key = country_history_VAV trigger = { tag = VAV } } # Vault 21
+	text = { localization_key = country_history_VAW trigger = { tag = VAW } } # Vault 22
+	text = { localization_key = country_history_VAX trigger = { tag = VAX } } # Vault 23
+	text = { localization_key = country_history_VAY trigger = { tag = VAY } } # Vault 24
+	text = { localization_key = country_history_VAZ trigger = { tag = VAZ } } # Vault 25
+	text = { localization_key = country_history_VBA trigger = { tag = VBA } } # Vault 26
+	text = { localization_key = country_history_VBB trigger = { tag = VBB } } # Vault 27
+	text = { localization_key = country_history_VBC trigger = { tag = VBC } } # Vault 28
 	text = { localization_key = country_history_VBD trigger = { tag = VBD } } # Vault 29
+	text = { localization_key = country_history_VBE trigger = { tag = VBE } } # Vault 30
+	text = { localization_key = country_history_VBF trigger = { tag = VBF } } # Vault 31
+	text = { localization_key = country_history_VBG trigger = { tag = VBG } } # Vault 32
 	text = { localization_key = country_history_VBH trigger = { tag = VBH } } # Vault 33
+	text = { localization_key = country_history_VBI trigger = { tag = VBI } } # Vault 34
+	text = { localization_key = country_history_VBJ trigger = { tag = VBJ } } # Vault 35
+	text = { localization_key = country_history_VBK trigger = { tag = VBK } } # Vault 36
+	text = { localization_key = country_history_VBL trigger = { tag = VBL } } # Vault 37
+	text = { localization_key = country_history_VBM trigger = { tag = VBM } } # Vault 38
+	text = { localization_key = country_history_VBN trigger = { tag = VBN } } # Vault 39
+	text = { localization_key = country_history_VBO trigger = { tag = VBO } } # Vault 40
+	text = { localization_key = country_history_VBP trigger = { tag = VBP } } # Vault 41
+	text = { localization_key = country_history_VBQ trigger = { tag = VBQ } } # Vault 42
+	text = { localization_key = country_history_VBR trigger = { tag = VBR } } # Vault 43
+	text = { localization_key = country_history_VBS trigger = { tag = VBS } } # Vault 44
+	text = { localization_key = country_history_VBT trigger = { tag = VBT } } # Vault 45
+	text = { localization_key = country_history_VBU trigger = { tag = VBU } } # Vault 46
+	text = { localization_key = country_history_VBV trigger = { tag = VBV } } # Vault 47
+	text = { localization_key = country_history_VBW trigger = { tag = VBW } } # Vault 48
+	text = { localization_key = country_history_VBX trigger = { tag = VBX } } # Vault 49
+	text = { localization_key = country_history_VBY trigger = { tag = VBY } } # Vault 50
+	text = { localization_key = country_history_VBZ trigger = { tag = VBZ } } # Vault 51
+	text = { localization_key = country_history_VCA trigger = { tag = VCA } } # Vault 52
+	text = { localization_key = country_history_VCB trigger = { tag = VCB } } # Vault 53
+	text = { localization_key = country_history_VCC trigger = { tag = VCC } } # Vault 54
+	text = { localization_key = country_history_VCD trigger = { tag = VCD } } # Vault 55
+	text = { localization_key = country_history_VCE trigger = { tag = VCE } } # Vault 56
+	text = { localization_key = country_history_VCF trigger = { tag = VCF } } # Vault 57
+	text = { localization_key = country_history_VCG trigger = { tag = VCG } } # Vault 58
+	text = { localization_key = country_history_VCH trigger = { tag = VCH } } # Vault 59
+	text = { localization_key = country_history_VCI trigger = { tag = VCI } } # Vault 60
+	text = { localization_key = country_history_VCJ trigger = { tag = VCJ } } # Vault 61
+	text = { localization_key = country_history_VCK trigger = { tag = VCK } } # Vault 62
+	text = { localization_key = country_history_VCL trigger = { tag = VCL } } # Vault 63
+	text = { localization_key = country_history_VCM trigger = { tag = VCM } } # Vault 64
+	text = { localization_key = country_history_VCN trigger = { tag = VCN } } # Vault 65
+	text = { localization_key = country_history_VCO trigger = { tag = VCO } } # Vault 66
+	text = { localization_key = country_history_VCP trigger = { tag = VCP } } # Vault 67
+	text = { localization_key = country_history_VCQ trigger = { tag = VCQ } } # Vault 68
+	text = { localization_key = country_history_VCR trigger = { tag = VCR } } # Vault 69
 	text = { localization_key = country_history_VCS trigger = { tag = VCS } } # Vault 70
+	text = { localization_key = country_history_VCT trigger = { tag = VCT } } # Vault 71
+	text = { localization_key = country_history_VCU trigger = { tag = VCU } } # Vault 72
+	text = { localization_key = country_history_VCV trigger = { tag = VCV } } # Vault 73
+	text = { localization_key = country_history_VCW trigger = { tag = VCW } } # Vault 74
+	text = { localization_key = country_history_VCX trigger = { tag = VCX } } # Vault 75
 	text = { localization_key = country_history_VCY trigger = { tag = VCY } } # Vault 76
+	text = { localization_key = country_history_VCZ trigger = { tag = VCZ } } # Vault 77
+	text = { localization_key = country_history_VDA trigger = { tag = VDA } } # Vault 78
+	text = { localization_key = country_history_VDB trigger = { tag = VDB } } # Vault 79
+	text = { localization_key = country_history_VDC trigger = { tag = VDC } } # Vault 80
 	text = { localization_key = country_history_VDD trigger = { tag = VDD } } # Vault 81
+	text = { localization_key = country_history_VDE trigger = { tag = VDE } } # Vault 82
+	text = { localization_key = country_history_VDF trigger = { tag = VDF } } # Vault 83
+	text = { localization_key = country_history_VDG trigger = { tag = VDG } } # Vault 84
+	text = { localization_key = country_history_VDH trigger = { tag = VDH } } # Vault 85
+	text = { localization_key = country_history_VDI trigger = { tag = VDI } } # Vault 86
+	text = { localization_key = country_history_VDJ trigger = { tag = VDJ } } # Vault 87
+	text = { localization_key = country_history_VDK trigger = { tag = VDK } } # Vault 88
+	text = { localization_key = country_history_VDL trigger = { tag = VDL } } # Vault 89
+	text = { localization_key = country_history_VDM trigger = { tag = VDM } } # Vault 90
+	text = { localization_key = country_history_VDN trigger = { tag = VDN } } # Vault 91
+	text = { localization_key = country_history_VDO trigger = { tag = VDO } } # Vault 92
+	text = { localization_key = country_history_VDP trigger = { tag = VDP } } # Vault 93
+	text = { localization_key = country_history_VDQ trigger = { tag = VDQ } } # Vault 94
 	text = { localization_key = country_history_VDR trigger = { tag = VDR } } # Vault 95
+	text = { localization_key = country_history_VDS trigger = { tag = VDS } } # Vault 96
+	text = { localization_key = country_history_VDT trigger = { tag = VDT } } # Vault 97
+	text = { localization_key = country_history_VDU trigger = { tag = VDU } } # Vault 98
+	text = { localization_key = country_history_VDV trigger = { tag = VDV } } # Vault 99
+	text = { localization_key = country_history_VDW trigger = { tag = VDW } } # Vault 100
 	text = { localization_key = country_history_VDX trigger = { tag = VDX } } # Vault 101
+	text = { localization_key = country_history_VDY trigger = { tag = VDY } } # Vault 102
+	text = { localization_key = country_history_VDZ trigger = { tag = VDZ } } # Vault 103
+	text = { localization_key = country_history_VEA trigger = { tag = VEA } } # Vault 104
+	text = { localization_key = country_history_VEB trigger = { tag = VEB } } # Vault 105
+	text = { localization_key = country_history_VEC trigger = { tag = VEC } } # Vault 106
+	text = { localization_key = country_history_VED trigger = { tag = VED } } # Vault 107
+	text = { localization_key = country_history_VEE trigger = { tag = VEE } } # Vault 108
+	text = { localization_key = country_history_VEF trigger = { tag = VEF } } # Vault 109
+	text = { localization_key = country_history_VEG trigger = { tag = VEG } } # Vault 110
 	text = { localization_key = country_history_VEH trigger = { tag = VEH } } # Vault 111
+	text = { localization_key = country_history_VEI trigger = { tag = VEI } } # Vault 112
+	text = { localization_key = country_history_VEJ trigger = { tag = VEJ } } # Vault 113
 	text = { localization_key = country_history_VEK trigger = { tag = VEK } } # Vault 114
+	text = { localization_key = country_history_VEL trigger = { tag = VEL } } # Vault 115
+	text = { localization_key = country_history_VEM trigger = { tag = VEM } } # Vault 116
+	text = { localization_key = country_history_VEN trigger = { tag = VEN } } # Vault 117
 	text = { localization_key = country_history_VEO trigger = { tag = VEO } } # Vault 118
+	text = { localization_key = country_history_VEP trigger = { tag = VEP } } # Vault 119
+	text = { localization_key = country_history_VEQ trigger = { tag = VEQ } } # Vault 120
+	text = { localization_key = country_history_VER trigger = { tag = VER } } # Vault 121
+	text = { localization_key = country_history_ENC trigger = { tag = ENC } } # Enclave
+	text = { localization_key = country_history_CEG trigger = { tag = CEG } } # Charleston Emergency Government
+	text = { localization_key = country_history_BHS trigger = { tag = BHS } } # Brotherhood of Steel
+	text = { localization_key = country_history_FST trigger = { tag = FST } } # Free States
+	text = { localization_key = country_history_NVG trigger = { tag = NVG } } # New Vegas
+	text = { localization_key = country_history_CMW trigger = { tag = CMW } } # Commonwealth
 
 	text = { localization_key = country_history_USA trigger = { tag = USA } } # US ARMY
 	text = { localization_key = country_history_SHI trigger = { tag = SHI } } # Shi

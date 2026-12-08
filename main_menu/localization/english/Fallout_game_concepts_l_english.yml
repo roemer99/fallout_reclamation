@@ -1,0 +1,12 @@
+﻿l_english:
+ # Game concepts (main_menu/common/game_concepts/fallout_game_concepts.txt)
+ game_concept_vault_21: "Vault 21"
+ game_concept_vault_21_desc: "A Vault-Tec experiment beneath the Strip: every dispute, every law and every share of the Vault's resources is settled by a game of chance. Its dwellers gamble at Blackjack, Roulette and [caravan_game|e], and the Vault's [vav_fortune|e] rises and falls with every game."
+ game_concept_vav_fortune: "Fortune"
+ game_concept_vav_fortune_desc: "How lucky [vault_21|e] is at the tables (0-100). Every won game raises it, every lost game lowers it; when nobody plays it slowly returns to 50.\n\nHigh fortune strengthens the [legitimacy|e] of the Overseer (#P 60+: +0.05, 75+: +0.1 per month#!), low fortune weakens it (#N 40 or less: -0.05, 25 or less: -0.1#!)."
+ game_concept_vav_dispute: "Dispute"
+ game_concept_vav_dispute_desc: "A quarrel in [vault_21|e] that must be settled at the casino tables: a new [law|e], rations, living quarters or a deadlocked council.\n\nIf the Overseer wins the game, he prevails and gains [legitimacy|e]. If he loses, he loses [legitimacy|e] - and a disputed new law is revoked. A decree without a game breaks the Vault's tradition."
+ game_concept_caravan_game: "Caravan"
+ game_concept_caravan_game_desc: "The card game of the Mojave, played at the tables of [vault_21|e] with the rules of New Vegas. Both players build three caravans from a hand of five cards. A caravan is sold with 21 to 26 points, and each caravan must keep its direction (rising or falling). Face cards (Jack, Queen, King, Joker) can be played on any caravan - your own or the opponent's. The first to sell all three caravans ends the game, and whoever wins two of three rows takes the pot.\n\nEvery deck back is a trophy - beat its owner to add it to your Card Collection."
+ game_concept_vault_management: "Vault Management"
+ game_concept_vault_management_desc: "The panel in which the Overseer watches the Vault's water, energy, food, maintenance goods and [legitimacy|e]. Some Vaults - like [vault_21|e] - have their own section there."

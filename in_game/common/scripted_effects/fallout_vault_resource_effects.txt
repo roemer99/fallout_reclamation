@@ -49,6 +49,10 @@ fallout_vault_resources_monthly_effect = {
 			limit = { var:vav_fortune < 50 }
 			change_variable = { name = vav_fortune add = 1 }
 		}
+		# Fortune affects the Overseer Authority (static modifiers vav_fortune_*)
+		fallout_vav_fortune_authority_effect = yes
+		# Small chance of a dispute that must be settled at the tables (vav_disputes)
+		fallout_vav_random_dispute_effect = yes
 	}
 
 	# --- Water ---

@@ -1,0 +1,115 @@
+﻿namespace = fo_debug_war
+
+# FALLOUT RECLAMATION - DEBUG event (2026-12-07, user: "an enemy next door with troops" - the Fiends are out of reach
+# without military access). Not fired by the game.  Console:  event fo_debug_war.1
+# Option A: a location next to you breaks away as a new country, gets 4 raider regiments and declares war on you.
+#           1st choice: one of YOUR border locations (never the capital). New Vegas owns only its capital, so
+#           2nd choice: an UNOWNED land location next to your border. Pattern: vanilla events/DHE/flavor_DLH.txt.
+# Option B: a location of ANOTHER country next to your border gets 4 raider regiments of its owner, and that owner
+#           declares war on you.
+# 2026-12-08: regiments = create_sub_unit_with_owner + explicit type a_fo_raiders (unit_types/zz_fallout_raiders.txt).
+# create_sub_unit_of_category spawned nothing in game (no "best unit" of the category for these countries).
+
+fo_debug_war.1 = {
+	type = country_event
+	title = fo_debug_war.1.title
+	desc = fo_debug_war.1.desc
+	hide_portraits = yes
+
+	option = {
+		name = fo_debug_war.1.a
+		historical_option = no
+		random_border_location = {
+			limit = { NOT = { is_capital = yes } }
+			save_scope_as = fo_debug_rebel_location
+		}
+		if = {
+			limit = { NOT = { exists = scope:fo_debug_rebel_location } }
+			random_border_location = {
+				limit = {
+					any_neighbor_location = { has_owner = no is_land = yes }
+				}
+				random_neighbor_location = {
+					limit = { has_owner = no is_land = yes }
+					save_scope_as = fo_debug_rebel_location
+				}
+			}
+		}
+		if = {
+			limit = { exists = scope:fo_debug_rebel_location }
+			scope:fo_debug_rebel_location = {
+				create_country_from_location = {
+					save_scope_as = fo_debug_enemy
+				}
+			}
+			if = {
+				limit = { exists = scope:fo_debug_enemy }
+				scope:fo_debug_rebel_location = {
+					while = {
+						count = 4
+						create_sub_unit_with_owner = {
+							type = a_fo_raiders
+							owner = scope:fo_debug_enemy
+							origin = scope:fo_debug_rebel_location
+						}
+					}
+				}
+				scope:fo_debug_enemy = { declare_war = root }
+				debug_log = "FALLOUT DEBUG: fo_debug_war.1 A - location broke away, 4 raider regiments, war declared"
+			}
+			else = {
+				debug_log = "FALLOUT DEBUG: fo_debug_war.1 A - create_country_from_location made no country"
+			}
+		}
+		else = {
+			debug_log = "FALLOUT DEBUG: fo_debug_war.1 A - no own border location and no unowned neighbour found"
+		}
+	}
+
+	option = {
+		name = fo_debug_war.1.b
+		historical_option = no
+		random_border_location = {
+			limit = {
+				any_neighbor_location = {
+					has_owner = yes
+					NOT = { owner = root }
+				}
+			}
+			random_neighbor_location = {
+				limit = {
+					has_owner = yes
+					NOT = { owner = root }
+				}
+				save_scope_as = fo_debug_enemy_location
+				owner = { save_scope_as = fo_debug_enemy }
+			}
+		}
+		if = {
+			limit = { exists = scope:fo_debug_enemy }
+			scope:fo_debug_enemy_location = {
+				while = {
+					count = 4
+					create_sub_unit_with_owner = {
+						type = a_fo_raiders
+						owner = scope:fo_debug_enemy
+						origin = scope:fo_debug_enemy_location
+					}
+				}
+			}
+			if = {
+				limit = { NOT = { root = { is_at_war_with = scope:fo_debug_enemy } } }
+				scope:fo_debug_enemy = { declare_war = root }
+			}
+			debug_log = "FALLOUT DEBUG: fo_debug_war.1 B - foreign neighbour got 4 raider regiments and is at war with you"
+		}
+		else = {
+			debug_log = "FALLOUT DEBUG: fo_debug_war.1 B - no foreign neighbour location found"
+		}
+	}
+
+	option = {
+		name = fo_debug_war.1.c
+		historical_option = no
+	}
+}

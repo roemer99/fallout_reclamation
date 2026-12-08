@@ -3,7 +3,7 @@ VAA = {
 	color = map_VAA
 	color2 = rgb { 239 221 111 }
 
-	culture_definition = vaultian_culture
+	culture_definition = us_rocky_mountain_culture
 	religion_definition = lutheran
 	
 }
@@ -12,7 +12,7 @@ VAP = {
 	color = map_VAA
 	color2 = rgb { 239 221 111 }
 
-	culture_definition = vaultian_culture
+	culture_definition = us_great_basin_culture
 	religion_definition = lutheran
 	
 }
@@ -21,7 +21,7 @@ VEH = {
 	color = map_VAA
 	color2 = rgb { 239 221 111 }
 
-	culture_definition = vaultian_culture
+	culture_definition = us_new_england_culture
 	religion_definition = lutheran
 	
 }
@@ -30,7 +30,7 @@ VBH = {
 	color = map_VAA
 	color2 = rgb { 239 221 111 }
 
-	culture_definition = vaultian_culture
+	culture_definition = us_socal_culture
 	religion_definition = lutheran
 	
 }
@@ -40,7 +40,7 @@ VCY = {
 	color = map_VAA
 	color2 = rgb { 239 221 111 }
 
-	culture_definition = vaultian_culture
+	culture_definition = us_northern_appalachian_culture
 	religion_definition = lutheran
 	
 }
@@ -50,7 +50,7 @@ VAL = {
 	color = map_VAA
 	color2 = rgb { 239 221 111 }
 
-	culture_definition = vaultian_culture
+	culture_definition = us_southwestern_culture
 	religion_definition = lutheran
 	
 }
@@ -60,7 +60,7 @@ VDX = {
 	color = map_VAA
 	color2 = rgb { 239 221 111 }
 
-	culture_definition = vaultian_culture
+	culture_definition = us_mid_atlantic_culture
 	religion_definition = lutheran
 	
 }
@@ -69,7 +69,7 @@ VEO = {	# VAULT 118
 	color = map_VAA
 	color2 = rgb { 239 221 111 }
 
-	culture_definition = vaultian_culture
+	culture_definition = us_new_england_culture
 	religion_definition = lutheran
 	
 }
@@ -78,7 +78,7 @@ VBD = {	# VAULT 29
 	color = map_VAA
 	color2 = rgb { 239 221 111 }
 
-	culture_definition = vaultian_culture
+	culture_definition = us_rocky_mountain_culture
 	religion_definition = lutheran
 	
 }
@@ -87,7 +87,7 @@ VCS = {	# VAULT 70
 	color = map_VAA
 	color2 = rgb { 239 221 111 }
 
-	culture_definition = vaultian_culture
+	culture_definition = us_great_basin_culture
 	religion_definition = lutheran
 	
 }
@@ -96,7 +96,7 @@ VAG = {	# VAULT 6
 	color = map_VAA
 	color2 = rgb { 239 221 111 }
 
-	culture_definition = vaultian_culture
+	culture_definition = us_cascadian_culture
 	religion_definition = lutheran
 	
 }
@@ -105,7 +105,7 @@ VAI = {	# VAULT 8
 	color = map_VAA
 	color2 = rgb { 239 221 111 }
 
-	culture_definition = vaultian_culture
+	culture_definition = us_norcal_culture
 	religion_definition = lutheran
 	
 }
@@ -114,7 +114,7 @@ VAN = {	# VAULT 13
 	color = map_VAA
 	color2 = rgb { 239 221 111 }
 
-	culture_definition = vaultian_culture
+	culture_definition = us_southwestern_culture
 	religion_definition = lutheran
 	
 }
@@ -123,7 +123,7 @@ VAV = {	# VAULT 21
 	color = map_VAA
 	color2 = rgb { 239 221 111 }
 
-	culture_definition = vaultian_culture
+	culture_definition = us_southwestern_culture
 	religion_definition = lutheran
 	
 }
@@ -132,7 +132,7 @@ VDR = {	# VAULT 95
 	color = map_VAA
 	color2 = rgb { 239 221 111 }
 
-	culture_definition = vaultian_culture
+	culture_definition = us_new_england_culture
 	religion_definition = lutheran
 	
 }
@@ -141,7 +141,7 @@ VEK = {	# VAULT 114
 	color = map_VAA
 	color2 = rgb { 239 221 111 }
 
-	culture_definition = vaultian_culture
+	culture_definition = us_new_england_culture
 	religion_definition = lutheran
 	
 }
@@ -150,7 +150,954 @@ VDD = {	# VAULT 81
 	color = map_VAA
 	color2 = rgb { 239 221 111 }
 
-	culture_definition = vaultian_culture
+	culture_definition = us_new_england_culture
+	religion_definition = lutheran
+	
+}
+
+
+VAB = {	# VAULT 1
+	color = map_VAA
+	color2 = rgb { 239 221 111 }
+
+	culture_definition = us_lower_midwest_culture
+	religion_definition = lutheran
+	
+}
+
+VAD = {	# VAULT 3
+	color = map_VAA
+	color2 = rgb { 239 221 111 }
+
+	culture_definition = us_southwestern_culture
+	religion_definition = lutheran
+	
+}
+
+VAE = {	# VAULT 4
+	color = map_VAA
+	color2 = rgb { 239 221 111 }
+
+	culture_definition = us_socal_culture
+	religion_definition = lutheran
+	
+}
+
+VAM = {	# VAULT 12
+	color = map_VAA
+	color2 = rgb { 239 221 111 }
+
+	culture_definition = us_central_valley_culture
+	religion_definition = lutheran
+	
+}
+
+VAR = {	# VAULT 17
+	color = map_VAA
+	color2 = rgb { 239 221 111 }
+
+	culture_definition = us_central_valley_culture
+	religion_definition = lutheran
+	
+}
+
+VAT = {	# VAULT 19
+	color = map_VAA
+	color2 = rgb { 239 221 111 }
+
+	culture_definition = us_southwestern_culture
+	religion_definition = lutheran
+	
+}
+
+VAW = {	# VAULT 22
+	color = map_VAA
+	color2 = rgb { 239 221 111 }
+
+	culture_definition = us_southwestern_culture
+	religion_definition = lutheran
+	
+}
+
+VAY = {	# VAULT 24
+	color = map_VAA
+	color2 = rgb { 239 221 111 }
+
+	culture_definition = us_southwestern_culture
+	religion_definition = lutheran
+	
+}
+
+VBB = {	# VAULT 27
+	color = map_VAA
+	color2 = rgb { 239 221 111 }
+
+	culture_definition = us_southern_plains_culture
+	religion_definition = lutheran
+	
+}
+
+VBF = {	# VAULT 31
+	color = map_VAA
+	color2 = rgb { 239 221 111 }
+
+	culture_definition = us_socal_culture
+	religion_definition = lutheran
+	
+}
+
+VBG = {	# VAULT 32
+	color = map_VAA
+	color2 = rgb { 239 221 111 }
+
+	culture_definition = us_socal_culture
+	religion_definition = lutheran
+	
+}
+
+VBI = {	# VAULT 34
+	color = map_VAA
+	color2 = rgb { 239 221 111 }
+
+	culture_definition = us_southwestern_culture
+	religion_definition = lutheran
+	
+}
+
+VBK = {	# VAULT 36
+	color = map_VAA
+	color2 = rgb { 239 221 111 }
+
+	culture_definition = us_lower_midwest_culture
+	religion_definition = lutheran
+	
+}
+
+VBN = {	# VAULT 39
+	color = map_VAA
+	color2 = rgb { 239 221 111 }
+
+	culture_definition = us_texas_heartland_culture
+	religion_definition = lutheran
+	
+}
+
+VBQ = {	# VAULT 42
+	color = map_VAA
+	color2 = rgb { 239 221 111 }
+
+	culture_definition = us_deep_south_culture
+	religion_definition = lutheran
+	
+}
+
+VBR = {	# VAULT 43
+	color = map_VAA
+	color2 = rgb { 239 221 111 }
+
+	culture_definition = us_lower_midwest_culture
+	religion_definition = lutheran
+	
+}
+
+VBZ = {	# VAULT 51
+	color = map_VAA
+	color2 = rgb { 239 221 111 }
+
+	culture_definition = us_northern_appalachian_culture
+	religion_definition = lutheran
+	
+}
+
+VCB = {	# VAULT 53
+	color = map_VAA
+	color2 = rgb { 239 221 111 }
+
+	culture_definition = us_mid_atlantic_culture
+	religion_definition = lutheran
+	
+}
+
+VCD = {	# VAULT 55
+	color = map_VAA
+	color2 = rgb { 239 221 111 }
+
+	culture_definition = us_great_lakes_culture
+	religion_definition = lutheran
+	
+}
+
+VCE = {	# VAULT 56
+	color = map_VAA
+	color2 = rgb { 239 221 111 }
+
+	culture_definition = us_upper_south_culture
+	religion_definition = lutheran
+	
+}
+
+VCL = {	# VAULT 63
+	color = map_VAA
+	color2 = rgb { 239 221 111 }
+
+	culture_definition = us_southern_appalachian_culture
+	religion_definition = lutheran
+	
+}
+
+VCQ = {	# VAULT 68
+	color = map_VAA
+	color2 = rgb { 239 221 111 }
+
+	culture_definition = us_northern_appalachian_culture
+	religion_definition = lutheran
+	
+}
+
+VCR = {	# VAULT 69
+	color = map_VAA
+	color2 = rgb { 239 221 111 }
+
+	culture_definition = us_cajun_culture
+	religion_definition = lutheran
+	
+}
+
+VCX = {	# VAULT 75
+	color = map_VAA
+	color2 = rgb { 239 221 111 }
+
+	culture_definition = us_new_england_culture
+	religion_definition = lutheran
+	
+}
+
+VCZ = {	# VAULT 77
+	color = map_VAA
+	color2 = rgb { 239 221 111 }
+
+	culture_definition = us_upper_south_culture
+	religion_definition = lutheran
+	
+}
+
+VDB = {	# VAULT 79
+	color = map_VAA
+	color2 = rgb { 239 221 111 }
+
+	culture_definition = us_southern_appalachian_culture
+	religion_definition = lutheran
+	
+}
+
+VDJ = {	# VAULT 87
+	color = map_VAA
+	color2 = rgb { 239 221 111 }
+
+	culture_definition = us_southern_appalachian_culture
+	religion_definition = lutheran
+	
+}
+
+VDK = {	# VAULT 88
+	color = map_VAA
+	color2 = rgb { 239 221 111 }
+
+	culture_definition = us_new_england_culture
+	religion_definition = lutheran
+	
+}
+
+VDO = {	# VAULT 92
+	color = map_VAA
+	color2 = rgb { 239 221 111 }
+
+	culture_definition = us_mid_atlantic_culture
+	religion_definition = lutheran
+	
+}
+
+VDQ = {	# VAULT 94
+	color = map_VAA
+	color2 = rgb { 239 221 111 }
+
+	culture_definition = us_northern_appalachian_culture
+	religion_definition = lutheran
+	
+}
+
+VDS = {	# VAULT 96
+	color = map_VAA
+	color2 = rgb { 239 221 111 }
+
+	culture_definition = us_southern_appalachian_culture
+	religion_definition = lutheran
+	
+}
+
+VEC = {	# VAULT 106
+	color = map_VAA
+	color2 = rgb { 239 221 111 }
+
+	culture_definition = us_mid_atlantic_south_culture
+	religion_definition = lutheran
+	
+}
+
+VEE = {	# VAULT 108
+	color = map_VAA
+	color2 = rgb { 239 221 111 }
+
+	culture_definition = us_mid_atlantic_culture
+	religion_definition = lutheran
+	
+}
+
+VEI = {	# VAULT 112
+	color = map_VAA
+	color2 = rgb { 239 221 111 }
+
+	culture_definition = us_mid_atlantic_south_culture
+	religion_definition = lutheran
+	
+}
+
+
+VAC = {	# VAULT 2
+	color = map_VAA
+	color2 = rgb { 239 221 111 }
+
+	culture_definition = us_texas_heartland_culture
+	religion_definition = lutheran
+	
+}
+
+VAF = {	# VAULT 5
+	color = map_VAA
+	color2 = rgb { 239 221 111 }
+
+	culture_definition = us_texas_heartland_culture
+	religion_definition = lutheran
+	
+}
+
+VAH = {	# VAULT 7
+	color = map_VAA
+	color2 = rgb { 239 221 111 }
+
+	culture_definition = us_texas_heartland_culture
+	religion_definition = lutheran
+	
+}
+
+VAJ = {	# VAULT 9
+	color = map_VAA
+	color2 = rgb { 239 221 111 }
+
+	culture_definition = us_texas_heartland_culture
+	religion_definition = lutheran
+	
+}
+
+VAK = {	# VAULT 10
+	color = map_VAA
+	color2 = rgb { 239 221 111 }
+
+	culture_definition = us_new_england_culture
+	religion_definition = lutheran
+	
+}
+
+VAO = {	# VAULT 14
+	color = map_VAA
+	color2 = rgb { 239 221 111 }
+
+	culture_definition = us_texas_heartland_culture
+	religion_definition = lutheran
+	
+}
+
+VAQ = {	# VAULT 16
+	color = map_VAA
+	color2 = rgb { 239 221 111 }
+
+	culture_definition = us_southwestern_culture
+	religion_definition = lutheran
+	
+}
+
+VAS = {	# VAULT 18
+	color = map_VAA
+	color2 = rgb { 239 221 111 }
+
+	culture_definition = us_rio_grande_culture
+	religion_definition = lutheran
+	
+}
+
+VAU = {	# VAULT 20
+	color = map_VAA
+	color2 = rgb { 239 221 111 }
+
+	culture_definition = us_central_valley_culture
+	religion_definition = lutheran
+	
+}
+
+VAX = {	# VAULT 23
+	color = map_VAA
+	color2 = rgb { 239 221 111 }
+
+	culture_definition = us_central_valley_culture
+	religion_definition = lutheran
+	
+}
+
+VAZ = {	# VAULT 25
+	color = map_VAA
+	color2 = rgb { 239 221 111 }
+
+	culture_definition = mx_baja_california_culture
+	religion_definition = lutheran
+	
+}
+
+VBA = {	# VAULT 26
+	color = map_VAA
+	color2 = rgb { 239 221 111 }
+
+	culture_definition = us_socal_culture
+	religion_definition = lutheran
+	
+}
+
+VBC = {	# VAULT 28
+	color = map_VAA
+	color2 = rgb { 239 221 111 }
+
+	culture_definition = us_mid_atlantic_south_culture
+	religion_definition = lutheran
+	
+}
+
+VBE = {	# VAULT 30
+	color = map_VAA
+	color2 = rgb { 239 221 111 }
+
+	culture_definition = us_lower_midwest_culture
+	religion_definition = lutheran
+	
+}
+
+VBJ = {	# VAULT 35
+	color = map_VAA
+	color2 = rgb { 239 221 111 }
+
+	culture_definition = us_cascadian_culture
+	religion_definition = lutheran
+	
+}
+
+VBL = {	# VAULT 37
+	color = map_VAA
+	color2 = rgb { 239 221 111 }
+
+	culture_definition = us_columbia_plateau_culture
+	religion_definition = lutheran
+	
+}
+
+VBM = {	# VAULT 38
+	color = map_VAA
+	color2 = rgb { 239 221 111 }
+
+	culture_definition = us_rocky_mountain_culture
+	religion_definition = lutheran
+	
+}
+
+VBO = {	# VAULT 40
+	color = map_VAA
+	color2 = rgb { 239 221 111 }
+
+	culture_definition = us_mid_atlantic_south_culture
+	religion_definition = lutheran
+	
+}
+
+VBP = {	# VAULT 41
+	color = map_VAA
+	color2 = rgb { 239 221 111 }
+
+	culture_definition = us_southern_plains_culture
+	religion_definition = lutheran
+	
+}
+
+VBS = {	# VAULT 44
+	color = map_VAA
+	color2 = rgb { 239 221 111 }
+
+	culture_definition = us_northern_appalachian_culture
+	religion_definition = lutheran
+	
+}
+
+VBT = {	# VAULT 45
+	color = map_VAA
+	color2 = rgb { 239 221 111 }
+
+	culture_definition = us_mid_atlantic_culture
+	religion_definition = lutheran
+	
+}
+
+VBU = {	# VAULT 46
+	color = map_VAA
+	color2 = rgb { 239 221 111 }
+
+	culture_definition = us_northern_plains_culture
+	religion_definition = lutheran
+	
+}
+
+VBV = {	# VAULT 47
+	color = map_VAA
+	color2 = rgb { 239 221 111 }
+
+	culture_definition = us_northern_plains_culture
+	religion_definition = lutheran
+	
+}
+
+VBW = {	# VAULT 48
+	color = map_VAA
+	color2 = rgb { 239 221 111 }
+
+	culture_definition = us_northern_plains_culture
+	religion_definition = lutheran
+	
+}
+
+VBX = {	# VAULT 49
+	color = map_VAA
+	color2 = rgb { 239 221 111 }
+
+	culture_definition = us_southwestern_culture
+	religion_definition = lutheran
+	
+}
+
+VBY = {	# VAULT 50
+	color = map_VAA
+	color2 = rgb { 239 221 111 }
+
+	culture_definition = us_southwestern_culture
+	religion_definition = lutheran
+	
+}
+
+VCA = {	# VAULT 52
+	color = map_VAA
+	color2 = rgb { 239 221 111 }
+
+	culture_definition = us_great_basin_culture
+	religion_definition = lutheran
+	
+}
+
+VCC = {	# VAULT 54
+	color = map_VAA
+	color2 = rgb { 239 221 111 }
+
+	culture_definition = us_great_basin_culture
+	religion_definition = lutheran
+	
+}
+
+VCF = {	# VAULT 57
+	color = map_VAA
+	color2 = rgb { 239 221 111 }
+
+	culture_definition = us_lower_midwest_culture
+	religion_definition = lutheran
+	
+}
+
+VCG = {	# VAULT 58
+	color = map_VAA
+	color2 = rgb { 239 221 111 }
+
+	culture_definition = us_southern_plains_culture
+	religion_definition = lutheran
+	
+}
+
+VCH = {	# VAULT 59
+	color = map_VAA
+	color2 = rgb { 239 221 111 }
+
+	culture_definition = us_cajun_culture
+	religion_definition = lutheran
+	
+}
+
+VCI = {	# VAULT 60
+	color = map_VAA
+	color2 = rgb { 239 221 111 }
+
+	culture_definition = us_upper_midwest_culture
+	religion_definition = lutheran
+	
+}
+
+VCJ = {	# VAULT 61
+	color = map_VAA
+	color2 = rgb { 239 221 111 }
+
+	culture_definition = us_northwoods_culture
+	religion_definition = lutheran
+	
+}
+
+VCK = {	# VAULT 62
+	color = map_VAA
+	color2 = rgb { 239 221 111 }
+
+	culture_definition = us_lower_midwest_culture
+	religion_definition = lutheran
+	
+}
+
+VCM = {	# VAULT 64
+	color = map_VAA
+	color2 = rgb { 239 221 111 }
+
+	culture_definition = us_rocky_mountain_culture
+	religion_definition = lutheran
+	
+}
+
+VCN = {	# VAULT 65
+	color = map_VAA
+	color2 = rgb { 239 221 111 }
+
+	culture_definition = us_northern_appalachian_culture
+	religion_definition = lutheran
+	
+}
+
+VCO = {	# VAULT 66
+	color = map_VAA
+	color2 = rgb { 239 221 111 }
+
+	culture_definition = us_rocky_mountain_culture
+	religion_definition = lutheran
+	
+}
+
+VCP = {	# VAULT 67
+	color = map_VAA
+	color2 = rgb { 239 221 111 }
+
+	culture_definition = us_nyc_metro_culture
+	religion_definition = lutheran
+	
+}
+
+VCT = {	# VAULT 71
+	color = map_VAA
+	color2 = rgb { 239 221 111 }
+
+	culture_definition = us_upstate_ny_culture
+	religion_definition = lutheran
+	
+}
+
+VCU = {	# VAULT 72
+	color = map_VAA
+	color2 = rgb { 239 221 111 }
+
+	culture_definition = us_mid_atlantic_south_culture
+	religion_definition = lutheran
+	
+}
+
+VCV = {	# VAULT 73
+	color = map_VAA
+	color2 = rgb { 239 221 111 }
+
+	culture_definition = us_mid_atlantic_south_culture
+	religion_definition = lutheran
+	
+}
+
+VCW = {	# VAULT 74
+	color = map_VAA
+	color2 = rgb { 239 221 111 }
+
+	culture_definition = us_norcal_culture
+	religion_definition = lutheran
+	
+}
+
+VDA = {	# VAULT 78
+	color = map_VAA
+	color2 = rgb { 239 221 111 }
+
+	culture_definition = us_ohio_valley_culture
+	religion_definition = lutheran
+	
+}
+
+VDC = {	# VAULT 80
+	color = map_VAA
+	color2 = rgb { 239 221 111 }
+
+	culture_definition = us_ohio_valley_culture
+	religion_definition = lutheran
+	
+}
+
+VDE = {	# VAULT 82
+	color = map_VAA
+	color2 = rgb { 239 221 111 }
+
+	culture_definition = us_southern_plains_culture
+	religion_definition = lutheran
+	
+}
+
+VDF = {	# VAULT 83
+	color = map_VAA
+	color2 = rgb { 239 221 111 }
+
+	culture_definition = us_southern_plains_culture
+	religion_definition = lutheran
+	
+}
+
+VDG = {	# VAULT 84
+	color = map_VAA
+	color2 = rgb { 239 221 111 }
+
+	culture_definition = us_cascadian_culture
+	religion_definition = lutheran
+	
+}
+
+VDH = {	# VAULT 85
+	color = map_VAA
+	color2 = rgb { 239 221 111 }
+
+	culture_definition = us_cascadian_culture
+	religion_definition = lutheran
+	
+}
+
+VDI = {	# VAULT 86
+	color = map_VAA
+	color2 = rgb { 239 221 111 }
+
+	culture_definition = us_deep_south_culture
+	religion_definition = lutheran
+	
+}
+
+VDL = {	# VAULT 89
+	color = map_VAA
+	color2 = rgb { 239 221 111 }
+
+	culture_definition = us_upper_midwest_culture
+	religion_definition = lutheran
+	
+}
+
+VDM = {	# VAULT 90
+	color = map_VAA
+	color2 = rgb { 239 221 111 }
+
+	culture_definition = us_deep_south_culture
+	religion_definition = lutheran
+	
+}
+
+VDN = {	# VAULT 91
+	color = map_VAA
+	color2 = rgb { 239 221 111 }
+
+	culture_definition = us_southwestern_culture
+	religion_definition = lutheran
+	
+}
+
+VDP = {	# VAULT 93
+	color = map_VAA
+	color2 = rgb { 239 221 111 }
+
+	culture_definition = us_northern_plains_culture
+	religion_definition = lutheran
+	
+}
+
+VDT = {	# VAULT 97
+	color = map_VAA
+	color2 = rgb { 239 221 111 }
+
+	culture_definition = us_deep_south_culture
+	religion_definition = lutheran
+	
+}
+
+VDU = {	# VAULT 98
+	color = map_VAA
+	color2 = rgb { 239 221 111 }
+
+	culture_definition = us_lower_midwest_culture
+	religion_definition = lutheran
+	
+}
+
+VDV = {	# VAULT 99
+	color = map_VAA
+	color2 = rgb { 239 221 111 }
+
+	culture_definition = us_great_lakes_culture
+	religion_definition = lutheran
+	
+}
+
+VDW = {	# VAULT 100
+	color = map_VAA
+	color2 = rgb { 239 221 111 }
+
+	culture_definition = us_chesapeake_culture
+	religion_definition = lutheran
+	
+}
+
+VDY = {	# VAULT 102
+	color = map_VAA
+	color2 = rgb { 239 221 111 }
+
+	culture_definition = us_deep_south_culture
+	religion_definition = lutheran
+	
+}
+
+VDZ = {	# VAULT 103
+	color = map_VAA
+	color2 = rgb { 239 221 111 }
+
+	culture_definition = us_mid_atlantic_culture
+	religion_definition = lutheran
+	
+}
+
+VEA = {	# VAULT 104
+	color = map_VAA
+	color2 = rgb { 239 221 111 }
+
+	culture_definition = us_mid_atlantic_south_culture
+	religion_definition = lutheran
+	
+}
+
+VEB = {	# VAULT 105
+	color = map_VAA
+	color2 = rgb { 239 221 111 }
+
+	culture_definition = us_new_england_culture
+	religion_definition = lutheran
+	
+}
+
+VED = {	# VAULT 107
+	color = map_VAA
+	color2 = rgb { 239 221 111 }
+
+	culture_definition = us_rocky_mountain_culture
+	religion_definition = lutheran
+	
+}
+
+VEF = {	# VAULT 109
+	color = map_VAA
+	color2 = rgb { 239 221 111 }
+
+	culture_definition = us_gulf_coast_culture
+	religion_definition = lutheran
+	
+}
+
+VEG = {	# VAULT 110
+	color = map_VAA
+	color2 = rgb { 239 221 111 }
+
+	culture_definition = us_central_florida_culture
+	religion_definition = lutheran
+	
+}
+
+VEJ = {	# VAULT 113
+	color = map_VAA
+	color2 = rgb { 239 221 111 }
+
+	culture_definition = us_new_england_culture
+	religion_definition = lutheran
+	
+}
+
+VEL = {	# VAULT 115
+	color = map_VAA
+	color2 = rgb { 239 221 111 }
+
+	culture_definition = ca_southern_ontario_culture
+	religion_definition = lutheran
+	
+}
+
+VEM = {	# VAULT 116
+	color = map_VAA
+	color2 = rgb { 239 221 111 }
+
+	culture_definition = mx_baja_california_culture
+	religion_definition = lutheran
+	
+}
+
+VEN = {	# VAULT 117
+	color = map_VAA
+	color2 = rgb { 239 221 111 }
+
+	culture_definition = us_new_england_culture
+	religion_definition = lutheran
+	
+}
+
+VEP = {	# VAULT 119
+	color = map_VAA
+	color2 = rgb { 239 221 111 }
+
+	culture_definition = us_mid_atlantic_culture
+	religion_definition = lutheran
+	
+}
+
+VEQ = {	# VAULT 120
+	color = map_VAA
+	color2 = rgb { 239 221 111 }
+
+	culture_definition = us_new_england_culture
+	religion_definition = lutheran
+	
+}
+
+VER = {	# VAULT 121
+	color = map_VAA
+	color2 = rgb { 239 221 111 }
+
+	culture_definition = us_new_england_culture
 	religion_definition = lutheran
 	
 }
@@ -161,7 +1108,7 @@ USA = {	# VAULT 81
 	color = map_us_army
 	color2 = rgb { 80 87 72 }
 
-	culture_definition = vaultian_culture
+	culture_definition = us_mid_atlantic_culture	# overseas = Washington culture (2026-12-06)
 	religion_definition = lutheran
 	
 }
@@ -192,4 +1139,61 @@ CCP = {	# COMMUNIST CHINA
 	culture_definition = kejia_culture
 	religion_definition = sanjiao
 	
+}
+
+# FACTIONS (2026-12-02, _work/factions/add_factions.py)
+ENC = {	# ENCLAVE
+	color = map_ENC
+	color2 = rgb { 239 221 111 }
+
+	culture_definition = enclave_culture
+	religion_definition = lutheran
+}
+
+CEG = {	# CHARLESTON EMERGENCY GOVERNMENT
+	color = map_CEG
+	color2 = rgb { 239 221 111 }
+
+	culture_definition = us_southern_appalachian_culture
+	religion_definition = lutheran
+}
+
+BHS = {	# BROTHERHOOD OF STEEL
+	color = map_BHS
+	color2 = rgb { 239 221 111 }
+
+	culture_definition = us_central_valley_culture
+	religion_definition = lutheran
+}
+
+FST = {	# FREE STATES
+	color = map_FST
+	color2 = rgb { 239 221 111 }
+
+	culture_definition = us_northern_appalachian_culture
+	religion_definition = lutheran
+}
+
+NVG = {	# NEW VEGAS
+	color = map_NVG
+	color2 = rgb { 239 221 111 }
+
+	culture_definition = us_southwestern_culture
+	religion_definition = lutheran
+}
+
+CMW = {	# COMMONWEALTH
+	color = map_CMW
+	color2 = rgb { 239 221 111 }
+
+	culture_definition = us_new_england_culture
+	religion_definition = lutheran
+}
+
+FND = {	# FIENDS - PLACEHOLDER enemy of New Vegas (2026-12-07, user: hostile nation south of New Vegas, at war)
+	color = map_FND
+	color2 = rgb { 40 20 16 }
+
+	culture_definition = us_southwestern_culture
+	religion_definition = lutheran
 }

@@ -1,0 +1,58 @@
+﻿# =============================================================================
+# FALLOUT RECLAMATION - government reforms (the Crown's "privileges")
+# =============================================================================
+# All vanilla reforms are removed: this file and the other vanilla files of this
+# folder (country_specific, monarchy, republic, steppe_horde, theocracy) are overridden.
+#   crown_central_authority        all governments
+#   vault_* reforms                Vaults only (government = vault_government)
+# Texts: localization/english/Fallout_privileges_l_english.yml (<key> / <key>_desc)
+# =============================================================================
+
+# --- generic: every government ---
+crown_central_authority = {
+	country_modifier = {
+		global_crown_estate_power = 0.25
+		monthly_legitimacy = 0.05
+		monthly_towards_centralization = societal_value_monthly_move
+	}
+	years = 2
+}
+
+# --- Vault: every corridor watched by the Overseer's eye ---
+vault_eye_on_eye_surveillance = {
+	government = vault_government
+
+	country_modifier = {
+		global_crown_estate_power = 0.5
+		stability_cost_efficiency = 0.1
+		monthly_legitimacy = 0.05
+		burghers_estate_target_satisfaction = small_privilege_target_satisfaction_penalty
+		peasants_estate_target_satisfaction = small_privilege_target_satisfaction_penalty
+	}
+	years = 2
+}
+
+# --- Vault: the Vault's supercomputer runs everything centrally ---
+vault_central_supercomputer = {
+	government = vault_government
+
+	country_modifier = {
+		global_crown_estate_power = 0.25
+		research_speed_modifier = 0.1
+		global_production_efficiency = 0.05
+		nobles_estate_target_satisfaction = small_privilege_target_satisfaction_penalty
+	}
+	years = 3
+}
+
+# --- Vault: same jumpsuits, same rooms, same rules for everyone ---
+vault_uniformity = {
+	government = vault_government
+
+	country_modifier = {
+		stability_cost_efficiency = 0.1
+		monthly_towards_traditionalist = societal_value_monthly_move
+		burghers_estate_target_satisfaction = small_privilege_target_satisfaction_penalty
+	}
+	years = 1
+}

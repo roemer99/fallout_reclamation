@@ -1,0 +1,21 @@
+﻿accessory_genes = {
+
+	INJECT_OR_CREATE:clothes = {
+
+		# Mr. House only (portrait_modifiers/zz_fallout_mr_house.txt): his Lucky 38 terminal instead of a body.
+		fo_house_terminal = {
+			index = 901
+			male = {
+				1 = male_clothes_fo_house_terminal
+			}
+			female = {
+				1 = male_clothes_fo_house_terminal
+			}
+			boy = male
+			girl = male
+			adolescent_boy = male
+			adolescent_girl = male
+			infant = male
+		}
+	}
+}

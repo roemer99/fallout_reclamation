@@ -1,0 +1,1193 @@
+﻿# FALLOUT RECLAMATION: override of the vanilla main menu (1.4; DLC bar + DLC tooltip synced 1:1 with vanilla patch 2026-11-19).
+# Changes: FrontEndMenu -> fo_main_menu, all button_wax entries -> fo_menu_button /
+# fo_menu_button_small (Pip-Boy terminal, see main_menu/gui/fallout_main_menu.gui).
+# All entries (incl. Settings/Achievements/Credits/Quit) sit inside the Pip-Boy screen;
+# the bottom layout only keeps the login widget. Labels: vanilla keys, terminal style only ("> " prefix in fallout_main_menu.gui).
+# All actions, tooltips and conditions are vanilla.
+types Frontend
+{
+	type button_dlc_mods = header_button_left {
+		size = { 80 40 }
+		blockoverride "button_icon_stretch_sprite" {}
+		blockoverride "header_button_frame_inner" {visible = no}
+		blockoverride "header_button_icon_size" { size = { 30 30 } }
+		blockoverride "header_button_text_layout" {}
+
+		blockoverride "icon_texture" {
+			block "button_dlc_mods_texture" { texture = "gfx/interface/icons/dlc/dlc_shield.dds" }
+			# texture_density = 2
+		}
+
+		blockoverride "icon_overlay" {}
+
+		blockoverride "icon_size" {
+			size = { 80% 80% }
+		}
+
+		name = "mods_gui_button"
+
+		block "button_dlc_mods_action" {
+			action_tooltip = {
+				title = "MAIN_MENU_MODS_AND_DLCS"
+				on_action = "[FrontEndMainView.ToggleOpenMods]"
+			}
+		}
+
+		tooltipwidget = { 
+			SimpleContextualTooltipType = {
+				lowpriotextcontext = "MAIN_MENU_MODS_AND_DLCS_TOOLTIP"
+				blockoverride "title_icon" {
+					icon = {
+						using = tooltip_title_icon_size
+						texture = "gfx/interface/icons/dlc/dlc_shield.dds"												
+					}
+				}
+			}
+		}
+
+		down = "[FrontEndMainView.IsModsOpen]"
+	}
+
+	type dlc_tooltip = ExtraContentTooltipType {
+		blockoverride "title_text" { text = "[GameDLC.GetName]" }
+		blockoverride "owned_text" { text = "GAME_DLC_TOOLTIP_OWNED" }
+		blockoverride "installed_text" { text = "GAME_DLC_TOOLTIP_INSTALLED" }
+		blockoverride "mounted_text" { text = "GAME_DLC_TOOLTIP_MOUNTED" }
+		blockoverride "activated_text" { text = "GAME_DLC_TOOLTIP_ACTIVATED" }
+		blockoverride "ExtraContentTooltipType_background_texture" { texture = "[GameDLC.GetTooltipBackground]" }
+
+		blockoverride "flavor_textcontext" {
+			textcontext = "[GameDLC.GetFeaturesDesc]"
+		}
+	}
+
+	type button_dlc = button {
+		size = { 64 64 }
+		texture = "[GameDLC.GetIcon]"
+		tooltip_type = widget
+		tooltip_parentanchor = vcenter|right
+		tooltip_widgetanchor = vcenter|left
+
+		action_tooltip = {
+			title = "[SelectLocalization(GameDLC.IsOwned, 'GAME_DLC_OWNED_CLICK', 'GAME_DLC_NOT_OWNED_CLICK')]"
+			on_action = "[GameDLC.OnClick]"
+		}
+
+		tooltipwidget = {
+			dlc_tooltip = {}
+		}
+	}
+
+	type FrontEndDLCs = widget {
+		parentanchor = top|right
+		widgetanchor = top|right
+		size = { 80 100% }
+
+		background = {
+			texture = "gfx/interface/colors/black.dds"
+			texture_density = 2
+			# modify_texture = {
+			# 	using = color_brown_leather_texture
+			# }
+			modify_texture = {
+				using = color_intense_brown_texture
+			}
+			modify_texture = {
+				using = overlay_cloth_texture
+				blend_mode = multiply
+				alpha = 0.5
+			}
+		}
+
+		background = {
+			texture = "gfx/interface/component_decoration/loading_screen_illustration_frame.dds"
+			texture_density = 2
+			spriteType = corneredstretched
+			spriteBorder = {60 60}
+			frame_grid = { 2 1 }
+			margin_left = 3
+			margin_top = 2
+			frame = 1
+		}
+		
+		vbox = {
+			button_dlc_mods = {
+				blockoverride "button_dlc_mods_action" {
+					action_tooltip = {
+						title = "MAIN_MENU_MODS_AND_DLCS"
+						on_action = "[GetVariableSystem.Set( 'mods_tab_request', 'dlc' )]"
+						on_action = "[FrontEndMainView.ToggleOpenDLCs]"
+					}
+				}
+			}
+
+			vbox = {
+				spacing = 5
+				datamodel = "[GetGameDLCs]"
+				item = {
+					button_dlc = { visible = "[GameDLC.IsActivated]" }
+				}
+			}
+
+			expand = {}
+
+			vbox = {
+				spacing = 5
+				datamodel = "[GetGameDLCs]"
+				item = {
+					button_dlc = { visible = "[And(Not(GameDLC.IsActivated), Not(GameDLC.IsOwned))]" }
+				}
+			}
+
+			button_dlc_mods = {
+				blockoverride "button_dlc_mods_texture" {
+					texture = "gfx/interface/icons/dlc/dlc_foldercastle.dds"
+				}
+			}
+		}
+	}
+
+	type FrontEndNews = widget {
+		size = { 100% 100% }
+		flowcontainer = {
+			parentanchor = bottom|right
+			widgetanchor = bottom|right
+			position = { -110 -20 }
+			spacing = 10
+
+			alwaystransparent = yes
+			ignoreinvisible = yes
+			visible = yes
+			scissor = yes
+
+			newsfeed_carousel = {
+				name = "newsfeed_slot_main"
+				size = { 451 230 }
+				align = left
+				datacontext = "[FrontEndMainView.AccessMarketingContainer.AccessSlotByName('main')]"
+
+				tooltip_enabled = no
+			}
+
+			newsfeed_carousel = {
+				name = "newsfeed_slot_secondary_1"
+				size = { 245 230 }
+				align = left
+				datacontext = "[FrontEndMainView.AccessMarketingContainer.AccessSlotByName('secondary-1')]"
+
+				tooltip_enabled = no
+
+				blockoverride "offset_x" {
+					position_x = -245
+				}
+
+				blockoverride "current_button_pos" {
+					size = { 245 230 }
+				}
+				blockoverride "next_button_pos" {
+					size = { 245 230 }
+					position = { 245 0 }
+				}
+			}
+
+			newsfeed_carousel = {
+				name = "newsfeed_slot_secondary_2"
+				size = { 245 230 }
+				align = left
+				datacontext = "[FrontEndMainView.AccessMarketingContainer.AccessSlotByName('secondary-2')]"
+
+				tooltip_enabled = no
+
+				blockoverride "offset_x" {
+					position_x = -245
+				}
+				blockoverride "current_button_pos" {
+					size = { 245 230 }
+				}
+				blockoverride "next_button_pos" {
+					size = { 245 230 }
+					position = { 245 0 }
+				}
+
+			}
+		}
+	}
+
+	type steam_logo_button = button {
+		gfxtype = framedbuttongfx
+		effectname = "NoHighlight"
+		upframe = 1
+		overframe = 2
+		downframe = 3
+		disableframe = 4
+		texture = "gfx/interface/buttons/button_small_round.dds"
+		framesize = { 42 42 }
+
+		sdk_load_indicator = {}
+		size = {30 30}
+
+		icon = {
+			size = {20 20}
+			parentanchor = center
+			texture =  "gfx/interface/logos/steam_logo.dds"
+		}
+	}
+
+	# FALLOUT: login status INSIDE the Pip-Boy screen (2026-11-29, user: "in das obere mit rein,
+	# getrennt durch -------"). Last item of the entries (block frontend_menu_middle_section):
+	#   ------------------------------------------------
+	#   [vault boy]  VAULT-TEC LINK: [ name / Logout ]
+	#                STATUS: ONLINE
+	#                [Legal] [Steam] _
+	# All vanilla actions/conditions kept (login, create account, social profile, logout,
+	# Steam account link, legal documents). Was a separate small Pip-Boy box below the menu before.
+	type caesar_status_widget = widget {
+		name = "account_test"
+		using = SDKStatusWidgetWindowStyle
+		size = { 566 80 }
+		minimumsize = { 566 80 }
+		maximumsize = { 566 80 }
+		layoutpolicy_horizontal = fixed
+		layoutpolicy_vertical = fixed
+
+		blockoverride "sdk_text_style" { using = sdk_text_style_template }
+		blockoverride "sdk_button_style" { using = sdk_button_style_template }
+		blockoverride "sdk_button_size" { using = sdk_button_size_template }
+		blockoverride "sdk_load_indicator" { using = sdk_load_indicator_template }
+		blockoverride "status_widget_background_style" {}
+
+		fo_term_divider = {}
+
+		icon = {
+			position = { 6 20 }
+			size = { 56 56 }
+			texture = "gfx/interface/fallout/main_menu/pipboy_vaultboy_head.dds"
+			alwaystransparent = yes
+		}
+
+		vbox = {
+			position = { 70 14 }
+			size = { 490 66 }
+			spacing = 0
+
+			# line 1: VAULT-TEC LINK: [ name / Logout ]   (logged out: [ Login / Create Account ])
+			hbox = {
+				layoutpolicy_horizontal = expanding
+				size = { -1 22 }
+				spacing = 4
+				ignoreinvisible = yes
+
+				fo_term_label = { text = "FO_LINK_TITLE" }
+				# "[" as a graphic: a literal "[" in GUI text starts a data function (showed "default")
+				icon = {
+					size = { 8 22 }
+					texture = "gfx/interface/fallout/main_menu/pipboy_bracket_left.dds"
+					alwaystransparent = yes
+				}
+					fo_term_link = {
+						visible = "[StatusIsLoggedIn]"
+					tooltip = "SOCIAL_PROFILE_DESC"
+					onclick = "[StatusWidget.ToggleCreateProfileWindow]"
+						blockoverride "fo_link_hover" {
+							onmousehierarchyenter = "[GetVariableSystem.Set('fo_link', 'name')]"
+							onmousehierarchyleave = "[GetVariableSystem.Clear('fo_link')]"
+						}
+						blockoverride "fo_link_on" { visible = "[GetVariableSystem.HasValue('fo_link', 'name')]" }
+						blockoverride "fo_link_off" { visible = "[Not(GetVariableSystem.HasValue('fo_link', 'name'))]" }
+						blockoverride "fo_link_text" { raw_text = "[StatusGetLoginStatus]" }
+					}
+					fo_term_label = { visible = "[StatusIsLoggedIn]" raw_text = "/" }
+					fo_term_link = {
+						visible = "[StatusIsLoggedIn]"
+					enabled = "[Not(StatusIsLoggingIn)]"
+					onclick = "[StatusWidget.Logout]"
+						blockoverride "fo_link_hover" {
+							onmousehierarchyenter = "[GetVariableSystem.Set('fo_link', 'logout')]"
+							onmousehierarchyleave = "[GetVariableSystem.Clear('fo_link')]"
+						}
+						blockoverride "fo_link_on" { visible = "[GetVariableSystem.HasValue('fo_link', 'logout')]" }
+						blockoverride "fo_link_off" { visible = "[Not(GetVariableSystem.HasValue('fo_link', 'logout'))]" }
+						blockoverride "fo_link_text" { text = "LOGOUT" }
+					}
+					fo_term_link = {
+						visible = "[Not(StatusIsLoggedIn)]"
+					enabled = "[StatusCanLogin]"
+					onclick = "[StatusWidget.ToggleLoginWindow]"
+						blockoverride "fo_link_hover" {
+							onmousehierarchyenter = "[GetVariableSystem.Set('fo_link', 'login')]"
+							onmousehierarchyleave = "[GetVariableSystem.Clear('fo_link')]"
+						}
+						blockoverride "fo_link_on" { visible = "[GetVariableSystem.HasValue('fo_link', 'login')]" }
+						blockoverride "fo_link_off" { visible = "[Not(GetVariableSystem.HasValue('fo_link', 'login'))]" }
+						blockoverride "fo_link_text" { text = "LOGIN" }
+					}
+					fo_term_label = { visible = "[Not(StatusIsLoggedIn)]" raw_text = "/" }
+					fo_term_link = {
+						visible = "[Not(StatusIsLoggedIn)]"
+					enabled = "[StatusCanLogin]"
+					onclick = "[StatusWidget.ToggleCreateAccountWindow]"
+						blockoverride "fo_link_hover" {
+							onmousehierarchyenter = "[GetVariableSystem.Set('fo_link', 'create')]"
+							onmousehierarchyleave = "[GetVariableSystem.Clear('fo_link')]"
+						}
+						blockoverride "fo_link_on" { visible = "[GetVariableSystem.HasValue('fo_link', 'create')]" }
+						blockoverride "fo_link_off" { visible = "[Not(GetVariableSystem.HasValue('fo_link', 'create'))]" }
+						blockoverride "fo_link_text" { text = "CREATE_ACCOUNT" }
+					}
+					fo_term_label = { raw_text = "]" }
+				expand = {}
+			}
+
+			# line 2: STATUS: ONLINE / CONNECTING / OFFLINE
+			hbox = {
+				layoutpolicy_horizontal = expanding
+				size = { -1 22 }
+				spacing = 8
+				ignoreinvisible = yes
+				fo_term_label = { text = "FO_LINK_STATUS" }
+				fo_term_label = { visible = "[StatusIsLoggedIn]" text = "FO_LINK_ONLINE" }
+				fo_term_label = { visible = "[And(Not(StatusIsLoggedIn), StatusIsLoggingIn)]" text = "FO_LINK_CONNECTING" }
+				fo_term_label = { visible = "[And(Not(StatusIsLoggedIn), Not(StatusIsLoggingIn))]" text = "FO_LINK_OFFLINE" default_format = "#fo_term_text_dim" }
+				expand = {}
+			}
+
+			# line 3: legal documents + Steam link + blinking cursor
+			hbox = {
+				layoutpolicy_horizontal = expanding
+				size = { -1 22 }
+				spacing = 6
+				ignoreinvisible = yes
+				fo_term_link = {
+					size = { 30 22 }
+					tooltip = "SHOW_LEGAL_DOCUMENTS"
+					onclick = "[ShowJominiLegalDocuments]"
+					blockoverride "fo_link_hover" {
+						onmousehierarchyenter = "[GetVariableSystem.Set('fo_link', 'legal')]"
+						onmousehierarchyleave = "[GetVariableSystem.Clear('fo_link')]"
+					}
+					blockoverride "fo_link_on" { visible = "[GetVariableSystem.HasValue('fo_link', 'legal')]" }
+					blockoverride "fo_link_off" { visible = "[Not(GetVariableSystem.HasValue('fo_link', 'legal'))]" }
+					blockoverride "fo_link_text" { raw_text = "   " }
+						icon = {
+							parentanchor = center
+							size = { 18 18 }
+							texture = "gfx/interface/icons/modifier_types/adm.dds"	# vanilla legal-documents icon
+							texture_density = 2
+							alwaystransparent = yes
+						}
+				}
+				fo_steam_link = {
+					visible = "[And(Not(StatusWidget.IsAccountConnected), StatusWidget.SupportsConnectAccount)]"
+					enabled = "[And(Not(StatusWidget.IsBusy),And(And(StatusIsLoggedIn,Not(StatusWidget.IsAccountConnected)),StatusWidget.SupportsConnectAccount))]"
+					tooltip = "ACCOUNT_UNLINK"
+					onclick = "[StatusWidget.ConnectAccount]"
+					blockoverride "fo_link_hover" {
+						onmousehierarchyenter = "[GetVariableSystem.Set('fo_link', 'steam')]"
+						onmousehierarchyleave = "[GetVariableSystem.Clear('fo_link')]"
+					}
+					blockoverride "fo_link_on" { visible = "[GetVariableSystem.HasValue('fo_link', 'steam')]" }
+					blockoverride "fo_link_off" { visible = "[Not(GetVariableSystem.HasValue('fo_link', 'steam'))]" }
+				}
+				fo_steam_link = {
+					visible = "[And(StatusWidget.IsAccountConnected, StatusWidget.SupportsConnectAccount)]"
+					enabled = "[And(Not(StatusWidget.IsBusy),And(And(StatusIsLoggedIn,StatusWidget.IsAccountConnected),StatusWidget.SupportsConnectAccount))]"
+					tooltip = "ACCOUNT_LINK"
+					onclick = "[StatusWidget.DisconnectAccount]"
+					blockoverride "fo_link_hover" {
+						onmousehierarchyenter = "[GetVariableSystem.Set('fo_link', 'steam')]"
+						onmousehierarchyleave = "[GetVariableSystem.Clear('fo_link')]"
+					}
+					blockoverride "fo_link_on" { visible = "[GetVariableSystem.HasValue('fo_link', 'steam')]" }
+					blockoverride "fo_link_off" { visible = "[Not(GetVariableSystem.HasValue('fo_link', 'steam'))]" }
+				}
+				fo_term_label = {
+					raw_text = "_"
+					state = {
+						name = fo_cursor_on
+						trigger_on_create = yes
+						alpha = 1
+						duration = 0.55
+						next = fo_cursor_off
+					}
+					state = {
+						name = fo_cursor_off
+						alpha = 0
+						duration = 0.45
+						next = fo_cursor_on
+					}
+				}
+				expand = {}
+			}
+			expand = {}
+		}
+	}
+}
+
+window = {
+	name = "mainmenu_load_window"
+}
+
+widget = {
+	name = "mainmenu_panel"
+	size = { 100% 100% }
+	enabled = "[Or(Not(FrontEndMainView.HasUnviewedLegalDocuments), FrontEndMainView.IsShowingInitialLanguageSelection)]"
+	visible_at_creation = no
+	using = FrontEndAnimation
+	
+	FrontEndBackground = {
+		blockoverride "logo_container" {
+			position = { -90 0 } # Leave some space for DLCs
+		}
+	}
+	FrontEndPreloadingWidget = {}
+	FrontEndDLCs = {}
+	
+	fo_main_menu = {	# FALLOUT: Pip-Boy terminal menu (fallout_main_menu.gui)
+		blockoverride "frontend_menu_middle_section" {
+			spacing = 0
+			
+			fo_menu_button = {
+				# Pip-Boy terminal entry (main_menu/gui/fallout_main_menu.gui), selection key 'continue'
+				blockoverride "fo_hover" { onmousehierarchyenter = "[GetVariableSystem.Set('fo_menu', 'continue')]" }
+				blockoverride "fo_selected" { visible = "[GetVariableSystem.HasValue('fo_menu', 'continue')]" }
+				blockoverride "fo_selected_text" { visible = no }		# Continue has its own vanilla texts (below):
+				blockoverride "fo_not_selected_text" { visible = no }	# an empty label would show DEFAULT_TEXT
+
+				blockoverride "fo_box_size" { size = { 578 70 } }
+				size = { 566 58 }	# 2026-11-29: was 66, 54 was too tight (date on the box line)
+				minimumsize = { 566 58 }
+				maximumsize = { 566 58 }
+		
+				name = "continue_button"
+		
+				datacontext = "[FrontEndMainView.GetLatestPlaythrough]"
+				enabled = "[And5(FrontEndMainView.HasLatestPlaythrough, FrontEndMainView.DoesLatestPlaythroughSaveExist, Not(FrontEndMainView.IsFirstTimePlaying), Not(FrontEndMainView.HasUnviewedLegalDocuments), FrontEndMainView.CanStartIndexingSaves)]"
+				onclick = "[FrontEndMainView.HideAllViews]"
+				onclick = "[FrontEndMainView.HideNewGameWelcome]"
+
+				action_tooltip = {
+					click_type = left
+					click_mode = single
+					visible = "[FrontEndMainView.GetLatestPlaythrough.IsIncompatible]"
+					enabled = "[And4(FrontEndMainView.HasLatestPlaythrough, Not(FrontEndMainView.IsFirstTimePlaying), Not(FrontEndMainView.HasUnviewedLegalDocuments), FrontEndMainView.CanStartIndexingSaves)]"
+					title = "CONT_BTN"
+					on_action = "[FrontEndMainView.OnContinue]"
+				}
+
+				action_tooltip = {
+					click_type = left
+					click_mode = confirm
+					visible = "[Not(FrontEndMainView.GetLatestPlaythrough.IsIncompatible)]"
+					conditions = "[MakeItFailIf(Not(FrontEndMainView.HasLatestPlaythrough), Select_CString(FrontEndMainView.CanStartIndexingSaves, Localize('CONT_UNAVAILABLE'), FrontEndMainView.CanStartIndexingSavesDesc))]"
+					enabled = "[And4(FrontEndMainView.HasLatestPlaythrough, Not(FrontEndMainView.IsFirstTimePlaying), Not(FrontEndMainView.HasUnviewedLegalDocuments), FrontEndMainView.CanStartIndexingSaves)]"
+					title = "CONT_BTN"
+					description = "CONTINUE_BUTTON_CONFIRM"
+					on_action = "[FrontEndMainView.OnContinue]"
+				}
+		
+				flowcontainer = {
+					visible = "[FrontEndMainView.HasLatestPlaythrough]"
+					parentanchor = vcenter|right
+					widgetanchor = vcenter|right
+					position = { -10 0 }	# FALLOUT: right edge of the terminal line
+					ignoreinvisible = yes
+					spacing = 5		
+					using = slot_icons_playthroughitem					
+				}
+		
+				modify_texture = {
+					visible = "[PlaythroughItem.IsIncompatible]"
+					using = color_red_texture
+					alpha = 0.5
+				}
+				
+				tooltipwidget = {
+					ContextualTooltipType = {
+						datacontext = "[FrontEndMainView]"
+						blockoverride "title_icon" {
+							ContextualTooltipDefaultIcon =
+							{
+								visible = "[Not(HasCountryFlagCoatOfArms(PlaythroughItem.GetFlag))]"
+							}
+							early_country_flag = {
+								visible = "[HasCountryFlagCoatOfArms(PlaythroughItem.GetFlag)]"
+								size = { 60 40 }
+								
+								blockoverride "tooltip" {
+									tooltip_enabled = no
+									tagtooltip_enabled = no
+								}
+								
+								blockoverride "contextmenu" {
+									contextmenu_enabled = no
+								}
+								
+								blockoverride "flag" {
+									block "flag" {
+										datacontext = "[GetCountryFlagCoatOfArms(PlaythroughItem.GetFlag)]"
+										texture = "[CoatOfArmsWrapper.GetTexture('(int32)144','(int32)96')]"
+										frame = "[CoatOfArmsWrapper.GetFrame('(int32)144','(int32)96')]"
+										framesize = "[CoatOfArmsWrapper.GetFrameSizeOrFallback('(int32)144','(int32)96','(float)0.5')]"
+									}
+									
+									texture_density = 2
+								}
+
+								blockoverride "click" {}
+								blockoverride "double_click" {}
+								blockoverride "hover" {}
+								blockoverride "show_as_icon" { visible = yes }
+								blockoverride "show_as_button" { visible = no }
+							}
+						}
+					
+						blockoverride "title_text" {
+							text = "CONTINUE_AS_COUNTRY"
+						}
+
+						blockoverride "tooltiplockprogress_setup" {
+							visible = "[FrontEndMainView.HasLatestPlaythrough]"
+						}
+		
+						blockoverride "tooltip_content" {
+							save_slot = {
+								layoutpolicy_horizontal = expanding
+								visible = "[FrontEndMainView.HasLatestPlaythrough]"
+								minimumsize = { 250 -1 }
+								size = { -1 70 }
+		
+								blockoverride "header_button" {
+									text_single = {
+										size = { 100% 100% }
+										margin = { 15 0 }
+										autoresize = no
+										name = "name"
+										raw_text = "#BOLD [PlaythroughItem.GetSaveLabel] #! "
+									}
+								}
+		
+								blockoverride "slot_bottom_text" {
+									name = "date"
+									raw_text = "[FrontEndMainView.GetLatestPlaythroughDate]"
+								}
+		
+								blockoverride "slot_icons" {
+									using = slot_icons_playthroughitem
+									
+								}
+							}
+
+							TooltipScrolledRowList = {
+								visible = "[And(FrontEndMainView.CanStartIndexingSaves, FrontEndMainView.HasLatestPlaythrough)]"
+								textcontext = "[FrontEndMainView.GetLatestPlaythroughTooltip]"
+								blockoverride "block_scrollarea" { maximumsize = { -1 800 }}
+							}
+						}
+					}
+				}
+
+				# FALLOUT: terminal line "> Continue as [flag]" (vanilla text) + dim date line
+				vbox = {
+					using = layoutpolicy_expanding
+					margin_left = 12
+					margin_top = 2
+					margin_bottom = 2
+					ignoreinvisible = yes
+
+					hbox = {
+						layoutpolicy_horizontal = expanding
+						size = { -1 30 }
+						visible = "[Not(And3(FrontEndMainView.HasLatestPlaythrough, Not(FrontEndMainView.HasUnviewedLegalDocuments), FrontEndMainView.CanStartIndexingSaves))]"
+						spacing = 12
+						text_single = {
+							align = left|nobaseline
+							fontsize = 26
+							default_format = "#fo_term_text_dim"
+							raw_text = ">"
+						}
+						text_single = {
+							align = left|nobaseline
+							fontsize = 26
+							default_format = "#fo_term_text_dim"
+							text = "[SelectLocalization(HasCountryFlagCoatOfArms(PlaythroughItem.GetFlag),'CONT_AS_BTN', 'CONT_BTN')]"
+						}
+						fo_continue_flag = {}
+						expand = {}
+					}
+					hbox = {
+						layoutpolicy_horizontal = expanding
+						size = { -1 30 }
+						visible = "[And(And3(FrontEndMainView.HasLatestPlaythrough, Not(FrontEndMainView.HasUnviewedLegalDocuments), FrontEndMainView.CanStartIndexingSaves), Not(GetVariableSystem.HasValue('fo_menu', 'continue')))]"
+						spacing = 12
+						text_single = {
+							align = left|nobaseline
+							fontsize = 26
+							default_format = "#fo_term_text"
+							raw_text = ">"
+						}
+						text_single = {
+							align = left|nobaseline
+							fontsize = 26
+							default_format = "#fo_term_text"
+							text = "[SelectLocalization(HasCountryFlagCoatOfArms(PlaythroughItem.GetFlag),'CONT_AS_BTN', 'CONT_BTN')]"
+						}
+						fo_continue_flag = {}
+						expand = {}
+					}
+					hbox = {
+						layoutpolicy_horizontal = expanding
+						size = { -1 30 }
+						visible = "[And(And3(FrontEndMainView.HasLatestPlaythrough, Not(FrontEndMainView.HasUnviewedLegalDocuments), FrontEndMainView.CanStartIndexingSaves), GetVariableSystem.HasValue('fo_menu', 'continue'))]"
+						spacing = 12
+						text_single = {
+							align = left|nobaseline
+							fontsize = 26
+							default_format = "#fo_term_text_selected"
+							raw_text = ">"
+						}
+						text_single = {
+							align = left|nobaseline
+							fontsize = 26
+							default_format = "#fo_term_text_selected"
+							text = "[SelectLocalization(HasCountryFlagCoatOfArms(PlaythroughItem.GetFlag),'CONT_AS_BTN', 'CONT_BTN')]"
+						}
+						fo_continue_flag = {}
+						expand = {}
+					}
+					textbox = {
+						layoutpolicy_horizontal = expanding
+						autoresize = no
+						size = { -1 20 }
+						align = left|nobaseline
+						margin_left = 42
+						fontsize = 17
+						default_format = "#fo_term_text_dim"
+						visible = "[FrontEndMainView.HasLatestPlaythrough]"
+						raw_text = "[FrontEndMainView.GetLatestPlaythroughDate]"
+					}
+				}
+			}
+
+			fo_menu_button = {
+				# Pip-Boy terminal entry (main_menu/gui/fallout_main_menu.gui), selection key 'newgame'
+				blockoverride "fo_hover" { onmousehierarchyenter = "[GetVariableSystem.Set('fo_menu', 'newgame')]" }
+				blockoverride "fo_selected" { visible = "[GetVariableSystem.HasValue('fo_menu', 'newgame')]" }
+				blockoverride "fo_selected_text" { visible = "[GetVariableSystem.HasValue('fo_menu', 'newgame')]" }
+				blockoverride "fo_not_selected_text" { visible = "[Not(GetVariableSystem.HasValue('fo_menu', 'newgame'))]" }
+				blockoverride "fo_label" { text = "NG_BTN" }
+				blockoverride "fo_label_selected" { text = "NG_BTN" }
+
+				name = "single_player_button"
+				enabled = "[Not(FrontEndMainView.HasUnviewedLegalDocuments)]"
+				onclick = "[FrontEndMainView.HideAllViews]"
+
+				action_tooltip = {
+					click_type = left
+					click_mode = single
+					title = "PLAYER_PROFILING_START_NEW_GAME_BT"
+					on_action = "[FrontEndMainView.PromptNewGame]"
+					enabled = "[Not(FrontEndMainView.HasUnviewedLegalDocuments)]"
+					conditions = "[MakeItFail(FrontEndMainView.GetUnviewedLegalDocumentsDesc)]"
+				}
+
+				action_tooltip = {
+					click_type = right
+					click_mode = single
+					title = "PLAYER_PROFILING_BT"
+					enabled = "[Not(FrontEndMainView.HasUnviewedLegalDocuments)]"
+					conditions = "[MakeItFail(FrontEndMainView.GetUnviewedLegalDocumentsDesc)]"
+					on_action = "[FrontEndMainView.CheckPlaysetAndStartNewGame('OnSinglePlayer')]"
+				}
+
+				tooltipwidget = { BasicFunctionalTooltip = {} }
+			}
+
+			fo_menu_button = {
+				# Pip-Boy terminal entry (main_menu/gui/fallout_main_menu.gui), selection key 'load'
+				blockoverride "fo_hover" { onmousehierarchyenter = "[GetVariableSystem.Set('fo_menu', 'load')]" }
+				blockoverride "fo_selected" { visible = "[GetVariableSystem.HasValue('fo_menu', 'load')]" }
+				blockoverride "fo_selected_text" { visible = "[GetVariableSystem.HasValue('fo_menu', 'load')]" }
+				blockoverride "fo_not_selected_text" { visible = "[Not(GetVariableSystem.HasValue('fo_menu', 'load'))]" }
+				blockoverride "fo_label" { text = "LG_BTN" }
+				blockoverride "fo_label_selected" { text = "LG_BTN" }
+
+				name = "load_button"
+
+				enabled = "[And(Not(FrontEndMainView.HasUnviewedLegalDocuments), FrontEndMainView.CanStartIndexingSaves)]"
+
+				action_tooltip = {
+					click_type = left
+					click_mode = single
+					title = "LG_BTN"
+					conditions = "[MakeItFail(FrontEndMainView.CanStartIndexingSavesDesc)]"
+					enabled = "[And(Not(FrontEndMainView.HasUnviewedLegalDocuments), FrontEndMainView.CanStartIndexingSaves)]"
+					on_action = "[FrontEndMainView.OnLoad]"
+				}
+
+				tooltipwidget = { BasicFunctionalTooltip = {} }
+			}
+
+			fo_menu_button = {
+				# Pip-Boy terminal entry (main_menu/gui/fallout_main_menu.gui), selection key 'host'
+				blockoverride "fo_hover" { onmousehierarchyenter = "[GetVariableSystem.Set('fo_menu', 'host')]" }
+				blockoverride "fo_selected" { visible = "[GetVariableSystem.HasValue('fo_menu', 'host')]" }
+				blockoverride "fo_selected_text" { visible = "[GetVariableSystem.HasValue('fo_menu', 'host')]" }
+				blockoverride "fo_not_selected_text" { visible = "[Not(GetVariableSystem.HasValue('fo_menu', 'host'))]" }
+				blockoverride "fo_label" { text = "HG_BTN" }
+				blockoverride "fo_label_selected" { text = "HG_BTN" }
+
+				name = "host_button"
+
+				enabled = "[And(Not(FrontEndMainView.HasUnviewedLegalDocuments), JominiIsMultiplayerAccessible)]"
+
+				action_tooltip = {
+					click_type = left
+					click_mode = confirm
+					title = "HG_BTN"
+					# conditions = "[MakeItFail(JominiGetMultiplayerAccessibleString)]"
+					conditions = "[MakeItFail(FrontEndMainView.GetMultiplayerDesc)]"
+					enabled = "[And(FrontEndMainView.CanStartMultiplayer, JominiIsMultiplayerAccessible)]"
+					on_action = "[FrontEndMainView.OnHost]"
+				}
+
+				tooltipwidget = { BasicFunctionalTooltip = {} }
+			}
+			
+			fo_menu_button = {
+				# Pip-Boy terminal entry (main_menu/gui/fallout_main_menu.gui), selection key 'loadhost'
+				blockoverride "fo_hover" { onmousehierarchyenter = "[GetVariableSystem.Set('fo_menu', 'loadhost')]" }
+				blockoverride "fo_selected" { visible = "[GetVariableSystem.HasValue('fo_menu', 'loadhost')]" }
+				blockoverride "fo_selected_text" { visible = "[GetVariableSystem.HasValue('fo_menu', 'loadhost')]" }
+				blockoverride "fo_not_selected_text" { visible = "[Not(GetVariableSystem.HasValue('fo_menu', 'loadhost'))]" }
+				blockoverride "fo_label" { text = "LHG_BTN" }
+				blockoverride "fo_label_selected" { text = "LHG_BTN" }
+
+				name = "load_host_button"
+
+				enabled = "[And3(Not(FrontEndMainView.HasUnviewedLegalDocuments), JominiIsMultiplayerAccessible, FrontEndMainView.CanStartIndexingSaves)]"
+
+				action_tooltip = {
+					click_type = left
+					click_mode = single
+					title = "LHG_BTN"
+					# conditions = "[MakeItFail(JominiGetMultiplayerAccessibleString)]"
+					conditions = "[MakeItFail(Select_CString(FrontEndMainView.CanStartIndexingSaves, FrontEndMainView.GetMultiplayerDesc, FrontEndMainView.CanStartIndexingSavesDesc))]"
+					enabled = "[And3(FrontEndMainView.CanStartMultiplayer, JominiIsMultiplayerAccessible, FrontEndMainView.CanStartIndexingSaves)]"
+					on_action = "[FrontEndMainView.OnHostLoad]"
+				}
+
+				tooltipwidget = { BasicFunctionalTooltip = {} }
+			}
+
+			fo_menu_button = {
+				# Pip-Boy terminal entry (main_menu/gui/fallout_main_menu.gui), selection key 'join'
+				blockoverride "fo_hover" { onmousehierarchyenter = "[GetVariableSystem.Set('fo_menu', 'join')]" }
+				blockoverride "fo_selected" { visible = "[GetVariableSystem.HasValue('fo_menu', 'join')]" }
+				blockoverride "fo_selected_text" { visible = "[GetVariableSystem.HasValue('fo_menu', 'join')]" }
+				blockoverride "fo_not_selected_text" { visible = "[Not(GetVariableSystem.HasValue('fo_menu', 'join'))]" }
+				blockoverride "fo_label" { text = "JOIN_GAME_BTN" }
+				blockoverride "fo_label_selected" { text = "JOIN_GAME_BTN" }
+
+				name = "join_game_button"
+
+				enabled = "[And(FrontEndMainView.CanStartMultiplayer, JominiIsMultiplayerAccessible)]"
+
+				action_tooltip = {
+					click_type = left
+					click_mode = single
+					title = "JOIN_GAME_BTN"
+					conditions = "[MakeItFail(FrontEndMainView.GetMultiplayerDesc)]"
+					enabled = "[And(FrontEndMainView.CanStartMultiplayer, JominiIsMultiplayerAccessible)]"
+					on_action = "[FrontEndMainView.OnJoinGame]"
+				}
+
+				tooltipwidget = { BasicFunctionalTooltip = {} }
+			}
+
+			fo_menu_button_small = {
+				# Pip-Boy terminal entry (main_menu/gui/fallout_main_menu.gui), selection key 'settings'
+				blockoverride "fo_hover" { onmousehierarchyenter = "[GetVariableSystem.Set('fo_menu', 'settings')]" }
+				blockoverride "fo_selected" { visible = "[GetVariableSystem.HasValue('fo_menu', 'settings')]" }
+				blockoverride "fo_selected_text" { visible = "[GetVariableSystem.HasValue('fo_menu', 'settings')]" }
+				blockoverride "fo_not_selected_text" { visible = "[Not(GetVariableSystem.HasValue('fo_menu', 'settings'))]" }
+				blockoverride "fo_label" { text = "SETTINGS" }
+				blockoverride "fo_label_selected" { text = "SETTINGS" }
+
+				name = "settings_button"
+
+				action_tooltip = {
+					title = "SETTINGS"
+					on_action = "[FrontEndMainView.OnSettings]"
+				}
+
+				tooltipwidget = { BasicFunctionalTooltip = {} }
+			}
+
+			fo_menu_button_small = {
+				# Pip-Boy terminal entry (main_menu/gui/fallout_main_menu.gui), selection key 'achievements'
+				blockoverride "fo_hover" { onmousehierarchyenter = "[GetVariableSystem.Set('fo_menu', 'achievements')]" }
+				blockoverride "fo_selected" { visible = "[GetVariableSystem.HasValue('fo_menu', 'achievements')]" }
+				blockoverride "fo_selected_text" { visible = "[GetVariableSystem.HasValue('fo_menu', 'achievements')]" }
+				blockoverride "fo_not_selected_text" { visible = "[Not(GetVariableSystem.HasValue('fo_menu', 'achievements'))]" }
+				blockoverride "fo_label" { text = "ACHIEVEMENTS_LABEL" }
+				blockoverride "fo_label_selected" { text = "ACHIEVEMENTS_LABEL" }
+
+				action_tooltip = {
+					title = "ACHIEVEMENTS_LABEL"
+					on_action = "[FrontEndMainView.OpenAchievements]"
+				}
+
+				tooltipwidget = { BasicFunctionalTooltip = {} }
+			}
+
+			fo_menu_button_small = {
+				# Pip-Boy terminal entry (main_menu/gui/fallout_main_menu.gui), selection key 'credits'
+				blockoverride "fo_hover" { onmousehierarchyenter = "[GetVariableSystem.Set('fo_menu', 'credits')]" }
+				blockoverride "fo_selected" { visible = "[GetVariableSystem.HasValue('fo_menu', 'credits')]" }
+				blockoverride "fo_selected_text" { visible = "[GetVariableSystem.HasValue('fo_menu', 'credits')]" }
+				blockoverride "fo_not_selected_text" { visible = "[Not(GetVariableSystem.HasValue('fo_menu', 'credits'))]" }
+				blockoverride "fo_label" { text = "CREDITS" }
+				blockoverride "fo_label_selected" { text = "CREDITS" }
+
+				name = "credits_button"
+
+				action_tooltip = {
+					title = "CREDITS"
+					on_action = "[FrontEndMainView.OnCredits]"
+				}
+
+				tooltipwidget = { BasicFunctionalTooltip = {} }
+			}
+
+			fo_menu_button_small = {
+				# Pip-Boy terminal entry (main_menu/gui/fallout_main_menu.gui), selection key 'quit'
+				blockoverride "fo_hover" { onmousehierarchyenter = "[GetVariableSystem.Set('fo_menu', 'quit')]" }
+				blockoverride "fo_selected" { visible = "[GetVariableSystem.HasValue('fo_menu', 'quit')]" }
+				blockoverride "fo_selected_text" { visible = "[GetVariableSystem.HasValue('fo_menu', 'quit')]" }
+				blockoverride "fo_not_selected_text" { visible = "[Not(GetVariableSystem.HasValue('fo_menu', 'quit'))]" }
+				blockoverride "fo_label" { text = "QUIT" }
+				blockoverride "fo_label_selected" { text = "QUIT" }
+
+				name = "exit_button"
+
+				action_tooltip = {
+					title = "QUIT"
+					on_action = "[FrontEndMainView.OnQuit]"
+					using = snd_UI_exitGame
+				}
+
+				tooltipwidget = { BasicFunctionalTooltip = {} }
+			}
+
+			# FALLOUT: login status inside the screen, separated by a dashed line
+			caesar_status_widget = {}
+
+		}
+
+		# FALLOUT 2026-11-29: login status moved INTO the Pip-Boy screen (end of the entries above)
+		blockoverride "frontend_menu_bottom_layout" {}
+	}
+
+	# FALLOUT 2026-11-29: main menu music = Fallout 76 main theme (Wwise event FO_menu_music, streamed,
+	# loops; built by _work/main_menu_sounds/build_soundbanks.py). ALL vanilla music is silenced in the
+	# banks. 'fo_mmusic' exists while it runs, so coming back from the singleplayer/lobby screens
+	# does not restart it. The loading screen (loading_screen/gui/loading_screen.gui) posts
+	# FO_menu_music_stop and clears the flag -> the next visit of the main menu starts it again.
+	widget = {
+		name = "fo_menu_music_starter"
+		size = { 1 1 }
+		alwaystransparent = yes
+		visible = "[Not(GetVariableSystem.Exists('fo_mmusic'))]"
+		# v3: visible_at_creation = no -> the widget starts hidden and the binding shows it on the next
+		# update = a real hidden->visible transition, so _show fires (v1/v2 were visible from creation:
+		# no transition -> neither _show nor trigger_when ever fired; PLAY button proved the sound works).
+		visible_at_creation = no
+		# v1 (play directly in _show) stayed silent in game, no log entry -> v2: two triggers (_show and
+		# trigger_when) both start the same 1 s delayed state (UI audio manager of the Menu scope must
+		# exist; a second trigger only restarts the chain -> plays once). The flag is set when it plays.
+		state = {
+			name = _show
+			next = fo_mm_play
+		}
+		state = {
+			name = fo_mm_trigger
+			trigger_when = "[Not(GetVariableSystem.Exists('fo_mmusic'))]"
+			next = fo_mm_play
+		}
+		state = {
+			name = fo_mm_play
+			delay = 1.0
+			duration = 0
+			on_start = "[GetVariableSystem.Set('fo_mmusic', 'yes')]"
+			on_start = "[PlayUIEffect('FO_menu_music')]"
+		}
+	}
+
+	# FALLOUT: Paradox news carousel (marketing screenshots) hidden - only the Fallout menu is shown.
+	# Vanilla: FrontEndNews = { visible = "[FrontEndMainView.CanShowMarketing]" }
+	FrontEndNews = { visible = no }
+
+	# FALLOUT: two trailer cards in its place, same slot size (451 x 230) and position as the vanilla
+	# news cards, vanilla illustration frame. EU5 GUI cannot open own web links -> link in the tooltip.
+	# Textures: _work/main_menu_trailers/make_trailer_cards.py
+	flowcontainer = {
+		name = "fo_trailer_cards"
+		parentanchor = bottom|right
+		widgetanchor = bottom|right
+		position = { -110 -20 }	# vanilla news position (space for the DLC bar)
+		spacing = 10
+		ignoreinvisible = yes
+
+		fo_trailer_card = {
+			# Still thumbnail by default (hover = larger only). Flipbook "video" of the trailer
+			# (fallout_trailer_video.gui, generated, click player B only - no silent loop).
+			# Click 1 = player B from the start WITH sound (event FO_trailer_fallout_s2, streamed), menu music
+			# paused, card stays large. Click 2 = stop picture + sound (event FO_trailer_fallout_s2_stop),
+			# music resumed, card small again. Click 3 = start again. 'fo_vid_sound' exists while B plays.
+			# End of the trailer / stop: 'fo_vidb' = 'end' -> fo_vid_sound_end / fo_vid_music_resume
+			# (trigger_when states in fallout_trailer_video.gui) clear the flags and resume the music.
+
+			# size: large while hovered OR while the trailer plays with sound
+			blockoverride "fo_card_size_states" {
+				onmousehierarchyenter = "[GetVariableSystem.Set('fo_card_hover', 'yes')]"
+				onmousehierarchyleave = "[GetVariableSystem.Clear('fo_card_hover')]"
+				state = {
+					name = fo_card_big
+					trigger_when = "[Or(GetVariableSystem.Exists('fo_card_hover'), GetVariableSystem.Exists('fo_vid_sound'))]"
+					duration = 0.2
+					size = { 600 308 }
+				}
+				state = {
+					name = fo_card_small
+					trigger_when = "[Not(Or(GetVariableSystem.Exists('fo_card_hover'), GetVariableSystem.Exists('fo_vid_sound')))]"
+					duration = 0.2
+					size = { 451 230 }
+				}
+			}
+			blockoverride "fo_trailer_content" {
+				# still thumbnail (with play badge) by default; the click player draws above it and is
+				# hidden again on stop / at the end -> the thumbnail comes back. No animation on hover.
+				icon = {
+					size = { 100% 100% }
+					texture = "gfx/interface/fallout/main_menu/trailer_fallout_s2.dds"
+					alwaystransparent = yes
+				}
+				fo_trailer_video = {}
+				# START: pause the Fallout 76 menu music (FO_menu_music_pause, 0.5 s fade); resumed by the
+				# fo_vid_music_resume state (fallout_trailer_video.gui) at the end / on stop.
+				# (vanilla music player is silenced -> ToggleMusicPlayerPaused no longer used)
+				button = {
+					size = { 100% 100% }
+					visible = "[Not(GetVariableSystem.Exists('fo_vid_sound'))]"
+					tooltip = "FO_TRAILER_SERIES_TT"
+					onclick = "[GetVariableSystem.Set('fo_vid_sound', 'yes')]"
+					onclick = "[GetVariableSystem.Set('fo_music_paused', 'yes')]"
+					onclick = "[PlayUIEffect('FO_menu_music_pause')]"
+					onclick = "[GetVariableSystem.Set('fo_vidb', 'start')]"
+					onclick = "[PdxGuiInterruptThenTriggerAllAnimations('fo_b_off', 'fo_b_go')]"
+					onclick = "[PlayUIEffect('FO_trailer_fallout_s2')]"
+				}
+				# STOP (while playing): picture + sound off, flags/music via 'fo_vidb' = 'end'
+				button = {
+					size = { 100% 100% }
+					visible = "[GetVariableSystem.Exists('fo_vid_sound')]"
+					tooltip = "FO_TRAILER_SERIES_STOP_TT"
+					onclick = "[PdxGuiInterruptThenTriggerAllAnimations('fo_b_go', 'fo_b_off')]"
+					onclick = "[PlayUIEffect('FO_trailer_fallout_s2_stop')]"
+					onclick = "[GetVariableSystem.Set('fo_vidb', 'end')]"
+				}
+			}
+			tooltip = "FO_TRAILER_SERIES_TT"
+		}
+		fo_trailer_card = {
+			blockoverride "fo_trailer_texture" { texture = "gfx/interface/fallout/main_menu/trailer_fallout76.dds" }
+			tooltip = "FO_TRAILER_76_TT"
+		}
+	}
+	
+	###### Welcome screen
+	window = {
+		parentanchor = center
+		movable = no
+
+		visible = "[FrontEndMainView.IsNewGameWelcomeShowing]"
+		visible_at_creation = no
+		using = Animation_Show_Hide_Eased
+
+		vbox = {
+			set_parent_size_to_minimum = yes
+
+			hbox = {
+				layoutpolicy_horizontal = expanding
+				using = bg_age_event_title
+
+				widget = {
+					ignore_layout = yes
+					size = { 100% 100% }
+
+					AgeEventDecorationTop = {
+						size = { 64 52 }
+						position = { -15 0 }
+						parentanchor = left|top
+					}
+
+					AgeEventDecorationTop2 = {
+						parentanchor = left|bottom
+						mirror = horizontal
+						position = { -5 0 }
+					}
+				}
+
+				widget = {
+					ignore_layout = yes
+					size = { 100% 100% }
+
+					AgeEventDecorationTop = {
+						size = { 64 52 }
+						position = { 15 0 }
+						parentanchor = right|top
+						mirror = horizontal
+					}
+
+					AgeEventDecorationTop2 = {
+						parentanchor = right|bottom
+						position = { 5 0 }
+					}
+				}
+
+				blockoverride "bg_event_title_texture" {
+					texture = "gfx/interface/component_tiles/bg_big_round_corners_up.dds"
+					texture_density = 2
+					spriteType = corneredstretched
+					spriteBorder = { 40 40 }
+					margin = {3 0}
+					margin_bottom = -2
+				}
+
+				textbox = {
+					layoutpolicy_horizontal = expanding
+					minimumsize = { 400 80 }
+					maximumsize = { 600 80 }
+					autoresize = yes
+					multiline = yes
+					using = Font_Size_Big
+					using = Font_Type_Headers
+					default_format = "#yellow_titles"
+					fontsize = 30
+					fontsize_min = 15
+					align = center|nobaseline
+					text = "PLAYER_PROFILING_WELCOME_HEADER"
+				}
+			}
+
+			vbox = {
+				margin = { 20 20 }
+				using = layoutpolicy_expanding
+				using = bg_age_event_inner
+				using = bg_age_event_frame
+
+				text_multi = {
+					background = {
+						using = tile_frame_squared_texture
+						using = color_bg_brown
+						modify_texture = {
+							using = overlay_cloth_texture
+							blend_mode = overlay
+							alpha = 0.3
+						}
+					}
+
+					using = bg_age_event_mask
+					using = bg_corner_flavor
+					blockoverride "corner_flavor_texture" {
+						texture = "gfx/interface/component_decoration/bg_corner_flavor_06.dds"
+						texture_density = 2
+						spriteType = Corneredstretched
+						spriteborder = { 35 35 }
+						margin = {-2 -2}
+					}
+
+					minimumsize = { 600 -1 }
+					maximumsize = { 600 -1 }
+					margin = { 25 25 }
+					autoresize = yes
+					align = nobaseline
+					text = "PLAYER_PROFILING_WELCOME"
+				}
+				vbox = {
+					layoutpolicy_horizontal = expanding
+					spacing = 10
+					hbox = {
+						layoutpolicy_horizontal = expanding
+						
+						spacing = 5
+
+						button_regular = {
+							# using = button_resize_to_fit_text
+							layoutpolicy_horizontal = expanding
+							text = "PLAYER_PROFILING_START_NEW_GAME_BT"
+
+							action_tooltip = {
+								title = "PLAYER_PROFILING_START_NEW_GAME_BT"
+								on_action = "[FrontEndMainView.CheckPlaysetAndStartNewGame('StartNewGame')]"
+							}
+							
+							tooltipwidget = { BasicFunctionalTooltip = {} }
+						}
+
+
+						button_regular_green = {
+							# using = button_resize_to_fit_text
+							layoutpolicy_horizontal = expanding
+							text = "PLAYER_PROFILING_BT_2"
+
+							action_tooltip = {
+								title = "PLAYER_PROFILING_BT_2"
+								on_action = "[FrontEndMainView.CheckPlaysetAndStartNewGame('OnSinglePlayer')]"
+							}
+
+							tooltipwidget = { BasicFunctionalTooltip = {} }
+						}
+					}
+
+					hbox = {
+						layoutpolicy_horizontal = expanding
+						spacing = 5
+						margin = { 0 0 }
+
+						checkbox_square_alt = {
+							onclick = "[ToggleSkipWelcomeNewGame]"
+							down = "[IsWelcomeNewGameSkipped]"
+							tooltip_enabled = no
+						}
+
+						text_multi = {
+							layoutpolicy_horizontal = expanding
+							autoresize = yes
+							size = { -1 30 }
+							text = "SETTING_SKIP_WELCOME_NEW_GAME_POPUP"
+						}
+
+						button_regular = {
+							using = button_resize_to_fit_text
+							text = "CLOSE"
+
+							action_tooltip = {
+								title = "CLOSE"
+								on_action = "[FrontEndMainView.HideNewGameWelcome]"
+							}
+							
+							tooltipwidget = { BasicFunctionalTooltip = {} }
+						}
+					}
+				}
+			}
+		}
+	}
+}
+
+
+InitialLanguageSelection = {
+	visible_at_creation = no
+	name = "initial_language_window"
+}

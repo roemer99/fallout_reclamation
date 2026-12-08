@@ -1,0 +1,30 @@
+﻿# FALLOUT RECLAMATION - game concepts (hover links in texts)
+# Use in localization: [vault_21|e], [vav_fortune|e], [vav_dispute|e], [caravan_game|e],
+# [vault_management|e]. Overseer Authority = vanilla [legitimacy|e] (renamed), laws = [law|e].
+# Texts: game_concept_<key> / game_concept_<key>_desc
+#   (main_menu/localization/english/Fallout_game_concepts_l_english.yml)
+# texture: icon under gfx/interface/icons/ (without .dds)
+
+vault_21 = {
+	alias = { vault21 }
+	texture = "government_types/vault_government"
+}
+
+vav_fortune = {
+	alias = { fortune }
+	texture = "buildings/vault_common_area"
+}
+
+vav_dispute = {
+	alias = { dispute disputes }
+	texture = "government_types/vault_government"
+}
+
+caravan_game = {
+	alias = { caravan }
+	texture = "buildings/vault_common_area"
+}
+
+vault_management = {
+	texture = "government_types/vault_government"
+}

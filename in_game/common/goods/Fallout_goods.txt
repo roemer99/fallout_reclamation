@@ -8,7 +8,10 @@ energy  = {
 	color = goods_furniture
 	default_market_price = 1
 	
-	transport_cost = 0.5
+	# 2026-12-07 user: energy must NOT be tradeable (fusion cores are). EU5 has no "not tradeable" flag for goods
+	# (goods/readme.txt), so the transport cost is set absurdly high (vanilla max = 5): every trade route for
+	# energy runs at a loss and is never created -> energy stays in the market that produces it.
+	transport_cost = 1000
 	
 	demand_add = {
 		all =  0.001
@@ -25,6 +28,7 @@ energy  = {
 	}
 }
 
+# Fusion cores ARE tradeable (normal transport cost) - the portable way to move power between markets.
 fusion_core  = {
 	category = produced
 	color = goods_furniture

@@ -1,0 +1,8 @@
+﻿male_clothes_vault_jumpsuit = {
+	set_tags = "shrink_belly,shrink_chest,shrink_arms"
+	entity = { required_tags = ""           shared_pose_entity = torso       entity = male_clothes_vault_jumpsuit_entity }
+}
+female_clothes_vault_jumpsuit = {
+	set_tags = "shrink_belly,shrink_chest,shrink_arms,shrink_breast"
+	entity = { required_tags = ""           shared_pose_entity = torso       entity = female_clothes_vault_jumpsuit_entity }
+}

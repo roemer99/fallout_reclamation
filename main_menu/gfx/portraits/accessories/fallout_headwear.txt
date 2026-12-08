@@ -1,0 +1,12 @@
+﻿# Vault-Tec security helmet (Fallout 4 "Vault-Tec security helmet": blue riot shell, rolled rubber edge, transparent visor
+# on olive pivot hubs, chin strap). Worn by generals/admirals of Vault countries (portrait_modifiers/zz_fallout_headwear.txt).
+# Built in _work/vault_security_helmet/ (build_helmet.py, make_helmet_tex.py, export_helmet.py). Same design for both
+# sexes, fitted to the male / female head. "no_hair" like the vanilla skull cap / burgonet helmets.
+male_headwear_fo_vault_security_helmet = {
+	set_tags = "no_hair"
+	entity = { required_tags = ""			shared_pose_entity = head		entity = male_headwear_fo_vault_security_helmet_entity }
+}
+female_headwear_fo_vault_security_helmet = {
+	set_tags = "no_hair"
+	entity = { required_tags = ""			shared_pose_entity = head		entity = female_headwear_fo_vault_security_helmet_entity }
+}

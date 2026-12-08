@@ -1,0 +1,59 @@
+﻿# =============================================================================
+# FALLOUT RECLAMATION - Vault-Tec Data Hub (PROTOTYPE) - local vault decisions
+# =============================================================================
+# Rows in in_game/gui/fallout_vault_hub.gui (right column, bottom panel):
+#   onclick = "[GetScriptedGui('fo_hub_dec_<x>').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+# PROTOTYPE: a click only switches the decision on / off (country variable
+# fo_hub_dec_<x>, read by script_values/fallout_vault_hub_values.txt).
+# No gameplay effect yet - add modifiers here once the design is final.
+# =============================================================================
+
+fo_hub_dec_rations = {
+	scope = country
+	is_shown = { is_vault_country = yes }
+	is_valid = { is_vault_country = yes }
+	effect = {
+		if = { limit = { has_variable = fo_hub_dec_rations } remove_variable = fo_hub_dec_rations }
+		else = { set_variable = { name = fo_hub_dec_rations value = 1 } }
+	}
+}
+
+fo_hub_dec_drill = {
+	scope = country
+	is_shown = { is_vault_country = yes }
+	is_valid = { is_vault_country = yes }
+	effect = {
+		if = { limit = { has_variable = fo_hub_dec_drill } remove_variable = fo_hub_dec_drill }
+		else = { set_variable = { name = fo_hub_dec_drill value = 1 } }
+	}
+}
+
+fo_hub_dec_hydro = {
+	scope = country
+	is_shown = { is_vault_country = yes }
+	is_valid = { is_vault_country = yes }
+	effect = {
+		if = { limit = { has_variable = fo_hub_dec_hydro } remove_variable = fo_hub_dec_hydro }
+		else = { set_variable = { name = fo_hub_dec_hydro value = 1 } }
+	}
+}
+
+fo_hub_dec_radio = {
+	scope = country
+	is_shown = { is_vault_country = yes }
+	is_valid = { is_vault_country = yes }
+	effect = {
+		if = { limit = { has_variable = fo_hub_dec_radio } remove_variable = fo_hub_dec_radio }
+		else = { set_variable = { name = fo_hub_dec_radio value = 1 } }
+	}
+}
+
+fo_hub_dec_dictum = {
+	scope = country
+	is_shown = { is_vault_country = yes }
+	is_valid = { is_vault_country = yes }
+	effect = {
+		if = { limit = { has_variable = fo_hub_dec_dictum } remove_variable = fo_hub_dec_dictum }
+		else = { set_variable = { name = fo_hub_dec_dictum value = 1 } }
+	}
+}

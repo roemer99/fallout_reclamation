@@ -1,0 +1,34 @@
+﻿# FALLOUT RECLAMATION - DEBUG: build RGOs at once so the RGO map models can be checked (user 2026-12-04).
+# The map model of an RGO (city_data template rgo_all, contributor rgo_workers:<good>) only appears when the
+# location really has RGO workers. These effects raise the RGO size and add workers.
+# Used by the debug events in_game/events/fo_debug_rgo.txt (console: event fo_debug_rgo.1 / .2).
+
+# location scope: bigger RGO + peasants to work it (copies culture/religion of an existing pop)
+fo_debug_build_rgo = {
+	change_max_raw_material_workers = 20
+	if = {
+		limit = { any_pop = { } }
+		random_pop = { save_scope_as = fo_rgo_src_pop }
+		add_pop = {
+			culture = scope:fo_rgo_src_pop.culture
+			religion = scope:fo_rgo_src_pop.religion
+			type = pop_type:peasants
+			size = 5
+		}
+	}
+}
+
+# location trigger-like limit used by the events: goods that have a Fallout RGO model
+fo_debug_build_rgo_if_fallout_model = {
+	if = {
+		limit = {
+			OR = {
+				raw_material = goods:coal
+				raw_material = goods:iron
+				raw_material = goods:copper
+				raw_material = goods:stone
+			}
+		}
+		fo_debug_build_rgo = yes
+	}
+}

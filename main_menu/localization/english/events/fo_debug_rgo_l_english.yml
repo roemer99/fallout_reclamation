@@ -1,0 +1,10 @@
+﻿l_english:
+ fo_debug_rgo.1.title: "DEBUG: Build RGOs (own country)"
+ fo_debug_rgo.1.desc: "Test event. Every location of your country that produces coal, iron, copper or stone gets a bigger RGO and workers, so the Fallout RGO map models appear."
+ fo_debug_rgo.1.a: "Build them"
+ fo_debug_rgo.2.title: "DEBUG: Build RGOs (whole world)"
+ fo_debug_rgo.2.desc: "Test event. Every location in the world that produces coal, iron, copper or stone gets a bigger RGO and workers."
+ fo_debug_rgo.2.a: "Build them everywhere"
+ fo_debug_rgo.3.title: "DEBUG: Build all RGOs (own country)"
+ fo_debug_rgo.3.desc: "Test event. Every location of your country gets a bigger RGO and workers, whatever it produces."
+ fo_debug_rgo.3.a: "Build them all"

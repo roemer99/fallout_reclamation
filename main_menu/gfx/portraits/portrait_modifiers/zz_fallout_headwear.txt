@@ -1,0 +1,40 @@
+﻿# Fallout Reclamation: military characters of Vault countries wear the Vault-Tec security helmet.
+# Military = general or admiral (vanilla character_bg_use_general / character_bg_use_admiral: active commanders and
+# characters with a general/admiral trait), Vault = employer is a Vault country (scripted trigger is_vault_country).
+# Debug: characters with the variable fo_debug_helmet (event fo_debug_helmet.1) always wear it.
+# Priority 1050 beats the global headwear strip (zz_fallout_strip_vanilla_clothing.txt, 1000) only for them;
+# everybody else keeps no_headwear. Template fo_vault_security_helmet (index 900) in in_game/common/genes/zz_fallout_genes_headwear.txt.
+
+fallout_vault_security_helmet = {
+	usage = game
+	selection_behavior = max
+	priority = 1050
+
+	vault_security_helmet = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headwear
+				template = fo_vault_security_helmet
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 500
+				exists = this
+				OR = {
+					character_bg_use_general = yes
+					character_bg_use_admiral = yes
+				}
+				employer ?= { is_vault_country = yes }
+			}
+			modifier = {			# debug event fo_debug_helmet.1 (any country)
+				add = 500
+				exists = this
+				has_variable = fo_debug_helmet
+			}
+		}
+	}
+}

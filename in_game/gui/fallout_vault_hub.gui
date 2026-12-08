@@ -1,0 +1,775 @@
+﻿#####################################################################
+## FALLOUT RECLAMATION - Vault-Tec Data Hub (PROTOTYPE, 2026-12-03)
+## Full overview window of the player's Vault.
+##
+##   LEFT  : vault status (door, diagnostics) + vault-specific program
+##           (Vault 76 = Reclamation Day, Vault 21 = casino, others = generic)
+##   RIGHT : stockpiles & resources (tiles) + local vault decisions
+##
+## Opened / closed with the global GUI variable fo_vault_hub
+## (button "Vault-Tec Data Hub" at the top of the Vault Management panel,
+##  gui/panels/situation/vault_management.gui). X button clears it.
+## Hosted in ingame_topbar.gui (always-present full-screen root) as
+## fo_vault_hub_window = {}, because the engine does not create root
+## windows from new GUI files.
+##
+## Values:   script_values/fallout_vault_resource_values.txt, ..._custom_values.txt,
+##           ..._storage_values.txt, fallout_vault_hub_values.txt
+## Decisions: scripted_guis/fallout_vault_hub.txt (prototype: only toggle a flag)
+## Texts:    localization/english/Fallout_vault_hub_l_english.yml
+## Textures: main_menu/gfx/interface/fallout/vault_hub/ (_work/vault_hub/make_hub_textures.py)
+## Doc:      _docs/vault_hub.md
+#####################################################################
+
+types FalloutVaultHub
+{
+	# ---------------------------------------------------------------- building blocks
+
+	# Recessed metal panel with corner screws (stretched, corners keep their shape)
+	type fo_hub_panel = widget {
+		alwaystransparent = no
+		filter_mouse = all
+		icon = {
+			size = { 100% 100% }
+			texture = "gfx/interface/fallout/vault_hub/hub_panel.dds"
+			spriteType = Corneredstretched
+			spriteborder = { 24 24 }
+			alwaystransparent = yes
+		}
+	}
+
+	# Raised metal title plate with a centred caption
+	type fo_hub_plate = widget {
+		size = { 390 34 }
+		icon = {
+			size = { 100% 100% }
+			texture = "gfx/interface/fallout/vault_hub/hub_title_plate.dds"
+			spriteType = Corneredstretched
+			spriteborder = { 16 16 }
+			alwaystransparent = yes
+		}
+		text_single = {
+			parentanchor = center
+			align = center|nobaseline
+			default_format = "#fo_hub_head"
+			fontsize = 20
+			alwaystransparent = yes
+			block "plate_text" {}
+		}
+	}
+
+	# Green CRT screen (dark bezel, scanlines)
+	type fo_hub_screen = widget {
+		icon = {
+			size = { 100% 100% }
+			texture = "gfx/interface/fallout/vault_hub/hub_screen.dds"
+			spriteType = Corneredstretched
+			spriteborder = { 30 30 }
+			alwaystransparent = yes
+		}
+	}
+
+	# Small metal tile (resources)
+	type fo_hub_tile_bg = icon {
+		size = { 100% 100% }
+		texture = "gfx/interface/fallout/vault_hub/hub_tile.dds"
+		spriteType = Corneredstretched
+		spriteborder = { 10 10 }
+		alwaystransparent = yes
+	}
+
+	# Segmented bar 0-100. Instance sets progresstexture + value.
+	type fo_hub_bar = progressbar {
+		size = { 150 9 }
+		noprogresstexture = "gfx/interface/fallout/vault_hub/hub_bar_empty.dds"
+		progresstexture = "gfx/interface/fallout/vault_hub/hub_bar_green.dds"
+		spriteType = Corneredstretched
+		spriteborder = { 3 0 }
+		alwaystransparent = yes
+	}
+
+	# Yellow / black hazard stripes
+	type fo_hub_hazard = icon {
+		size = { 352 22 }
+		texture = "gfx/interface/fallout/vault_hub/hub_hazard.dds"
+		alwaystransparent = yes
+	}
+
+	# Label line above a bar (menu font)
+	type fo_hub_label = text_single {
+		default_format = "#fo_hub_text"
+		fontsize = 14
+		align = left|nobaseline
+	}
+
+	# Terminal line on a CRT screen
+	type fo_hub_term = text_single {
+		default_format = "#fo_term_text"
+		fontsize = 16
+		align = left|nobaseline
+	}
+
+	# Resource tile: icon left, name / value / bar right
+	type fo_hub_resource_tile = widget {
+		size = { 160 63 }
+		fo_hub_tile_bg = {}
+		block "tile_tooltip" {}
+		icon = {
+			position = { 8 0 }
+			parentanchor = left|vcenter
+			widgetanchor = left|vcenter
+			size = { 33 33 }
+			block "tile_icon" {}
+		}
+		vbox = {
+			position = { 46 6 }
+			size = { 108 51 }
+			spacing = 1
+			text_single = {
+				layoutpolicy_horizontal = expanding
+				default_format = "#fo_hub_head"
+				fontsize = 13
+				block "tile_title" {}
+			}
+			text_single = {
+				layoutpolicy_horizontal = expanding
+				default_format = "#fo_hub_text"
+				fontsize = 14
+				block "tile_value" {}
+			}
+			fo_hub_bar = {
+				size = { 105 8 }
+				block "tile_bar" {}
+			}
+			expand = {}
+		}
+	}
+
+	# Decision row: radio light + name + short effect line (click = toggle)
+	type fo_hub_decision_row = button_regular {
+		size = { 330 33 }
+		block "decision_click" {}
+		block "decision_tooltip" {}
+		hbox = {
+			size = { 100% 100% }
+			margin_left = 8
+			margin_right = 8
+			spacing = 8
+			widget = {
+				size = { 18 18 }
+				icon = { size = { 100% 100% } texture = "gfx/interface/fallout/vault_hub/hub_radio_off.dds" block "radio_off" {} }
+				icon = { size = { 100% 100% } texture = "gfx/interface/fallout/vault_hub/hub_radio_on.dds" block "radio_on" {} }
+			}
+			vbox = {
+				layoutpolicy_horizontal = expanding
+				text_single = {
+					layoutpolicy_horizontal = expanding
+					default_format = "#fo_hub_head"
+					fontsize = 14
+					block "decision_name" {}
+				}
+				text_single = {
+					layoutpolicy_horizontal = expanding
+					default_format = "#fo_hub_text"
+					fontsize = 13
+					block "decision_desc" {}
+				}
+			}
+		}
+	}
+
+	# Vault 76 preparation task row (prototype: fixed values, button disabled)
+	type fo_hub_task_row = widget {
+		size = { 450 48 }
+		fo_hub_tile_bg = {}
+		icon = {
+			position = { 8 0 }
+			parentanchor = left|vcenter
+			widgetanchor = left|vcenter
+			size = { 32 32 }
+			block "task_icon" {}
+		}
+		vbox = {
+			position = { 51 4 }
+			size = { 285 39 }
+			spacing = 2
+			text_single = { layoutpolicy_horizontal = expanding default_format = "#fo_hub_head" fontsize = 14 block "task_name" {} }
+			text_single = { layoutpolicy_horizontal = expanding default_format = "#fo_hub_text" fontsize = 13 block "task_desc" {} }
+			fo_hub_bar = { size = { 270 8 } block "task_bar" {} }
+		}
+		button_regular = {
+			size = { 90 26 }
+			parentanchor = right|vcenter
+			widgetanchor = right|vcenter
+			position = { -9 0 }
+			text = "FO_HUB_ASSIGN"
+			enabled = no
+			tooltip = "FO_HUB_PROTOTYPE_TT"
+		}
+	}
+
+	# Vault 21 casino game row: big button + "?" rules button
+	type fo_hub_game_row = hbox {
+		spacing = 4
+		button_regular = {
+			size = { 248 28 }
+			block "game_button" {}
+		}
+		fo_button_help = {	# gui/fallout_buttons.gui
+			block "game_help" {}
+		}
+	}
+
+	# ================================================================= WINDOW
+	type fo_vault_hub_window = window {
+		name = "fallout_vault_hub"
+		size = { 1200 660 }
+		movable = yes
+		alwaystransparent = no
+		filter_mouse = all
+		visible = "[GetVariableSystem.Exists('fo_vault_hub')]"
+
+		# metal body
+		icon = {
+			size = { 100% 100% }
+			texture = "gfx/interface/fallout/vault_hub/hub_window.dds"
+			spriteType = Corneredstretched
+			spriteborder = { 40 40 }
+			alwaystransparent = yes
+		}
+
+		# ---------------- title bar: hazard stripes + plate + X
+		fo_hub_hazard = { position = { 30 18 } }
+		fo_hub_hazard = { position = { -30 18 } parentanchor = right|top widgetanchor = right|top }
+		widget = {
+			size = { 420 50 }
+			parentanchor = hcenter|top
+			widgetanchor = hcenter|top
+			position = { 0 4 }
+			icon = {
+				size = { 100% 100% }
+				texture = "gfx/interface/fallout/vault_hub/hub_title_plate.dds"
+				spriteType = Corneredstretched
+				spriteborder = { 16 16 }
+			}
+			text_single = {
+				parentanchor = center
+				align = center|nobaseline
+				default_format = "#fo_hub_title"
+				fontsize = 32
+				text = "FO_HUB_TITLE"
+			}
+		}
+		fo_button_close = {
+			parentanchor = right|top
+			widgetanchor = right|top
+			position = { -6 6 }
+			onclick = "[GetVariableSystem.Clear('fo_vault_hub')]"
+			tooltip = "FO_HUB_CLOSE"
+		}
+
+		# ================================================================ LEFT COLUMN
+		# Fixed-size widget around the vbox: a bare vbox in the window was stretched to the full window
+		# width in game (2026-12-04) and centred both columns on top of each other.
+		widget = {
+		position = { 20 64 }
+		size = { 795 578 }
+		vbox = {
+			size = { 100% 100% }
+			spacing = 8
+
+			fo_hub_plate = {
+				size = { 795 34 }
+				blockoverride "plate_text" { text = "FO_HUB_LEFT_TITLE" }
+			}
+
+			# ---------------- row 1: door + diagnostics
+			hbox = {
+				spacing = 9
+
+				# ---- DOOR STATUS ----
+				fo_hub_panel = {
+					size = { 393 196 }
+
+					icon = {
+						position = { 9 0 }
+						parentanchor = left|vcenter
+						widgetanchor = left|vcenter
+						size = { 177 177 }
+						texture = "gfx/interface/fallout/vault_hub/hub_vault_door.dds"
+					}
+
+					vbox = {
+						position = { 194 14 }
+						size = { 188 170 }
+						spacing = 2
+
+						text_single = { layoutpolicy_horizontal = expanding default_format = "#fo_hub_head" fontsize = 18 text = "FO_HUB_DOOR_STATUS" }
+						widget = { size = { 1 4 } }
+
+						fo_hub_label = { layoutpolicy_horizontal = expanding text = "FO_HUB_DOOR_SEAL" tooltip = "FO_HUB_PROTOTYPE_TT" }
+						fo_hub_bar = { size = { 180 9 } value = 100 }
+						widget = { size = { 1 4 } }
+
+						fo_hub_label = { layoutpolicy_horizontal = expanding text = "FO_HUB_DOOR_AUTHORITY" }
+						fo_hub_bar = {
+							size = { 180 9 }
+							progresstexture = "gfx/interface/fallout/vault_hub/hub_bar_amber.dds"
+							value = "[FixedPointToFloat(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('fallout_vault_authority_display'))]"
+						}
+						widget = { size = { 1 4 } }
+
+						# Vault 76: reclamation progress / everyone else: months sealed
+						fo_hub_label = {
+							layoutpolicy_horizontal = expanding
+							visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('fallout_vault_panel_vcy'), '(CFixedPoint)1')]"
+							text = "FO_HUB_DOOR_RECLAMATION"
+						}
+						fo_hub_bar = {
+							size = { 180 9 }
+							visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('fallout_vault_panel_vcy'), '(CFixedPoint)1')]"
+							progresstexture = "gfx/interface/fallout/vault_hub/hub_bar_amber.dds"
+							value = "[FixedPointToFloat(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('fallout_vcy_reclamation_progress'))]"
+						}
+						fo_hub_label = {
+							layoutpolicy_horizontal = expanding
+							visible = "[LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('fallout_vault_panel_vcy'), '(CFixedPoint)1')]"
+							text = "FO_HUB_DOOR_MONTHS"
+						}
+						expand = {}
+					}
+				}
+
+				# ---- SYSTEM DIAGNOSTICS (CRT) ----
+				fo_hub_panel = {
+					size = { 393 196 }
+
+					text_single = {
+						position = { 0 9 }
+						parentanchor = hcenter|top
+						widgetanchor = hcenter|top
+						default_format = "#fo_hub_head"
+						fontsize = 18
+						text = "FO_HUB_DIAG_TITLE"
+					}
+
+					fo_hub_screen = {
+						position = { 0 -10 }
+						parentanchor = hcenter|bottom
+						widgetanchor = hcenter|bottom
+						size = { 366 147 }
+
+						vbox = {
+							size = { 100% 100% }
+							margin = { 16 12 }
+							spacing = 3
+
+							fo_hub_term = { layoutpolicy_horizontal = expanding text = "[SelectLocalization(GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('fallout_vault_water_coverage'), '(CFixedPoint)100'), 'FO_HUB_DIAG_WATER_OK', 'FO_HUB_DIAG_WATER_LOW')]" }
+							fo_hub_term = { layoutpolicy_horizontal = expanding text = "[SelectLocalization(GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('fallout_vault_energy_coverage'), '(CFixedPoint)100'), 'FO_HUB_DIAG_POWER_OK', 'FO_HUB_DIAG_POWER_LOW')]" }
+							fo_hub_term = { layoutpolicy_horizontal = expanding text = "[SelectLocalization(GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('fallout_vault_food_fill'), '(CFixedPoint)25'), 'FO_HUB_DIAG_FOOD_OK', 'FO_HUB_DIAG_FOOD_LOW')]" }
+							fo_hub_term = { layoutpolicy_horizontal = expanding text = "[SelectLocalization(GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('fallout_vault_authority_display'), '(CFixedPoint)50'), 'FO_HUB_DIAG_ORDER_OK', 'FO_HUB_DIAG_ORDER_LOW')]" }
+							expand = {}
+							fo_hub_term = { layoutpolicy_horizontal = expanding default_format = "#fo_term_text_dim" fontsize = 15 text = "FO_HUB_DIAG_FOOTER" }
+						}
+					}
+				}
+			}
+
+			# ---------------- row 2: vault-specific program
+			fo_hub_panel = {
+				size = { 795 330 }
+
+				# ======== VAULT 76: RECLAMATION DAY ========
+				widget = {
+					size = { 100% 100% }
+					visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('fallout_vault_panel_vcy'), '(CFixedPoint)1')]"
+
+					text_single = {
+						position = { 0 10 }
+						parentanchor = hcenter|top
+						widgetanchor = hcenter|top
+						default_format = "#fo_hub_head"
+						fontsize = 20
+						text = "FO_HUB_VCY_TITLE"
+					}
+
+					# left: countdown + preparation tasks
+					vbox = {
+						position = { 16 42 }
+						size = { 458 278 }
+						spacing = 4
+
+						hbox = {
+							layoutpolicy_horizontal = expanding
+							text_single = { default_format = "#fo_hub_text" fontsize = 15 text = "FO_HUB_VCY_COUNTDOWN" }
+							expand = {}
+							text_single = { default_format = "#fo_hub_title" fontsize = 16 text = "FO_HUB_VCY_PCT" }
+						}
+						fo_hub_bar = {
+							size = { 450 12 }
+							progresstexture = "gfx/interface/fallout/vault_hub/hub_bar_amber.dds"
+							value = "[FixedPointToFloat(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('fallout_vcy_reclamation_progress'))]"
+						}
+						widget = { size = { 1 3 } }
+
+						fo_hub_task_row = {
+							blockoverride "task_icon" { texture = "gfx/interface/icons/buildings/vault_blast_door.dds" }
+							blockoverride "task_name" { text = "FO_HUB_VCY_TASK_CAMP" }
+							blockoverride "task_desc" { text = "FO_HUB_VCY_TASK_CAMP_DESC" }
+							blockoverride "task_bar" { value = 35 }
+						}
+						fo_hub_task_row = {
+							blockoverride "task_icon" { texture = "gfx/interface/icons/trade_goods/icon_goods_fusion_core.dds" }
+							blockoverride "task_name" { text = "FO_HUB_VCY_TASK_REACTOR" }
+							blockoverride "task_desc" { text = "FO_HUB_VCY_TASK_REACTOR_DESC" }
+							blockoverride "task_bar" { value = 60 }
+						}
+						fo_hub_task_row = {
+							blockoverride "task_icon" { texture = "gfx/interface/icons/buildings/vault_water_plant.dds" }
+							blockoverride "task_name" { text = "FO_HUB_VCY_TASK_WATER" }
+							blockoverride "task_desc" { text = "FO_HUB_VCY_TASK_WATER_DESC" }
+							blockoverride "task_bar" { value = 48 }
+						}
+						fo_hub_task_row = {
+							blockoverride "task_icon" { texture = "gfx/interface/icons/buildings/vault_storage.dds" }
+							blockoverride "task_name" { text = "FO_HUB_VCY_TASK_CACHE" }
+							blockoverride "task_desc" { text = "FO_HUB_VCY_TASK_CACHE_DESC" }
+							blockoverride "task_bar" { value = 20 }
+						}
+					}
+
+					# right: surface survey (CRT)
+					fo_hub_screen = {
+						position = { -15 -14 }
+						parentanchor = right|bottom
+						widgetanchor = right|bottom
+						size = { 292 272 }
+
+						vbox = {
+							size = { 100% 100% }
+							margin = { 18 15 }
+							spacing = 4
+							fo_hub_term = { layoutpolicy_horizontal = expanding fontsize = 18 text = "FO_HUB_VCY_RADAR_TITLE" }
+							fo_hub_term = { layoutpolicy_horizontal = expanding default_format = "#fo_term_text_dim" fontsize = 14 text = "FO_HUB_DIVIDER" }
+							text_multi = {
+								layoutpolicy_horizontal = expanding
+								autoresize = yes
+								max_width = 255
+								default_format = "#fo_term_text"
+								fontsize = 14
+								text = "FO_HUB_VCY_RADAR_TEXT"
+							}
+							expand = {}
+							fo_hub_term = { layoutpolicy_horizontal = expanding default_format = "#fo_term_text_selected" fontsize = 15 text = "FO_HUB_VCY_RADAR_STATUS" }
+						}
+					}
+				}
+
+				# ======== VAULT 21: THE HOUSE ALWAYS WINS ========
+				widget = {
+					size = { 100% 100% }
+					visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('fallout_vault_panel_vav'), '(CFixedPoint)1')]"
+
+					text_single = {
+						position = { 0 10 }
+						parentanchor = hcenter|top
+						widgetanchor = hcenter|top
+						default_format = "#fo_hub_head"
+						fontsize = 20
+						text = "FO_HUB_VAV_TITLE"
+					}
+
+					# left: fortune + description
+					vbox = {
+						position = { 16 42 }
+						size = { 435 278 }
+						spacing = 6
+
+						hbox = {
+							layoutpolicy_horizontal = expanding
+							text_single = { default_format = "#fo_hub_text" fontsize = 15 text = "FO_HUB_VAV_FORTUNE" }
+							expand = {}
+							text_single = { default_format = "#fo_hub_title" fontsize = 16 text = "FO_HUB_VAV_PCT" }
+						}
+						fo_hub_bar = {
+							size = { 428 12 }
+							progresstexture = "gfx/interface/fallout/vault_hub/hub_bar_amber.dds"
+							value = "[FixedPointToFloat(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('fallout_vav_fortune'))]"
+						}
+						widget = { size = { 1 4 } }
+						text_multi = {
+							layoutpolicy_horizontal = expanding
+							autoresize = yes
+							max_width = 428
+							default_format = "#fo_hub_text"
+							fontsize = 14
+							text = "VAULT_MGMT_VAV_DESC"	# same text as the Vault Management panel
+						}
+						expand = {}
+					}
+
+					# right: casino floor (CRT) with the game buttons
+					fo_hub_screen = {
+						position = { -15 -14 }
+						parentanchor = right|bottom
+						widgetanchor = right|bottom
+						size = { 322 272 }
+
+						vbox = {
+							size = { 100% 100% }
+							margin = { 18 15 }
+							spacing = 6
+							fo_hub_term = { layoutpolicy_horizontal = expanding fontsize = 18 text = "FO_HUB_VAV_FLOOR_TITLE" }
+							fo_hub_term = { layoutpolicy_horizontal = expanding default_format = "#fo_term_text_dim" fontsize = 14 text = "FO_HUB_DIVIDER" }
+
+							# Each game closes the hub: the game opens as an event / its own window.
+							fo_hub_game_row = {
+								blockoverride "game_button" {
+									text = "VAULT_MGMT_VAV_BLACKJACK"
+									enabled = "[GetScriptedGui('vav_blackjack_open').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+									onclick = "[GetScriptedGui('vav_blackjack_open').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+									onclick = "[GetVariableSystem.Clear('fo_vault_hub')]"
+									tooltip = "[SelectLocalization(GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_active'), '(CFixedPoint)1'), 'VAV_CASINO_IN_GAME_TT', 'VAULT_MGMT_VAV_BLACKJACK_TT')]"
+								}
+								blockoverride "game_help" {
+									onclick = "[GetScriptedGui('vav_rules_blackjack').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+									onclick = "[GetVariableSystem.Clear('fo_vault_hub')]"
+									tooltip = "VAV_RULES_BUTTON_TT"
+								}
+							}
+							fo_hub_game_row = {
+								blockoverride "game_button" {
+									text = "VAULT_MGMT_VAV_ROULETTE"
+									enabled = "[GetScriptedGui('vav_roulette_open').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+									onclick = "[GetScriptedGui('vav_roulette_open').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+									onclick = "[GetVariableSystem.Clear('fo_vault_hub')]"
+									tooltip = "[SelectLocalization(GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_active'), '(CFixedPoint)1'), 'VAV_CASINO_IN_GAME_TT', 'VAULT_MGMT_VAV_ROULETTE_TT')]"
+								}
+								blockoverride "game_help" {
+									onclick = "[GetScriptedGui('vav_rules_roulette').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+									onclick = "[GetVariableSystem.Clear('fo_vault_hub')]"
+									tooltip = "VAV_RULES_BUTTON_TT"
+								}
+							}
+							fo_hub_game_row = {
+								blockoverride "game_button" {
+									text = "VAULT_MGMT_VAV_CARAVAN"
+									enabled = "[GetScriptedGui('vav_caravan_open').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+									onclick = "[GetScriptedGui('vav_caravan_open').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+									onclick = "[GetVariableSystem.Clear('fo_vault_hub')]"
+									tooltip = "[SelectLocalization(GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_active'), '(CFixedPoint)1'), 'VAV_CASINO_IN_GAME_TT', 'VAULT_MGMT_VAV_CARAVAN_TT')]"
+								}
+								blockoverride "game_help" {
+									onclick = "[GetScriptedGui('vav_rules_caravan').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+									onclick = "[GetVariableSystem.Clear('fo_vault_hub')]"
+									tooltip = "VAV_RULES_BUTTON_TT"
+								}
+							}
+							button_regular = {
+								size = { 274 28 }
+								text = "VAULT_MGMT_VAV_COLLECTION"
+								enabled = "[LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_active'), '(CFixedPoint)1')]"
+								onclick = "[GetVariableSystem.Toggle('fo_collection')]"
+								onclick = "[GetVariableSystem.Clear('fo_vault_hub')]"
+								tooltip = "[SelectLocalization(GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_active'), '(CFixedPoint)1'), 'VAV_CASINO_IN_GAME_TT', 'VAULT_MGMT_VAV_COLLECTION_TT')]"
+							}
+							expand = {}
+						}
+					}
+				}
+
+				# ======== ALL OTHER VAULTS: no program yet ========
+				vbox = {
+					size = { 100% 100% }
+					margin = { 30 22 }
+					spacing = 9
+					visible = "[LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('fallout_vault_has_custom_panel'), '(CFixedPoint)1')]"
+
+					text_single = { default_format = "#fo_hub_head" fontsize = 20 text = "FO_HUB_GENERIC_TITLE" }
+					fo_hub_screen = {
+						size = { 735 225 }
+						vbox = {
+							size = { 100% 100% }
+							margin = { 22 18 }
+							spacing = 4
+							fo_hub_term = { layoutpolicy_horizontal = expanding fontsize = 18 text = "FO_HUB_GENERIC_LINE1" }
+							fo_hub_term = { layoutpolicy_horizontal = expanding default_format = "#fo_term_text_dim" fontsize = 14 text = "FO_HUB_DIVIDER" }
+							fo_hub_term = { layoutpolicy_horizontal = expanding text = "FO_HUB_GENERIC_LINE2" }
+							fo_hub_term = { layoutpolicy_horizontal = expanding text = "FO_HUB_GENERIC_LINE3" }
+							expand = {}
+							fo_hub_term = { layoutpolicy_horizontal = expanding default_format = "#fo_term_text_selected" text = "FO_HUB_GENERIC_LINE4" }
+						}
+					}
+					expand = {}
+				}
+			}
+			expand = {}
+		}
+		}
+
+		# ================================================================ RIGHT COLUMN
+		widget = {
+		position = { -20 64 }
+		parentanchor = right|top
+		widgetanchor = right|top
+		size = { 356 578 }
+		vbox = {
+			size = { 100% 100% }
+			spacing = 8
+
+			fo_hub_plate = {
+				size = { 356 34 }
+				blockoverride "plate_text" { text = "FO_HUB_RIGHT_TITLE" }
+			}
+
+			# ---------------- stockpiles & resources
+			fo_hub_panel = {
+				size = { 356 315 }
+
+				text_single = {
+					position = { 0 9 }
+					parentanchor = hcenter|top
+					widgetanchor = hcenter|top
+					default_format = "#fo_hub_head"
+					fontsize = 18
+					text = "FO_HUB_RES_TITLE"
+				}
+
+				vbox = {
+					position = { 0 -12 }
+					parentanchor = hcenter|bottom
+					widgetanchor = hcenter|bottom
+					spacing = 6
+
+					hbox = {
+						spacing = 8
+						fo_hub_resource_tile = {
+							blockoverride "tile_icon" { texture = "gfx/interface/icons/location_icons/food.dds" }
+							blockoverride "tile_title" { text = "FO_HUB_RES_FOOD" }
+							blockoverride "tile_value" { text = "FO_HUB_RES_FOOD_VALUE" }
+							blockoverride "tile_bar" { progresstexture = "gfx/interface/fallout/vault_hub/hub_bar_amber.dds" value = "[FixedPointToFloat(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('fallout_vault_food_fill'))]" }
+							blockoverride "tile_tooltip" { tooltip = "FO_HUB_RES_FOOD_TT" }
+						}
+						fo_hub_resource_tile = {
+							blockoverride "tile_icon" { texture = "gfx/interface/icons/buildings/vault_water_plant.dds" }
+							blockoverride "tile_title" { text = "FO_HUB_RES_WATER" }
+							blockoverride "tile_value" { text = "FO_HUB_RES_WATER_VALUE" }
+							blockoverride "tile_bar" { progresstexture = "gfx/interface/fallout/vault_hub/hub_bar_blue.dds" value = "[FixedPointToFloat(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('fallout_vault_water_display'))]" }
+							blockoverride "tile_tooltip" { tooltip = "FO_HUB_RES_WATER_TT" }
+						}
+					}
+					hbox = {
+						spacing = 8
+						fo_hub_resource_tile = {
+							blockoverride "tile_icon" { texture = "gfx/interface/icons/trade_goods/icon_goods_energy.dds" }
+							blockoverride "tile_title" { text = "FO_HUB_RES_ENERGY" }
+							blockoverride "tile_value" { text = "FO_HUB_RES_ENERGY_VALUE" }
+							blockoverride "tile_bar" { progresstexture = "gfx/interface/fallout/vault_hub/hub_bar_green.dds" value = "[FixedPointToFloat(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('fallout_vault_energy_display'))]" }
+							blockoverride "tile_tooltip" { tooltip = "FO_HUB_RES_ENERGY_TT" }
+						}
+						fo_hub_resource_tile = {
+							blockoverride "tile_icon" { texture = "gfx/interface/icons/buildings/vault_medical_bay.dds" }
+							blockoverride "tile_title" { text = "FO_HUB_RES_MEDS" }
+							blockoverride "tile_value" { text = "FO_HUB_RES_MEDS_VALUE" }
+							blockoverride "tile_bar" { progresstexture = "gfx/interface/fallout/vault_hub/hub_bar_red.dds" value = "[FixedPointToFloat(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('fo_hub_meds_bar'))]" }
+							blockoverride "tile_tooltip" { tooltip = "FO_HUB_RES_MEDS_TT" }
+						}
+					}
+					hbox = {
+						spacing = 8
+						fo_hub_resource_tile = {
+							blockoverride "tile_icon" { texture = "gfx/interface/icons/trade_goods/icon_goods_fusion_core.dds" }
+							blockoverride "tile_title" { text = "FO_HUB_RES_CORES" }
+							blockoverride "tile_value" { text = "FO_HUB_RES_CORES_VALUE" }
+							blockoverride "tile_bar" { visible = no }
+							blockoverride "tile_tooltip" { tooltip = "VAULT_MGMT_CORES_TT" }
+						}
+						fo_hub_resource_tile = {
+							blockoverride "tile_icon" { texture = "gfx/interface/icons/buildings/vault_water_plant.dds" }
+							blockoverride "tile_title" { text = "FO_HUB_RES_CHIPS" }
+							blockoverride "tile_value" { text = "FO_HUB_RES_CHIPS_VALUE" }
+							blockoverride "tile_bar" { visible = no }
+							blockoverride "tile_tooltip" { tooltip = "VAULT_MGMT_CHIPS_TT" }
+						}
+					}
+					hbox = {
+						spacing = 8
+						fo_hub_resource_tile = {
+							blockoverride "tile_icon" { texture = "gfx/interface/icons/buildings/vault_storage.dds" }
+							blockoverride "tile_title" { text = "FO_HUB_RES_TOOLS" }
+							blockoverride "tile_value" { text = "FO_HUB_RES_TOOLS_VALUE" }
+							blockoverride "tile_bar" { visible = no }
+							blockoverride "tile_tooltip" { tooltip = "FO_HUB_RES_TOOLS_TT" }
+						}
+						fo_hub_resource_tile = {
+							blockoverride "tile_icon" { texture = "gfx/interface/icons/location_icons/population.dds" }
+							blockoverride "tile_title" { text = "FO_HUB_RES_POP" }
+							blockoverride "tile_value" { text = "FO_HUB_RES_POP_VALUE" }
+							blockoverride "tile_bar" { visible = no }
+							blockoverride "tile_tooltip" { tooltip = "FO_HUB_RES_POP_TT" }
+						}
+					}
+				}
+			}
+
+			# ---------------- local vault decisions
+			fo_hub_panel = {
+				size = { 356 213 }
+
+				text_single = {
+					position = { 0 8 }
+					parentanchor = hcenter|top
+					widgetanchor = hcenter|top
+					default_format = "#fo_hub_head"
+					fontsize = 18
+					text = "FO_HUB_DEC_TITLE"
+				}
+
+				vbox = {
+					position = { 0 -10 }
+					parentanchor = hcenter|bottom
+					widgetanchor = hcenter|bottom
+					spacing = 3
+
+					fo_hub_decision_row = {
+						blockoverride "decision_click" { onclick = "[GetScriptedGui('fo_hub_dec_rations').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" }
+						blockoverride "decision_tooltip" { tooltip = "FO_HUB_DEC_RATIONS_TT" }
+						blockoverride "decision_name" { text = "FO_HUB_DEC_RATIONS" }
+						blockoverride "decision_desc" { text = "FO_HUB_DEC_RATIONS_DESC" }
+						blockoverride "radio_on" { visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('fo_hub_dec_rations_on'), '(CFixedPoint)1')]" }
+					}
+					fo_hub_decision_row = {
+						blockoverride "decision_click" { onclick = "[GetScriptedGui('fo_hub_dec_drill').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" }
+						blockoverride "decision_tooltip" { tooltip = "FO_HUB_DEC_DRILL_TT" }
+						blockoverride "decision_name" { text = "FO_HUB_DEC_DRILL" }
+						blockoverride "decision_desc" { text = "FO_HUB_DEC_DRILL_DESC" }
+						blockoverride "radio_on" { visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('fo_hub_dec_drill_on'), '(CFixedPoint)1')]" }
+					}
+					fo_hub_decision_row = {
+						blockoverride "decision_click" { onclick = "[GetScriptedGui('fo_hub_dec_hydro').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" }
+						blockoverride "decision_tooltip" { tooltip = "FO_HUB_DEC_HYDRO_TT" }
+						blockoverride "decision_name" { text = "FO_HUB_DEC_HYDRO" }
+						blockoverride "decision_desc" { text = "FO_HUB_DEC_HYDRO_DESC" }
+						blockoverride "radio_on" { visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('fo_hub_dec_hydro_on'), '(CFixedPoint)1')]" }
+					}
+					fo_hub_decision_row = {
+						blockoverride "decision_click" { onclick = "[GetScriptedGui('fo_hub_dec_radio').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" }
+						blockoverride "decision_tooltip" { tooltip = "FO_HUB_DEC_RADIO_TT" }
+						blockoverride "decision_name" { text = "FO_HUB_DEC_RADIO" }
+						blockoverride "decision_desc" { text = "FO_HUB_DEC_RADIO_DESC" }
+						blockoverride "radio_on" { visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('fo_hub_dec_radio_on'), '(CFixedPoint)1')]" }
+					}
+					fo_hub_decision_row = {
+						blockoverride "decision_click" { onclick = "[GetScriptedGui('fo_hub_dec_dictum').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" }
+						blockoverride "decision_tooltip" { tooltip = "FO_HUB_DEC_DICTUM_TT" }
+						blockoverride "decision_name" { text = "FO_HUB_DEC_DICTUM" }
+						blockoverride "decision_desc" { text = "FO_HUB_DEC_DICTUM_DESC" }
+						blockoverride "radio_on" { visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('fo_hub_dec_dictum_on'), '(CFixedPoint)1')]" }
+					}
+				}
+			}
+			expand = {}
+		}
+		}
+	}
+}

@@ -1,0 +1,56 @@
+﻿#####################################################################
+## FALLOUT RECLAMATION - square icon buttons in the vanilla style
+## (golden square frame with a blue disc, like the expand button of the
+## situation cards: vanilla header_button_left + icon_replace, gui/shared/cards.gui)
+##
+##   fo_button_close   X  (vanilla icon gfx/interface/buttons/flats/close_button.dds)
+##   fo_button_help    ?  (vanilla hint icon gfx/interface/icons/flat_icons/tabicons/hints.dds,
+##                         the speech bubble of the vanilla hint buttons)
+## Only vanilla icons. Use these instead of text buttons with "X" or "?".
+## Add onclick / tooltip / enabled / visible on the instance.
+#####################################################################
+
+types FalloutButtons
+{
+	type fo_button_close = header_button_left {
+		size = { 30 30 }
+		blockoverride "button_icon_stretch_sprite" {}
+		blockoverride "header_button_frame_inner" { visible = no }
+		blockoverride "header_button_icon_size" { size = { 30 30 } }
+		blockoverride "header_button_text_layout" {}
+		blockoverride "icon_replace" {
+			icon = {
+				parentanchor = center
+				size = { 22 22 }
+				texture = "gfx/interface/buttons/flats/close_button.dds"
+				using = color_gold
+				modify_texture = {
+					using = overlay_window_texture
+					blend_mode = overlay
+					alpha = 1
+				}
+			}
+		}
+	}
+
+	type fo_button_help = header_button_left {
+		size = { 30 30 }
+		blockoverride "button_icon_stretch_sprite" {}
+		blockoverride "header_button_frame_inner" { visible = no }
+		blockoverride "header_button_icon_size" { size = { 30 30 } }
+		blockoverride "header_button_text_layout" {}
+		blockoverride "icon_replace" {
+			icon = {
+				parentanchor = center
+				size = { 24 24 }
+				texture = "gfx/interface/icons/flat_icons/tabicons/hints.dds"	# already golden
+				glow = {
+					name = "drop_shadow"
+					glow_radius = 2
+					color = { 0.0 0.0 0.0 1.0 }
+					alpha = 0.7
+				}
+			}
+		}
+	}
+}

@@ -1,0 +1,12 @@
+﻿# FALLOUT RECLAMATION - privileges of the Dhimmi estate
+# Overrides the vanilla file: all vanilla privileges removed, one generic privilege.
+# Texts: localization/english/Fallout_privileges_l_english.yml
+
+dhimmi_protected_status = {
+	estate = dhimmi_estate
+
+	country_modifier = {
+		dhimmi_estate_target_satisfaction = medium_privilege_target_satisfaction
+		global_dhimmi_estate_power = 0.5
+	}
+}

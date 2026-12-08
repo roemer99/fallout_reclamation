@@ -1,3 +1,5 @@
+﻿# FALLOUT RECLAMATION: vanilla file (synced with patch 2026-11-19). Only change: the stone overlay /
+# black shadow modify_texture blocks of the regular buttons are commented out (clean Pip-Boy buttons).
 template default_scrollbar_button {
 	clicksound = ""
 }
@@ -137,6 +139,19 @@ types Default
 		effectname = "NoHighlight"
 	}
 
+	type barslice = barslice {
+		focuspolicy = click
+		gfxtype = barslicegfx
+		shaderfile = "gfx/FX/pdxgui_piechart.shader"
+		alwaystransparent = no
+		mask = "gfx/interface/default_barchart_mask.dds"
+		using = tooltip_se
+	}
+
+	type barslice_no_highlight = barslice {
+		effectname = "NoHighlight"
+	}
+
 	type button = uberbutton {
 		focuspolicy = click
 		gfxtype = buttongfx
@@ -146,22 +161,13 @@ types Default
 		using = snd_UI_hover
 	}
 
-	type action_button = action_button {
+	type masked_button = uberbutton {
 		focuspolicy = click
-		gfxtype = buttongfx
-		shaderfile = "gfx/FX/pdxgui_pushbutton.shader"
+		gfxtype = maskedbuttongfx
+		shaderfile = "gfx/FX/gui_masked_button.shader"
 		using = tooltip_se
-		using = snd_UI_open
 		using = snd_UI_buttonPress
-
-		visible = "[UIAction.IsVisible]"
-		enabled = "[UIAction.IsEnabled]"
-		onpressed = "[UIAction.OnLeftMouseDown]"
-		onreleased = "[UIAction.OnLeftMouseUp]"
-		onrightpressed = "[UIAction.OnRightMouseDown]"
-		onrightreleased = "[UIAction.OnRightMouseUp]"
-		onclick = "[UIAction.OnLeftClick]"
-		onrightclick = "[UIAction.OnRightClick]"
+		using = snd_UI_hover
 	}
 
 	type editbox = editbox {
@@ -192,10 +198,17 @@ types Default
 		using = tooltip_se
 	}
 
-	type icon = icon {
+	type icon = ubericon {
 		focuspolicy = click
 		gfxtype = icongfx
 		shaderfile = "gfx/FX/pdxgui_default.shader"
+		using = tooltip_se
+	}
+
+	type masked_icon = ubericon {
+		focuspolicy = click
+		gfxtype = maskedicongfx
+		shaderfile = "gfx/FX/gui_masked_icon.shader"
 		using = tooltip_se
 	}
 
@@ -234,16 +247,6 @@ types Default
 		using = snd_UI_checkbutton_default
 		using = snd_UI_hover
 	}
-
-	# type ubercheckbutton = ubercheckbutton {
-	# 	focuspolicy = click
-	# 	gfxtype = checkbuttongfx
-	# 	shaderfile = "gfx/FX/pdxgui_pushbutton.shader"
-	# 	using = tooltip_se
-	# 	using = snd_UI_clickPress
-	# 	using = snd_UI_checkbutton_default
-	# 	using = snd_UI_hover
-	# }
 
 	type dropdown = dropdown {
 		using = snd_UI_dropdown_widget
@@ -305,24 +308,41 @@ types Default
 		using = tooltip_se
 	}
 
+	type scrollvbox = scrollvbox {
+		focuspolicy = click
+		scissor = yes
+		using = tooltip_se
+	}
+
 	type piechart = piechart {
+		focuspolicy = click
+		using = tooltip_se
+	}
+
+	type barchart = barchart {
 		focuspolicy = click
 		using = tooltip_se
 	}
 
 	type ecscameracontrolwidget = cameracontrolwidget {
 		gfxtype = ecs_scene_viewer_gfx
-		shaderfile = "gfx/FX/pdxgui_default.shader"
 
-		# effectname = "PdxGuiDefault"
-		# effectname = "PdxGuiPreMultipliedAlpha"
-		effectname = "PdxGuiDefaultNoAlpha"
+		block "camera_shader" {
+			shaderfile = "gfx/FX/pdxgui_default.shader"
+
+			# effectname = "PdxGuiDefault"
+			# effectname = "PdxGuiPreMultipliedAlpha"
+			effectname = "PdxGuiDefaultNoAlpha"
+		}
 
 		block "enabled_input" {
 			enabled_input = no
 		}
 		block "use_for_loading_screen" {
 			use_for_loading_screen = no
+		}
+		block "skip_animations_to_end" {
+			skip_animations_to_end = no
 		}
 		# block "grid_name" {}
 	}
@@ -347,8 +367,20 @@ types Default
 		icon = {
 			size = { 100% 100% }
 			name = "ultrawide_mask"
-			texture = "gfx/loading_screen_assets/00/images/mask2_219.dds"
+			texture = "gfx/models/loading_screen_assets/00/images/mask2_219.dds"
 			visible = "[EcsSceneViewer.IsUltraWide]"
+		}
+	}
+
+	type button_regular_only_icon = button {
+		using = button_regular_texture
+		fontsize = 13
+		size = { -1 30 }
+
+		background = {
+			using = button_regular_shadow_texture
+			margin = {1 0}
+			margin_bottom = 3
 		}
 	}
 

@@ -1,0 +1,48 @@
+﻿namespace = fo_debug_rgo
+
+# FALLOUT RECLAMATION - DEBUG events: build RGOs at once to see the RGO map models (not fired by the game).
+# Console:  event fo_debug_rgo.1  -> every location of YOUR country with coal / iron / copper / stone
+#           event fo_debug_rgo.2  -> the same for ALL countries in the world
+#           event fo_debug_rgo.3  -> every RGO of your country, any goods (also vanilla models)
+# Effects: common/scripted_effects/fallout_debug_rgo_effects.txt. Models may need a game day to appear.
+
+fo_debug_rgo.1 = {
+	type = country_event
+	title = fo_debug_rgo.1.title
+	desc = fo_debug_rgo.1.desc
+	hide_portraits = yes
+
+	option = {
+		name = fo_debug_rgo.1.a
+		historical_option = no
+		every_owned_location = { fo_debug_build_rgo_if_fallout_model = yes }
+	}
+}
+
+fo_debug_rgo.2 = {
+	type = country_event
+	title = fo_debug_rgo.2.title
+	desc = fo_debug_rgo.2.desc
+	hide_portraits = yes
+
+	option = {
+		name = fo_debug_rgo.2.a
+		historical_option = no
+		every_country = {
+			every_owned_location = { fo_debug_build_rgo_if_fallout_model = yes }
+		}
+	}
+}
+
+fo_debug_rgo.3 = {
+	type = country_event
+	title = fo_debug_rgo.3.title
+	desc = fo_debug_rgo.3.desc
+	hide_portraits = yes
+
+	option = {
+		name = fo_debug_rgo.3.a
+		historical_option = no
+		every_owned_location = { fo_debug_build_rgo = yes }
+	}
+}

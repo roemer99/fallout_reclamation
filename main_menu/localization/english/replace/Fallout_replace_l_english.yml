@@ -28,9 +28,8 @@
  CCP_ADJ: "Chinese"
 
  # Cultures
- american_culture: "American"
- southern_florida_culture: "Southern Florida"
- southern_florida_culture_desc: "The $north_american_group$ $group_text$ $english_language$ language."
+ southern_florida_culture: "South Floridian"
+ southern_florida_culture_desc: "The $us_caribbean_group$ $group_text$ $english_language$ language."
 
  # Goods
  wheat: "Razorgrain"
@@ -52,3 +51,43 @@
  age_5_absolutism_desc: "Superpowers rise from the dust. Roads, trade, and diplomacy reconnect the continent as great nations vie to unite — or dominate — North America."
  age_6_revolutions: "Ascendance"
  age_6_revolutions_desc: "Civilization surpasses the old. With advanced science, restored cities, and post-human innovation, the world stands on the brink of a new era of power and possibility."
+
+ # Vault tags that share a vanilla tag name (see scripted_triggers/fallout_vault_triggers.txt)
+ VBG: "Vault 32"
+ VBG_abbreviation: "V32"
+ VBG_ADJ: "Vaultian"
+ VBK: "Vault 36"
+ VBK_abbreviation: "V36"
+ VBK_ADJ: "Vaultian"
+ VDK: "Vault 88"
+ VDK_abbreviation: "V88"
+ VDK_ADJ: "Vaultian"
+
+ # Vault tags that share a vanilla tag name (see scripted_triggers/fallout_vault_triggers.txt)
+ VAZ: "Vault 25"
+ VAZ_abbreviation: "V25"
+ VAZ_ADJ: "Vaultian"
+ VDM: "Vault 90"
+ VDM_abbreviation: "V90"
+ VDM_ADJ: "Vaultian"
+ VDU: "Vault 98"
+ VDU_abbreviation: "V98"
+ VDU_ADJ: "Vaultian"
+ VDZ: "Vault 103"
+ VDZ_abbreviation: "V103"
+ VDZ_ADJ: "Vaultian"
+ VED: "Vault 107"
+ VED_abbreviation: "V107"
+ VED_ADJ: "Vaultian"
+ VEL: "Vault 115"
+ VEL_abbreviation: "V115"
+ VEL_ADJ: "Vaultian"
+ VEN: "Vault 117"
+ VEN_abbreviation: "V117"
+ VEN_ADJ: "Vaultian"
+ VER: "Vault 121"
+ VER_abbreviation: "V121"
+ VER_ADJ: "Vaultian"
+
+ # Search field placeholder with a terminal prompt ">" at the end, like Fallout terminals (user 2026-12-05)
+ SEARCHBAR_SEARCH_TEXT: "Search...>"

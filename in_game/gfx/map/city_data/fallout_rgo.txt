@@ -1,0 +1,77 @@
+﻿# FALLOUT RECLAMATION - RGO map models. Shared file: each generator replaces only its own '# >>> key' block
+# (_work/map_rgo_quarry = stone, _work/map_rgo_openpit = coal/iron/copper).
+# Used by the wasteland_gfx culture_data (fallout_wasteland_houses.txt): load_template rgo_all { <good>_mesh_list = ... }
+
+# >>> stone
+# Stone RGO = Fallout 4 'Thicket Excavations' hillside quarry (vanilla: stone_mesh_list in rgo_mesh_lists.txt)
+mesh_list = {
+	name = "fo_rgo_stone_mesh_list"
+	# user 2026-12-04: v6 too small in game -> fixed 1.6x (rice-style min = max), about the size of the vanilla stone models
+	scale_settings_small = { bias = 0 min = 1.6 max = 1.6 }
+
+	fo_rgo_quarry_mesh = 1
+}
+# <<< stone
+
+# >>> openpit
+# Open-pit mine RGOs = Fallout 76 Mount Blair 'Rockhound' bucket-wheel excavator + per-good rock heap
+# (vanilla: coal/iron/copper_mesh_list in rgo_mesh_lists.txt). Fixed 1.6x like the quarry (user liked that size).
+mesh_list = {
+	name = "fo_rgo_coal_mesh_list"
+	scale_settings_small = { bias = 0 min = 1.6 max = 1.6 }
+
+	fo_rgo_openpit_coal_mesh = 1
+}
+mesh_list = {
+	name = "fo_rgo_iron_mesh_list"
+	scale_settings_small = { bias = 0 min = 1.6 max = 1.6 }
+
+	fo_rgo_openpit_iron_mesh = 1
+}
+mesh_list = {
+	name = "fo_rgo_copper_mesh_list"
+	scale_settings_small = { bias = 0 min = 1.6 max = 1.6 }
+
+	fo_rgo_openpit_copper_mesh = 1
+}
+# <<< openpit
+
+# >>> farm
+# Farm RGOs = FO76-style American farm (red gambrel barn, silos, yellow farmhouse, windmill), only the crop differs.
+mesh_list = {
+	name = "fo_rgo_maize_mesh_list"
+	scale_settings_small = { bias = 0 min = 1.6 max = 1.6 }
+
+	fo_rgo_farm_maize_mesh = 1
+}
+mesh_list = {
+	name = "fo_rgo_wheat_mesh_list"
+	scale_settings_small = { bias = 0 min = 1.6 max = 1.6 }
+
+	fo_rgo_farm_wheat_mesh = 1
+}
+mesh_list = {
+	name = "fo_rgo_potato_mesh_list"
+	scale_settings_small = { bias = 0 min = 1.6 max = 1.6 }
+
+	fo_rgo_farm_potato_mesh = 1
+}
+mesh_list = {
+	name = "fo_rgo_cotton_mesh_list"
+	scale_settings_small = { bias = 0 min = 1.6 max = 1.6 }
+
+	fo_rgo_farm_cotton_mesh = 1
+}
+mesh_list = {
+	name = "fo_rgo_tobacco_mesh_list"
+	scale_settings_small = { bias = 0 min = 1.6 max = 1.6 }
+
+	fo_rgo_farm_tobacco_mesh = 1
+}
+mesh_list = {
+	name = "fo_rgo_legumes_mesh_list"
+	scale_settings_small = { bias = 0 min = 1.6 max = 1.6 }
+
+	fo_rgo_farm_legumes_mesh = 1
+}
+# <<< farm

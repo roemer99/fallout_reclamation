@@ -1,0 +1,36 @@
+﻿# =============================================================================
+# FALLOUT RECLAMATION - Vault-Tec Data Hub (PROTOTYPE) - values
+# =============================================================================
+# Country scope = player. Used by in_game/gui/fallout_vault_hub.gui.
+# Decision flags are set / cleared by scripted_guis/fallout_vault_hub.txt.
+# =============================================================================
+
+# Medicaments tile bar: stock in years of maintenance, 0-100 (capped at 200 years)
+fo_hub_meds_bar = {
+	value = fallout_vault_stock_medicaments_years
+	divide = 2
+	max = 100
+	min = 0
+}
+
+# --- Decisions on / off (1 = active) -----------------------------------------
+fo_hub_dec_rations_on = {
+	value = 0
+	if = { limit = { has_variable = fo_hub_dec_rations } value = 1 }
+}
+fo_hub_dec_drill_on = {
+	value = 0
+	if = { limit = { has_variable = fo_hub_dec_drill } value = 1 }
+}
+fo_hub_dec_hydro_on = {
+	value = 0
+	if = { limit = { has_variable = fo_hub_dec_hydro } value = 1 }
+}
+fo_hub_dec_radio_on = {
+	value = 0
+	if = { limit = { has_variable = fo_hub_dec_radio } value = 1 }
+}
+fo_hub_dec_dictum_on = {
+	value = 0
+	if = { limit = { has_variable = fo_hub_dec_dictum } value = 1 }
+}

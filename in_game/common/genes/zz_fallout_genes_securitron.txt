@@ -1,0 +1,22 @@
+﻿accessory_genes = {
+
+	INJECT_OR_CREATE:clothes = {
+
+		# Mr. House / New Vegas leader (portrait_modifiers/zz_fallout_mr_house.txt): Securitron PDQ-88b
+		# (screen = NO SIGNAL). Built in _work/securitron/. Replaces the Lucky 38 terminal (fo_house_terminal, kept).
+		fo_securitron = {
+			index = 902
+			male = {
+				1 = male_clothes_fo_securitron
+			}
+			female = {
+				1 = male_clothes_fo_securitron
+			}
+			boy = male
+			girl = male
+			adolescent_boy = male
+			adolescent_girl = male
+			infant = male
+		}
+	}
+}

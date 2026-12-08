@@ -1,0 +1,8 @@
+﻿# FALLOUT RECLAMATION - 2D illustration of the New Vegas robot regiment. PLACEHOLDER: Securitron art.
+a_nvg_robot_regiment = {
+	texture = "gfx/interface/illustrations/units/a_nvg_securitron.dds"
+	priority = 900000
+	trigger = {
+		is_unit_type = a_nvg_robot_regiment
+	}
+}

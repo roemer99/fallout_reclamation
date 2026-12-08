@@ -1,0 +1,17 @@
+﻿# Fallout Reclamation: replaces the vanilla music player list (all vanilla music is silenced in
+# sb_music_logic.bnk, the vanilla entries played nothing). Every entry is a RADIO STATION: one Wwise event
+# that shuffles its own songs endlessly (built by _work/main_menu_sounds/build_soundbanks.py + radios.py).
+# Clicking a station TV switches it on/off; several on = they take turns after every song (v8.1, see music_player_lateralview.gui). Docs: _docs/radios.md
+
+MusicPlayer_radio_diamond_city = {
+	performer = FO_radio_host_travis
+}
+
+MusicPlayer_radio_classical = {
+	performer = FO_radio_host_institute
+}
+
+MusicPlayer_radio_free_shanghai = {
+	performer = FO_radio_host_free_shanghai
+}
+

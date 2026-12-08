@@ -1,0 +1,45 @@
+﻿# FALLOUT RECLAMATION - Poseidon Energy Oil Rig / Control Station ENCLAVE (2026-12-02, final placement 2026-12-04)
+# Model: in_game/gfx/models/buildings/fallout/fo_poseidon_oil_rig.asset (_work/map_oil_rig/build_oil_rig.py + export_oil_rig.py)
+# Shown ONLY in the location poseidon_oil_rig (round location in open sea, see _docs/map_modding.md).
+# The rig needs a little land above water to spawn: a tiny submerged mountain_03 stamp whose peak (~0.1 px) sits
+# under the rig (_work/oil_rig_island/make_pad.py writes stamp + filter_data + city locator).
+# size = small is REQUIRED (large needs several land tiles). Smoke via the schematic needs the skeleton mesh.
+# The Enclave culture graphics tag enclave_gfx -> culture_data below loads only unique buildings (no houses).
+
+mesh_list =
+{
+	name = "fo_poseidon_oil_rig_meshes"
+	scale_settings_large = { bias = 0 min = 1.0 max = 1.0 }
+	scale_settings_small = { bias = 0 min = 1.0 max = 1.0 }	# 2026-12-04: unique building uses size = small (large needed more land than the small pad offers), keep full size
+	should_spawn_flags = no
+	# Schematic = mesh with a one-bone skeleton + smoke at the stack locator (fallback: plain mesh line below)
+	#fo_poseidon_oil_rig_mesh = 1	# fallback: plain mesh, no smoke (works with size = small on the pad, 2026-12-04)
+	fo_poseidon_oil_rig_schematic = 1	# mesh with one-bone skeleton + smoke (confirmed in game 2026-12-04)
+}
+
+template unique_buildings
+{
+	code =
+	[[
+		fo_poseidon_oil_rig = {
+			only_in_location = poseidon_oil_rig
+			order = 0
+			size = small
+			mesh_list = fo_poseidon_oil_rig_meshes
+			contributors = { always_one = 1.0 }
+			filter_func = closest_to_position
+			weight_func = close_to_center_weights
+			filter_data = {1965.0 2.7 5508.5}
+			allow_demote = no
+		}
+	]]
+}
+
+culture_data = {
+	graphical_culture = enclave_gfx
+
+	#Unique buildings only (the oil rig)
+	load_template unique_buildings{}
+
+	load_template default_bridge { mesh_list = default_bridge_meshes }
+}

@@ -1,0 +1,70 @@
+﻿# FALLOUT RECLAMATION - illustrations for the Vaults (graphics tag vaults_gfx)
+# Extra lists with the same tag as the vanilla lists (in_game/gfx/images/00_images.txt):
+# the game merges them. Higher priority than the vanilla entries (20), so Vaults use these.
+
+# Vault 21: one picture for ALL its events (interior and exterior background),
+# priority 200 beats every other background.
+# Picture: main_menu/gfx/interface/illustrations/player_profiling/vault21.dds
+vav_backgrounds_interior = {
+	tag = "interior_backgrounds"
+	illustration_image = {
+		texture_file = "gfx/interface/illustrations/player_profiling/vault21.dds"
+		priority = 200
+		scope = country
+		trigger = { tag = VAV }
+	}
+}
+vav_backgrounds_exterior = {
+	tag = "exterior_backgrounds"
+	illustration_image = {
+		texture_file = "gfx/interface/illustrations/player_profiling/vault21.dds"
+		priority = 200
+		scope = country
+		trigger = { tag = VAV }
+	}
+}
+
+vaults_throne_room = {
+	tag = "throne_room"
+
+	# The Vault throne room (Overseer's office). Same picture as throne_room_iroquois.dds
+	# (the file was redrawn for the mod), now assigned to the Vaults directly.
+	illustration_image = {
+		texture_file = "gfx/interface/illustrations/government/throne_rooms/throne_room_iroquois.dds"
+		priority = 25
+		scope = character
+		trigger = {
+			OR = {
+				is_ruler = yes
+				is_regent = yes
+				is_heir = yes
+				is_consort = yes
+				is_infant = yes
+				is_child = yes
+				is_adolescent = yes
+				is_courtier = yes
+				is_alive = no
+			}
+			employer ?= { is_vault_country = yes }
+		}
+	}
+}
+
+# Event characters ("regular" mood) - same tag as the vanilla lists in
+# in_game/gfx/images/00_characters_regular.txt. The file name carries the placement data
+# (_metadata_os<width>x<height>_d<x>x<y>), copied from the Iroquois version of the picture.
+vaults_regular = {
+	tag = "characters_regular"
+
+	###SLAVES
+	illustration_image = {
+		texture_file = "gfx/interface/illustrations/event/characters/slaves/vaults/vaults_slaves_metadata_os1080x440_d56x112.dds"
+		priority = 25
+		scope = country
+		trigger = {
+			event_illustration_foreground_trigger = yes
+			scope:target_pop_type ?= { this = pop_type:slaves }
+			is_vault_country = yes
+		}
+	}
+}

@@ -1,0 +1,7 @@
+# FALLOUT RECLAMATION - generic wasteland raiders (2026-12-08). Only spawned by script (Fiends start army,
+# debug event fo_debug_war.1) via create_sub_unit_with_owner with this EXPLICIT type: create_sub_unit_of_category
+# spawned nothing for the Fiends (tribe, tech 2: no "best unit" in the category), while the explicit NVG types worked.
+a_fo_raiders = {
+	copy_from = a_age_6_revolutions_heavy_infantry
+	buildable = no
+}

@@ -1,0 +1,4 @@
+﻿# FALLOUT RECLAMATION - Securitron unit model (in_game/gfx/models/units/fallout/unit_fo_securitron/).
+securitron = {
+	1 = { add_entity = { node = shared_pose_entity		mesh_name = "unit_fo_securitron_mesh"	add_tags = "securitron" } }
+}

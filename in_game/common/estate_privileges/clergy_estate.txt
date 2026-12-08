@@ -1,0 +1,45 @@
+﻿# =============================================================================
+# FALLOUT RECLAMATION - privileges of the Clergy
+# =============================================================================
+# Overrides the vanilla file: all vanilla clergy privileges are removed.
+# One generic privilege (all countries) + Vault privileges (is_vault_country).
+# Texts: localization/english/Fallout_privileges_l_english.yml
+# =============================================================================
+
+# --- generic ---
+clergy_church_rights = {
+	estate = clergy_estate
+
+	country_modifier = {
+		clergy_estate_target_satisfaction = medium_privilege_target_satisfaction
+		global_clergy_estate_power = 0.5
+		monthly_religious_influence = 0.05
+	}
+}
+
+# --- Vault: the Vault chapel holds services for every faith ---
+vault_chapel_services = {
+	estate = clergy_estate
+	potential = { is_vault_country = yes }
+	years = 1
+
+	country_modifier = {
+		clergy_estate_target_satisfaction = medium_privilege_target_satisfaction
+		stability_cost_efficiency = 0.05
+		peasants_estate_target_satisfaction = small_privilege_target_satisfaction
+	}
+}
+
+# --- Vault: sermons over the intercom preach obedience to the Overseer ---
+vault_intercom_sermons = {
+	estate = clergy_estate
+	potential = { is_vault_country = yes }
+	years = 1
+
+	country_modifier = {
+		clergy_estate_target_satisfaction = small_privilege_target_satisfaction
+		global_clergy_estate_power = 0.25
+		monthly_legitimacy = 0.05
+		burghers_estate_target_satisfaction = small_privilege_target_satisfaction_penalty
+	}
+}

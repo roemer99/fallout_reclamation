@@ -1,0 +1,65 @@
+﻿namespace = fo_debug_helmet
+
+# FALLOUT RECLAMATION - DEBUG event (not fired by the game): see the Vault-Tec security helmet on the ruler portrait.
+# Console:  event fo_debug_helmet.1
+#   a) a new MALE military ruler (general trait offensive_planner) replaces the current ruler
+#   b) a new FEMALE military ruler replaces the current ruler
+#   c) the current ruler becomes military (gets the general trait), stays ruler
+# The characters get the variable fo_debug_helmet: portrait_modifiers/zz_fallout_headwear.txt then shows the helmet
+# even if your country is not a Vault (normally only generals/admirals of Vault countries wear it).
+
+fo_debug_helmet.1 = {
+	type = country_event
+	title = fo_debug_helmet.1.title
+	desc = fo_debug_helmet.1.desc
+	hide_portraits = yes
+
+	option = {
+		name = fo_debug_helmet.1.a
+		historical_option = no
+		create_character = {
+			age = 40
+			adm = 40
+			dip = 40
+			mil = 85
+			create_in_limbo = yes
+			save_scope_as = fo_debug_military_ruler
+		}
+		scope:fo_debug_military_ruler = {
+			add_trait = trait:offensive_planner
+			set_variable = fo_debug_helmet
+		}
+		set_new_ruler = scope:fo_debug_military_ruler
+	}
+
+	option = {
+		name = fo_debug_helmet.1.b
+		historical_option = no
+		create_character = {
+			age = 40
+			adm = 40
+			dip = 40
+			mil = 85
+			female = yes
+			create_in_limbo = yes
+			save_scope_as = fo_debug_military_ruler
+		}
+		scope:fo_debug_military_ruler = {
+			add_trait = trait:offensive_planner
+			set_variable = fo_debug_helmet
+		}
+		set_new_ruler = scope:fo_debug_military_ruler
+	}
+
+	option = {
+		name = fo_debug_helmet.1.c
+		historical_option = no
+		ruler ?= {
+			if = {
+				limit = { NOT = { has_trait = offensive_planner } }
+				add_trait = trait:offensive_planner
+			}
+			set_variable = fo_debug_helmet
+		}
+	}
+}

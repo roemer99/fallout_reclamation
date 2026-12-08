@@ -1,0 +1,23 @@
+﻿# FALLOUT RECLAMATION - New Vegas robot regiment (regular standing army, 2026-12-07).
+# 2026-12-07 user: robots cost NO food and NO money. food_consumption_per_strength on a unit type is ADDED to the
+# category base (vanilla unit_categories/01_army_heavy_infantry.txt = 0.33; DLC units use -0.1 etc.), so "= 0" did
+# nothing -> -0.33 cancels it. Money = price of the maintenance goods -> fo_robot_maintenance has no goods
+# (in_game/common/goods_demand/zz_fallout_robot_demands.txt). The earlier energy upkeep is gone with it.
+# Graphics: PLACEHOLDER = the Securitron model (gfx tag securitron_tag) until a proper robot exists.
+a_nvg_robot_regiment = {
+	copy_from = a_age_6_revolutions_heavy_infantry	# game starts 2078 -> current age = age_6_revolutions
+	is_special = yes
+	buildable = yes
+
+	maintenance_demand = fo_robot_maintenance
+	construction_demand = fo_robot_construction
+
+	food_consumption_per_strength = -0.33	# cancels the heavy infantry base 0.33 -> no food
+	morale_damage_taken = -0.2		# robots do not panic
+
+	country_potential = {
+		has_or_had_tag = NVG
+	}
+
+	gfx_tags = { securitron_tag }	# placeholder model
+}

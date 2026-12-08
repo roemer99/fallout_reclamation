@@ -1,0 +1,17 @@
+﻿# FALLOUT RECLAMATION - goods demands of robot regiments (a_nvg_robot_regiment + a_nvg_securitron).
+# 2026-12-07 user: robots cost NO money and NO food. Regiment gold upkeep = price of these goods, so the
+# maintenance demand lists NO goods (was energy 0.8 + tools 0.05). Food: unit types, food_consumption_per_strength.
+# If the empty block fails to load (error.log), fall back to a tiny amount of one good.
+
+# Upkeep: nothing.
+fo_robot_maintenance = {
+	category = regiment_maintenance
+}
+
+# Building a robot: chassis (iron + tools) and weapons (firearms).
+fo_robot_construction = {
+	iron = 0.4
+	tools = 0.4
+	firearms = 0.6
+	category = regiment_construction
+}

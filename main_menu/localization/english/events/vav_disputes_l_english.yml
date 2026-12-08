@@ -1,0 +1,53 @@
+﻿l_english:
+ # Disputes (events/vaults/vav_disputes.txt)
+ # Hover links: [vault_21|e] [vav_dispute|e] [vav_fortune|e] [caravan_game|e] [legitimacy|e] [law|e]
+ # (main_menu/common/game_concepts/fallout_game_concepts.txt)
+ vav_disputes.option_a: "Settle it at the Blackjack table."
+ vav_disputes.option_b: "Let the roulette wheel decide."
+ vav_disputes.option_c: "A game of [caravan_game|e] will settle it."
+ vav_disputes.option_d: "The Overseer decides. No games."
+ vav_disputes.option_a_tt: "A game of Blackjack decides the [vav_dispute|e]. If the Overseer wins he prevails, if he loses his [legitimacy|e] suffers."
+ vav_disputes.option_b_tt: "The roulette wheel decides the [vav_dispute|e]. If the Overseer wins he prevails, if he loses his [legitimacy|e] suffers."
+ vav_disputes.option_c_tt: "A game of [caravan_game|e] decides the [vav_dispute|e]. If the Overseer wins he prevails, if he loses his [legitimacy|e] suffers.\n#weak The Caravan table opens at once.#!"
+
+ vav_disputes.1.title: "The Tables Must Decide"
+ vav_disputes.1.desc: "Word of the new [law|e] spread through the corridors within the hour, and by evening half of [vault_21|e] had gathered in the casino. Some cheer the change, others call it an outrage - and this [vav_dispute|e] can only end one way.\n\nIf the Overseer wins the game, the new law stands. If he loses, #N the new law is revoked#! and the old one returns - and the dwellers will remember who was beaten at the table.\n\n#P Win: +8 [legitimacy|e]#!  -  #N Lose: -8 [legitimacy|e], the new law is revoked#!\n#weak A decree without a game keeps the law, but breaks the Vault's tradition: -3 [legitimacy|e], -1 Stability.#!"
+
+ vav_disputes.2.title: "The Ration Quarrel"
+ vav_disputes.2.desc: "Two families claim the same share of the hydroponic harvest, and both swear the ration cards are on their side. The quartermaster refuses to choose. In [vault_21|e] everyone knows how such a [vav_dispute|e] ends: at the tables.\n\n#P Win: +5 [legitimacy|e]#!  -  #N Lose: -5 [legitimacy|e]#!\n#weak A decree without a game breaks the Vault's tradition: -3 [legitimacy|e], -1 Stability.#!"
+
+ vav_disputes.3.title: "Whose Quarters?"
+ vav_disputes.3.desc: "A dweller has died, and her quarters on the upper level - with a real window onto the atrium - are now free. Three applicants, three sob stories and one empty room. In [vault_21|e], the cards will choose the new tenant.\n\n#P Win: +5 [legitimacy|e]#!  -  #N Lose: -5 [legitimacy|e]#!\n#weak A decree without a game breaks the Vault's tradition: -3 [legitimacy|e], -1 Stability.#!"
+
+ vav_disputes.4.title: "Deadlock in the Council"
+ vav_disputes.4.desc: "The council of [vault_21|e] has argued for three days and three nights about the new shift rotation. No side will give in, and the minutes already fill a whole binder. As the rules of the Vault demand, the Overseer must put his position to the test at the casino.\n\n#P Win: +5 [legitimacy|e]#!  -  #N Lose: -5 [legitimacy|e]#!\n#weak A decree without a game breaks the Vault's tradition: -3 [legitimacy|e], -1 Stability.#!"
+
+ vav_disputes.10.title: "The Overseer Prevails"
+ vav_disputes.10.desc: "The last card falls, and the casino erupts. The Overseer has won - and with the win, the [vav_dispute|e]. Even those who argued against him nod grudgingly: the house has spoken, and in [vault_21|e] that is the end of it.\n\n#P The Overseer gains [legitimacy|e].#!"
+ vav_disputes.10.a: "The tables have spoken."
+
+ vav_disputes.11.title: "A Costly Defeat"
+ vav_disputes.11.desc: "The Overseer loses the game, and with it the [vav_dispute|e]. The dwellers settle the matter their own way, and the whispers in the corridors of [vault_21|e] are not kind: an Overseer who cannot win at the tables, can he really lead the Vault?\n\n#N The Overseer loses [legitimacy|e].#!"
+ vav_disputes.11.a: "Luck is a fickle mistress."
+
+ vav_disputes.12.title: "The Law Is Revoked"
+ vav_disputes.12.desc: "The cards have decided against the Overseer. Before the chips are even counted, the council of [vault_21|e] strikes the new [law|e] from the records and restores the old one. As the tradition of the Vault demands, nobody argues with the tables.\n\n#N The new law has been revoked, the previous policy is back in force. The Overseer loses [legitimacy|e].#!"
+ vav_disputes.12.a: "The house always wins."
+
+ # Fortune -> Overseer Authority (static modifiers, fallout_vav_fortune_authority_effect)
+ STATIC_MODIFIER_NAME_vav_fortune_lucky: "Lucky Streak"
+ STATIC_MODIFIER_DESC_vav_fortune_lucky: "The [vav_fortune|e] of [vault_21|e] is high (75+). The dwellers see the Overseer's luck as proof that he is the right man to lead them."
+ STATIC_MODIFIER_NAME_vav_fortune_good: "Fortune Smiles"
+ STATIC_MODIFIER_DESC_vav_fortune_good: "The [vav_fortune|e] of [vault_21|e] is good (60-74). The tables are kind, and so are the dwellers."
+ STATIC_MODIFIER_NAME_vav_fortune_bad: "Bad Luck"
+ STATIC_MODIFIER_DESC_vav_fortune_bad: "The [vav_fortune|e] of [vault_21|e] is low (26-40). The dwellers start to wonder whether the Overseer brings bad luck."
+ STATIC_MODIFIER_NAME_vav_fortune_cursed: "Cursed Tables"
+ STATIC_MODIFIER_DESC_vav_fortune_cursed: "The [vav_fortune|e] of [vault_21|e] has hit rock bottom (25 or less). Many dwellers blame the Overseer for every lost hand."
+
+ # Caravan table: close button (gui/fallout_caravan_window.gui)
+ VAV_CV_CLOSE_X: "#bold X#!"
+ VAV_CV_CLOSE_X_TT: "Leave the table.\n#N Leaving a running game of [caravan_game|e] counts as a loss (forfeit), -15 [vav_fortune|e].#!"
+
+ # "One Year Under the Surface" (events/vaults/generic_vaults.txt, flavor_vaults.1): Vault 21 celebrates at the table
+ flavor_vaults.1.a.vav_tt: "[vault_21|e] celebrates the only way it knows, with a festive game of [caravan_game|e] at the casino.\n#weak The Caravan table opens at once.#!"
+ flavor_vaults.1.a.cost_tt: "The feast costs the Vault #N 1 Food#! and #N 1 Water#! from its reserves ([vault_management|e])."

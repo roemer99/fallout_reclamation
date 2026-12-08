@@ -1,0 +1,83 @@
+﻿# =============================================================================
+# FALLOUT RECLAMATION - Vault 21: Caravan triggers (rules of Fallout: New Vegas)
+# =============================================================================
+
+# Root = country. May the card CARD (suit SUIT) be played on caravan SIDE (p / o) LANE?
+#   Opening (turns 1-3): only a number card, only on an EMPTY caravan.
+#   After the opening:
+#     face cards (11-14): on the top card of any caravan that holds at least one card
+#     number cards (1-10), never the same value as the top card:
+#       an empty caravan / an open direction: any other value
+#       rising: higher than the top card - falling: lower than the top card
+#       or any value of the caravan's current suit (Queens change it)
+# Number cards only on own caravans: the scripted GUIs for the opponent's caravans
+# only accept face cards.
+fallout_vav_cv_can_place_trigger = {
+	OR = {
+		# opening
+		AND = {
+			var:vav_cv_turn <= 3
+			var:$CARD$ <= 10
+			var:vav_cv_$SIDE$$LANE$_n = 0
+		}
+		# face card on a card
+		AND = {
+			var:vav_cv_turn > 3
+			var:$CARD$ >= 11
+			var:vav_cv_$SIDE$$LANE$_n >= 1
+		}
+		# number card
+		AND = {
+			var:vav_cv_turn > 3
+			var:$CARD$ <= 10
+			OR = {
+				var:vav_cv_$SIDE$$LANE$_n = 0
+				AND = {
+					NOT = { var:$CARD$ = var:vav_cv_$SIDE$$LANE$_top }
+					OR = {
+						var:vav_cv_$SIDE$$LANE$_dir = 0
+						var:$SUIT$ = var:vav_cv_$SIDE$$LANE$_su
+						AND = {
+							var:vav_cv_$SIDE$$LANE$_dir = 1
+							var:$CARD$ > var:vav_cv_$SIDE$$LANE$_top
+						}
+						AND = {
+							var:vav_cv_$SIDE$$LANE$_dir = -1
+							var:$CARD$ < var:vav_cv_$SIDE$$LANE$_top
+						}
+					}
+				}
+			}
+		}
+	}
+}
+
+# Root = country. Joker on a number card: card K of caravan SIDE LANE has the same value.
+# (The card under the Joker is protected as value 99 and never matches.)
+fallout_vav_cv_joker_hits_value_trigger = {
+	var:vav_cv_$SIDE$$LANE$_c$K$ = var:vav_cv_jv
+}
+
+# Root = country. Joker on an Ace: card K of caravan SIDE LANE has the Ace's suit.
+fallout_vav_cv_joker_hits_suit_trigger = {
+	var:vav_cv_$SIDE$$LANE$_u$K$ = var:vav_cv_ju
+	NOT = { var:vav_cv_$SIDE$$LANE$_c$K$ = 99 }
+}
+
+# Root = country. All three caravans of SIDE (p / o) are sold (21-26).
+fallout_vav_cv_all_sold_trigger = {
+	var:vav_cv_$SIDE$1 >= 21 var:vav_cv_$SIDE$1 <= 26
+	var:vav_cv_$SIDE$2 >= 21 var:vav_cv_$SIDE$2 <= 26
+	var:vav_cv_$SIDE$3 >= 21 var:vav_cv_$SIDE$3 <= 26
+}
+
+# Root = country. The player's hand holds at least one number card.
+fallout_vav_cv_hand_has_number_trigger = {
+	OR = {
+		var:vav_cv_h1 <= 10
+		var:vav_cv_h2 <= 10
+		var:vav_cv_h3 <= 10
+		var:vav_cv_h4 <= 10
+		var:vav_cv_h5 <= 10
+	}
+}

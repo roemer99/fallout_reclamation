@@ -1,0 +1,373 @@
+﻿local_variables={
+	"UnitState"=int
+ }
+
+behavioral_states={
+	"Attack"={
+		preferent_timeline_layer={
+			timeline="L_relative_Attack_editor_timeline"
+		}
+		timeline_layer={
+			timeline="Attack"
+		}
+	}
+ 	"Idle"={
+		preferent_timeline_layer={
+			timeline="L_relative_Idle_editor_timeline"
+		}
+		timeline_layer={
+			timeline="Idle"
+		}
+	}
+ 	"Move"={
+		preferent_timeline_layer={
+			timeline="L_relative_Move_editor_timeline"
+		}
+		timeline_layer={
+			timeline="Move"
+		}
+	}
+ 	"Retreat"={
+		preferent_timeline_layer={
+			timeline="L_relative_Retreat_editor_timeline"
+		}
+		timeline_layer={
+			timeline="Retreat"
+		}
+	}
+ 	"Charge"={
+		preferent_timeline_layer={
+			timeline="L_relative_Charge_editor_timeline"
+		}
+		timeline_layer={
+			timeline="Charge"
+		}
+	}
+ }
+
+events={
+	behavioral_state_transition={
+		name="Lane 341"
+		behavioral_state="Idle"
+		transition_interval=0.000000
+	}
+ 	behavioral_state_transition={
+		name="Connection 17"
+		trigger_interval_relative={ 0.000000 1.000000 }
+		conditions={
+			"UnitState"!="1"
+ 		}
+		behavioral_state="Idle"
+		transition_interval=0.200000
+	}
+ 	behavioral_state_transition={
+		name="Lane 529"
+		trigger_interval_relative={ 0.000000 1.000000 }
+		conditions={
+			"UnitState"="1"
+ 		}
+		behavioral_state="Attack"
+		transition_interval=0.200000
+	}
+ 	behavioral_state_transition={
+		name="Lane 532"
+		trigger_interval_relative={ 0.000000 1.000000 }
+		conditions={
+			"UnitState"="2"
+ 		}
+		behavioral_state="Move"
+		transition_interval=0.200000
+	}
+ 	behavioral_state_transition={
+		name="Lane 535"
+		trigger_interval_relative={ 0.000000 1.000000 }
+		conditions={
+			"UnitState"="3"
+ 		}
+		behavioral_state="Retreat"
+		transition_interval=0.200000
+	}
+ 	behavioral_state_transition={
+		name="Lane 538"
+		trigger_interval_relative={ 0.000000 1.000000 }
+		conditions={
+			"UnitState"="4"
+ 		}
+		behavioral_state="Charge"
+		transition_interval=0.200000
+	}
+ 	behavioral_state_transition={
+		name="Connection 20"
+		trigger_interval_relative={ 0.000000 1.000000 }
+		conditions={
+			"UnitState"!="2"
+ 		}
+		behavioral_state="Idle"
+		transition_interval=0.200000
+	}
+ 	behavioral_state_transition={
+		name="Connection 22"
+		trigger_interval_relative={ 0.000000 1.000000 }
+		conditions={
+			"UnitState"!="3"
+ 		}
+		behavioral_state="Idle"
+		transition_interval=0.200000
+	}
+ 	behavioral_state_transition={
+		name="Connection 24"
+		trigger_interval_relative={ 0.000000 1.000000 }
+		conditions={
+			"UnitState"!="4"
+ 		}
+		behavioral_state="Idle"
+		transition_interval=0.200000
+	}
+ 	audio_event_switches={
+		name="snd_AnimState_attack"
+		values={ {
+				name="Unit_AnimState"
+				value="Attack"
+			} }
+	}
+ 	audio_event_switches={
+		name="snd_AnimState_move"
+		values={ {
+				name="Unit_AnimState"
+				value="Move"
+			} }
+	}
+ 	audio_event_switches={
+		name="snd_AnimState_idle"
+		values={ {
+				name="Unit_AnimState"
+				value="Idle"
+			} }
+	}
+ 	audio_event_switches={
+		name="snd_AnimState_retreat"
+		values={ {
+				name="Unit_AnimState"
+				value="Retreat"
+			} }
+	}
+ 	audio_event_switches={
+		name="snd_AnimState_charge"
+		values={ {
+				name="Unit_AnimState"
+				value="Charge"
+			} }
+	}
+ 	particle_action={
+		name="smg_burst1_start"
+		trigger_time_absolute=1.200000
+		hierarchy_place="smg_muzzle_vfx"
+		type=start
+	}
+ 	particle_action={
+		name="smg_burst1_stop"
+		trigger_time_absolute=2.400000
+		hierarchy_place="smg_muzzle_vfx"
+		type=stop
+	}
+ 	audio_event={
+		name="snd_smg_burst"
+		trigger_time_absolute=1.200000
+		stop_on_state_change=yes
+		audio_event_name="FO_wpn_sec_smg_burst"
+	}
+ 	audio_event={
+		name="snd_laser1"
+		trigger_time_absolute=2.900000
+		stop_on_state_change=yes
+		audio_event_name="FO_wpn_sec_laser_1"
+	}
+ 	audio_event={
+		name="snd_laser2"
+		trigger_time_absolute=3.900000
+		stop_on_state_change=yes
+		audio_event_name="FO_wpn_sec_laser_2"
+	}
+ 	audio_event={
+		name="snd_laser3"
+		trigger_time_absolute=4.800000
+		stop_on_state_change=yes
+		audio_event_name="FO_wpn_sec_laser_3"
+	}
+ }
+
+timelines={
+	"L_relative_Attack_editor_timeline"={
+		on_enter={
+			"snd_AnimState_attack"
+		}
+		boundary_behavior=loop
+		duration=6.000000
+		events={
+			"smg_burst1_start"
+			"smg_burst1_stop"
+			"snd_smg_burst"
+			"snd_laser1"
+			"snd_laser2"
+			"snd_laser3"
+			"Connection 17"
+		}
+		starttime_offset=0.000000
+		playback_rate=1.000000
+		layer=0
+		animation="fo_securitron_attack_animation"
+		generated_timeline=yes
+		time_offset_source=unsynced_random_on_enter
+	}
+ 	"L_relative_Idle_editor_timeline"={
+		on_enter={
+			"snd_AnimState_idle"
+		}
+		boundary_behavior=loop
+		duration=4.000000
+		events={
+			"Lane 529"
+			"Lane 532"
+			"Lane 535"
+			"Lane 538"
+		}
+		starttime_offset=0.000000
+		playback_rate=1.000000
+		layer=0
+		animation="fo_securitron_idle_animation"
+		generated_timeline=yes
+		time_offset_source=unsynced_random_on_enter
+	}
+ 	"L_relative_Move_editor_timeline"={
+		on_enter={
+			"snd_AnimState_move"
+		}
+		boundary_behavior=loop
+		duration=1.200000
+		events={
+			"Connection 20"
+		}
+		starttime_offset=0.000000
+		playback_rate=1.000000
+		layer=0
+		animation="fo_securitron_move_animation"
+		duration_source=animation
+		generated_timeline=yes
+		time_offset_source=unsynced_random_on_enter
+	}
+ 	"L_relative_Retreat_editor_timeline"={
+		on_enter={
+			"snd_AnimState_retreat"
+		}
+		boundary_behavior=loop
+		duration=1.200000
+		events={
+			"Connection 22"
+		}
+		starttime_offset=0.000000
+		playback_rate=1.000000
+		layer=0
+		animation="fo_securitron_move_animation"
+		duration_source=animation
+		generated_timeline=yes
+		time_offset_source=unsynced_random_on_enter
+	}
+ 	"L_relative_Charge_editor_timeline"={
+		on_enter={
+			"snd_AnimState_charge"
+		}
+		boundary_behavior=loop
+		duration=1.200000
+		events={
+			"Connection 24"
+		}
+		starttime_offset=0.000000
+		playback_rate=1.600000
+		layer=0
+		animation="fo_securitron_move_animation"
+		duration_source=animation
+		generated_timeline=yes
+		time_offset_source=unsynced_random_on_enter
+	}
+ 	"Attack"={
+		on_enter={
+			"snd_AnimState_attack"
+		}
+		boundary_behavior=loop
+		duration=6.000000
+		events={
+			"smg_burst1_start"
+			"smg_burst1_stop"
+			"snd_smg_burst"
+			"snd_laser1"
+			"snd_laser2"
+			"snd_laser3"
+		}
+		starttime_offset=0.000000
+		playback_rate=1.000000
+		layer=0
+		animation="fo_securitron_attack_animation"
+		time_offset_source=unsynced_random_on_enter
+	}
+ 	"Idle"={
+		on_enter={
+			"snd_AnimState_idle"
+		}
+		boundary_behavior=loop
+		duration=4.000000
+		starttime_offset=0.000000
+		playback_rate=1.000000
+		layer=0
+		animation="fo_securitron_idle_animation"
+		time_offset_source=unsynced_random_on_enter
+	}
+ 	"Move"={
+		on_enter={
+			"snd_AnimState_move"
+		}
+		boundary_behavior=loop
+		duration=1.200000
+		starttime_offset=0.000000
+		playback_rate=1.000000
+		layer=0
+		animation="fo_securitron_move_animation"
+		duration_source=animation
+		time_offset_source=unsynced_random_on_enter
+	}
+ 	"Retreat"={
+		on_enter={
+			"snd_AnimState_retreat"
+		}
+		boundary_behavior=loop
+		duration=1.200000
+		starttime_offset=0.000000
+		playback_rate=1.000000
+		layer=0
+		animation="fo_securitron_move_animation"
+		duration_source=animation
+		time_offset_source=unsynced_random_on_enter
+	}
+ 	"Charge"={
+		on_enter={
+			"snd_AnimState_charge"
+		}
+		boundary_behavior=loop
+		duration=1.200000
+		starttime_offset=0.000000
+		playback_rate=1.600000
+		layer=0
+		animation="fo_securitron_move_animation"
+		duration_source=animation
+		time_offset_source=unsynced_random_on_enter
+	}
+ }
+
+starting_timeline={
+	on_enter={
+		"Lane 341"
+	}
+	boundary_behavior=loop
+	starttime_offset=0.000000
+	playback_rate=1.000000
+	layer=0
+}

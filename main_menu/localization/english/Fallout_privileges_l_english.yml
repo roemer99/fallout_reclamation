@@ -1,0 +1,63 @@
+﻿l_english:
+ # Estate privileges (in_game/common/estate_privileges/*.txt)
+ # All vanilla privileges are removed; one generic privilege per estate + Vault privileges.
+
+ # --- Crown / Overseer: government reforms (in_game/common/government_reforms/common.txt) ---
+ crown_central_authority: "Central Authority"
+ crown_central_authority_desc: "All important decisions pass through the ruler's office. The [ShowEstateTypeName('crown_estate')] keeps the final word on every matter of state, and its [legitimacy|e] grows with it."
+ vault_eye_on_eye_surveillance: "Eye-on-Eye Surveillance"
+ vault_eye_on_eye_surveillance_desc: "Cameras in every corridor, microphones in every mess hall. The Overseer sees everything - and the dwellers know it. Order is easy to keep in a Vault where nobody is ever unobserved, but the [ShowEstateTypeName('burghers_estate')] and the [ShowEstateTypeName('peasants_estate')] resent the constant gaze."
+ vault_central_supercomputer: "Central Supercomputer"
+ vault_central_supercomputer_desc: "The Vault's mainframe runs the reactor, the water plant and the work rosters from one central console in the Overseer's office. Efficient and tireless - but the [ShowEstateTypeName('nobles_estate')] do not like a machine that answers only to the Overseer."
+ vault_uniformity: "Uniformity"
+ vault_uniformity_desc: "The same blue jumpsuit, the same quarters, the same rules for everyone. Uniformity keeps the Vault calm and its traditions alive, though the ambitious [ShowEstateTypeName('burghers_estate')] long for a little more distinction."
+
+ # --- Nobles / Scientists (nobles_estate.txt) ---
+ nobles_estate_charter: "Estate Charter"
+ nobles_estate_charter_desc: "A written charter confirms the rights and the standing of the [ShowEstateTypeName('nobles_estate')] and secures them the best education the country can offer."
+ vault_goat_aptitude_testing: "G.O.A.T. Aptitude Testing"
+ vault_goat_aptitude_testing_desc: "Every sixteen-year-old sits the Generalized Occupational Aptitude Test, and the [ShowEstateTypeName('nobles_estate')] decide what the results mean. The right dweller in the right job - most of the time."
+ vault_experiment_clearance: "Vault-Tec Experiment Clearance"
+ vault_experiment_clearance_desc: "The sealed orders from Vault-Tec are finally opened, and the [ShowEstateTypeName('nobles_estate')] are allowed to carry out the experiment the Vault was built for. Science advances quickly - but the [ShowEstateTypeName('peasants_estate')] are the test subjects, and they know it."
+
+ # --- Burghers / Workers (burghers_estate.txt) ---
+ vault_wide_intranet: "Vault-Wide Intranet"
+ vault_wide_intranet_desc: "Every terminal in the Vault is connected: work orders, manuals and the Vault library are only a few keystrokes away for the [ShowEstateTypeName('burghers_estate')]."
+ vault_work_credits: "Work Credits"
+ vault_work_credits_desc: "Labour is paid in Vault work credits that can be exchanged for luxuries, extra rations or a better bunk. The [ShowEstateTypeName('burghers_estate')] work harder - and the Overseer always knows who earned what."
+ vault_recycle_and_reuse: "Recycle and Reuse"
+ vault_recycle_and_reuse_desc: "Nothing in the Vault is ever thrown away. Broken parts are repaired, scraps are melted down, and leftovers are preserved. The workshops of the [ShowEstateTypeName('burghers_estate')] make more from less."
+
+ # --- Peasants / Inhabitants (peasants_estate.txt) ---
+ peasants_common_rights: "Common Rights"
+ peasants_common_rights_desc: "The [ShowEstateTypeName('peasants_estate')] are guaranteed their basic rights and a fair share of the common land."
+ vault_ration_coupons: "Ration Coupons"
+ vault_ration_coupons_desc: "Every dweller receives a fixed ration, handed out against coupons at the mess hall counter. Nobody goes hungry, and nobody takes more than their share - the [ShowEstateTypeName('peasants_estate')] accept the system as fair."
+ vault_simu_sun_lighting: "Simu-Sun Lighting System"
+ vault_simu_sun_lighting_desc: "Artificial daylight floods the atrium and the living quarters, rising in the morning and fading at night. The [ShowEstateTypeName('peasants_estate')] sleep better, feel better - and raise more children."
+
+ # --- Clergy (clergy_estate.txt) ---
+ clergy_church_rights: "Church Rights"
+ clergy_church_rights_desc: "The [ShowEstateTypeName('clergy_estate')] may hold services, keep their houses of worship and preach freely."
+ vault_chapel_services: "Vault Chapel Services"
+ vault_chapel_services_desc: "The small Vault chapel holds services for every faith the dwellers brought with them underground. The [ShowEstateTypeName('clergy_estate')] offer comfort, and the [ShowEstateTypeName('peasants_estate')] are grateful for it."
+ vault_intercom_sermons: "Sermons on the Intercom"
+ vault_intercom_sermons_desc: "Every morning a sermon plays over the Vault intercom, preaching patience, duty and obedience to the Overseer. It strengthens his [legitimacy|e] - but not every dweller wants to be preached at before breakfast."
+
+ # --- Other estates ---
+ dhimmi_protected_status: "Protected Status"
+ dhimmi_protected_status_desc: "The [ShowEstateTypeName('dhimmi_estate')] live under the protection of the state and may keep their own faith and customs."
+ tribes_clan_autonomy: "Clan Autonomy"
+ tribes_clan_autonomy_desc: "The [ShowEstateTypeName('tribes_estate')] govern their own clans and send their warriors when they are called."
+ cossacks_free_host: "Free Host"
+ cossacks_free_host_desc: "The [ShowEstateTypeName('cossacks_estate')] are a free host of warriors, bound to the state by oath rather than by serfdom."
+
+ # --- World: Pre-War education (main_menu/common/static_modifiers/Fallout_world_modifiers.txt) ---
+ STATIC_MODIFIER_NAME_fallout_pre_war_education: "Pre-War Education"
+ STATIC_MODIFIER_DESC_fallout_pre_war_education: "Before the Great War nearly every American could read and write. Books, terminals and holotapes survived the bombs, and the knowledge is passed on - literacy everywhere is close to complete."
+ STATIC_MODIFIER_NAME_fallout_robot_no_upkeep: "RobCo Robot Army"
+ STATIC_MODIFIER_DESC_fallout_robot_no_upkeep: "Robots draw no pay and eat no rations."
+ STATIC_MODIFIER_NAME_fallout_pre_war_education_start: "Pre-War Schooling"
+ STATIC_MODIFIER_DESC_fallout_pre_war_education_start: "The survivors of the Great War grew up in Pre-War schools. In the first months after the bombs, their knowledge sets the level of literacy everywhere."
+ STATIC_MODIFIER_NAME_fallout_house_life_support: "Life-Support Chamber"
+ STATIC_MODIFIER_DESC_fallout_house_life_support: "Sealed in his chamber beneath the Lucky 38 and kept alive by machines, Robert House does not age into death - he speaks to the world through his terminals and Securitrons."

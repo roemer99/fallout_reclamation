@@ -1,0 +1,546 @@
+lateralview = {
+	name = "music_player_lateralview"
+	widgetid = "music_player_lateralview"
+
+	blockoverride "snd_panel_default" {}
+
+	# SOUND - Automation
+	blockoverride "snd_panel_identifier" { soundeffect = "UI_panelAux_automation_show" }
+	blockoverride "panel_header" {
+		window_header_alt = {
+			using = bg_main_inner_alt
+			blockoverride "header_text" {
+				text = "MUSIC_PLAYER_HEADER"
+			}
+			blockoverride "window_header_alt_color_texture"{
+				using = color_default_brown_texture
+			}
+		}
+	}
+
+	minimumsize = { 400 100% }
+
+
+	blockoverride "panel_content" {
+		vbox = {
+			using = layoutpolicy_expanding
+			using = bg_main_inner_notabs_alt
+			using = window_main_tabs_margin_alt
+
+			vbox = {
+				using = layoutpolicy_expanding
+				using = bg_secondary_inner_notabs_alt
+				margin = { 2 10 }
+				spacing = 5
+				hbox = {
+					layoutpolicy_horizontal = expanding
+					margin = { 8 0 }
+
+					header_music_player_button = {
+						name  = "menu_game" #name used as identifiyer for widget_churn_benchmark tests
+						blockoverride "music_player_button_texture" {
+							texture = "gfx/interface/icons/flat_icons/tabicons/settings_flat_icon.dds"
+						}
+
+						action_tooltip = {
+							title = "MUSIC_PLAYER_OPEN_SETTINGS"
+							on_action = "[CloseAllTooltips]"
+							on_action = "[OpenMusicSettings]"
+						}
+					}
+
+					expand = {}
+					text_single = {
+						layoutpolicy_vertical = expanding
+						align = bottom
+						text = "MUSIC_PLAYER_CURRENT_TRACK"
+					}
+					expand = {}
+					header_music_player_button = {
+						blockoverride "music_player_button_texture" {
+							texture = "gfx/interface/icons/messages_settings/next.dds"
+						}
+
+						action_tooltip = {
+							title = "MUSIC_PLAYER_NEXT_TRACK"
+							on_action = "[TriggerMusicPlayerNext]"
+							on_action = "[MusicPlayerLateralView.OnNextTrack]"
+						}
+					}
+				}
+				hbox = {
+					# using = bg_market_card
+					# using = bg_cabinet_card_frame
+					layoutpolicy_horizontal = expanding
+					minimumsize = { -1 36 }
+					margin = { 7 0 }
+					spacing = 10
+
+					icon = {
+						texture = "gfx/interface/icons/work_of_art/play.dds"
+						size = {32 32}
+					}
+
+
+					text_multi = {
+						minimumsize = { 262 36 }
+						text = "[MusicPlayerLateralView.GetCurrentTrackName]"
+						default_format = "#yellow_titles"
+						align = center
+					}
+
+
+					header_music_player_button = {
+						visible = "[IsMusicPlayerPaused]"
+						blockoverride "music_player_button_texture" {
+							texture = "gfx/interface/icons/messages_settings/play.dds"
+						}
+
+						action_tooltip = {
+							title = "MUSIC_PLAYER_PLAY"
+							on_action = "[ToggleMusicPlayerPaused]"
+						}
+					}
+					header_music_player_button = {
+						visible = "[Not(IsMusicPlayerPaused)]"
+						blockoverride "music_player_button_texture" {
+							texture = "gfx/interface/icons/messages_settings/pause.dds"
+						}
+
+						action_tooltip = {
+							title = "MUSIC_PLAYER_PLAY"
+							on_action = "[ToggleMusicPlayerPaused]"
+						}
+					}
+				}
+
+				filtered_sorted_list = {
+					datacontext = "[MusicPlayerLateralView.GetSortSearch]"
+
+					blockoverride "special_margin"{
+						margin_left = 8
+					}
+					# Fallout skin: sort strip runs from the inner frame edge to the inner frame edge
+				# (block from _work/fallout_ui_skin/make_skin_gui.py lists.gui; values measured in game 2026-12-05)
+				# Panel: frame sits on the outer vbox edge; content is 15 (window_main_tabs_margin_alt) + 2 (inner
+				# vbox margin) = 17 px inside; frame rim = 4 px -> the strip reaches 13 px out on both sides.
+				blockoverride "fo_sortby_background" {
+					background = {
+						visible = "[Not(FilteredSortedList.ToggleAllEnabled)]"
+						using = bg_sortby_group
+						margin = { -13 -3 }
+					}
+				}
+				blockoverride "fo_sortkey_highlight" {}		# light band of the sort key only spanned the button
+				blockoverride "scroll_list_is_empty" {
+						visible = no
+					}
+
+					blockoverride "scroll_list_is_empty_text" {
+						text = "DYNASTIES_LIST_EMPTY"
+					}
+
+					# Fallout Reclamation: every track is a RADIO STATION (see _docs/radios.md) -> retro TV cards,
+					# two per row (fills the panel width). Layers (in_game/gfx/interface/fallout/radio/, built by
+					# _work/radio_buttons/make_tv_frame.py, 716x664 = card 176x163):
+					#   radio_<id>.dds  station picture 480x320 (3:2) behind the screen hole - the USER provides it,
+					#                   chosen by the localized track name; radio_unknown.dds for other tracks
+					#   tv_frame.dds    housing, bezel, glass, display (off), dial
+					#   tv_glow.dds     glowing rim + lit display        } only while the station plays
+					#   tv_on_air.dds   neon "ON AIR" in the display      } (track name == current track name)
+					# v7.5: whole layout overridden (vanilla scroll_list: scrollwidget > fixedgridbox > block
+					# "scroll_list_content") so the "Coming Soon" rows can follow the stations and scroll with them
+					blockoverride "scroll_list_layout" {
+					vbox = {
+					margin_top = 2
+					fixedgridbox = {
+						datamodel = "[MusicPlayerLateralView.GetTrackObjects]"
+						addcolumn = 180
+						addrow = 192				# 163 card + shelf below (radio_shelf_l/_r.dds, 180x30)
+						datamodel_wrap = 2
+						flipdirection = yes			# fill rows first (without it wrap = 2 items per COLUMN)
+						datamodel_reuse_widgets = yes
+
+						item = {
+							widget = {
+								size = { 180 192 }
+								# small drop shadow around the TV, not below it (tv_shadow.dds 764x712 = card + 24 tex px)
+								icon = {
+									position = { -4 -4 }
+									size = { 188 175 }
+									alwaystransparent = yes
+									texture = "gfx/interface/fallout/skin/tv_shadow.dds"
+								}
+								button  = {
+									parentanchor = hcenter
+									position = { 0 2 }
+									size = { 176 163 }
+
+									# v8.1: no click here any more - the toggle buttons below (same size, on top) do it
+									alwaystransparent = yes
+
+									# station picture in the screen hole (frame covers the rounded corners)
+									icon = {
+										position = { 22 15 }
+										size = { 140 94 }
+										alwaystransparent = yes
+										visible = "[Not(Or(EqualTo_string(MusicPlayerTrack.GetTrackName, 'Diamond City Radio'), Or(EqualTo_string(MusicPlayerTrack.GetTrackName, 'Classical Radio'), EqualTo_string(MusicPlayerTrack.GetTrackName, 'Radio Free Shanghai'))))]"
+										texture = "gfx/interface/fallout/radio/radio_unknown.dds"
+									}
+									icon = {
+										position = { 22 15 }
+										size = { 140 94 }
+										alwaystransparent = yes
+										visible = "[EqualTo_string(MusicPlayerTrack.GetTrackName, 'Diamond City Radio')]"
+										texture = "gfx/interface/fallout/radio/radio_diamond_city.dds"
+									}
+									icon = {
+										position = { 22 15 }
+										size = { 140 94 }
+										alwaystransparent = yes
+										visible = "[EqualTo_string(MusicPlayerTrack.GetTrackName, 'Classical Radio')]"
+										texture = "gfx/interface/fallout/radio/radio_classical.dds"
+									}
+									icon = {
+										position = { 22 15 }
+										size = { 140 94 }
+										alwaystransparent = yes
+										visible = "[EqualTo_string(MusicPlayerTrack.GetTrackName, 'Radio Free Shanghai')]"
+										texture = "gfx/interface/fallout/radio/radio_free_shanghai.dds"
+									}
+
+									# TV housing with glass, display and dial
+									icon = {
+										size = { 100% 100% }
+										alwaystransparent = yes
+										texture = "gfx/interface/fallout/radio/tv_frame.dds"
+									}
+
+									# tuning needle behind the right dial window: one position per station
+									# (fraction of the scale: DCR 0.30, Classical 0.72, Free Shanghai 0.88, other 0.50 - make_tv_frame.py needle_x)
+									icon = {
+										position = { 117 146 }
+										size = { 4 9 }
+										alwaystransparent = yes
+										visible = "[Not(Or(EqualTo_string(MusicPlayerTrack.GetTrackName, 'Diamond City Radio'), Or(EqualTo_string(MusicPlayerTrack.GetTrackName, 'Classical Radio'), EqualTo_string(MusicPlayerTrack.GetTrackName, 'Radio Free Shanghai'))))]"
+										texture = "gfx/interface/fallout/radio/tv_needle.dds"
+									}
+									icon = {
+										position = { 109 146 }
+										size = { 4 9 }
+										alwaystransparent = yes
+										visible = "[EqualTo_string(MusicPlayerTrack.GetTrackName, 'Diamond City Radio')]"
+										texture = "gfx/interface/fallout/radio/tv_needle.dds"
+									}
+									icon = {
+										position = { 126 146 }
+										size = { 4 9 }
+										alwaystransparent = yes
+										visible = "[EqualTo_string(MusicPlayerTrack.GetTrackName, 'Classical Radio')]"
+										texture = "gfx/interface/fallout/radio/tv_needle.dds"
+									}
+									icon = {
+										position = { 132 146 }
+										size = { 4 9 }
+										alwaystransparent = yes
+										visible = "[EqualTo_string(MusicPlayerTrack.GetTrackName, 'Radio Free Shanghai')]"
+										texture = "gfx/interface/fallout/radio/tv_needle.dds"
+									}
+
+									# selected: glow + neon ON AIR in the display
+									icon = {
+										size = { 100% 100% }
+										alwaystransparent = yes
+										visible = "[Or(And(EqualTo_string(MusicPlayerTrack.GetTrackName, 'Diamond City Radio'), GetVariableSystem.Exists('fo_mix_diamond_city')), Or(And(EqualTo_string(MusicPlayerTrack.GetTrackName, 'Classical Radio'), GetVariableSystem.Exists('fo_mix_classical')), And(EqualTo_string(MusicPlayerTrack.GetTrackName, 'Radio Free Shanghai'), GetVariableSystem.Exists('fo_mix_free_shanghai'))))]"
+										texture = "gfx/interface/fallout/radio/tv_glow.dds"
+									}
+									icon = {
+										size = { 100% 100% }
+										alwaystransparent = yes
+										visible = "[Or(And(EqualTo_string(MusicPlayerTrack.GetTrackName, 'Diamond City Radio'), GetVariableSystem.Exists('fo_mix_diamond_city')), Or(And(EqualTo_string(MusicPlayerTrack.GetTrackName, 'Classical Radio'), GetVariableSystem.Exists('fo_mix_classical')), And(EqualTo_string(MusicPlayerTrack.GetTrackName, 'Radio Free Shanghai'), GetVariableSystem.Exists('fo_mix_free_shanghai'))))]"
+										texture = "gfx/interface/fallout/radio/tv_on_air.dds"
+									}
+								}
+								# v8.1 (2026-12-05, user): clicking a TV switches its station ON/OFF (no extra mix entry). One station on
+								# = that station; two or more = they take turns after every song (Wwise mix, _docs/radios.md). GUI variable
+								# fo_mix_<id> = on (ON AIR + glow); the clicksound picks the Wwise event:
+								#   first (nothing on yet) / on (others on) / off (others stay on) / last (last one off = silence)
+								button = {
+									position = { 2 2 }
+									size = { 176 163 }
+									visible = "[And(EqualTo_string(MusicPlayerTrack.GetTrackName, 'Diamond City Radio'), And(Not(GetVariableSystem.Exists('fo_mix_diamond_city')), Not(Or(GetVariableSystem.Exists('fo_mix_classical'), GetVariableSystem.Exists('fo_mix_free_shanghai')))))]"
+									using = fo_radio_card_tooltip
+									onclick = "[GetVariableSystem.Toggle('fo_mix_diamond_city')]"
+									onclick = "[UnPauseMusicPlayer]"
+									clicksound = "MusicPlayer_mix_first_diamond_city"
+								}
+								button = {
+									position = { 2 2 }
+									size = { 176 163 }
+									visible = "[And(EqualTo_string(MusicPlayerTrack.GetTrackName, 'Diamond City Radio'), And(Not(GetVariableSystem.Exists('fo_mix_diamond_city')), Or(GetVariableSystem.Exists('fo_mix_classical'), GetVariableSystem.Exists('fo_mix_free_shanghai'))))]"
+									using = fo_radio_card_tooltip
+									onclick = "[GetVariableSystem.Toggle('fo_mix_diamond_city')]"
+									onclick = "[UnPauseMusicPlayer]"
+									clicksound = "MusicPlayer_mix_on_diamond_city"
+								}
+								button = {
+									position = { 2 2 }
+									size = { 176 163 }
+									visible = "[And(EqualTo_string(MusicPlayerTrack.GetTrackName, 'Diamond City Radio'), And(GetVariableSystem.Exists('fo_mix_diamond_city'), Or(GetVariableSystem.Exists('fo_mix_classical'), GetVariableSystem.Exists('fo_mix_free_shanghai'))))]"
+									using = fo_radio_card_tooltip
+									onclick = "[GetVariableSystem.Toggle('fo_mix_diamond_city')]"
+									onclick = "[UnPauseMusicPlayer]"
+									clicksound = "MusicPlayer_mix_off_diamond_city"
+								}
+								button = {
+									position = { 2 2 }
+									size = { 176 163 }
+									visible = "[And(EqualTo_string(MusicPlayerTrack.GetTrackName, 'Diamond City Radio'), And(GetVariableSystem.Exists('fo_mix_diamond_city'), Not(Or(GetVariableSystem.Exists('fo_mix_classical'), GetVariableSystem.Exists('fo_mix_free_shanghai')))))]"
+									using = fo_radio_card_tooltip
+									onclick = "[GetVariableSystem.Toggle('fo_mix_diamond_city')]"
+									onclick = "[UnPauseMusicPlayer]"
+									clicksound = "MusicPlayer_mix_last_diamond_city"
+								}
+								button = {
+									position = { 2 2 }
+									size = { 176 163 }
+									visible = "[And(EqualTo_string(MusicPlayerTrack.GetTrackName, 'Classical Radio'), And(Not(GetVariableSystem.Exists('fo_mix_classical')), Not(Or(GetVariableSystem.Exists('fo_mix_diamond_city'), GetVariableSystem.Exists('fo_mix_free_shanghai')))))]"
+									using = fo_radio_card_tooltip
+									onclick = "[GetVariableSystem.Toggle('fo_mix_classical')]"
+									onclick = "[UnPauseMusicPlayer]"
+									clicksound = "MusicPlayer_mix_first_classical"
+								}
+								button = {
+									position = { 2 2 }
+									size = { 176 163 }
+									visible = "[And(EqualTo_string(MusicPlayerTrack.GetTrackName, 'Classical Radio'), And(Not(GetVariableSystem.Exists('fo_mix_classical')), Or(GetVariableSystem.Exists('fo_mix_diamond_city'), GetVariableSystem.Exists('fo_mix_free_shanghai'))))]"
+									using = fo_radio_card_tooltip
+									onclick = "[GetVariableSystem.Toggle('fo_mix_classical')]"
+									onclick = "[UnPauseMusicPlayer]"
+									clicksound = "MusicPlayer_mix_on_classical"
+								}
+								button = {
+									position = { 2 2 }
+									size = { 176 163 }
+									visible = "[And(EqualTo_string(MusicPlayerTrack.GetTrackName, 'Classical Radio'), And(GetVariableSystem.Exists('fo_mix_classical'), Or(GetVariableSystem.Exists('fo_mix_diamond_city'), GetVariableSystem.Exists('fo_mix_free_shanghai'))))]"
+									using = fo_radio_card_tooltip
+									onclick = "[GetVariableSystem.Toggle('fo_mix_classical')]"
+									onclick = "[UnPauseMusicPlayer]"
+									clicksound = "MusicPlayer_mix_off_classical"
+								}
+								button = {
+									position = { 2 2 }
+									size = { 176 163 }
+									visible = "[And(EqualTo_string(MusicPlayerTrack.GetTrackName, 'Classical Radio'), And(GetVariableSystem.Exists('fo_mix_classical'), Not(Or(GetVariableSystem.Exists('fo_mix_diamond_city'), GetVariableSystem.Exists('fo_mix_free_shanghai')))))]"
+									using = fo_radio_card_tooltip
+									onclick = "[GetVariableSystem.Toggle('fo_mix_classical')]"
+									onclick = "[UnPauseMusicPlayer]"
+									clicksound = "MusicPlayer_mix_last_classical"
+								}
+								button = {
+									position = { 2 2 }
+									size = { 176 163 }
+									visible = "[And(EqualTo_string(MusicPlayerTrack.GetTrackName, 'Radio Free Shanghai'), And(Not(GetVariableSystem.Exists('fo_mix_free_shanghai')), Not(Or(GetVariableSystem.Exists('fo_mix_diamond_city'), GetVariableSystem.Exists('fo_mix_classical')))))]"
+									using = fo_radio_card_tooltip
+									onclick = "[GetVariableSystem.Toggle('fo_mix_free_shanghai')]"
+									onclick = "[UnPauseMusicPlayer]"
+									clicksound = "MusicPlayer_mix_first_free_shanghai"
+								}
+								button = {
+									position = { 2 2 }
+									size = { 176 163 }
+									visible = "[And(EqualTo_string(MusicPlayerTrack.GetTrackName, 'Radio Free Shanghai'), And(Not(GetVariableSystem.Exists('fo_mix_free_shanghai')), Or(GetVariableSystem.Exists('fo_mix_diamond_city'), GetVariableSystem.Exists('fo_mix_classical'))))]"
+									using = fo_radio_card_tooltip
+									onclick = "[GetVariableSystem.Toggle('fo_mix_free_shanghai')]"
+									onclick = "[UnPauseMusicPlayer]"
+									clicksound = "MusicPlayer_mix_on_free_shanghai"
+								}
+								button = {
+									position = { 2 2 }
+									size = { 176 163 }
+									visible = "[And(EqualTo_string(MusicPlayerTrack.GetTrackName, 'Radio Free Shanghai'), And(GetVariableSystem.Exists('fo_mix_free_shanghai'), Or(GetVariableSystem.Exists('fo_mix_diamond_city'), GetVariableSystem.Exists('fo_mix_classical'))))]"
+									using = fo_radio_card_tooltip
+									onclick = "[GetVariableSystem.Toggle('fo_mix_free_shanghai')]"
+									onclick = "[UnPauseMusicPlayer]"
+									clicksound = "MusicPlayer_mix_off_free_shanghai"
+								}
+								button = {
+									position = { 2 2 }
+									size = { 176 163 }
+									visible = "[And(EqualTo_string(MusicPlayerTrack.GetTrackName, 'Radio Free Shanghai'), And(GetVariableSystem.Exists('fo_mix_free_shanghai'), Not(Or(GetVariableSystem.Exists('fo_mix_diamond_city'), GetVariableSystem.Exists('fo_mix_classical')))))]"
+									using = fo_radio_card_tooltip
+									onclick = "[GetVariableSystem.Toggle('fo_mix_free_shanghai')]"
+									onclick = "[UnPauseMusicPlayer]"
+									clicksound = "MusicPlayer_mix_last_free_shanghai"
+								}
+								# dark wooden shelf, drawn OVER the TV's foot (TV bottom 165 lies in the board's top face
+								# 160-165) so the radio stands on it. Even index = left card (bracket left),
+								# odd = right card (bracket right) -> one board with 2 brackets per row.
+								icon = {
+									position = { 0 160 }
+									size = { 180 30 }
+									alwaystransparent = yes
+									visible = "[Not(IsOdd_int32(PdxGuiWidget.AccessParent.GetIndexInParent))]"
+									texture = "gfx/interface/fallout/skin/radio_shelf_l.dds"
+								}
+								# user 2026-12-05: the shelf ALWAYS spans the whole row, also when the right slot is empty.
+								# The left card draws the right half too; a right card draws the same half again on top
+								# (same texture, same spot -> invisible duplicate, keeps "shelf over the TV foot").
+								icon = {
+									position = { 180 160 }
+									size = { 180 30 }
+									alwaystransparent = yes
+									visible = "[Not(IsOdd_int32(PdxGuiWidget.AccessParent.GetIndexInParent))]"
+									texture = "gfx/interface/fallout/skin/radio_shelf_r.dds"
+								}
+								icon = {
+									position = { 0 160 }
+									size = { 180 30 }
+									alwaystransparent = yes
+									visible = "[IsOdd_int32(PdxGuiWidget.AccessParent.GetIndexInParent)]"
+									texture = "gfx/interface/fallout/skin/radio_shelf_r.dds"
+								}
+								# odd number of stations: switched-off TV in the empty right slot next to the LAST card
+								# (seen in game 2026-12-05 with 3 stations: gap right of Radio Free Shanghai)
+								fo_radio_off_tv = {
+									position = { 180 0 }
+									# v8.2: the GetDataModelSize test never showed it in game -> by name: left slot + LAST station.
+									# Station count is odd (3) - when a station is added, change the name or drop this TV.
+									visible = "[And(Not(IsOdd_int32(PdxGuiWidget.AccessParent.GetIndexInParent)), EqualTo_string(MusicPlayerTrack.GetTrackName, 'Radio Free Shanghai'))]"
+									blockoverride "fo_shelf_side" { texture = "gfx/interface/fallout/skin/radio_shelf_r.dds" }
+								}
+							}
+						}
+					}
+					# placeholder for later stations: 2 more rows of switched-off TVs on shelves + cardboard sign
+					widget = {
+						size = { 360 384 }
+						fo_radio_off_tv = { position = { 0 0 } blockoverride "fo_shelf_side" { texture = "gfx/interface/fallout/skin/radio_shelf_l.dds" } }
+						fo_radio_off_tv = { position = { 180 0 } blockoverride "fo_shelf_side" { texture = "gfx/interface/fallout/skin/radio_shelf_r.dds" } }
+						fo_radio_off_tv = { position = { 0 192 } blockoverride "fo_shelf_side" { texture = "gfx/interface/fallout/skin/radio_shelf_l.dds" } }
+						fo_radio_off_tv = { position = { 180 192 } blockoverride "fo_shelf_side" { texture = "gfx/interface/fallout/skin/radio_shelf_r.dds" } }
+						# (v7.5 cardboard "Coming Soon" sign removed in v7.6 on user request)
+					}
+					# eats the rest of the height: without it the vbox (stretched to the viewport) spread the free
+					# space between grid and placeholder rows -> uneven gaps (seen in game 2026-12-05)
+					expand = {}
+					}
+					}
+				}
+
+				expand = {}
+			}
+		}
+	}
+}
+
+types MusicPlayer
+{
+	# switched-off TV on its shelf (same layout as a station card, not clickable) - "Coming Soon" placeholder
+	type fo_radio_off_tv = widget {
+		size = { 180 192 }
+		alwaystransparent = yes
+		icon = {
+			position = { -4 -4 }
+			size = { 188 175 }
+			texture = "gfx/interface/fallout/skin/tv_shadow.dds"
+		}
+		icon = {
+			position = { 24 17 }
+			size = { 140 94 }
+			texture = "gfx/interface/fallout/skin/radio_off.dds"
+		}
+		icon = {
+			position = { 2 2 }
+			size = { 176 163 }
+			texture = "gfx/interface/fallout/radio/tv_frame.dds"
+		}
+		icon = {
+			position = { 119 148 }
+			size = { 4 9 }
+			texture = "gfx/interface/fallout/radio/tv_needle.dds"
+		}
+		icon = {
+			position = { 0 160 }
+			size = { 180 30 }
+			block "fo_shelf_side" {
+				texture = "gfx/interface/fallout/skin/radio_shelf_l.dds"
+			}
+		}
+	}
+
+	type header_music_player_button = button {
+		size = { 32 32 }
+		using = header_button_template
+		blockoverride "header_button_template_push_properties"{using = button_tab_toggle_properties_template}
+		blockoverride "header_button_full_content"{}
+		blockoverride "header_button_template_texture"{using = pressed_button_texture_light}
+		tooltipwidget = {
+			BasicFunctionalTooltip = {}
+		}
+
+		# Fallout skin: symbol PRINTED on the push-button cap (cream, worn); cap face is ~19 px
+		icon = {
+			size = { 16 16 }
+			parentanchor = center
+			block "music_player_button_texture" { }
+			modify_texture = {
+				texture = "gfx/interface/fallout/skin/print_cream.dds"
+			}
+			modify_texture = {
+				texture = "gfx/interface/fallout/skin/print_wear.dds"
+				spriteType = Corneredtiled
+				spriteborder = { 0 0 }
+				blend_mode = alphamultiply
+			}
+		}
+	}
+}
+
+# v8.1: tooltip of the radio TV cards, used by the toggle buttons (they lie on top of the card)
+template fo_radio_card_tooltip
+{
+	tooltipwidget = {
+		ContextualTooltipType = {
+			blockoverride "title_icon" {
+				icon = {
+					texture = "gfx/interface/icons/work_of_art/play.dds"
+					using = tooltip_title_icon_size
+				}
+			}
+			blockoverride "title_text" {
+				text = "[MusicPlayerTrack.GetTrackName]"
+			}
+			blockoverride "concept_link_font_size" {}
+			blockoverride "concept_link" {
+				visible = "[Not(StringIsEmpty(MusicPlayerTrack.GetComposer))]"
+				text = "[MusicPlayerTrack.GetComposer]"
+			}
+			blockoverride "tooltip_content" {
+				TooltipTextBlock = {
+					visible = "[Not(StringIsEmpty(MusicPlayerTrack.GetPerformer))]"
+					blockoverride "text" {
+						text = "[MusicPlayerTrack.GetPerformer]"
+					}
+				}
+				TooltipTextBlock = {
+					visible = "[Not(StringIsEmpty(MusicPlayerTrack.GetSoloist))]"
+					blockoverride "text" {
+						text = "[MusicPlayerTrack.GetSoloist]"
+					}
+				}
+				TooltipTextBlock = {
+					visible = "[Not(StringIsEmpty(MusicPlayerTrack.GetLanguage))]"
+					blockoverride "text" {
+						text = "[MusicPlayerTrack.GetLanguage]"
+					}
+				}
+				TooltipFlavorTextBlock = {
+					blockoverride "text" {
+						text = "[MusicPlayerTrack.GetTrackFlavour]"
+					}
+				}
+			}
+		}
+	}
+}

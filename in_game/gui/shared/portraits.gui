@@ -1,0 +1,519 @@
+﻿# Fallout Reclamation override of vanilla in_game/gui/shared/portraits.gui (EU5 1.4.9).
+# Only change: every portrait type gets a CRT overlay child (fo_crt_flicker / fo_crt_flicker_roll) that is only
+# visible for characters with the variable fo_crt_screen (Mr. House, set in on_action fallout_on_game_start), so his
+# Lucky 38 terminal portrait flickers like a tube monitor. Pattern = Pip-Boy main menu flicker (seen working in game).
+# Textures: main_menu/gfx/interface/fallout/portrait/ (generator _work/portrait_mr_house/crt_overlay/make_crt_overlay.py)
+
+template portrait_corner_button_template {
+	pop_out = no
+	gfxtype = portraitbuttongfx
+	shaderfile = "gfx/FX/jomini/gui_portrait.shader"
+
+	mirror = horizontal
+
+	intersectionmask = no
+
+	background_texture = "gfx/portraits/portrait_transparent.dds"
+	texture = "gfx/portraits/portrait_transparent.dds"
+
+	# block "portrait_transformation" {
+		portrait_scale = { 1.0 1.0 }
+		portrait_offset = { -0.07 0.0 }
+	# }
+
+	block "character_tooltip" {
+		tooltip_enabled = "[Character.IsValid]"
+		tooltipwidget = {
+			using = Character_tooltip
+		}
+	}
+
+	block "character_contextmenu" {
+		contextmenu_enabled = "[Character.IsValid]"
+		contextmenu_widget = {
+			CharacterContextMenu = {}
+		}
+	}
+
+	block "portrait_click" {
+		action_tooltip = {
+			click_type = left
+			click_mode = single
+
+			visible = "[Not(IsLobbyOpen)]"
+			title = "CHARACTER_CLICK_TOOLTIP_LEFT_CLICK"
+			on_action = "[ShowCharacter(Character.Self)]"
+		}
+
+		ondoubleclick = "[PanToCharacter(Character.Self)]"
+	}
+
+	block "rightclick" {
+		action_tooltip = {
+			click_type = right
+			click_mode = single
+
+			block "rightclick_action" {
+				cursor = "character_menu"
+				title = "CHARACTER_CLICK_TOOLTIP_RIGHT_CLICK"
+				on_action = "[PdxGuiWidget.ToggleContextMenu]"
+			}
+		}
+	}
+
+	block "hover" {
+		onmousehierarchyenter = "[PdxGuiWidget.SetHighlightCharacter(Character.Self)]"
+	}
+
+	portrait_texture = "[Character.GetPortrait( 'full_torso', 'camera_torso', 'idle', PdxGetWidgetScreenSize(PdxGuiWidget.Self) )]"
+
+	# block "grayscale" {
+		grayscale = "[Not(Character.IsAlive)]"
+	# }
+}
+
+template portrait_torso_button_template {
+	pop_out = no
+	gfxtype = portraitbuttongfx
+	shaderfile = "gfx/FX/jomini/gui_portrait.shader"
+
+	mirror = horizontal
+
+	intersectionmask = no
+
+	background_texture = "gfx/portraits/portrait_transparent.dds"
+	texture = "gfx/portraits/portrait_transparent.dds"
+
+	# block "portrait_transformation" {
+		portrait_scale = { 1.0 1.0 }
+		portrait_offset = { 0.0 0.0 }
+	# }
+
+	block "character_tooltip" {
+		tooltip_enabled = "[Character.IsValid]"
+		tooltipwidget = {
+			using = Character_tooltip
+		}
+	}
+
+	block "character_contextmenu" {
+		contextmenu_enabled = "[And(Character.IsValid, And(Not(IsLobbyOpen), IsPlayerValid))]"
+		contextmenu_widget = {
+			CharacterContextMenu = {}
+		}
+	}
+	
+	block "portrait_click" {
+		action_tooltip = {
+			click_type = left
+			click_mode = single
+
+			block "click_action" {
+				visible = "[And(Not(IsLobbyOpen), IsPlayerValid)]"
+				title = "CHARACTER_CLICK_TOOLTIP_LEFT_CLICK"
+				on_action = "[ShowCharacter(Character.Self)]"
+			}
+		}
+
+		ondoubleclick = "[PanToCharacter(Character.Self)]"
+	}
+
+	block "rightclick" {
+		action_tooltip = {
+			click_type = right
+			click_mode = single
+
+			block "rightclick_action" {
+				visible = "[And(Not(IsLobbyOpen), IsPlayerValid)]"
+				cursor = "character_menu"
+				title = "CHARACTER_CLICK_TOOLTIP_RIGHT_CLICK"
+				on_action = "[PdxGuiWidget.ToggleContextMenu]"
+			}
+		}
+	}
+
+	block "hover" {
+		onmousehierarchyenter = "[PdxGuiWidget.SetHighlightCharacter(Character.Self)]"
+	}
+
+	portrait_texture = "[Character.GetPortrait( 'full_torso', 'camera_torso', 'idle', PdxGetWidgetScreenSize(PdxGuiWidget.Self) )]"
+
+	# block "grayscale" {
+		grayscale = "[And(Not(Character.IsAlive), Character.IsValid)]"
+	# }
+}
+
+template portrait_standard_full_common {
+	using = portrait_torso_button_template
+	alwaystransparent = no
+	size = { 276 418 }
+
+	background_texture = "gfx/portraits/portrait_transparent.dds"
+	texture = "gfx/portraits/portrait_transparent.dds"
+	framesize = { 86 129 }
+	mask = "gfx/portraits/portrait_mask_superbig.dds"
+}
+
+template portrait_standard_full_body_center {
+	using = portrait_standard_full_common
+	portrait_texture = "[Character.GetAnimatedPortrait( 'full_torso', 'camera_body', 'idle', PdxGetWidgetScreenSize(PdxGuiWidget.Self) )]"
+}
+
+template portrait_standard_full_body_center_hre {
+	using = portrait_standard_full_common
+	portrait_texture = "[Character.GetAnimatedPortrait( 'full_torso', 'camera_body_hre', 'idle', PdxGetWidgetScreenSize(PdxGuiWidget.Self) )]"
+}
+
+# template portrait_standard_full_body_label {
+# 	using = portrait_standard_full_common
+# 	portrait_texture = "[Character.GetAnimatedPortrait( 'full_torso', 'camera_body', 'idle', PdxGetWidgetScreenSize(PdxGuiWidget.Self) )]"
+	
+# 	vbox = {
+# 		expand = { }
+# 		vbox = {
+# 			margin_top = 13
+# 			hbox = {
+
+# 				dynasty_shield_mid = {
+# 					visible = "[Character.HasDynasty]"
+# 					datacontext = "[Character.GetDynasty]"
+# 				}
+
+# 				lowborn_coat_of_arms = {}
+
+# 				vbox = {
+# 					visible = "[Character.HasCourtCountry]"
+# 					vbox = {
+# 						visible = "[Character.GetCourtCountry.IsReal]"
+# 						country_flag_small = {
+# 							datacontext = "[Character.GetCourtCountry]"
+# 							visible = "[Not(ObjectsEqual(Character.GetCourtCountry, Player.GetCountry ))]"
+# 						}
+# 					}
+# 				}
+# 			}
+
+# 			vbox = {
+# 				spacing = -7
+# 				vbox = { # dead character
+# 					visible = "[Not(Character.IsAlive)]"
+# 					hbox = {
+# 						margin = {17 1}
+# 						margin_bottom = 4
+# 						background = {
+# 							using = bg_name_banner
+# 						}
+# 						text_single = { 
+# 							text = "[Character.GetAgeInfo]"
+# 							using = Font_Type_Headers using = Font_Size_Very_Small default_format = "#yellow_titles"
+# 							maximumsize = { 200 -1 }
+# 							autoresize = yes
+# 						}
+# 					}
+# 				}
+# 				hbox = { # living character
+# 					visible = "[Character.IsAlive]"
+# 					vbox = {
+# 						visible = "[Character.HasCourtCountry]"
+# 						vbox = {
+# 							visible = "[Character.GetCourtCountry.IsReal]"
+# 							vbox = { # foreign character
+# 								visible = "[Not(ObjectsEqual(Character.GetCourtCountry, Player.GetCountry ))]"
+# 								hbox = {
+# 									margin = {17 1}
+# 									margin_bottom = 4
+# 									using = bg_name_banner
+									
+# 									text_single = {
+# 										text = "EVENT_CHARACTER_FOREIGN"
+# 										visible = "[Not(EqualTo_string(Character.GetRoleName, ''))]"
+# 										using = Font_Type_Flavor using = Font_Size_Very_Small default_format = "#yellow_titles"
+# 										maximumsize = { 200 -1 }
+# 										autoresize = yes
+# 									}
+# 									text_single = {
+# 										text = "EVENT_CHARACTER_FOREIGN_NO_ROLE"
+# 										visible = "[EqualTo_string(Character.GetRoleName, '')]"
+# 										using = Font_Type_Flavor using = Font_Size_Very_Small default_format = "#yellow_titles"
+# 										maximumsize = { 200 -1 }
+# 										autoresize = yes
+# 									}
+# 								}
+								
+# 							}
+# 							vbox = { # our character
+# 								visible = "[ObjectsEqual(Character.GetCourtCountry, Player.GetCountry )]"
+# 								hbox = {
+# 									margin = {17 1}
+# 									margin_bottom = 4
+# 									visible = "[Not(EqualTo_string(Character.GetRoleName, ''))]"
+									
+# 									using = bg_name_banner
+# 									text_single = {
+# 										text = "EVENT_CHARACTER_OURS"
+										
+# 										using = Font_Type_Flavor using = Font_Size_Very_Small default_format = "#yellow_titles"
+# 										maximumsize = { 200 -1 }
+# 										autoresize = yes
+# 									}
+# 								}
+								
+# 								text_single = {
+# 									text = "EVENT_CHARACTER_OURS_NO_ROLE"
+# 									visible = "[EqualTo_string(Character.GetRoleName, '')]"
+# 									using = Font_Type_Flavor using = Font_Size_Very_Small default_format = "#yellow_titles"
+# 									maximumsize = { 200 -1 }
+# 									autoresize = yes
+# 								}
+# 							}
+# 						}
+# 					}
+# 				}
+# 				hbox = {
+# 					margin = {17 1}
+# 					margin_bottom = 4
+# 					using = bg_name_banner
+# 					text_single = {
+# 						text = "[Character.GetNameToFit('(int32)22', '(bool)yes')]"
+# 						using = Font_Type_Headers
+# 						using = Font_Size_Small
+# 						default_format = "#yellow_titles"
+# 						maximumsize = { 200 -1 }
+# 						autoresize = yes
+# 					}
+# 				}
+# 			}
+# 		}
+# 	}
+# }
+
+template portrait_standard_full_body_right {
+	using = portrait_standard_full_common
+	portrait_texture = "[Character.GetAnimatedPortrait( 'full_torso', 'camera_body_right', 'idle', PdxGetWidgetScreenSize(PdxGuiWidget.Self) )]"
+}
+
+template portrait_standard_full_body_left {
+	using = portrait_standard_full_common
+	portrait_texture = "[Character.GetAnimatedPortrait( 'full_torso', 'camera_body_left', 'idle', PdxGetWidgetScreenSize(PdxGuiWidget.Self) )]"
+}
+
+# template portrait_standard_full_torso {
+# 	using = portrait_torso_button_template
+# 	alwaystransparent = no
+# 	size = { 165 251 }
+
+# 	background_texture = "gfx/portraits/portrait_transparent.dds"
+# 	texture = "gfx/portraits/portrait_transparent.dds"
+# 	framesize = { 86 129 }
+# 	mask = "gfx/portraits/portrait_mask_bigger.dds"
+# 	portrait_texture = "[Character.GetAnimatedPortrait( 'full_torso', 'camera_torso', 'idle', PdxGetWidgetScreenSize(PdxGuiWidget.Self) )]"
+# }
+
+template portrait_standard_head_common {
+	using = portrait_torso_button_template
+	alwaystransparent = no
+	background_texture = "gfx/portraits/portrait_transparent.dds"
+	texture = "gfx/portraits/portrait_transparent.dds"
+	mask = "gfx/portraits/portrait_mask.dds"
+}
+
+template portrait_standard_head {
+	using = portrait_standard_head_common
+	size = { 50 95 }
+	framesize = { 80 120 }
+	portrait_texture = "[Character.GetPortrait( 'head_portrait', 'camera_head', 'idle', PdxGetWidgetScreenSize(PdxGuiWidget.Self) )]"
+}
+
+template portrait_standard_head_framed {
+	using = portrait_standard_head_common
+	size = { 60 65  }
+	framesize = { 60 65  }
+	portrait_texture = "[Character.GetPortrait( 'head_portrait', 'camera_head_close', 'idle', PdxGetWidgetScreenSize(PdxGuiWidget.Self) )]"
+}
+
+template portrait_standard_head_cached {
+	using = portrait_standard_head_common
+	size = { 50 95 }
+	framesize = { 80 120 }
+	portrait_texture = "[Character.GetCachedPortrait( 'head_portrait', 'camera_head', 'idle', PdxGetWidgetScreenSize(PdxGuiWidget.Self) )]"
+}
+
+template portrait_standard_head_framed_cached {
+	using = portrait_standard_head_common
+	size = { 60 65  }
+	framesize = { 60 65  }
+	portrait_texture = "[Character.GetCachedPortrait( 'head_portrait', 'camera_head_close', 'idle', PdxGetWidgetScreenSize(PdxGuiWidget.Self) )]"
+}
+
+# template portrait_standard_head_left {
+# 	using = portrait_standard_head_common
+# 	size = { 50 95 }
+# 	framesize = { 80 120 }
+# 	portrait_texture = "[Character.GetPortrait( 'head_portrait', 'camera_head_left', 'idle', PdxGetWidgetScreenSize(PdxGuiWidget.Self) )]"
+# }
+
+# template portrait_small_head_left {
+# 	using = portrait_standard_head_common
+# 	size = { 50 95 }
+# 	framesize = { 80 120 }
+# 	portrait_texture = "[Character.GetPortrait( 'head_portrait', 'camera_small_head_left', 'idle', PdxGetWidgetScreenSize(PdxGuiWidget.Self) )]"
+# }
+
+# template portrait_standard_head_small {
+# 	using = portrait_standard_head_common
+# 	size = { 25 48 }
+# 	framesize = { 80 120 }
+# 	portrait_texture = "[Character.GetPortrait( 'head_portrait', 'camera_head', 'idle', PdxGetWidgetScreenSize(PdxGuiWidget.Self) )]"
+# }
+
+template portrait_standard_head_ani {
+	using = portrait_standard_head_common
+	size = { 50 95 }
+	framesize = { 80 120 }
+	portrait_texture = "[Character.GetAnimatedPortrait( 'head_portrait', 'camera_head', 'idle', PdxGetWidgetScreenSize(PdxGuiWidget.Self) )]"
+}
+
+# template portrait_standard_head_corner {
+# 	using = portrait_corner_button_template
+# 	alwaystransparent = no
+# 	size = { 50 90}
+
+# 	background_texture = "gfx/portraits/portrait_transparent.dds"
+# 	texture = "gfx/portraits/portrait_transparent.dds"
+# 	framesize = { 80 100 }
+# 	mask = "gfx/portraits/circle_mask.dds"
+
+# 	portrait_texture = "[Character.GetAnimatedPortrait( 'head_portrait', 'camera_head', 'idle', PdxGetWidgetScreenSize(PdxGuiWidget.Self) )]"
+# }
+
+template portrait_control_group {
+	using = portrait_corner_button_template
+	alwaystransparent = no
+	size = { 50 90}
+
+	background_texture = "gfx/portraits/portrait_transparent.dds"
+	texture = "gfx/portraits/portrait_transparent.dds"
+	framesize = { 80 100 }
+	mask = "gfx/portraits/circle_mask.dds"
+
+	portrait_texture = "[Character.GetAnimatedPortrait( 'head_portrait', 'camera_head', 'idle', PdxGetWidgetScreenSize(PdxGuiWidget.Self) )]"
+}
+
+types PortraitTypes
+{
+	# ---- Fallout: CRT flicker over Mr. House's terminal portrait --------------------------------------------
+	type fo_crt_flicker = widget {
+		size = { 100% 100% }
+		alwaystransparent = yes
+		visible = "[Character.MakeScope.GetVariable('fo_crt_screen').IsSet]"
+
+		# irregular brightness flicker of the screen light
+		icon = {
+			size = { 100% 100% }
+			texture = "gfx/interface/fallout/portrait/crt_flash.dds"
+			alwaystransparent = yes
+			alpha = 0
+
+			state = { name = fo_crt_f1	trigger_on_create = yes	alpha = 0.02	duration = 1.9	next = fo_crt_f2 }
+			state = { name = fo_crt_f2	alpha = 0.10	duration = 0.05	next = fo_crt_f3 }
+			state = { name = fo_crt_f3	alpha = 0.03	duration = 0.07	next = fo_crt_f4 }
+			state = { name = fo_crt_f4	alpha = 0.08	duration = 0.04	next = fo_crt_f5 }
+			state = { name = fo_crt_f5	alpha = 0.02	duration = 2.6	next = fo_crt_f6 }
+			state = { name = fo_crt_f6	alpha = 0.06	duration = 0.06	next = fo_crt_f7 }
+			state = { name = fo_crt_f7	alpha = 0.01	duration = 0.9	next = fo_crt_f8 }
+			state = { name = fo_crt_f8	alpha = 0.12	duration = 0.03	next = fo_crt_f9 }
+			state = { name = fo_crt_f9	alpha = 0.04	duration = 0.05	next = fo_crt_f1 }
+		}
+	}
+
+	# head portraits (the screen fills the picture): flicker + rolling refresh bar
+	type fo_crt_flicker_roll = fo_crt_flicker {
+		widget = {
+			size = { 100% 100% }
+			scissor = yes
+			alwaystransparent = yes
+
+			icon = {
+				size = { 100% 45% }
+				position = { 0 -70 }
+				texture = "gfx/interface/fallout/portrait/crt_rollbar.dds"
+				alwaystransparent = yes
+				alpha = 0.6
+
+				state = { name = fo_crt_roll_start	trigger_on_create = yes	position = { 0 -70 }	duration = 0.01	next = fo_crt_roll_down }
+				state = { name = fo_crt_roll_down	position = { 0 140 }	duration = 3.4	next = fo_crt_roll_wait }
+				state = { name = fo_crt_roll_wait	position = { 0 140 }	duration = 2.6	next = fo_crt_roll_start }
+			}
+		}
+	}
+	type portrait_standard_full_body_center_button = button {
+		using = portrait_standard_full_body_center
+		fo_crt_flicker = {}	# Fallout: Mr. House CRT
+	}
+
+	type portrait_standard_full_body_center_hre_button = button {
+		using = portrait_standard_full_body_center_hre
+		fo_crt_flicker = {}	# Fallout: Mr. House CRT
+	}
+
+	type portrait_standard_full_body_right_button = button {
+		using = portrait_standard_full_body_right
+		fo_crt_flicker = {}	# Fallout: Mr. House CRT
+	}
+
+	type portrait_standard_full_body_left_button = button {
+		using = portrait_standard_full_body_left
+		fo_crt_flicker = {}	# Fallout: Mr. House CRT
+	}
+
+###HEEEEREE#####
+	# type portrait_standard_full_torso_button = button {
+	# 	using = portrait_standard_full_body_left
+	# }
+	
+	type portrait_standard_head_button = button {
+		using = portrait_standard_head
+		fo_crt_flicker_roll = {}	# Fallout: Mr. House CRT
+	}
+
+	type portrait_standard_head_framed_button = button {
+		using = portrait_standard_head_framed
+		fo_crt_flicker_roll = {}	# Fallout: Mr. House CRT
+	}
+
+	type portrait_standard_head_cached_button = button {
+		using = portrait_standard_head_cached
+		fo_crt_flicker_roll = {}	# Fallout: Mr. House CRT
+	}
+
+	type portrait_standard_head_framed_cached_button = button {
+		using = portrait_standard_head_framed_cached
+		fo_crt_flicker_roll = {}	# Fallout: Mr. House CRT
+	}
+
+	# type portrait_standard_head_left_button = button {
+	# 	using = portrait_standard_head_left
+	# }
+
+	# type portrait_small_head_left_button = button {
+	# 	using = portrait_small_head_left
+	# }
+
+	# type portrait_standard_head_small_button = button {
+	# 	using = portrait_standard_head_small
+	# }
+
+	type portrait_standard_head_ani_button = button {
+		using = portrait_standard_head_ani
+		fo_crt_flicker_roll = {}	# Fallout: Mr. House CRT
+	}
+
+	# type portrait_standard_head_corner_button = button {
+	# 	using = portrait_standard_head_corner
+	# }
+
+	type portrait_control_group_button = button {
+		using = portrait_control_group
+		fo_crt_flicker_roll = {}	# Fallout: Mr. House CRT
+	}
+}

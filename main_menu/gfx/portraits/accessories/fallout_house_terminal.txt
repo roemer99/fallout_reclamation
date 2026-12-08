@@ -1,0 +1,5 @@
+﻿# Mr. House is shown as his Lucky 38 terminal screen (big CRT with his face + control desk), worn in the clothes
+# slot. Built in _work/portrait_mr_house/terminal/ (build_terminal.py, make_terminal_tex.py, export_terminal.py).
+male_clothes_fo_house_terminal = {
+	entity = { required_tags = ""		shared_pose_entity = torso		entity = male_clothes_fo_house_terminal_entity }
+}

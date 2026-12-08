@@ -1,0 +1,7 @@
+﻿l_english:
+ fo_debug.1.title: "DEBUG: Blast Door Damaged"
+ fo_debug.1.desc: "Test event. The blast door of the Vault capital is marked as damaged - the map should show the destroyed entrance with smoke."
+ fo_debug.1.a: "Damage the door"
+ fo_debug.2.title: "DEBUG: Blast Door Repaired"
+ fo_debug.2.desc: "Test event. The damage mark is removed - the map should show the closed or open entrance again."
+ fo_debug.2.a: "Repair the door"

@@ -1,0 +1,22 @@
+﻿# FALLOUT RECLAMATION - Securitron PDQ-88b (Mr. House's robot army, New Vegas only).
+# Model: in_game/gfx/models/units/fallout/unit_fo_securitron, constructor securitron_tag
+# (main_menu/gfx/unit_graphics/units/zz_fallout_securitron.txt). Built in _work/securitron/.
+a_nvg_securitron = {
+	copy_from = a_age_1_traditions_heavy_infantry
+	is_special = yes
+	buildable = yes
+
+	# 2026-12-07 user: no food, no money (see zz_fallout_nvg_robots.txt for why -0.33)
+	maintenance_demand = fo_robot_maintenance	# no goods -> 0 gold upkeep
+	food_consumption_per_strength = -0.33	# cancels the heavy infantry base 0.33
+
+	combat_power = 1.5
+	morale_damage_taken = -0.25		# robots do not panic
+	strength_damage_taken = -0.1		# titanium alloy chassis
+
+	country_potential = {
+		has_or_had_tag = NVG
+	}
+
+	gfx_tags = { securitron_tag }
+}

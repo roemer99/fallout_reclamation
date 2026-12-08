@@ -1,0 +1,6 @@
+﻿l_english:
+ fo_debug_war.1.title: "DEBUG: Enemy next door"
+ fo_debug_war.1.desc: "Test event. Creates a hostile neighbour with troops so you can fight right away, without military access."
+ fo_debug_war.1.a: "A border location of ours rebels (new country, 4 regiments, war)"
+ fo_debug_war.1.b: "A neighbouring foreign location arms up (4 regiments, its owner declares war)"
+ fo_debug_war.1.c: "Never mind"

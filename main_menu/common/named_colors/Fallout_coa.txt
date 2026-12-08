@@ -9,4 +9,20 @@ colors = {
 	vault_tec_bright_gold = rgb { 239 221 111 }
 	us_army_green = rgb { 80 87 72 }
 	
+
+	## FACTIONS (2026-12-02)
+	bos_steel_grey = rgb { 58 56 52 }
+	bos_gold = rgb { 214 170 50 }
+	responder_red = rgb { 165 32 38 }
+	responder_blue = rgb { 38 78 148 }
+	freestates_blue = rgb { 72 128 176 }
+	freestates_black = rgb { 25 25 28 }
+	freestates_ring = rgb { 60 60 64 }
+	freestates_white = rgb { 225 225 220 }
+	minutemen_blue = rgb { 62 92 122 }
+	minutemen_white = rgb { 235 235 230 }
+	house_black = rgb { 22 20 20 }
+	house_red = rgb { 150 25 30 }
+	house_gold = rgb { 212 175 55 }
+	old_glory_blue = rgb { 10 49 97 }		# US flag / state flag field blue (#0A3161) - CEG flag 2026-12-04
 } 

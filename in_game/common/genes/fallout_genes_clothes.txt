@@ -1,0 +1,27 @@
+﻿accessory_genes = {
+
+	INJECT_OR_CREATE:clothes = {
+
+		# Generic Vault-Tec jumpsuit (no vault number). Children keep vanilla clothes.
+		vault_jumpsuit = {
+			index = 900
+			male = {
+				1 = male_clothes_vault_jumpsuit
+			}
+			female = {
+				1 = female_clothes_vault_jumpsuit
+			}
+			boy = {
+				1 = ger_child_cloth_set_a
+			}
+			girl = {
+				1 = child_cloth
+			}
+			adolescent_boy = boy
+			adolescent_girl = girl
+			infant = {
+				1 = infant_cloth_swaddle_basic
+			}
+		}
+	}
+}

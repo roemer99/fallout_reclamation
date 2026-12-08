@@ -1,0 +1,193 @@
+﻿#####################################################################
+## FALLOUT RECLAMATION - Vault 21: Card Collection (deck backs as trophies)
+## Opened / closed with the "Card Collection" button in the Vault Management panel
+## (global GUI variable fo_collection), never during a Caravan game.
+## Placed in the situation view (in_game/gui/situation_view.gui) next to the panel.
+## One tile per deck, 4 per row, the list scrolls: a new deck = a new tile here
+## (see the list in script_values/fallout_vav_caravan_values.txt).
+##   - not won yet: dark shade + "?" (tooltip: who you have to beat)
+##   - in use: golden frame
+##   - click: use this deck (scripted GUI vav_cv_select_deck_N)
+#####################################################################
+
+types FalloutCaravanCollection
+{
+	type vcv_deck_tile = button {
+		size = { 136 232 }
+		block "tile_click" {}
+		block "tile_tooltip" {}
+
+		# golden frame: deck in use
+		widget = {
+			size = { 132 192 }
+			position = { 2 0 }
+			alwaystransparent = yes
+			background = { using = bg_expeditions_card_frame_texture }
+			block "tile_selected" { visible = no }
+		}
+
+		# card back
+		icon = {
+			size = { 120 180 }
+			position = { 8 6 }
+			alwaystransparent = yes
+			block "tile_back" {}
+		}
+
+		# not won yet: shadow (dark core, lighter towards the edges) + "?"
+		widget = {
+			size = { 120 180 }
+			position = { 8 6 }
+			alwaystransparent = yes
+			block "tile_locked" { visible = no }
+			icon = { size = { 100% 100% } texture = "gfx/interface/fallout/caravan/table/lock_shade.dds" alwaystransparent = yes }
+			text_single = { parentanchor = center fontsize = 56 text = "VAV_CV_DECK_LOCKED" alwaystransparent = yes }
+		}
+
+		# name
+		text_single = {
+			position = { 0 196 }
+			size = { 136 30 }
+			autoresize = no
+			align = center|nobaseline
+			alwaystransparent = yes
+			block "tile_name" {}
+		}
+	}
+
+	type vcv_collection_window = widget {
+		name = "fallout_caravan_collection"
+		size = { 680 760 }
+		parentanchor = right|vcenter
+		widgetanchor = left|vcenter
+		position = { 10 0 }
+		alwaystransparent = no
+		filter_mouse = all
+		visible = "[And(GetVariableSystem.Exists('fo_collection'), LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_active'), '(CFixedPoint)1'))]"
+
+		icon = { size = { 100% 100% } texture = "gfx/interface/fallout/caravan/table/table_1.dds" }
+		widget = { size = { 100% 100% } alwaystransparent = yes background = { using = bg_expeditions_card_frame_texture } }
+		icon = { size = { 100% 100% } texture = "gfx/interface/fallout/caravan/table/shade.dds" alpha = 0.45 alwaystransparent = yes }
+
+		vbox = {
+			size = { 100% 100% }
+			margin = { 30 22 }
+			spacing = 8
+
+			hbox = {
+				layoutpolicy_horizontal = expanding
+				text_single = { text = "VAV_CV_COLLECTION_TITLE" using = Font_Size_Big }
+				expand = {}
+			}
+			text_single = { text = "VAV_CV_COLLECTION_DESC" }
+
+			scrollarea = {
+				size = { 620 640 }
+				scrollbarpolicy_horizontal = always_off
+
+				scrollwidget = {
+					vbox = {
+						spacing = 14
+						margin = { 0 6 }
+						hbox = {
+							spacing = 10
+							vcv_deck_tile = {	# deck 1
+								blockoverride "tile_click" { onclick = "[GetScriptedGui('vav_cv_select_deck_1').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" enabled = "[GetScriptedGui('vav_cv_select_deck_1').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" }
+								blockoverride "tile_tooltip" { tooltip = "VAV_CV_DECK_TT_1" }
+								blockoverride "tile_back" { texture = "gfx/interface/fallout/caravan/backs/back_1.dds" }
+								blockoverride "tile_selected" { visible = "[And(GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_deck'), '(CFixedPoint)1'), LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_deck'), '(CFixedPoint)2'))]" }
+								blockoverride "tile_locked" { visible = "[LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_deck_owned_1'), '(CFixedPoint)1')]" }
+								blockoverride "tile_name" { text = "VAV_CV_DECK_NAME_1" }
+							}
+							vcv_deck_tile = {	# deck 2
+								blockoverride "tile_click" { onclick = "[GetScriptedGui('vav_cv_select_deck_2').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" enabled = "[GetScriptedGui('vav_cv_select_deck_2').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" }
+								blockoverride "tile_tooltip" { tooltip = "VAV_CV_DECK_TT_2" }
+								blockoverride "tile_back" { texture = "gfx/interface/fallout/caravan/backs/back_2.dds" }
+								blockoverride "tile_selected" { visible = "[And(GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_deck'), '(CFixedPoint)2'), LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_deck'), '(CFixedPoint)3'))]" }
+								blockoverride "tile_locked" { visible = "[LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_deck_owned_2'), '(CFixedPoint)1')]" }
+								blockoverride "tile_name" { text = "VAV_CV_DECK_NAME_2" }
+							}
+							vcv_deck_tile = {	# deck 3
+								blockoverride "tile_click" { onclick = "[GetScriptedGui('vav_cv_select_deck_3').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" enabled = "[GetScriptedGui('vav_cv_select_deck_3').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" }
+								blockoverride "tile_tooltip" { tooltip = "VAV_CV_DECK_TT_3" }
+								blockoverride "tile_back" { texture = "gfx/interface/fallout/caravan/backs/back_3.dds" }
+								blockoverride "tile_selected" { visible = "[And(GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_deck'), '(CFixedPoint)3'), LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_deck'), '(CFixedPoint)4'))]" }
+								blockoverride "tile_locked" { visible = "[LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_deck_owned_3'), '(CFixedPoint)1')]" }
+								blockoverride "tile_name" { text = "VAV_CV_DECK_NAME_3" }
+							}
+							vcv_deck_tile = {	# deck 4
+								blockoverride "tile_click" { onclick = "[GetScriptedGui('vav_cv_select_deck_4').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" enabled = "[GetScriptedGui('vav_cv_select_deck_4').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" }
+								blockoverride "tile_tooltip" { tooltip = "VAV_CV_DECK_TT_4" }
+								blockoverride "tile_back" { texture = "gfx/interface/fallout/caravan/backs/back_4.dds" }
+								blockoverride "tile_selected" { visible = "[And(GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_deck'), '(CFixedPoint)4'), LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_deck'), '(CFixedPoint)5'))]" }
+								blockoverride "tile_locked" { visible = "[LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_deck_owned_4'), '(CFixedPoint)1')]" }
+								blockoverride "tile_name" { text = "VAV_CV_DECK_NAME_4" }
+							}
+							expand = {}
+						}
+						hbox = {
+							spacing = 10
+							vcv_deck_tile = {	# deck 5
+								blockoverride "tile_click" { onclick = "[GetScriptedGui('vav_cv_select_deck_5').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" enabled = "[GetScriptedGui('vav_cv_select_deck_5').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" }
+								blockoverride "tile_tooltip" { tooltip = "VAV_CV_DECK_TT_5" }
+								blockoverride "tile_back" { texture = "gfx/interface/fallout/caravan/backs/back_5.dds" }
+								blockoverride "tile_selected" { visible = "[And(GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_deck'), '(CFixedPoint)5'), LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_deck'), '(CFixedPoint)6'))]" }
+								blockoverride "tile_locked" { visible = "[LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_deck_owned_5'), '(CFixedPoint)1')]" }
+								blockoverride "tile_name" { text = "VAV_CV_DECK_NAME_5" }
+							}
+							vcv_deck_tile = {	# deck 6
+								blockoverride "tile_click" { onclick = "[GetScriptedGui('vav_cv_select_deck_6').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" enabled = "[GetScriptedGui('vav_cv_select_deck_6').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" }
+								blockoverride "tile_tooltip" { tooltip = "VAV_CV_DECK_TT_6" }
+								blockoverride "tile_back" { texture = "gfx/interface/fallout/caravan/backs/back_6.dds" }
+								blockoverride "tile_selected" { visible = "[And(GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_deck'), '(CFixedPoint)6'), LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_deck'), '(CFixedPoint)7'))]" }
+								blockoverride "tile_locked" { visible = "[LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_deck_owned_6'), '(CFixedPoint)1')]" }
+								blockoverride "tile_name" { text = "VAV_CV_DECK_NAME_6" }
+							}
+							vcv_deck_tile = {	# deck 7
+								blockoverride "tile_click" { onclick = "[GetScriptedGui('vav_cv_select_deck_7').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" enabled = "[GetScriptedGui('vav_cv_select_deck_7').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" }
+								blockoverride "tile_tooltip" { tooltip = "VAV_CV_DECK_TT_7" }
+								blockoverride "tile_back" { texture = "gfx/interface/fallout/caravan/backs/back_7.dds" }
+								blockoverride "tile_selected" { visible = "[And(GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_deck'), '(CFixedPoint)7'), LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_deck'), '(CFixedPoint)8'))]" }
+								blockoverride "tile_locked" { visible = "[LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_deck_owned_7'), '(CFixedPoint)1')]" }
+								blockoverride "tile_name" { text = "VAV_CV_DECK_NAME_7" }
+							}
+							vcv_deck_tile = {	# deck 8
+								blockoverride "tile_click" { onclick = "[GetScriptedGui('vav_cv_select_deck_8').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" enabled = "[GetScriptedGui('vav_cv_select_deck_8').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" }
+								blockoverride "tile_tooltip" { tooltip = "VAV_CV_DECK_TT_8" }
+								blockoverride "tile_back" { texture = "gfx/interface/fallout/caravan/backs/back_8.dds" }
+								blockoverride "tile_selected" { visible = "[And(GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_deck'), '(CFixedPoint)8'), LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_deck'), '(CFixedPoint)9'))]" }
+								blockoverride "tile_locked" { visible = "[LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_deck_owned_8'), '(CFixedPoint)1')]" }
+								blockoverride "tile_name" { text = "VAV_CV_DECK_NAME_8" }
+							}
+							expand = {}
+						}
+						hbox = {
+							spacing = 10
+							vcv_deck_tile = {	# deck 9
+								blockoverride "tile_click" { onclick = "[GetScriptedGui('vav_cv_select_deck_9').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" enabled = "[GetScriptedGui('vav_cv_select_deck_9').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" }
+								blockoverride "tile_tooltip" { tooltip = "VAV_CV_DECK_TT_9" }
+								blockoverride "tile_back" { texture = "gfx/interface/fallout/caravan/backs/back_9.dds" }
+								blockoverride "tile_selected" { visible = "[And(GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_deck'), '(CFixedPoint)9'), LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_deck'), '(CFixedPoint)10'))]" }
+								blockoverride "tile_locked" { visible = "[LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_deck_owned_9'), '(CFixedPoint)1')]" }
+								blockoverride "tile_name" { text = "VAV_CV_DECK_NAME_9" }
+							}
+							expand = {}
+						}
+					}
+				}
+
+				scrollbar_vertical = { using = Scrollbar_Vertical_Small }
+			}
+			expand = {}
+		}
+
+		# close button, top right corner inside the frame (gui/fallout_buttons.gui)
+		fo_button_close = {
+			parentanchor = right|top
+			widgetanchor = right|top
+			position = { -6 6 }
+			tooltip = "VAV_CV_COLLECTION_CLOSE"
+			onclick = "[GetVariableSystem.Clear('fo_collection')]"
+		}
+	}
+}

@@ -1,0 +1,569 @@
+﻿#####################################################################
+## FALLOUT RECLAMATION - Main menu as a Pip-Boy terminal
+##
+## Used by main_menu/gui/frontend_mainview.gui (override):
+##   fo_main_menu          replaces the vanilla FrontEndMenu: logo, then a Pip-Boy screen
+##                         (frame rendered in Blender, _work/main_menu_frame/) holding the
+##                         entries of block "frontend_menu_middle_section".
+##                         Block "frontend_menu_bottom_layout" (login widget) stays below it.
+##   fo_menu_button        terminal entry "> Label" (vanilla labels, all entries incl. Settings/Quit)
+##   fo_continue_flag      small flag behind "Continue as"
+##   fo_small_screen_back/_front, fo_term_label, fo_term_link: login box below the menu
+##                         (caesar_status_widget override in frontend_mainview.gui)
+##   fo_menu_button_small  same as fo_menu_button (kept for compatibility)
+##
+## Selection: hovering an entry stores its key in the global GUI variable 'fo_menu'.
+## The amber box and the amber text are only shown on the entry whose key is stored.
+## Leaving an entry does NOT clear it, so the box stays on the last selected entry.
+## Per entry (blockoverride): fo_hover, fo_selected, fo_selected_text,
+## fo_not_selected_text, fo_label, fo_label_selected.
+##
+## Sounds: hover / click / quit play Fallout 4 Pip-Boy sounds via repurposed vanilla Wwise events
+##   (loading_screen/sound/banks/windows/*.bnk, built by _work/main_menu_sounds/build_soundbanks.py).
+## Font: FalloutTerminalFont (vanilla Noto Sans Mono SemiCondensed), loading_screen/fonts/fallout_fonts.font
+## Text formats: fo_term_text (green) / fo_term_text_selected (amber) / fo_term_text_dim,
+##   loading_screen/gui/textformatting.gui. fontcolor does not work (default_format wins).
+##
+## Screen layers (bottom -> top), all in gfx/interface/fallout/main_menu/:
+##   pipboy_screen_bg        dark phosphor green, brighter centre
+##   entries
+##   pipboy_screen_scanlines CRT lines (period 4 px)
+##   pipboy_screen_rollbar   bright band rolling down (refresh bar), clipped by scissor
+##   pipboy_screen_flash     power-on flash + irregular brightness flicker
+##   pipboy_screen_glass     vignette, hood shadow, glass reflection
+##   pipboy_frame            Pip-Boy bezel (Blender render, 2x)
+## Screen in the 712 x 570 frame: textures at x 41, y 48, 630 x 480 (CRT outline with bulging
+##   sides, _work/main_menu_frame/crt_shape.py); entries box x 58, y 69, 596 x 446, entries 566 wide.
+## Textures: _work/main_menu_frame/make_screen_textures.py
+#####################################################################
+
+types FalloutMainMenu
+{
+	# --- menu column without the vanilla panel ---
+	type fo_main_menu = widget {
+		size = { 740 100% }
+		position = { 0 0 }
+		allow_outside = yes
+
+		vbox = {
+			margin = { 0 10 }	# v5: whole menu moved up (was 45)
+			using = layoutpolicy_expanding
+
+			# game title / logo (vanilla size as before)
+			hbox = {
+				layoutpolicy_horizontal = expanding
+				widget = {
+					allow_outside = yes
+					size = { 460 250 }
+					using = FrontEndGameTitle
+				}
+				expand = {}
+			}
+
+			hbox = {
+				layoutpolicy_horizontal = expanding
+				fo_pipboy_screen = {}
+				expand = {}
+			}
+
+			block "frontend_menu_bottom_layout" {}
+
+			expand = {}
+		}
+	}
+
+	type fo_pipboy_screen = widget {
+		size = { 712 570 }
+		allow_outside = yes
+
+		# 1. screen background
+		icon = {
+			position = { 41 48 }
+			size = { 630 480 }
+			texture = "gfx/interface/fallout/main_menu/pipboy_screen_bg.dds"
+			alwaystransparent = yes
+		}
+
+		# 2. entries: fixed box inside the screen. The vbox fills the box; the trailing
+		#    expand takes the free space, so rows keep their own height and stay left.
+		widget = {
+			position = { 58 69 }
+			size = { 596 446 }
+
+			vbox = {
+				size = { 100% 100% }
+				spacing = 0
+
+				state = {
+					name = fo_tube_a
+					trigger_on_create = yes
+					alpha = 1
+					duration = 1.7
+					using = Animation_Curve_Default
+					next = fo_tube_b
+				}
+				state = {
+					name = fo_tube_b
+					alpha = 0.9
+					duration = 2.3
+					using = Animation_Curve_Default
+					next = fo_tube_a
+				}
+
+				block "frontend_menu_middle_section" {}
+				expand = {}
+			}
+		}
+
+		# 3. scanlines
+		icon = {
+			position = { 41 48 }
+			size = { 630 480 }
+			texture = "gfx/interface/fallout/main_menu/pipboy_screen_scanlines.dds"
+			alwaystransparent = yes
+		}
+
+		# 4. rolling refresh bar, clipped to the screen
+		widget = {
+			position = { 41 48 }
+			size = { 630 480 }
+			scissor = yes
+			alwaystransparent = yes
+
+			icon = {
+				size = { 630 140 }
+				position = { 0 -140 }
+				texture = "gfx/interface/fallout/main_menu/pipboy_screen_rollbar.dds"
+				alwaystransparent = yes
+
+				state = {
+					name = fo_roll_start
+					trigger_on_create = yes
+					position = { 0 -140 }
+					duration = 0.01
+					next = fo_roll_down
+				}
+				state = {
+					name = fo_roll_down
+					position = { 0 480 }
+					duration = 6.5
+					next = fo_roll_wait
+				}
+				state = {
+					name = fo_roll_wait
+					position = { 0 480 }
+					duration = 2.5
+					next = fo_roll_start
+				}
+			}
+		}
+
+		# 5. power-on flash, then irregular flicker
+		icon = {
+			position = { 41 48 }
+			size = { 630 480 }
+			texture = "gfx/interface/fallout/main_menu/pipboy_screen_flash.dds"
+			alwaystransparent = yes
+			alpha = 0
+
+			state = {
+				name = fo_boot
+				trigger_on_create = yes
+				alpha = 0.45
+				duration = 0.06
+				next = fo_boot_fade
+			}
+			state = {
+				name = fo_boot_fade
+				alpha = 0
+				duration = 0.7
+				using = Animation_Curve_EaseOut
+				next = fo_flick_1
+			}
+			state = {
+				name = fo_flick_1
+				alpha = 0
+				duration = 3.1
+				next = fo_flick_2
+			}
+			state = {
+				name = fo_flick_2
+				alpha = 0.05
+				duration = 0.05
+				next = fo_flick_3
+			}
+			state = {
+				name = fo_flick_3
+				alpha = 0.01
+				duration = 0.08
+				next = fo_flick_4
+			}
+			state = {
+				name = fo_flick_4
+				alpha = 0.04
+				duration = 0.04
+				next = fo_flick_5
+			}
+			state = {
+				name = fo_flick_5
+				alpha = 0
+				duration = 4.7
+				next = fo_flick_6
+			}
+			state = {
+				name = fo_flick_6
+				alpha = 0.03
+				duration = 0.06
+				next = fo_flick_1
+			}
+		}
+
+		# 6. glass: vignette, hood shadow, reflection
+		icon = {
+			position = { 41 48 }
+			size = { 630 480 }
+			texture = "gfx/interface/fallout/main_menu/pipboy_screen_glass.dds"
+			alwaystransparent = yes
+		}
+
+		# 7. Pip-Boy bezel on top
+		icon = {
+			size = { 712 570 }
+			texture = "gfx/interface/fallout/main_menu/pipboy_frame.dds"
+			alwaystransparent = yes
+		}
+	}
+
+	# --- terminal entry "> Label" (vanilla label text) ---
+	type fo_menu_button = button {
+		size = { 566 34 }	# 2026-11-29: was 42 (status lines now inside the screen)
+		minimumsize = { 566 34 }
+		maximumsize = { 566 34 }
+		layoutpolicy_horizontal = fixed
+		layoutpolicy_vertical = fixed
+		block "fo_hover" {}
+
+		# Pip-Boy sounds (Fallout 3/NV originals, patched into the UI banks, see _docs/main_menu_pipboy.md):
+		# hover = event UI_button_gameNew (ui_pipboy_highlight), click = UI_button_gameContinue (ui_pipboy_select).
+		# Own states with the vanilla names replace the default hover (snd_UI_hover) and press
+		# (snd_UI_buttonPress). A blockoverride "hover_on_button_default" did NOT work here.
+		state = {
+			name = _mouse_hierarchy_enter
+			on_start = "[PlayUIEffect('UI_button_gameNew')]"
+		}
+		state = {
+			name = _mouse_hierarchy_leave
+		}
+		state = {
+			name = _mouse_press
+			on_start = "[PlayUIEffect('UI_button_gameContinue')]"
+			# 2026-11-29: every menu entry leaves / covers the main screen -> trailer card off (user: the
+			# trailer sound must stop when the trailer can no longer be in front). Vanilla has no
+			# "main menu visible" binding and children of the hidden mainmenu_panel get no _hide, so this
+			# is done on the entry press. All no-ops when no trailer plays (Stop / Resume of a sound that
+			# does not play / is not paused do nothing). Done directly instead of fo_vidb = 'end', because
+			# the trigger_when states in fallout_trailer_video.gui may not run while the panel is hidden.
+			on_start = "[PlayUIEffect('FO_trailer_fallout_s2_stop')]"
+			on_start = "[PdxGuiInterruptThenTriggerAllAnimations('fo_b_go', 'fo_b_off')]"
+			on_start = "[GetVariableSystem.Clear('fo_vid_sound')]"
+			on_start = "[GetVariableSystem.Set('fo_vidb', 'end')]"
+			on_start = "[GetVariableSystem.Clear('fo_music_paused')]"
+			on_start = "[PlayUIEffect('FO_menu_music_resume')]"
+		}
+		state = {
+			name = _mouse_release
+		}
+
+		# amber selection box. The texture has a 6 px transparent glow margin on every side, so the icon
+		# is 12 px bigger than the entry and shifted by -6: the visible line then encloses the entry.
+		icon = {
+			position = { -6 -6 }
+			block "fo_box_size" { size = { 578 46 } }
+			texture = "gfx/interface/fallout/main_menu/pipboy_select_box.dds"
+			spriteType = corneredstretched
+			spriteborder = { 12 12 }
+			alwaystransparent = yes
+			block "fo_selected" { visible = no }
+		}
+
+		# green prompt + text (not selected)
+		text_single = {
+			parentanchor = left|vcenter
+			position = { 12 0 }
+			align = left|nobaseline
+			block "fo_font_size" { fontsize = 26 }
+			default_format = "#fo_term_text"
+			raw_text = ">"
+			alwaystransparent = yes
+			block "fo_not_selected_text" {}
+		}
+		text_single = {
+			parentanchor = left|vcenter
+			position = { 42 0 }
+			align = left|nobaseline
+			block "fo_font_size" { fontsize = 26 }
+			default_format = "#fo_term_text"
+			alwaystransparent = yes
+			block "fo_label" {}
+			block "fo_not_selected_text" {}
+		}
+
+		# amber prompt + text (selected)
+		text_single = {
+			parentanchor = left|vcenter
+			position = { 12 0 }
+			align = left|nobaseline
+			block "fo_font_size" { fontsize = 26 }
+			default_format = "#fo_term_text_selected"
+			raw_text = ">"
+			alwaystransparent = yes
+			block "fo_selected_text" { visible = no }
+		}
+		text_single = {
+			parentanchor = left|vcenter
+			position = { 42 0 }
+			align = left|nobaseline
+			block "fo_font_size" { fontsize = 26 }
+			default_format = "#fo_term_text_selected"
+			alwaystransparent = yes
+			block "fo_label_selected" {}
+			block "fo_selected_text" { visible = no }
+		}
+
+		# dim prompt + text (entry not available, e.g. Save in Ironman). Hidden unless overridden.
+		text_single = {
+			parentanchor = left|vcenter
+			position = { 12 0 }
+			align = left|nobaseline
+			block "fo_font_size" { fontsize = 26 }
+			default_format = "#fo_term_text_dim"
+			raw_text = ">"
+			alwaystransparent = yes
+			block "fo_dim_text" { visible = no }
+		}
+		text_single = {
+			parentanchor = left|vcenter
+			position = { 42 0 }
+			align = left|nobaseline
+			block "fo_font_size" { fontsize = 26 }
+			default_format = "#fo_term_text_dim"
+			alwaystransparent = yes
+			block "fo_label" {}
+			block "fo_dim_text" { visible = no }
+		}
+	}
+
+	# ---------------- in-game Esc menu (in_game/gui/ingame_menu.gui override) ----------------
+	# Same Pip-Boy screen as the main menu, centred, all vanilla entries incl. EXIT inside the screen,
+	# small Pip-Boy box below with version (click = copy, vanilla VersionInfoOnClick) and the MP invite.
+	# Entries are 40 px (main menu 42): up to 11 entries (multiplayer) fit the 446 px entries box.
+	# Selection key: GUI variable 'fo_pause' (separate from the main menu's 'fo_menu').
+	# 2026-11-29: status lines (version, pause text, MP invite) are now INSIDE the screen, after the
+	# entries and a dashed line (template fo_pause_status_lines in ingame_menu.gui).
+	type fo_pause_menu = widget {
+		parentanchor = center
+		size = { 712 570 }
+		allow_outside = yes
+		fo_pipboy_screen = {}
+	}
+
+	# 31 px (main menu 34): up to 11 entries (multiplayer) + status lines fit the 446 px entries box
+	type fo_pause_button = fo_menu_button {
+		size = { 566 31 }
+		minimumsize = { 566 31 }
+		maximumsize = { 566 31 }
+		blockoverride "fo_box_size" { size = { 578 43 } }
+		blockoverride "fo_font_size" { fontsize = 24 }
+	}
+
+	# small country flag behind "Continue as" (vanilla early_country_flag, display only)
+	type fo_continue_flag = early_country_flag {
+		visible = "[HasCountryFlagCoatOfArms(PlaythroughItem.GetFlag)]"
+		size = { 30 20 }
+
+		blockoverride "show_as_button" { visible = no }
+		blockoverride "show_as_icon" { visible = yes }
+		blockoverride "tooltip" {
+			tooltip_enabled = no
+			tagtooltip_enabled = no
+		}
+		blockoverride "contextmenu" { contextmenu_enabled = no }
+		blockoverride "flag" {
+			block "flag" {
+				datacontext = "[GetCountryFlagCoatOfArms(PlaythroughItem.GetFlag)]"
+				texture = "[CoatOfArmsWrapper.GetTexture('(int32)144','(int32)96')]"
+				frame = "[CoatOfArmsWrapper.GetFrame('(int32)144','(int32)96')]"
+				framesize = "[CoatOfArmsWrapper.GetFrameSizeOrFallback('(int32)144','(int32)96','(float)0.5')]"
+			}
+			texture_density = 2
+		}
+		blockoverride "click" {}
+		blockoverride "double_click" {}
+		blockoverride "hover" {}
+	}
+
+	type fo_menu_button_small = fo_menu_button {}
+
+	# ---------------- login box (caesar_status_widget in frontend_mainview.gui) ----------------
+	# Small Pip-Boy screen 712 x 170: screen textures at x 33, y 38, 646 x 94 (base 640 x 90, bulge 3/2),
+	# frame pipboy_frame_small.dds (build_frame.py with FRAME_MODE=small).
+	type fo_small_screen_back = widget {
+		size = { 712 170 }
+		alwaystransparent = yes
+		icon = {
+			position = { 33 38 }
+			size = { 646 94 }
+			texture = "gfx/interface/fallout/main_menu/pipboy_small_screen_bg.dds"
+			alwaystransparent = yes
+		}
+	}
+
+	type fo_small_screen_front = widget {
+		size = { 712 170 }
+		alwaystransparent = yes
+		icon = {
+			position = { 33 38 }
+			size = { 646 94 }
+			texture = "gfx/interface/fallout/main_menu/pipboy_small_screen_scanlines.dds"
+			alwaystransparent = yes
+		}
+		icon = {
+			position = { 33 38 }
+			size = { 646 94 }
+			texture = "gfx/interface/fallout/main_menu/pipboy_small_screen_glass.dds"
+			alwaystransparent = yes
+		}
+		icon = {
+			size = { 712 170 }
+			texture = "gfx/interface/fallout/main_menu/pipboy_frame_small.dds"
+			alwaystransparent = yes
+		}
+	}
+
+	# dashed separator line between the menu entries and the status lines inside the Pip-Boy screen
+	# (main menu login status, Esc menu version/pause). 566 wide, 16 high.
+	type fo_term_divider = text_single {
+		size = { 566 14 }
+		autoresize = no
+		align = left|nobaseline
+		fontsize = 16
+		default_format = "#fo_term_text_dim"
+		raw_text = "------------------------------------------------------------"
+		alwaystransparent = yes
+	}
+
+	# terminal text (green). Override default_format for dim/amber.
+	type fo_term_label = text_single {
+		align = left|nobaseline
+		fontsize = 18
+		default_format = "#fo_term_text"
+		alwaystransparent = yes
+	}
+
+	# clickable terminal text (login box). Hover highlight like the menu entries: entering stores the
+	# link key in the GUI variable 'fo_link', leaving clears it; amber box + amber text are visible
+	# while the key matches. (Button texture frames upframe/overframe did NOT show in EU5.)
+	# Per instance: blockoverride "fo_link_hover" { onmousehierarchyenter/leave },
+	#   "fo_link_on" { visible = HasValue }, "fo_link_off" { visible = Not(HasValue) }, "fo_link_text".
+	type fo_term_link = button {
+		tooltipwidget = { BasicFunctionalTooltip = {} }
+		block "fo_link_hover" {}
+
+		state = {
+			name = _mouse_hierarchy_enter
+			on_start = "[PlayUIEffect('UI_button_gameNew')]"
+		}
+		state = {
+			name = _mouse_hierarchy_leave
+		}
+		state = {
+			name = _mouse_press
+			on_start = "[PlayUIEffect('UI_button_gameContinue')]"
+		}
+		state = {
+			name = _mouse_release
+		}
+
+		# pipboy_link_box.dds: same amber box as the menu, but drawn right at the edge (no glow margin),
+		# because a link's size follows its text
+		icon = {
+			size = { 100% 100% }
+			texture = "gfx/interface/fallout/main_menu/pipboy_link_box.dds"
+			spriteType = corneredstretched
+			spriteborder = { 8 8 }
+			alwaystransparent = yes
+			block "fo_link_on" { visible = no }
+		}
+		text_single = {
+			align = left|nobaseline
+			fontsize = 18
+			default_format = "#fo_term_text"
+			margin = { 5 1 }
+			resizeparent = yes
+			alwaystransparent = yes
+			block "fo_link_text" {}
+			block "fo_link_off" {}
+		}
+		text_single = {
+			align = left|nobaseline
+			fontsize = 18
+			default_format = "#fo_term_text_selected"
+			margin = { 5 1 }
+			alwaystransparent = yes
+			block "fo_link_text" {}
+			block "fo_link_on" { visible = no }
+		}
+	}
+
+	# Steam logo as a terminal link (same hover box)
+	type fo_steam_link = fo_term_link {
+		size = { 34 30 }
+		blockoverride "fo_link_text" { raw_text = "   " }	# spaces: keeps the width; an empty text would show DEFAULT_TEXT
+		icon = {
+			parentanchor = center
+			size = { 24 24 }
+			texture = "gfx/interface/logos/steam_logo.dds"
+			alwaystransparent = yes
+		}
+	}
+
+	# Trailer card bottom right (replaces the Paradox news carousel, frontend_mainview.gui).
+	# Same size as the vanilla news main slot, image + vanilla illustration frame on top.
+	# Not clickable: EU5 GUI has no function that opens an own web link -> link in the tooltip.
+	# Hover: grows to 600 x 308 (= flipbook frame size), anchored bottom right -> grows up/left.
+	# The series card overrides "fo_card_size_states": large while hovered OR while the trailer plays.
+	type fo_trailer_card = widget {
+		size = { 451 230 }
+		alwaystransparent = no	# needed for the tooltip and the hover states
+
+		block "fo_card_size_states" {
+			state = {
+				name = _mouse_hierarchy_enter
+				duration = 0.2
+				size = { 600 308 }
+			}
+			state = {
+				name = _mouse_hierarchy_leave
+				duration = 0.2
+				size = { 451 230 }
+			}
+		}
+
+		block "fo_trailer_content" {
+			icon = {
+				size = { 100% 100% }
+				block "fo_trailer_texture" { texture = "gfx/interface/fallout/main_menu/trailer_fallout_s2.dds" }
+				alwaystransparent = yes
+			}
+		}
+		icon = {
+			size = { 100% 100% }
+			texture = "gfx/interface/component_decoration/loading_screen_illustration_frame.dds"
+			texture_density = 2
+			spriteType = corneredstretched
+			spriteBorder = { 60 60 }
+			alwaystransparent = yes
+		}
+	}
+
+}

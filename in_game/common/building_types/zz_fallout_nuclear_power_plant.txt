@@ -1,0 +1,37 @@
+﻿# FALLOUT RECLAMATION - Nuclear power plant (2026-12-07, user: generic Fallout-style energy production everywhere,
+# but nobody may build it yet -> unlocked only by fo_nuclear_power_advance (age 6, deeper than every vanilla advance,
+# in_game/common/advances/zz_fallout_nuclear_advances.txt).
+# Pre-war plants stand at game start in the real 1950s sites + the Fallout plants (town_setup fo_nuclear_plant,
+# main_menu/setup/2078/07_cities_and_buildings.txt; site list _work/map_nuclear_plant/sites.py).
+# Produces ENERGY (not tradeable, transport_cost 1000) from tools only - no fuel good exists in the mod.
+# Map model: in_game/gfx/map/city_data/fallout_nuclear_power_plant.txt (shown while the building stands).
+fo_nuclear_power_plant = {
+	is_foreign = no
+	pop_type = laborers
+	max_levels = 5			# reactor units
+	employment_size = 0.04
+
+	category = infrastructure_category
+
+	town = yes
+	city = yes
+	rural_settlement = yes
+
+	expensive = yes
+	build_time = generic_town_build_time
+
+	unique_production_methods = {
+		fo_fission_reactor = {
+			tools = 0.02
+			produced = energy
+			output = 3
+
+			category = guild_input
+		}
+	}
+
+	construction_demand = town_building_construction
+
+	modifier = {
+	}
+}

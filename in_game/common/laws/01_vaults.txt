@@ -12,6 +12,8 @@
             crown_estate
         }
         years = 2
+        on_activate = { fallout_vav_law_dispute_effect = yes }	# Vault 21: a new law can start a dispute (events/vaults/vav_disputes.txt)
+        on_deactivate = { fallout_vav_remember_policy_effect = { POLICY = vault_tec_override } }	# Vault 21: the policy a lost dispute brings back
     }
     clearance_level_access = {
         country_modifier = {
@@ -20,6 +22,8 @@
             nobles_estate
         }
         years = 2
+        on_activate = { fallout_vav_law_dispute_effect = yes }	# Vault 21: a new law can start a dispute (events/vaults/vav_disputes.txt)
+        on_deactivate = { fallout_vav_remember_policy_effect = { POLICY = clearance_level_access } }	# Vault 21: the policy a lost dispute brings back
     }
     open_mainframe = {
         country_modifier = {
@@ -28,6 +32,8 @@
             burghers_estate
         }
         years = 2
+        on_activate = { fallout_vav_law_dispute_effect = yes }	# Vault 21: a new law can start a dispute (events/vaults/vav_disputes.txt)
+        on_deactivate = { fallout_vav_remember_policy_effect = { POLICY = open_mainframe } }	# Vault 21: the policy a lost dispute brings back
     }
 }
 
@@ -52,6 +58,8 @@ vault_isolation_law = {
             nobles_estate
         }
         years = 2
+        on_activate = { fallout_vav_law_dispute_effect = yes }	# Vault 21: a new law can start a dispute (events/vaults/vav_disputes.txt)
+        on_deactivate = { fallout_vav_remember_policy_effect = { POLICY = isolation_isolationism } }	# Vault 21: the policy a lost dispute brings back
     }
 
     isolation_limited_contacts = {
@@ -63,6 +71,8 @@ vault_isolation_law = {
             burghers_estate
         }
         years = 2
+        on_activate = { fallout_vav_law_dispute_effect = yes }	# Vault 21: a new law can start a dispute (events/vaults/vav_disputes.txt)
+        on_deactivate = { fallout_vav_remember_policy_effect = { POLICY = isolation_limited_contacts } }	# Vault 21: the policy a lost dispute brings back
     }
 
     isolation_unrestricted = {
@@ -74,6 +84,8 @@ vault_isolation_law = {
             crown_estate
         }
         years = 2
+        on_activate = { fallout_vav_law_dispute_effect = yes }	# Vault 21: a new law can start a dispute (events/vaults/vav_disputes.txt)
+        on_deactivate = { fallout_vav_remember_policy_effect = { POLICY = isolation_unrestricted } }	# Vault 21: the policy a lost dispute brings back
     }
 }
 
@@ -91,6 +103,8 @@ vault_administrative_law = {
             crown_estate
         }
         years = 2
+        on_activate = { fallout_vav_law_dispute_effect = yes }	# Vault 21: a new law can start a dispute (events/vaults/vav_disputes.txt)
+        on_deactivate = { fallout_vav_remember_policy_effect = { POLICY = zax_mainframe_automation } }	# Vault 21: the policy a lost dispute brings back
     }
 
     administrative_department = {
@@ -100,6 +114,8 @@ vault_administrative_law = {
             nobles_estate
         }
         years = 2
+        on_activate = { fallout_vav_law_dispute_effect = yes }	# Vault 21: a new law can start a dispute (events/vaults/vav_disputes.txt)
+        on_deactivate = { fallout_vav_remember_policy_effect = { POLICY = administrative_department } }	# Vault 21: the policy a lost dispute brings back
     }
 
     executive_overseer = {
@@ -109,6 +125,8 @@ vault_administrative_law = {
             crown_estate
         }
         years = 2
+        on_activate = { fallout_vav_law_dispute_effect = yes }	# Vault 21: a new law can start a dispute (events/vaults/vav_disputes.txt)
+        on_deactivate = { fallout_vav_remember_policy_effect = { POLICY = executive_overseer } }	# Vault 21: the policy a lost dispute brings back
     }
 }
 
@@ -125,6 +143,8 @@ vault_legal_code_law = {
             crown_estate
         }
         years = 2
+        on_activate = { fallout_vav_law_dispute_effect = yes }	# Vault 21: a new law can start a dispute (events/vaults/vav_disputes.txt)
+        on_deactivate = { fallout_vav_remember_policy_effect = { POLICY = vault_tec_regulations } }	# Vault 21: the policy a lost dispute brings back
     }
     mandatory_rehabilitation = {
         country_modifier = {
@@ -133,6 +153,8 @@ vault_legal_code_law = {
             burghers_estate
         }
         years = 2
+        on_activate = { fallout_vav_law_dispute_effect = yes }	# Vault 21: a new law can start a dispute (events/vaults/vav_disputes.txt)
+        on_deactivate = { fallout_vav_remember_policy_effect = { POLICY = mandatory_rehabilitation } }	# Vault 21: the policy a lost dispute brings back
     }
     surface_banishment = {
         country_modifier = {
@@ -141,6 +163,8 @@ vault_legal_code_law = {
             nobles_estate
         }
         years = 2
+        on_activate = { fallout_vav_law_dispute_effect = yes }	# Vault 21: a new law can start a dispute (events/vaults/vav_disputes.txt)
+        on_deactivate = { fallout_vav_remember_policy_effect = { POLICY = surface_banishment } }	# Vault 21: the policy a lost dispute brings back
     }
     capital_punishment = {
         country_modifier = {
@@ -149,6 +173,8 @@ vault_legal_code_law = {
             military
         }
         years = 2
+        on_activate = { fallout_vav_law_dispute_effect = yes }	# Vault 21: a new law can start a dispute (events/vaults/vav_disputes.txt)
+        on_deactivate = { fallout_vav_remember_policy_effect = { POLICY = capital_punishment } }	# Vault 21: the policy a lost dispute brings back
     }
 }
 
@@ -166,6 +192,8 @@ vault_religious_law = {
             crown_estate
         }
         years = 2
+        on_activate = { fallout_vav_law_dispute_effect = yes }	# Vault 21: a new law can start a dispute (events/vaults/vav_disputes.txt)
+        on_deactivate = { fallout_vav_remember_policy_effect = { POLICY = strict_secularism } }	# Vault 21: the policy a lost dispute brings back
     }
     sanctioned_pre_war_chapels = {
         country_modifier = {
@@ -174,6 +202,8 @@ vault_religious_law = {
             clergy_estate
         }
         years = 2
+        on_activate = { fallout_vav_law_dispute_effect = yes }	# Vault 21: a new law can start a dispute (events/vaults/vav_disputes.txt)
+        on_deactivate = { fallout_vav_remember_policy_effect = { POLICY = sanctioned_pre_war_chapels } }	# Vault 21: the policy a lost dispute brings back
     }
     cult_of_overseer = {
         country_modifier = {
@@ -182,6 +212,8 @@ vault_religious_law = {
             crown_estate
         }
         years = 2
+        on_activate = { fallout_vav_law_dispute_effect = yes }	# Vault 21: a new law can start a dispute (events/vaults/vav_disputes.txt)
+        on_deactivate = { fallout_vav_remember_policy_effect = { POLICY = cult_of_overseer } }	# Vault 21: the policy a lost dispute brings back
     }
     techno_worship = {
         country_modifier = {
@@ -190,6 +222,8 @@ vault_religious_law = {
             burghers_estate
         }
         years = 2
+        on_activate = { fallout_vav_law_dispute_effect = yes }	# Vault 21: a new law can start a dispute (events/vaults/vav_disputes.txt)
+        on_deactivate = { fallout_vav_remember_policy_effect = { POLICY = techno_worship } }	# Vault 21: the policy a lost dispute brings back
     }
 }
 
@@ -207,6 +241,8 @@ vault_marriage_law = {
             crown_estate
         }
         years = 2
+        on_activate = { fallout_vav_law_dispute_effect = yes }	# Vault 21: a new law can start a dispute (events/vaults/vav_disputes.txt)
+        on_deactivate = { fallout_vav_remember_policy_effect = { POLICY = regulated_breeding } }	# Vault 21: the policy a lost dispute brings back
     }
     closed_vault_endogamy = {
         country_modifier = {
@@ -215,6 +251,8 @@ vault_marriage_law = {
             nobles_estate
         }
         years = 2
+        on_activate = { fallout_vav_law_dispute_effect = yes }	# Vault 21: a new law can start a dispute (events/vaults/vav_disputes.txt)
+        on_deactivate = { fallout_vav_remember_policy_effect = { POLICY = closed_vault_endogamy } }	# Vault 21: the policy a lost dispute brings back
     }
     surface_integration = {
         country_modifier = {
@@ -223,6 +261,8 @@ vault_marriage_law = {
             burghers_estate
         }
         years = 2
+        on_activate = { fallout_vav_law_dispute_effect = yes }	# Vault 21: a new law can start a dispute (events/vaults/vav_disputes.txt)
+        on_deactivate = { fallout_vav_remember_policy_effect = { POLICY = surface_integration } }	# Vault 21: the policy a lost dispute brings back
     }
 }
 
@@ -240,6 +280,8 @@ vault_cultural_law = {
             crown_estate
         }
         years = 2
+        on_activate = { fallout_vav_law_dispute_effect = yes }	# Vault 21: a new law can start a dispute (events/vaults/vav_disputes.txt)
+        on_deactivate = { fallout_vav_remember_policy_effect = { POLICY = vault_supremacy } }	# Vault 21: the policy a lost dispute brings back
     }
     pre_war_preservation = {
         country_modifier = {
@@ -248,6 +290,8 @@ vault_cultural_law = {
             nobles_estate
         }
         years = 2
+        on_activate = { fallout_vav_law_dispute_effect = yes }	# Vault 21: a new law can start a dispute (events/vaults/vav_disputes.txt)
+        on_deactivate = { fallout_vav_remember_policy_effect = { POLICY = pre_war_preservation } }	# Vault 21: the policy a lost dispute brings back
     }
     utilitarian_survivalism = {
         country_modifier = {
@@ -256,6 +300,8 @@ vault_cultural_law = {
             burghers_estate
         }
         years = 2
+        on_activate = { fallout_vav_law_dispute_effect = yes }	# Vault 21: a new law can start a dispute (events/vaults/vav_disputes.txt)
+        on_deactivate = { fallout_vav_remember_policy_effect = { POLICY = utilitarian_survivalism } }	# Vault 21: the policy a lost dispute brings back
     }
 }
 
@@ -273,6 +319,8 @@ vault_education_law = {
             burghers_estate
         }
         years = 2
+        on_activate = { fallout_vav_law_dispute_effect = yes }	# Vault 21: a new law can start a dispute (events/vaults/vav_disputes.txt)
+        on_deactivate = { fallout_vav_remember_policy_effect = { POLICY = goat_standardization } }	# Vault 21: the policy a lost dispute brings back
     }
     overseer_indoctrination = {
         country_modifier = {
@@ -281,6 +329,8 @@ vault_education_law = {
             crown_estate
         }
         years = 2
+        on_activate = { fallout_vav_law_dispute_effect = yes }	# Vault 21: a new law can start a dispute (events/vaults/vav_disputes.txt)
+        on_deactivate = { fallout_vav_remember_policy_effect = { POLICY = overseer_indoctrination } }	# Vault 21: the policy a lost dispute brings back
     }
     generational_apprenticeship = {
         country_modifier = {
@@ -289,6 +339,8 @@ vault_education_law = {
             nobles_estate
         }
         years = 2
+        on_activate = { fallout_vav_law_dispute_effect = yes }	# Vault 21: a new law can start a dispute (events/vaults/vav_disputes.txt)
+        on_deactivate = { fallout_vav_remember_policy_effect = { POLICY = generational_apprenticeship } }	# Vault 21: the policy a lost dispute brings back
     }
 }
 
@@ -321,6 +373,8 @@ vault_ressources_law = {
             crown_estate
         }
         years = 2
+        on_activate = { fallout_vav_law_dispute_effect = yes }	# Vault 21: a new law can start a dispute (events/vaults/vav_disputes.txt)
+        on_deactivate = { fallout_vav_remember_policy_effect = { POLICY = strict_rationing } }	# Vault 21: the policy a lost dispute brings back
     }
     # Dwellers receive half of their usual share
     merit_based = {
@@ -340,6 +394,8 @@ vault_ressources_law = {
             nobles_estate
         }
         years = 2
+        on_activate = { fallout_vav_law_dispute_effect = yes }	# Vault 21: a new law can start a dispute (events/vaults/vav_disputes.txt)
+        on_deactivate = { fallout_vav_remember_policy_effect = { POLICY = merit_based } }	# Vault 21: the policy a lost dispute brings back
     }
     # No rationing: the reserves shrink much faster
     utopian_abundance = {
@@ -349,6 +405,8 @@ vault_ressources_law = {
             burghers_estate
         }
         years = 2
+        on_activate = { fallout_vav_law_dispute_effect = yes }	# Vault 21: a new law can start a dispute (events/vaults/vav_disputes.txt)
+        on_deactivate = { fallout_vav_remember_policy_effect = { POLICY = utopian_abundance } }	# Vault 21: the policy a lost dispute brings back
     }
 }
 
@@ -366,6 +424,8 @@ vault_science_law = {
             nobles_estate
         }
         years = 2
+        on_activate = { fallout_vav_law_dispute_effect = yes }	# Vault 21: a new law can start a dispute (events/vaults/vav_disputes.txt)
+        on_deactivate = { fallout_vav_remember_policy_effect = { POLICY = medical_focus } }	# Vault 21: the policy a lost dispute brings back
     }
     engineering_focus = {
         country_modifier = {
@@ -374,6 +434,8 @@ vault_science_law = {
             nobles_estate
         }
         years = 2
+        on_activate = { fallout_vav_law_dispute_effect = yes }	# Vault 21: a new law can start a dispute (events/vaults/vav_disputes.txt)
+        on_deactivate = { fallout_vav_remember_policy_effect = { POLICY = engineering_focus } }	# Vault 21: the policy a lost dispute brings back
     }
     agricultural_focus = {
         country_modifier = {
@@ -383,6 +445,8 @@ vault_science_law = {
             burghers_estate
         }
         years = 2
+        on_activate = { fallout_vav_law_dispute_effect = yes }	# Vault 21: a new law can start a dispute (events/vaults/vav_disputes.txt)
+        on_deactivate = { fallout_vav_remember_policy_effect = { POLICY = agricultural_focus } }	# Vault 21: the policy a lost dispute brings back
     }
     unrestricted_experimentation = {
         country_modifier = {
@@ -391,6 +455,8 @@ vault_science_law = {
             nobles_estate
         }
         years = 2
+        on_activate = { fallout_vav_law_dispute_effect = yes }	# Vault 21: a new law can start a dispute (events/vaults/vav_disputes.txt)
+        on_deactivate = { fallout_vav_remember_policy_effect = { POLICY = unrestricted_experimentation } }	# Vault 21: the policy a lost dispute brings back
     }
 }
 
@@ -408,6 +474,8 @@ vault_security_law = {
             crown_estate
         }
         years = 2
+        on_activate = { fallout_vav_law_dispute_effect = yes }	# Vault 21: a new law can start a dispute (events/vaults/vav_disputes.txt)
+        on_deactivate = { fallout_vav_remember_policy_effect = { POLICY = total_surveillance } }	# Vault 21: the policy a lost dispute brings back
     }
     perimeter_lockdown = {
         country_modifier = {
@@ -417,6 +485,8 @@ vault_security_law = {
             nobles_estate
         }
         years = 2
+        on_activate = { fallout_vav_law_dispute_effect = yes }	# Vault 21: a new law can start a dispute (events/vaults/vav_disputes.txt)
+        on_deactivate = { fallout_vav_remember_policy_effect = { POLICY = perimeter_lockdown } }	# Vault 21: the policy a lost dispute brings back
     }
     civilian_militia = {
         country_modifier = {
@@ -425,6 +495,8 @@ vault_security_law = {
             burghers_estate
         }
         years = 2
+        on_activate = { fallout_vav_law_dispute_effect = yes }	# Vault 21: a new law can start a dispute (events/vaults/vav_disputes.txt)
+        on_deactivate = { fallout_vav_remember_policy_effect = { POLICY = civilian_militia } }	# Vault 21: the policy a lost dispute brings back
     }
     minimized_presence = {
         country_modifier = {
@@ -433,5 +505,7 @@ vault_security_law = {
             burghers_estate
         }
         years = 2
+        on_activate = { fallout_vav_law_dispute_effect = yes }	# Vault 21: a new law can start a dispute (events/vaults/vav_disputes.txt)
+        on_deactivate = { fallout_vav_remember_policy_effect = { POLICY = minimized_presence } }	# Vault 21: the policy a lost dispute brings back
     }
 }

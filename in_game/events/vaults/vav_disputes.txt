@@ -1,0 +1,226 @@
+﻿namespace = vav_disputes
+
+# =============================================================================
+# FALLOUT RECLAMATION - Vault 21: disputes settled at the casino tables
+# =============================================================================
+# Logic: common/scripted_effects/fallout_vav_dispute_effects.txt
+#   .1 a new law (35 % when a Vault law is changed)
+#   .2 rations      .3 living quarters      .4 council debate   (3 % per month)
+#   options: Blackjack / Roulette / Caravan (the game decides) or Overseer decree
+#   .10 dispute won (the Overseer prevails)    .11 dispute lost
+#   .12 law dispute lost: the new law is revoked
+# The game starts are in hidden_effect: the card draws (random_list) would otherwise
+# list every possible card as a "possible outcome" in the tooltip.
+# =============================================================================
+
+vav_disputes.1 = {
+	type = country_event
+	title = vav_disputes.1.title
+	desc = vav_disputes.1.desc
+	hide_portraits = yes
+
+	trigger = { tag = VAV }
+
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	option = {
+		name = vav_disputes.option_a
+		historical_option = no
+		custom_tooltip = vav_disputes.option_a_tt
+		hidden_effect = { fallout_vav_dispute_play_blackjack_effect = yes }
+	}
+	option = {
+		name = vav_disputes.option_b
+		historical_option = no
+		custom_tooltip = vav_disputes.option_b_tt
+		hidden_effect = { fallout_vav_dispute_play_roulette_effect = yes }
+	}
+	option = {
+		name = vav_disputes.option_c
+		historical_option = no
+		custom_tooltip = vav_disputes.option_c_tt
+		hidden_effect = { fallout_vav_dispute_play_caravan_effect = yes }
+	}
+	option = {
+		name = vav_disputes.option_d
+		historical_option = no
+		fallout_vav_dispute_decree_effect = yes
+	}
+}
+
+vav_disputes.2 = {
+	type = country_event
+	title = vav_disputes.2.title
+	desc = vav_disputes.2.desc
+	hide_portraits = yes
+
+	trigger = { tag = VAV }
+
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	option = {
+		name = vav_disputes.option_a
+		historical_option = no
+		custom_tooltip = vav_disputes.option_a_tt
+		hidden_effect = { fallout_vav_dispute_play_blackjack_effect = yes }
+	}
+	option = {
+		name = vav_disputes.option_b
+		historical_option = no
+		custom_tooltip = vav_disputes.option_b_tt
+		hidden_effect = { fallout_vav_dispute_play_roulette_effect = yes }
+	}
+	option = {
+		name = vav_disputes.option_c
+		historical_option = no
+		custom_tooltip = vav_disputes.option_c_tt
+		hidden_effect = { fallout_vav_dispute_play_caravan_effect = yes }
+	}
+	option = {
+		name = vav_disputes.option_d
+		historical_option = no
+		fallout_vav_dispute_decree_effect = yes
+	}
+}
+
+vav_disputes.3 = {
+	type = country_event
+	title = vav_disputes.3.title
+	desc = vav_disputes.3.desc
+	hide_portraits = yes
+
+	trigger = { tag = VAV }
+
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	option = {
+		name = vav_disputes.option_a
+		historical_option = no
+		custom_tooltip = vav_disputes.option_a_tt
+		hidden_effect = { fallout_vav_dispute_play_blackjack_effect = yes }
+	}
+	option = {
+		name = vav_disputes.option_b
+		historical_option = no
+		custom_tooltip = vav_disputes.option_b_tt
+		hidden_effect = { fallout_vav_dispute_play_roulette_effect = yes }
+	}
+	option = {
+		name = vav_disputes.option_c
+		historical_option = no
+		custom_tooltip = vav_disputes.option_c_tt
+		hidden_effect = { fallout_vav_dispute_play_caravan_effect = yes }
+	}
+	option = {
+		name = vav_disputes.option_d
+		historical_option = no
+		fallout_vav_dispute_decree_effect = yes
+	}
+}
+
+vav_disputes.4 = {
+	type = country_event
+	title = vav_disputes.4.title
+	desc = vav_disputes.4.desc
+	hide_portraits = yes
+
+	trigger = { tag = VAV }
+
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	option = {
+		name = vav_disputes.option_a
+		historical_option = no
+		custom_tooltip = vav_disputes.option_a_tt
+		hidden_effect = { fallout_vav_dispute_play_blackjack_effect = yes }
+	}
+	option = {
+		name = vav_disputes.option_b
+		historical_option = no
+		custom_tooltip = vav_disputes.option_b_tt
+		hidden_effect = { fallout_vav_dispute_play_roulette_effect = yes }
+	}
+	option = {
+		name = vav_disputes.option_c
+		historical_option = no
+		custom_tooltip = vav_disputes.option_c_tt
+		hidden_effect = { fallout_vav_dispute_play_caravan_effect = yes }
+	}
+	option = {
+		name = vav_disputes.option_d
+		historical_option = no
+		fallout_vav_dispute_decree_effect = yes
+	}
+}
+
+# Dispute won: the Overseer prevails
+vav_disputes.10 = {
+	type = country_event
+	title = vav_disputes.10.title
+	desc = vav_disputes.10.desc
+	hide_portraits = yes
+
+	trigger = { tag = VAV }
+
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	option = {
+		name = vav_disputes.10.a
+		historical_option = no
+	}
+}
+
+# Dispute lost: the Overseer's authority suffers
+vav_disputes.11 = {
+	type = country_event
+	title = vav_disputes.11.title
+	desc = vav_disputes.11.desc
+	hide_portraits = yes
+
+	trigger = { tag = VAV }
+
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	option = {
+		name = vav_disputes.11.a
+		historical_option = no
+	}
+}
+
+# Law dispute lost: the new law has been revoked (fallout_vav_revert_law_effect)
+vav_disputes.12 = {
+	type = country_event
+	title = vav_disputes.12.title
+	desc = vav_disputes.12.desc
+	hide_portraits = yes
+
+	trigger = { tag = VAV }
+
+	illustration_tags = {
+		10 = regular
+		10 = interior
+	}
+
+	option = {
+		name = vav_disputes.12.a
+		historical_option = no
+	}
+}

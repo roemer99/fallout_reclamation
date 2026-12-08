@@ -1,0 +1,12 @@
+﻿l_english:
+ # Pip-Boy login box below the main menu (caesar_status_widget, main_menu/gui/frontend_mainview.gui)
+ FO_LINK_TITLE: "VAULT-TEC LINK:"
+ FO_LINK_STATUS: "STATUS:"
+ FO_LINK_ONLINE: "ONLINE"
+ FO_LINK_CONNECTING: "CONNECTING..."
+ FO_LINK_OFFLINE: "OFFLINE"
+ FO_LINK_STEAM: "STEAM"
+ # Trailer cards bottom right of the main menu (fo_trailer_card, replaces the Paradox news)
+ FO_TRAILER_SERIES_TT: "#T Fallout - Season Two#!\nOfficial trailer (Prime Video)\n\nClick: play from the start with sound (click again to stop)\n\nyoutu.be/V2desorHsY8"
+ FO_TRAILER_76_TT: "#T Fallout 76#!\nOfficial live-action trailer (Bethesda)\n\nyoutu.be/7zMIYZDXbQc"
+ FO_TRAILER_SERIES_STOP_TT: "#T Fallout - Season Two#!\nClick: stop the trailer"

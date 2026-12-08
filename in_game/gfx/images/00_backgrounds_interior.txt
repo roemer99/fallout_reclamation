@@ -164,7 +164,7 @@ vaults_backgrounds_interior = {
 		trigger = {
 			event_illustration_background_trigger = yes
 			scope:target_pop_type_bckg ?= { this = pop_type:nobles }
-			scope:target_culture_bckg ?= { gfx_culture_applicable = vaults_gfx }
+			is_vault_country = yes
 		}
 	}
 
@@ -176,7 +176,7 @@ vaults_backgrounds_interior = {
 		trigger = {
 			event_illustration_background_trigger = yes
 			scope:target_pop_type_bckg ?= { this = pop_type:burghers }
-			scope:target_culture_bckg ?= { gfx_culture_applicable = vaults_gfx }
+			is_vault_country = yes
 		}
 	}
 
@@ -188,7 +188,7 @@ vaults_backgrounds_interior = {
 		trigger = {
 			event_illustration_background_trigger = yes
 			scope:target_pop_type_bckg ?= { this = pop_type:soldiers }
-			scope:target_culture_bckg ?= { gfx_culture_applicable = vaults_gfx }
+			is_vault_country = yes
 		}
 	}
 
@@ -200,7 +200,7 @@ vaults_backgrounds_interior = {
 		scope = country
 		trigger = {
 			event_illustration_background_trigger = yes
-			scope:target_culture_bckg ?= { gfx_culture_applicable = vaults_gfx }
+			is_vault_country = yes
 		}
 	}
 }

@@ -1,0 +1,107 @@
+﻿# FALLOUT RECLAMATION - pre-war nuclear power plants at game start (2026-12-07)
+# Called once from fallout_on_game_start (on_action/fallout_on_actions.txt).
+# The plant is an EXTRA building: the location keeps its normal start buildings, rank and resource.
+# Vault 32 (ventureno) + Vault 68 (allegheny) get theirs via town_setup vault_town_nuclear instead.
+fallout_nuclear_start_plant_effect = {
+	# Poseidon Energy Turbine #18-F, Boston (fallout)
+	if = {
+		limit = { exists = location:shawmut }
+		location:shawmut = {
+			construct_building = {
+				building_type = building_type:fo_nuclear_power_plant
+				instant = yes
+			}
+		}
+	}
+	# EBR-I / BORAX-III, Arco ID (real)
+	if = {
+		limit = { exists = location:pohoko_ikkatee }
+		location:pohoko_ikkatee = {
+			construct_building = {
+				building_type = building_type:fo_nuclear_power_plant
+				instant = yes
+			}
+		}
+	}
+	# Vallecitos BWR, CA (real)
+	if = {
+		limit = { exists = location:chochenyo }
+		location:chochenyo = {
+			construct_building = {
+				building_type = building_type:fo_nuclear_power_plant
+				instant = yes
+			}
+		}
+	}
+	# Dresden Nuclear Power Station, IL (real)
+	if = {
+		limit = { exists = location:waupecan }
+		location:waupecan = {
+			construct_building = {
+				building_type = building_type:fo_nuclear_power_plant
+				instant = yes
+			}
+		}
+	}
+	# Yankee Rowe, MA (real)
+	if = {
+		limit = { exists = location:pontoosuck }
+		location:pontoosuck = {
+			construct_building = {
+				building_type = building_type:fo_nuclear_power_plant
+				instant = yes
+			}
+		}
+	}
+	# Indian Point, NY (real)
+	if = {
+		limit = { exists = location:nochpeem }
+		location:nochpeem = {
+			construct_building = {
+				building_type = building_type:fo_nuclear_power_plant
+				instant = yes
+			}
+		}
+	}
+	# Enrico Fermi, MI (real)
+	if = {
+		limit = { exists = location:giwitatigweiasibi }
+		location:giwitatigweiasibi = {
+			construct_building = {
+				building_type = building_type:fo_nuclear_power_plant
+				instant = yes
+			}
+		}
+	}
+	# Nuclear Power Demonstration, Rolphton ON (real)
+	if = {
+		limit = { exists = location:nichabau }
+		location:nichabau = {
+			construct_building = {
+				building_type = building_type:fo_nuclear_power_plant
+				instant = yes
+			}
+		}
+	}
+	# Poseidon Oil Reactor #5, Gecko (fallout)
+	if = {
+		limit = { exists = location:humbokado }
+		location:humbokado = {
+			construct_building = {
+				building_type = building_type:fo_nuclear_power_plant
+				instant = yes
+			}
+		}
+	}
+	# Poseidon Energy Plant WV-06 (fallout)
+	if = {
+		limit = { exists = location:moneton }
+		location:moneton = {
+			construct_building = {
+				building_type = building_type:fo_nuclear_power_plant
+				instant = yes
+			}
+		}
+	}
+	debug_log = "FALLOUT DEBUG: pre-war nuclear plants placed"
+}

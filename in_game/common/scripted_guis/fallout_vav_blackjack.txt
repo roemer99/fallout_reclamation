@@ -16,6 +16,10 @@ vav_blackjack_open = {
 	is_valid = {
 		tag = VAV
 		custom_tooltip = {
+			text = vav_casino_in_game_tt
+			NOT = { has_variable = vav_cv_active }
+		}
+		custom_tooltip = {
 			text = vav_blackjack_cooldown_tt
 			NOT = { has_variable = vav_bj_cooldown }
 		}
@@ -47,6 +51,10 @@ vav_roulette_open = {
 	is_valid = {
 		tag = VAV
 		custom_tooltip = {
+			text = vav_casino_in_game_tt
+			NOT = { has_variable = vav_cv_active }
+		}
+		custom_tooltip = {
 			text = vav_roulette_cooldown_tt
 			NOT = { has_variable = vav_rl_cooldown }
 		}
@@ -71,7 +79,10 @@ vav_caravan_open = {
 
 	is_valid = {
 		tag = VAV
-		NOT = { has_variable = vav_cv_active }
+		custom_tooltip = {
+			text = vav_casino_in_game_tt
+			NOT = { has_variable = vav_cv_active }
+		}
 		custom_tooltip = {
 			text = vav_caravan_cooldown_tt
 			NOT = { has_variable = vav_cv_cooldown }
@@ -89,27 +100,109 @@ vav_caravan_open = {
 vav_cv_play_1 = {
 	scope = country
 	is_shown = { tag = VAV }
-	is_valid = { has_variable = vav_cv_active NOT = { has_variable = vav_cv_over } }
-	effect = { root = { fallout_vav_cv_player_move_effect = { LANE = 1 } } }
+	is_valid = {
+		has_variable = vav_cv_active
+		NOT = { has_variable = vav_cv_over }
+		fallout_vav_cv_can_place_trigger = { CARD = vav_cv_card SUIT = vav_cv_csuit SIDE = p LANE = 1 }	# direction rule
+	}
+	effect = { root = { fallout_vav_cv_player_move_effect = { SIDE = p LANE = 1 TGT = 1 LOGSIDE = 1 } } }
 }
 vav_cv_play_2 = {
 	scope = country
 	is_shown = { tag = VAV }
-	is_valid = { has_variable = vav_cv_active NOT = { has_variable = vav_cv_over } }
-	effect = { root = { fallout_vav_cv_player_move_effect = { LANE = 2 } } }
+	is_valid = {
+		has_variable = vav_cv_active
+		NOT = { has_variable = vav_cv_over }
+		fallout_vav_cv_can_place_trigger = { CARD = vav_cv_card SUIT = vav_cv_csuit SIDE = p LANE = 2 }
+	}
+	effect = { root = { fallout_vav_cv_player_move_effect = { SIDE = p LANE = 2 TGT = 2 LOGSIDE = 1 } } }
 }
 vav_cv_play_3 = {
 	scope = country
 	is_shown = { tag = VAV }
-	is_valid = { has_variable = vav_cv_active NOT = { has_variable = vav_cv_over } }
-	effect = { root = { fallout_vav_cv_player_move_effect = { LANE = 3 } } }
+	is_valid = {
+		has_variable = vav_cv_active
+		NOT = { has_variable = vav_cv_over }
+		fallout_vav_cv_can_place_trigger = { CARD = vav_cv_card SUIT = vav_cv_csuit SIDE = p LANE = 3 }
+	}
+	effect = { root = { fallout_vav_cv_player_move_effect = { SIDE = p LANE = 3 TGT = 3 LOGSIDE = 1 } } }
 }
+
+# Caravan table: a face card on the top card of the OPPONENT's caravan I / II / III
+vav_cv_face_o1 = {
+	scope = country
+	is_shown = { tag = VAV }
+	is_valid = {
+		has_variable = vav_cv_active
+		NOT = { has_variable = vav_cv_over }
+		var:vav_cv_card >= 11
+		fallout_vav_cv_can_place_trigger = { CARD = vav_cv_card SUIT = vav_cv_csuit SIDE = o LANE = 1 }
+	}
+	effect = { root = { fallout_vav_cv_player_move_effect = { SIDE = o LANE = 1 TGT = 4 LOGSIDE = 2 } } }
+}
+vav_cv_face_o2 = {
+	scope = country
+	is_shown = { tag = VAV }
+	is_valid = {
+		has_variable = vav_cv_active
+		NOT = { has_variable = vav_cv_over }
+		var:vav_cv_card >= 11
+		fallout_vav_cv_can_place_trigger = { CARD = vav_cv_card SUIT = vav_cv_csuit SIDE = o LANE = 2 }
+	}
+	effect = { root = { fallout_vav_cv_player_move_effect = { SIDE = o LANE = 2 TGT = 5 LOGSIDE = 2 } } }
+}
+vav_cv_face_o3 = {
+	scope = country
+	is_shown = { tag = VAV }
+	is_valid = {
+		has_variable = vav_cv_active
+		NOT = { has_variable = vav_cv_over }
+		var:vav_cv_card >= 11
+		fallout_vav_cv_can_place_trigger = { CARD = vav_cv_card SUIT = vav_cv_csuit SIDE = o LANE = 3 }
+	}
+	effect = { root = { fallout_vav_cv_player_move_effect = { SIDE = o LANE = 3 TGT = 6 LOGSIDE = 2 } } }
+}
+
+# Caravan table: disband own caravan I / II / III (after the opening, caravan not empty)
+vav_cv_disband_1 = {
+	scope = country
+	is_shown = { tag = VAV }
+	is_valid = { has_variable = vav_cv_active NOT = { has_variable = vav_cv_over } var:vav_cv_turn > 3 var:vav_cv_p1_n >= 1 }
+	effect = { root = { fallout_vav_cv_disband_effect = { LANE = 1 } } }
+}
+vav_cv_disband_2 = {
+	scope = country
+	is_shown = { tag = VAV }
+	is_valid = { has_variable = vav_cv_active NOT = { has_variable = vav_cv_over } var:vav_cv_turn > 3 var:vav_cv_p2_n >= 1 }
+	effect = { root = { fallout_vav_cv_disband_effect = { LANE = 2 } } }
+}
+vav_cv_disband_3 = {
+	scope = country
+	is_shown = { tag = VAV }
+	is_valid = { has_variable = vav_cv_active NOT = { has_variable = vav_cv_over } var:vav_cv_turn > 3 var:vav_cv_p3_n >= 1 }
+	effect = { root = { fallout_vav_cv_disband_effect = { LANE = 3 } } }
+}
+
+# Caravan table: select hand card 1-5
+vav_cv_hand_1 = { scope = country is_shown = { tag = VAV } is_valid = { has_variable = vav_cv_active NOT = { has_variable = vav_cv_over } } effect = { root = { fallout_vav_cv_select_hand_effect = { SLOT = 1 } } } }
+vav_cv_hand_2 = { scope = country is_shown = { tag = VAV } is_valid = { has_variable = vav_cv_active NOT = { has_variable = vav_cv_over } } effect = { root = { fallout_vav_cv_select_hand_effect = { SLOT = 2 } } } }
+vav_cv_hand_3 = { scope = country is_shown = { tag = VAV } is_valid = { has_variable = vav_cv_active NOT = { has_variable = vav_cv_over } } effect = { root = { fallout_vav_cv_select_hand_effect = { SLOT = 3 } } } }
+vav_cv_hand_4 = { scope = country is_shown = { tag = VAV } is_valid = { has_variable = vav_cv_active NOT = { has_variable = vav_cv_over } } effect = { root = { fallout_vav_cv_select_hand_effect = { SLOT = 4 } } } }
+vav_cv_hand_5 = { scope = country is_shown = { tag = VAV } is_valid = { has_variable = vav_cv_active NOT = { has_variable = vav_cv_over } } effect = { root = { fallout_vav_cv_select_hand_effect = { SLOT = 5 } } } }
 
 # Caravan table: discard the hand card
 vav_cv_discard = {
 	scope = country
 	is_shown = { tag = VAV }
-	is_valid = { has_variable = vav_cv_active NOT = { has_variable = vav_cv_over } }
+	is_valid = {
+		has_variable = vav_cv_active
+		NOT = { has_variable = vav_cv_over }
+		# opening: no discarding - unless the hand holds no number card
+		OR = {
+			var:vav_cv_turn > 3
+			NOT = { fallout_vav_cv_hand_has_number_trigger = yes }
+		}
+	}
 	effect = { root = { fallout_vav_cv_discard_effect = yes } }
 }
 
@@ -146,12 +239,17 @@ vav_cv_forfeit = {
 	effect = { root = { fallout_vav_cv_forfeit_effect = yes } }
 }
 
-# Caravan table: switch to the next card back (decks: fallout_vav_cv_deck_count)
-vav_cv_next_deck = {
-	scope = country
-	is_shown = { tag = VAV }
-	effect = { root = { fallout_vav_cv_next_deck_effect = yes } }
-}
+# Card Collection (gui/fallout_caravan_collection.gui): use deck N.
+# Only decks in the collection (deck 1 is always owned), never during a game.
+vav_cv_select_deck_1 = { scope = country is_shown = { tag = VAV } is_valid = { NOT = { has_variable = vav_cv_active } } effect = { root = { fallout_vav_cv_select_deck_effect = { DECK = 1 } } } }
+vav_cv_select_deck_2 = { scope = country is_shown = { tag = VAV } is_valid = { NOT = { has_variable = vav_cv_active } has_variable = vav_cv_deck_owned_2 } effect = { root = { fallout_vav_cv_select_deck_effect = { DECK = 2 } } } }
+vav_cv_select_deck_3 = { scope = country is_shown = { tag = VAV } is_valid = { NOT = { has_variable = vav_cv_active } has_variable = vav_cv_deck_owned_3 } effect = { root = { fallout_vav_cv_select_deck_effect = { DECK = 3 } } } }
+vav_cv_select_deck_4 = { scope = country is_shown = { tag = VAV } is_valid = { NOT = { has_variable = vav_cv_active } has_variable = vav_cv_deck_owned_4 } effect = { root = { fallout_vav_cv_select_deck_effect = { DECK = 4 } } } }
+vav_cv_select_deck_5 = { scope = country is_shown = { tag = VAV } is_valid = { NOT = { has_variable = vav_cv_active } has_variable = vav_cv_deck_owned_5 } effect = { root = { fallout_vav_cv_select_deck_effect = { DECK = 5 } } } }
+vav_cv_select_deck_6 = { scope = country is_shown = { tag = VAV } is_valid = { NOT = { has_variable = vav_cv_active } has_variable = vav_cv_deck_owned_6 } effect = { root = { fallout_vav_cv_select_deck_effect = { DECK = 6 } } } }
+vav_cv_select_deck_7 = { scope = country is_shown = { tag = VAV } is_valid = { NOT = { has_variable = vav_cv_active } has_variable = vav_cv_deck_owned_7 } effect = { root = { fallout_vav_cv_select_deck_effect = { DECK = 7 } } } }
+vav_cv_select_deck_8 = { scope = country is_shown = { tag = VAV } is_valid = { NOT = { has_variable = vav_cv_active } has_variable = vav_cv_deck_owned_8 } effect = { root = { fallout_vav_cv_select_deck_effect = { DECK = 8 } } } }
+vav_cv_select_deck_9 = { scope = country is_shown = { tag = VAV } is_valid = { NOT = { has_variable = vav_cv_active } has_variable = vav_cv_deck_owned_9 } effect = { root = { fallout_vav_cv_select_deck_effect = { DECK = 9 } } } }
 
 # "?" buttons next to the casino games: explain the rules (events/vaults/vav_rules.txt).
 # Always available, no cooldown, no stake.

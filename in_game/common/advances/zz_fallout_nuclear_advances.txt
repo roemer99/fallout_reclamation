@@ -1,0 +1,15 @@
+﻿# FALLOUT RECLAMATION - research lock for the nuclear power plant (user 2026-12-07: "hinter einem Research des
+# letzten Tiers"). Age 6 (Revolutions, starts 2550 in this mod) and it requires the two deepest vanilla age-6 chains
+# (road_advance_2: depth 7, public_punishments: depth 8) -> the new last tier. Multiple requires are vanilla syntax
+# (e.g. industry_promotion_advance).
+fo_nuclear_power_advance = {
+	age = age_6_revolutions
+	icon = industrialization_advance
+
+	unlock_building = fo_nuclear_power_plant
+
+	requires = road_advance_2
+	requires = public_punishments
+
+	ai_weight = { add = 50 }
+}

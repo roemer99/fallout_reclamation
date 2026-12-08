@@ -1,0 +1,21 @@
+﻿# Every character of every country wears the generic Vault jumpsuit.
+# Priority 1000 beats vanilla/DLC clothes, historical characters (99) and traits (100).
+fallout_clothes = {
+	usage = game
+	selection_behavior = weighted_random
+	priority = 1000
+
+	vault_jumpsuit = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = vault_jumpsuit
+				range = { 0 1 } # For the randomness to work correctly
+			}
+		}
+		weight = {
+			base = 1000
+		}
+	}
+}

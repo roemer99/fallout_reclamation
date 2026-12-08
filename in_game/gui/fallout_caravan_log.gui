@@ -1,26 +1,57 @@
 ﻿#####################################################################
 ## FALLOUT RECLAMATION - Vault 21: Caravan move log (GUI type)
 ## Opened / closed with the "Log" button of the Caravan window (vav_cv_toggle_log).
-## One row per turn: your card -> target, opponent's card -> target.
+## One row per turn (1-15, scrolls): your move, the opponent's move.
 ## Cards are shown by value (legend: A = 1, J = 11, Q = 12, K = 13, Joker = 14).
+## Every row has a tooltip with the rules (VAV_CV_LOG_ROW_TT, with hover links).
+## Side: 0 discarded, 1 player's caravan, 2 opponent's caravan, 3 caravan disbanded.
 ## Data: scripted_effects/fallout_vav_caravan_log_effects.txt,
 ##       script_values/fallout_vav_caravan_values.txt (vcv_l...)
-## Side: 0 = discarded, 1 = player's caravan, 2 = opponent's caravan.
+## Each target uses the type vcv_log_target with the side value of its row/player
+## (the rows below follow one pattern: vcv_lp<s/c/l><turn> and vcv_lo<s/c/l><turn>).
 #####################################################################
 
 types FalloutCaravanLog
 {
-	# One target text (discarded / your caravan n / opponent's caravan n).
-	# SIDE / YOURS / THEIRS are set per row with blockoverride.
+	# One target text: discarded / your caravan n / opponent's caravan n / disbanded n.
 	type vcv_log_target = widget {
-		size = { 210 24 }
+		size = { 230 24 }
 		widget = { size = { 100% 100% } block "side_none" {} text_single = { text = "VAV_CV_LOG_DISCARDED" } }
-		widget = { size = { 100% 100% } block "side_min_yours" {} widget = { size = { 100% 100% } block "side_max_yours" {} text_single = { block "text_yours" {} } } }
+		widget = { size = { 100% 100% } block "side_yours" {} text_single = { block "text_yours" {} } }
 		widget = { size = { 100% 100% } block "side_theirs" {} text_single = { block "text_theirs" {} } }
+		widget = { size = { 100% 100% } block "side_disband" {} text_single = { block "text_disband" {} } }
+	}
+
+	# One row of the log: turn T, player P (your move) and O (opponent's move).
+	type vcv_log_row = hbox {
+		spacing = 6
+		tooltip = "VAV_CV_LOG_ROW_TT"
+		block "row_visible" {}
+		text_single = { size = { 36 24 } autoresize = no block "turn_text" {} }
+		text_single = { size = { 80 24 } autoresize = no block "p_card_text" {} }
+		vcv_log_target = {
+			blockoverride "side_none" { block "p_none" {} }
+			blockoverride "side_yours" { block "p_yours" {} }
+			blockoverride "side_theirs" { block "p_theirs" {} }
+			blockoverride "side_disband" { block "p_disband" {} }
+			blockoverride "text_yours" { block "p_text_yours" {} }
+			blockoverride "text_theirs" { block "p_text_theirs" {} }
+			blockoverride "text_disband" { block "p_text_disband" {} }
+		}
+		text_single = { size = { 120 24 } autoresize = no block "o_card_text" {} }
+		vcv_log_target = {
+			blockoverride "side_none" { block "o_none" {} }
+			blockoverride "side_yours" { block "o_yours" {} }
+			blockoverride "side_theirs" { block "o_theirs" {} }
+			blockoverride "side_disband" { block "o_disband" {} }
+			blockoverride "text_yours" { block "o_text_yours" {} }
+			blockoverride "text_theirs" { block "o_text_theirs" {} }
+			blockoverride "text_disband" { block "o_text_disband" {} }
+		}
 	}
 
 	type vcv_log_panel = widget {
-		size = { 720 470 }
+		size = { 760 520 }
 		alwaystransparent = yes
 		visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_showlog'), '(CFixedPoint)1')]"
 		icon = { size = { 100% 100% } texture = "gfx/interface/fallout/caravan/table/shade.dds" alpha = 0.85 alwaystransparent = yes }
@@ -29,235 +60,94 @@ types FalloutCaravanLog
 			size = { 100% 100% }
 			margin = { 24 18 }
 			spacing = 6
-			text_single = { text = "VAV_CV_LOG_TITLE" using = Font_Size_Big }
-			text_single = { text = "VAV_CV_LOG_LEGEND" }
+			text_single = { text = "VAV_CV_LOG_TITLE" using = Font_Size_Big tooltip = "VAV_CV_LOG_ROW_TT" }
+			text_single = { text = "VAV_CV_LOG_LEGEND" tooltip = "VAV_CV_LOG_ROW_TT" }
 			text_single = { text = "VAV_CV_LOG_EMPTY" visible = "[LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_lpc1'), '(CFixedPoint)1')]" }
-
-			# --- turn 1 ---
-			hbox = {
-				spacing = 6
-				visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_lpc1'), '(CFixedPoint)1')]"
-				text_single = { size = { 36 24 } autoresize = no text = "VAV_CV_LOG_TURN_1" }
-				text_single = { size = { 90 24 } autoresize = no text = "VAV_CV_LOG_CARD_P1" }
-				vcv_log_target = {
-					blockoverride "side_none" { visible = "[LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_lps1'), '(CFixedPoint)1')]" }
-					blockoverride "side_min_yours" { visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_lps1'), '(CFixedPoint)1')]" }
-					blockoverride "side_max_yours" { visible = "[LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_lps1'), '(CFixedPoint)2')]" }
-					blockoverride "side_theirs" { visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_lps1'), '(CFixedPoint)2')]" }
-					blockoverride "text_yours" { text = "VAV_CV_LOG_YOURS_P1" }
-					blockoverride "text_theirs" { text = "VAV_CV_LOG_THEIRS_P1" }
+			scrollarea = {
+				size = { 712 400 }
+				scrollbarpolicy_horizontal = always_off
+				scrollwidget = {
+					vbox = {
+						spacing = 4
+						vcv_log_row = { blockoverride "row_visible" { visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_lpc1'), '(CFixedPoint)1')]" } blockoverride "turn_text" { text = "VAV_CV_LOG_TURN_1" } blockoverride "p_card_text" { text = "VAV_CV_LOG_CARD_P1" } blockoverride "o_card_text" { text = "VAV_CV_LOG_CARD_O1" }
+							blockoverride "p_none" { visible = "[LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_lps1'), '(CFixedPoint)1')]" } blockoverride "p_yours" { visible = "[And(GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_lps1'), '(CFixedPoint)1'), LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_lps1'), '(CFixedPoint)2'))]" } blockoverride "p_theirs" { visible = "[And(GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_lps1'), '(CFixedPoint)2'), LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_lps1'), '(CFixedPoint)3'))]" } blockoverride "p_disband" { visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_lps1'), '(CFixedPoint)3')]" }
+							blockoverride "p_text_yours" { text = "VAV_CV_LOG_YOURS_P1" } blockoverride "p_text_theirs" { text = "VAV_CV_LOG_THEIRS_P1" } blockoverride "p_text_disband" { text = "VAV_CV_LOG_DISBAND_P1" }
+							blockoverride "o_none" { visible = "[LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_los1'), '(CFixedPoint)1')]" } blockoverride "o_yours" { visible = "[And(GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_los1'), '(CFixedPoint)1'), LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_los1'), '(CFixedPoint)2'))]" } blockoverride "o_theirs" { visible = "[And(GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_los1'), '(CFixedPoint)2'), LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_los1'), '(CFixedPoint)3'))]" } blockoverride "o_disband" { visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_los1'), '(CFixedPoint)3')]" }
+							blockoverride "o_text_yours" { text = "VAV_CV_LOG_YOURS_O1" } blockoverride "o_text_theirs" { text = "VAV_CV_LOG_THEIRS_O1" } blockoverride "o_text_disband" { text = "VAV_CV_LOG_DISBAND_O1" } }
+						vcv_log_row = { blockoverride "row_visible" { visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_lpc2'), '(CFixedPoint)1')]" } blockoverride "turn_text" { text = "VAV_CV_LOG_TURN_2" } blockoverride "p_card_text" { text = "VAV_CV_LOG_CARD_P2" } blockoverride "o_card_text" { text = "VAV_CV_LOG_CARD_O2" }
+							blockoverride "p_none" { visible = "[LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_lps2'), '(CFixedPoint)1')]" } blockoverride "p_yours" { visible = "[And(GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_lps2'), '(CFixedPoint)1'), LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_lps2'), '(CFixedPoint)2'))]" } blockoverride "p_theirs" { visible = "[And(GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_lps2'), '(CFixedPoint)2'), LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_lps2'), '(CFixedPoint)3'))]" } blockoverride "p_disband" { visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_lps2'), '(CFixedPoint)3')]" }
+							blockoverride "p_text_yours" { text = "VAV_CV_LOG_YOURS_P2" } blockoverride "p_text_theirs" { text = "VAV_CV_LOG_THEIRS_P2" } blockoverride "p_text_disband" { text = "VAV_CV_LOG_DISBAND_P2" }
+							blockoverride "o_none" { visible = "[LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_los2'), '(CFixedPoint)1')]" } blockoverride "o_yours" { visible = "[And(GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_los2'), '(CFixedPoint)1'), LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_los2'), '(CFixedPoint)2'))]" } blockoverride "o_theirs" { visible = "[And(GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_los2'), '(CFixedPoint)2'), LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_los2'), '(CFixedPoint)3'))]" } blockoverride "o_disband" { visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_los2'), '(CFixedPoint)3')]" }
+							blockoverride "o_text_yours" { text = "VAV_CV_LOG_YOURS_O2" } blockoverride "o_text_theirs" { text = "VAV_CV_LOG_THEIRS_O2" } blockoverride "o_text_disband" { text = "VAV_CV_LOG_DISBAND_O2" } }
+						vcv_log_row = { blockoverride "row_visible" { visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_lpc3'), '(CFixedPoint)1')]" } blockoverride "turn_text" { text = "VAV_CV_LOG_TURN_3" } blockoverride "p_card_text" { text = "VAV_CV_LOG_CARD_P3" } blockoverride "o_card_text" { text = "VAV_CV_LOG_CARD_O3" }
+							blockoverride "p_none" { visible = "[LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_lps3'), '(CFixedPoint)1')]" } blockoverride "p_yours" { visible = "[And(GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_lps3'), '(CFixedPoint)1'), LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_lps3'), '(CFixedPoint)2'))]" } blockoverride "p_theirs" { visible = "[And(GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_lps3'), '(CFixedPoint)2'), LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_lps3'), '(CFixedPoint)3'))]" } blockoverride "p_disband" { visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_lps3'), '(CFixedPoint)3')]" }
+							blockoverride "p_text_yours" { text = "VAV_CV_LOG_YOURS_P3" } blockoverride "p_text_theirs" { text = "VAV_CV_LOG_THEIRS_P3" } blockoverride "p_text_disband" { text = "VAV_CV_LOG_DISBAND_P3" }
+							blockoverride "o_none" { visible = "[LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_los3'), '(CFixedPoint)1')]" } blockoverride "o_yours" { visible = "[And(GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_los3'), '(CFixedPoint)1'), LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_los3'), '(CFixedPoint)2'))]" } blockoverride "o_theirs" { visible = "[And(GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_los3'), '(CFixedPoint)2'), LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_los3'), '(CFixedPoint)3'))]" } blockoverride "o_disband" { visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_los3'), '(CFixedPoint)3')]" }
+							blockoverride "o_text_yours" { text = "VAV_CV_LOG_YOURS_O3" } blockoverride "o_text_theirs" { text = "VAV_CV_LOG_THEIRS_O3" } blockoverride "o_text_disband" { text = "VAV_CV_LOG_DISBAND_O3" } }
+						vcv_log_row = { blockoverride "row_visible" { visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_lpc4'), '(CFixedPoint)1')]" } blockoverride "turn_text" { text = "VAV_CV_LOG_TURN_4" } blockoverride "p_card_text" { text = "VAV_CV_LOG_CARD_P4" } blockoverride "o_card_text" { text = "VAV_CV_LOG_CARD_O4" }
+							blockoverride "p_none" { visible = "[LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_lps4'), '(CFixedPoint)1')]" } blockoverride "p_yours" { visible = "[And(GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_lps4'), '(CFixedPoint)1'), LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_lps4'), '(CFixedPoint)2'))]" } blockoverride "p_theirs" { visible = "[And(GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_lps4'), '(CFixedPoint)2'), LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_lps4'), '(CFixedPoint)3'))]" } blockoverride "p_disband" { visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_lps4'), '(CFixedPoint)3')]" }
+							blockoverride "p_text_yours" { text = "VAV_CV_LOG_YOURS_P4" } blockoverride "p_text_theirs" { text = "VAV_CV_LOG_THEIRS_P4" } blockoverride "p_text_disband" { text = "VAV_CV_LOG_DISBAND_P4" }
+							blockoverride "o_none" { visible = "[LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_los4'), '(CFixedPoint)1')]" } blockoverride "o_yours" { visible = "[And(GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_los4'), '(CFixedPoint)1'), LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_los4'), '(CFixedPoint)2'))]" } blockoverride "o_theirs" { visible = "[And(GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_los4'), '(CFixedPoint)2'), LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_los4'), '(CFixedPoint)3'))]" } blockoverride "o_disband" { visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_los4'), '(CFixedPoint)3')]" }
+							blockoverride "o_text_yours" { text = "VAV_CV_LOG_YOURS_O4" } blockoverride "o_text_theirs" { text = "VAV_CV_LOG_THEIRS_O4" } blockoverride "o_text_disband" { text = "VAV_CV_LOG_DISBAND_O4" } }
+						vcv_log_row = { blockoverride "row_visible" { visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_lpc5'), '(CFixedPoint)1')]" } blockoverride "turn_text" { text = "VAV_CV_LOG_TURN_5" } blockoverride "p_card_text" { text = "VAV_CV_LOG_CARD_P5" } blockoverride "o_card_text" { text = "VAV_CV_LOG_CARD_O5" }
+							blockoverride "p_none" { visible = "[LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_lps5'), '(CFixedPoint)1')]" } blockoverride "p_yours" { visible = "[And(GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_lps5'), '(CFixedPoint)1'), LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_lps5'), '(CFixedPoint)2'))]" } blockoverride "p_theirs" { visible = "[And(GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_lps5'), '(CFixedPoint)2'), LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_lps5'), '(CFixedPoint)3'))]" } blockoverride "p_disband" { visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_lps5'), '(CFixedPoint)3')]" }
+							blockoverride "p_text_yours" { text = "VAV_CV_LOG_YOURS_P5" } blockoverride "p_text_theirs" { text = "VAV_CV_LOG_THEIRS_P5" } blockoverride "p_text_disband" { text = "VAV_CV_LOG_DISBAND_P5" }
+							blockoverride "o_none" { visible = "[LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_los5'), '(CFixedPoint)1')]" } blockoverride "o_yours" { visible = "[And(GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_los5'), '(CFixedPoint)1'), LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_los5'), '(CFixedPoint)2'))]" } blockoverride "o_theirs" { visible = "[And(GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_los5'), '(CFixedPoint)2'), LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_los5'), '(CFixedPoint)3'))]" } blockoverride "o_disband" { visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_los5'), '(CFixedPoint)3')]" }
+							blockoverride "o_text_yours" { text = "VAV_CV_LOG_YOURS_O5" } blockoverride "o_text_theirs" { text = "VAV_CV_LOG_THEIRS_O5" } blockoverride "o_text_disband" { text = "VAV_CV_LOG_DISBAND_O5" } }
+						vcv_log_row = { blockoverride "row_visible" { visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_lpc6'), '(CFixedPoint)1')]" } blockoverride "turn_text" { text = "VAV_CV_LOG_TURN_6" } blockoverride "p_card_text" { text = "VAV_CV_LOG_CARD_P6" } blockoverride "o_card_text" { text = "VAV_CV_LOG_CARD_O6" }
+							blockoverride "p_none" { visible = "[LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_lps6'), '(CFixedPoint)1')]" } blockoverride "p_yours" { visible = "[And(GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_lps6'), '(CFixedPoint)1'), LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_lps6'), '(CFixedPoint)2'))]" } blockoverride "p_theirs" { visible = "[And(GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_lps6'), '(CFixedPoint)2'), LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_lps6'), '(CFixedPoint)3'))]" } blockoverride "p_disband" { visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_lps6'), '(CFixedPoint)3')]" }
+							blockoverride "p_text_yours" { text = "VAV_CV_LOG_YOURS_P6" } blockoverride "p_text_theirs" { text = "VAV_CV_LOG_THEIRS_P6" } blockoverride "p_text_disband" { text = "VAV_CV_LOG_DISBAND_P6" }
+							blockoverride "o_none" { visible = "[LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_los6'), '(CFixedPoint)1')]" } blockoverride "o_yours" { visible = "[And(GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_los6'), '(CFixedPoint)1'), LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_los6'), '(CFixedPoint)2'))]" } blockoverride "o_theirs" { visible = "[And(GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_los6'), '(CFixedPoint)2'), LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_los6'), '(CFixedPoint)3'))]" } blockoverride "o_disband" { visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_los6'), '(CFixedPoint)3')]" }
+							blockoverride "o_text_yours" { text = "VAV_CV_LOG_YOURS_O6" } blockoverride "o_text_theirs" { text = "VAV_CV_LOG_THEIRS_O6" } blockoverride "o_text_disband" { text = "VAV_CV_LOG_DISBAND_O6" } }
+						vcv_log_row = { blockoverride "row_visible" { visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_lpc7'), '(CFixedPoint)1')]" } blockoverride "turn_text" { text = "VAV_CV_LOG_TURN_7" } blockoverride "p_card_text" { text = "VAV_CV_LOG_CARD_P7" } blockoverride "o_card_text" { text = "VAV_CV_LOG_CARD_O7" }
+							blockoverride "p_none" { visible = "[LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_lps7'), '(CFixedPoint)1')]" } blockoverride "p_yours" { visible = "[And(GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_lps7'), '(CFixedPoint)1'), LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_lps7'), '(CFixedPoint)2'))]" } blockoverride "p_theirs" { visible = "[And(GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_lps7'), '(CFixedPoint)2'), LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_lps7'), '(CFixedPoint)3'))]" } blockoverride "p_disband" { visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_lps7'), '(CFixedPoint)3')]" }
+							blockoverride "p_text_yours" { text = "VAV_CV_LOG_YOURS_P7" } blockoverride "p_text_theirs" { text = "VAV_CV_LOG_THEIRS_P7" } blockoverride "p_text_disband" { text = "VAV_CV_LOG_DISBAND_P7" }
+							blockoverride "o_none" { visible = "[LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_los7'), '(CFixedPoint)1')]" } blockoverride "o_yours" { visible = "[And(GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_los7'), '(CFixedPoint)1'), LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_los7'), '(CFixedPoint)2'))]" } blockoverride "o_theirs" { visible = "[And(GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_los7'), '(CFixedPoint)2'), LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_los7'), '(CFixedPoint)3'))]" } blockoverride "o_disband" { visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_los7'), '(CFixedPoint)3')]" }
+							blockoverride "o_text_yours" { text = "VAV_CV_LOG_YOURS_O7" } blockoverride "o_text_theirs" { text = "VAV_CV_LOG_THEIRS_O7" } blockoverride "o_text_disband" { text = "VAV_CV_LOG_DISBAND_O7" } }
+						vcv_log_row = { blockoverride "row_visible" { visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_lpc8'), '(CFixedPoint)1')]" } blockoverride "turn_text" { text = "VAV_CV_LOG_TURN_8" } blockoverride "p_card_text" { text = "VAV_CV_LOG_CARD_P8" } blockoverride "o_card_text" { text = "VAV_CV_LOG_CARD_O8" }
+							blockoverride "p_none" { visible = "[LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_lps8'), '(CFixedPoint)1')]" } blockoverride "p_yours" { visible = "[And(GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_lps8'), '(CFixedPoint)1'), LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_lps8'), '(CFixedPoint)2'))]" } blockoverride "p_theirs" { visible = "[And(GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_lps8'), '(CFixedPoint)2'), LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_lps8'), '(CFixedPoint)3'))]" } blockoverride "p_disband" { visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_lps8'), '(CFixedPoint)3')]" }
+							blockoverride "p_text_yours" { text = "VAV_CV_LOG_YOURS_P8" } blockoverride "p_text_theirs" { text = "VAV_CV_LOG_THEIRS_P8" } blockoverride "p_text_disband" { text = "VAV_CV_LOG_DISBAND_P8" }
+							blockoverride "o_none" { visible = "[LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_los8'), '(CFixedPoint)1')]" } blockoverride "o_yours" { visible = "[And(GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_los8'), '(CFixedPoint)1'), LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_los8'), '(CFixedPoint)2'))]" } blockoverride "o_theirs" { visible = "[And(GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_los8'), '(CFixedPoint)2'), LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_los8'), '(CFixedPoint)3'))]" } blockoverride "o_disband" { visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_los8'), '(CFixedPoint)3')]" }
+							blockoverride "o_text_yours" { text = "VAV_CV_LOG_YOURS_O8" } blockoverride "o_text_theirs" { text = "VAV_CV_LOG_THEIRS_O8" } blockoverride "o_text_disband" { text = "VAV_CV_LOG_DISBAND_O8" } }
+						vcv_log_row = { blockoverride "row_visible" { visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_lpc9'), '(CFixedPoint)1')]" } blockoverride "turn_text" { text = "VAV_CV_LOG_TURN_9" } blockoverride "p_card_text" { text = "VAV_CV_LOG_CARD_P9" } blockoverride "o_card_text" { text = "VAV_CV_LOG_CARD_O9" }
+							blockoverride "p_none" { visible = "[LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_lps9'), '(CFixedPoint)1')]" } blockoverride "p_yours" { visible = "[And(GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_lps9'), '(CFixedPoint)1'), LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_lps9'), '(CFixedPoint)2'))]" } blockoverride "p_theirs" { visible = "[And(GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_lps9'), '(CFixedPoint)2'), LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_lps9'), '(CFixedPoint)3'))]" } blockoverride "p_disband" { visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_lps9'), '(CFixedPoint)3')]" }
+							blockoverride "p_text_yours" { text = "VAV_CV_LOG_YOURS_P9" } blockoverride "p_text_theirs" { text = "VAV_CV_LOG_THEIRS_P9" } blockoverride "p_text_disband" { text = "VAV_CV_LOG_DISBAND_P9" }
+							blockoverride "o_none" { visible = "[LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_los9'), '(CFixedPoint)1')]" } blockoverride "o_yours" { visible = "[And(GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_los9'), '(CFixedPoint)1'), LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_los9'), '(CFixedPoint)2'))]" } blockoverride "o_theirs" { visible = "[And(GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_los9'), '(CFixedPoint)2'), LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_los9'), '(CFixedPoint)3'))]" } blockoverride "o_disband" { visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_los9'), '(CFixedPoint)3')]" }
+							blockoverride "o_text_yours" { text = "VAV_CV_LOG_YOURS_O9" } blockoverride "o_text_theirs" { text = "VAV_CV_LOG_THEIRS_O9" } blockoverride "o_text_disband" { text = "VAV_CV_LOG_DISBAND_O9" } }
+						vcv_log_row = { blockoverride "row_visible" { visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_lpc10'), '(CFixedPoint)1')]" } blockoverride "turn_text" { text = "VAV_CV_LOG_TURN_10" } blockoverride "p_card_text" { text = "VAV_CV_LOG_CARD_P10" } blockoverride "o_card_text" { text = "VAV_CV_LOG_CARD_O10" }
+							blockoverride "p_none" { visible = "[LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_lps10'), '(CFixedPoint)1')]" } blockoverride "p_yours" { visible = "[And(GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_lps10'), '(CFixedPoint)1'), LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_lps10'), '(CFixedPoint)2'))]" } blockoverride "p_theirs" { visible = "[And(GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_lps10'), '(CFixedPoint)2'), LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_lps10'), '(CFixedPoint)3'))]" } blockoverride "p_disband" { visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_lps10'), '(CFixedPoint)3')]" }
+							blockoverride "p_text_yours" { text = "VAV_CV_LOG_YOURS_P10" } blockoverride "p_text_theirs" { text = "VAV_CV_LOG_THEIRS_P10" } blockoverride "p_text_disband" { text = "VAV_CV_LOG_DISBAND_P10" }
+							blockoverride "o_none" { visible = "[LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_los10'), '(CFixedPoint)1')]" } blockoverride "o_yours" { visible = "[And(GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_los10'), '(CFixedPoint)1'), LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_los10'), '(CFixedPoint)2'))]" } blockoverride "o_theirs" { visible = "[And(GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_los10'), '(CFixedPoint)2'), LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_los10'), '(CFixedPoint)3'))]" } blockoverride "o_disband" { visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_los10'), '(CFixedPoint)3')]" }
+							blockoverride "o_text_yours" { text = "VAV_CV_LOG_YOURS_O10" } blockoverride "o_text_theirs" { text = "VAV_CV_LOG_THEIRS_O10" } blockoverride "o_text_disband" { text = "VAV_CV_LOG_DISBAND_O10" } }
+						vcv_log_row = { blockoverride "row_visible" { visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_lpc11'), '(CFixedPoint)1')]" } blockoverride "turn_text" { text = "VAV_CV_LOG_TURN_11" } blockoverride "p_card_text" { text = "VAV_CV_LOG_CARD_P11" } blockoverride "o_card_text" { text = "VAV_CV_LOG_CARD_O11" }
+							blockoverride "p_none" { visible = "[LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_lps11'), '(CFixedPoint)1')]" } blockoverride "p_yours" { visible = "[And(GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_lps11'), '(CFixedPoint)1'), LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_lps11'), '(CFixedPoint)2'))]" } blockoverride "p_theirs" { visible = "[And(GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_lps11'), '(CFixedPoint)2'), LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_lps11'), '(CFixedPoint)3'))]" } blockoverride "p_disband" { visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_lps11'), '(CFixedPoint)3')]" }
+							blockoverride "p_text_yours" { text = "VAV_CV_LOG_YOURS_P11" } blockoverride "p_text_theirs" { text = "VAV_CV_LOG_THEIRS_P11" } blockoverride "p_text_disband" { text = "VAV_CV_LOG_DISBAND_P11" }
+							blockoverride "o_none" { visible = "[LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_los11'), '(CFixedPoint)1')]" } blockoverride "o_yours" { visible = "[And(GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_los11'), '(CFixedPoint)1'), LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_los11'), '(CFixedPoint)2'))]" } blockoverride "o_theirs" { visible = "[And(GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_los11'), '(CFixedPoint)2'), LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_los11'), '(CFixedPoint)3'))]" } blockoverride "o_disband" { visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_los11'), '(CFixedPoint)3')]" }
+							blockoverride "o_text_yours" { text = "VAV_CV_LOG_YOURS_O11" } blockoverride "o_text_theirs" { text = "VAV_CV_LOG_THEIRS_O11" } blockoverride "o_text_disband" { text = "VAV_CV_LOG_DISBAND_O11" } }
+						vcv_log_row = { blockoverride "row_visible" { visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_lpc12'), '(CFixedPoint)1')]" } blockoverride "turn_text" { text = "VAV_CV_LOG_TURN_12" } blockoverride "p_card_text" { text = "VAV_CV_LOG_CARD_P12" } blockoverride "o_card_text" { text = "VAV_CV_LOG_CARD_O12" }
+							blockoverride "p_none" { visible = "[LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_lps12'), '(CFixedPoint)1')]" } blockoverride "p_yours" { visible = "[And(GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_lps12'), '(CFixedPoint)1'), LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_lps12'), '(CFixedPoint)2'))]" } blockoverride "p_theirs" { visible = "[And(GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_lps12'), '(CFixedPoint)2'), LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_lps12'), '(CFixedPoint)3'))]" } blockoverride "p_disband" { visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_lps12'), '(CFixedPoint)3')]" }
+							blockoverride "p_text_yours" { text = "VAV_CV_LOG_YOURS_P12" } blockoverride "p_text_theirs" { text = "VAV_CV_LOG_THEIRS_P12" } blockoverride "p_text_disband" { text = "VAV_CV_LOG_DISBAND_P12" }
+							blockoverride "o_none" { visible = "[LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_los12'), '(CFixedPoint)1')]" } blockoverride "o_yours" { visible = "[And(GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_los12'), '(CFixedPoint)1'), LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_los12'), '(CFixedPoint)2'))]" } blockoverride "o_theirs" { visible = "[And(GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_los12'), '(CFixedPoint)2'), LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_los12'), '(CFixedPoint)3'))]" } blockoverride "o_disband" { visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_los12'), '(CFixedPoint)3')]" }
+							blockoverride "o_text_yours" { text = "VAV_CV_LOG_YOURS_O12" } blockoverride "o_text_theirs" { text = "VAV_CV_LOG_THEIRS_O12" } blockoverride "o_text_disband" { text = "VAV_CV_LOG_DISBAND_O12" } }
+						vcv_log_row = { blockoverride "row_visible" { visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_lpc13'), '(CFixedPoint)1')]" } blockoverride "turn_text" { text = "VAV_CV_LOG_TURN_13" } blockoverride "p_card_text" { text = "VAV_CV_LOG_CARD_P13" } blockoverride "o_card_text" { text = "VAV_CV_LOG_CARD_O13" }
+							blockoverride "p_none" { visible = "[LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_lps13'), '(CFixedPoint)1')]" } blockoverride "p_yours" { visible = "[And(GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_lps13'), '(CFixedPoint)1'), LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_lps13'), '(CFixedPoint)2'))]" } blockoverride "p_theirs" { visible = "[And(GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_lps13'), '(CFixedPoint)2'), LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_lps13'), '(CFixedPoint)3'))]" } blockoverride "p_disband" { visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_lps13'), '(CFixedPoint)3')]" }
+							blockoverride "p_text_yours" { text = "VAV_CV_LOG_YOURS_P13" } blockoverride "p_text_theirs" { text = "VAV_CV_LOG_THEIRS_P13" } blockoverride "p_text_disband" { text = "VAV_CV_LOG_DISBAND_P13" }
+							blockoverride "o_none" { visible = "[LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_los13'), '(CFixedPoint)1')]" } blockoverride "o_yours" { visible = "[And(GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_los13'), '(CFixedPoint)1'), LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_los13'), '(CFixedPoint)2'))]" } blockoverride "o_theirs" { visible = "[And(GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_los13'), '(CFixedPoint)2'), LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_los13'), '(CFixedPoint)3'))]" } blockoverride "o_disband" { visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_los13'), '(CFixedPoint)3')]" }
+							blockoverride "o_text_yours" { text = "VAV_CV_LOG_YOURS_O13" } blockoverride "o_text_theirs" { text = "VAV_CV_LOG_THEIRS_O13" } blockoverride "o_text_disband" { text = "VAV_CV_LOG_DISBAND_O13" } }
+						vcv_log_row = { blockoverride "row_visible" { visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_lpc14'), '(CFixedPoint)1')]" } blockoverride "turn_text" { text = "VAV_CV_LOG_TURN_14" } blockoverride "p_card_text" { text = "VAV_CV_LOG_CARD_P14" } blockoverride "o_card_text" { text = "VAV_CV_LOG_CARD_O14" }
+							blockoverride "p_none" { visible = "[LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_lps14'), '(CFixedPoint)1')]" } blockoverride "p_yours" { visible = "[And(GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_lps14'), '(CFixedPoint)1'), LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_lps14'), '(CFixedPoint)2'))]" } blockoverride "p_theirs" { visible = "[And(GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_lps14'), '(CFixedPoint)2'), LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_lps14'), '(CFixedPoint)3'))]" } blockoverride "p_disband" { visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_lps14'), '(CFixedPoint)3')]" }
+							blockoverride "p_text_yours" { text = "VAV_CV_LOG_YOURS_P14" } blockoverride "p_text_theirs" { text = "VAV_CV_LOG_THEIRS_P14" } blockoverride "p_text_disband" { text = "VAV_CV_LOG_DISBAND_P14" }
+							blockoverride "o_none" { visible = "[LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_los14'), '(CFixedPoint)1')]" } blockoverride "o_yours" { visible = "[And(GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_los14'), '(CFixedPoint)1'), LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_los14'), '(CFixedPoint)2'))]" } blockoverride "o_theirs" { visible = "[And(GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_los14'), '(CFixedPoint)2'), LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_los14'), '(CFixedPoint)3'))]" } blockoverride "o_disband" { visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_los14'), '(CFixedPoint)3')]" }
+							blockoverride "o_text_yours" { text = "VAV_CV_LOG_YOURS_O14" } blockoverride "o_text_theirs" { text = "VAV_CV_LOG_THEIRS_O14" } blockoverride "o_text_disband" { text = "VAV_CV_LOG_DISBAND_O14" } }
+						vcv_log_row = { blockoverride "row_visible" { visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_lpc15'), '(CFixedPoint)1')]" } blockoverride "turn_text" { text = "VAV_CV_LOG_TURN_15" } blockoverride "p_card_text" { text = "VAV_CV_LOG_CARD_P15" } blockoverride "o_card_text" { text = "VAV_CV_LOG_CARD_O15" }
+							blockoverride "p_none" { visible = "[LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_lps15'), '(CFixedPoint)1')]" } blockoverride "p_yours" { visible = "[And(GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_lps15'), '(CFixedPoint)1'), LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_lps15'), '(CFixedPoint)2'))]" } blockoverride "p_theirs" { visible = "[And(GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_lps15'), '(CFixedPoint)2'), LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_lps15'), '(CFixedPoint)3'))]" } blockoverride "p_disband" { visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_lps15'), '(CFixedPoint)3')]" }
+							blockoverride "p_text_yours" { text = "VAV_CV_LOG_YOURS_P15" } blockoverride "p_text_theirs" { text = "VAV_CV_LOG_THEIRS_P15" } blockoverride "p_text_disband" { text = "VAV_CV_LOG_DISBAND_P15" }
+							blockoverride "o_none" { visible = "[LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_los15'), '(CFixedPoint)1')]" } blockoverride "o_yours" { visible = "[And(GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_los15'), '(CFixedPoint)1'), LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_los15'), '(CFixedPoint)2'))]" } blockoverride "o_theirs" { visible = "[And(GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_los15'), '(CFixedPoint)2'), LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_los15'), '(CFixedPoint)3'))]" } blockoverride "o_disband" { visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_los15'), '(CFixedPoint)3')]" }
+							blockoverride "o_text_yours" { text = "VAV_CV_LOG_YOURS_O15" } blockoverride "o_text_theirs" { text = "VAV_CV_LOG_THEIRS_O15" } blockoverride "o_text_disband" { text = "VAV_CV_LOG_DISBAND_O15" } }
+					}
 				}
-				text_single = { size = { 140 24 } autoresize = no text = "VAV_CV_LOG_CARD_O1" }
-				vcv_log_target = {
-					blockoverride "side_none" { visible = "[LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_los1'), '(CFixedPoint)1')]" }
-					blockoverride "side_min_yours" { visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_los1'), '(CFixedPoint)1')]" }
-					blockoverride "side_max_yours" { visible = "[LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_los1'), '(CFixedPoint)2')]" }
-					blockoverride "side_theirs" { visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_los1'), '(CFixedPoint)2')]" }
-					blockoverride "text_yours" { text = "VAV_CV_LOG_YOURS_O1" }
-					blockoverride "text_theirs" { text = "VAV_CV_LOG_THEIRS_O1" }
-				}
+				scrollbar_vertical = { using = Scrollbar_Vertical_Small }
 			}
-
-			# --- turn 2 ---
-			hbox = {
-				spacing = 6
-				visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_lpc2'), '(CFixedPoint)1')]"
-				text_single = { size = { 36 24 } autoresize = no text = "VAV_CV_LOG_TURN_2" }
-				text_single = { size = { 90 24 } autoresize = no text = "VAV_CV_LOG_CARD_P2" }
-				vcv_log_target = {
-					blockoverride "side_none" { visible = "[LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_lps2'), '(CFixedPoint)1')]" }
-					blockoverride "side_min_yours" { visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_lps2'), '(CFixedPoint)1')]" }
-					blockoverride "side_max_yours" { visible = "[LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_lps2'), '(CFixedPoint)2')]" }
-					blockoverride "side_theirs" { visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_lps2'), '(CFixedPoint)2')]" }
-					blockoverride "text_yours" { text = "VAV_CV_LOG_YOURS_P2" }
-					blockoverride "text_theirs" { text = "VAV_CV_LOG_THEIRS_P2" }
-				}
-				text_single = { size = { 140 24 } autoresize = no text = "VAV_CV_LOG_CARD_O2" }
-				vcv_log_target = {
-					blockoverride "side_none" { visible = "[LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_los2'), '(CFixedPoint)1')]" }
-					blockoverride "side_min_yours" { visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_los2'), '(CFixedPoint)1')]" }
-					blockoverride "side_max_yours" { visible = "[LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_los2'), '(CFixedPoint)2')]" }
-					blockoverride "side_theirs" { visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_los2'), '(CFixedPoint)2')]" }
-					blockoverride "text_yours" { text = "VAV_CV_LOG_YOURS_O2" }
-					blockoverride "text_theirs" { text = "VAV_CV_LOG_THEIRS_O2" }
-				}
-			}
-
-			# --- turn 3 ---
-			hbox = {
-				spacing = 6
-				visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_lpc3'), '(CFixedPoint)1')]"
-				text_single = { size = { 36 24 } autoresize = no text = "VAV_CV_LOG_TURN_3" }
-				text_single = { size = { 90 24 } autoresize = no text = "VAV_CV_LOG_CARD_P3" }
-				vcv_log_target = {
-					blockoverride "side_none" { visible = "[LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_lps3'), '(CFixedPoint)1')]" }
-					blockoverride "side_min_yours" { visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_lps3'), '(CFixedPoint)1')]" }
-					blockoverride "side_max_yours" { visible = "[LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_lps3'), '(CFixedPoint)2')]" }
-					blockoverride "side_theirs" { visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_lps3'), '(CFixedPoint)2')]" }
-					blockoverride "text_yours" { text = "VAV_CV_LOG_YOURS_P3" }
-					blockoverride "text_theirs" { text = "VAV_CV_LOG_THEIRS_P3" }
-				}
-				text_single = { size = { 140 24 } autoresize = no text = "VAV_CV_LOG_CARD_O3" }
-				vcv_log_target = {
-					blockoverride "side_none" { visible = "[LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_los3'), '(CFixedPoint)1')]" }
-					blockoverride "side_min_yours" { visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_los3'), '(CFixedPoint)1')]" }
-					blockoverride "side_max_yours" { visible = "[LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_los3'), '(CFixedPoint)2')]" }
-					blockoverride "side_theirs" { visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_los3'), '(CFixedPoint)2')]" }
-					blockoverride "text_yours" { text = "VAV_CV_LOG_YOURS_O3" }
-					blockoverride "text_theirs" { text = "VAV_CV_LOG_THEIRS_O3" }
-				}
-			}
-
-			# --- turn 4 ---
-			hbox = {
-				spacing = 6
-				visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_lpc4'), '(CFixedPoint)1')]"
-				text_single = { size = { 36 24 } autoresize = no text = "VAV_CV_LOG_TURN_4" }
-				text_single = { size = { 90 24 } autoresize = no text = "VAV_CV_LOG_CARD_P4" }
-				vcv_log_target = {
-					blockoverride "side_none" { visible = "[LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_lps4'), '(CFixedPoint)1')]" }
-					blockoverride "side_min_yours" { visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_lps4'), '(CFixedPoint)1')]" }
-					blockoverride "side_max_yours" { visible = "[LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_lps4'), '(CFixedPoint)2')]" }
-					blockoverride "side_theirs" { visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_lps4'), '(CFixedPoint)2')]" }
-					blockoverride "text_yours" { text = "VAV_CV_LOG_YOURS_P4" }
-					blockoverride "text_theirs" { text = "VAV_CV_LOG_THEIRS_P4" }
-				}
-				text_single = { size = { 140 24 } autoresize = no text = "VAV_CV_LOG_CARD_O4" }
-				vcv_log_target = {
-					blockoverride "side_none" { visible = "[LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_los4'), '(CFixedPoint)1')]" }
-					blockoverride "side_min_yours" { visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_los4'), '(CFixedPoint)1')]" }
-					blockoverride "side_max_yours" { visible = "[LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_los4'), '(CFixedPoint)2')]" }
-					blockoverride "side_theirs" { visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_los4'), '(CFixedPoint)2')]" }
-					blockoverride "text_yours" { text = "VAV_CV_LOG_YOURS_O4" }
-					blockoverride "text_theirs" { text = "VAV_CV_LOG_THEIRS_O4" }
-				}
-			}
-
-			# --- turn 5 ---
-			hbox = {
-				spacing = 6
-				visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_lpc5'), '(CFixedPoint)1')]"
-				text_single = { size = { 36 24 } autoresize = no text = "VAV_CV_LOG_TURN_5" }
-				text_single = { size = { 90 24 } autoresize = no text = "VAV_CV_LOG_CARD_P5" }
-				vcv_log_target = {
-					blockoverride "side_none" { visible = "[LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_lps5'), '(CFixedPoint)1')]" }
-					blockoverride "side_min_yours" { visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_lps5'), '(CFixedPoint)1')]" }
-					blockoverride "side_max_yours" { visible = "[LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_lps5'), '(CFixedPoint)2')]" }
-					blockoverride "side_theirs" { visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_lps5'), '(CFixedPoint)2')]" }
-					blockoverride "text_yours" { text = "VAV_CV_LOG_YOURS_P5" }
-					blockoverride "text_theirs" { text = "VAV_CV_LOG_THEIRS_P5" }
-				}
-				text_single = { size = { 140 24 } autoresize = no text = "VAV_CV_LOG_CARD_O5" }
-				vcv_log_target = {
-					blockoverride "side_none" { visible = "[LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_los5'), '(CFixedPoint)1')]" }
-					blockoverride "side_min_yours" { visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_los5'), '(CFixedPoint)1')]" }
-					blockoverride "side_max_yours" { visible = "[LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_los5'), '(CFixedPoint)2')]" }
-					blockoverride "side_theirs" { visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_los5'), '(CFixedPoint)2')]" }
-					blockoverride "text_yours" { text = "VAV_CV_LOG_YOURS_O5" }
-					blockoverride "text_theirs" { text = "VAV_CV_LOG_THEIRS_O5" }
-				}
-			}
-
-			# --- turn 6 ---
-			hbox = {
-				spacing = 6
-				visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_lpc6'), '(CFixedPoint)1')]"
-				text_single = { size = { 36 24 } autoresize = no text = "VAV_CV_LOG_TURN_6" }
-				text_single = { size = { 90 24 } autoresize = no text = "VAV_CV_LOG_CARD_P6" }
-				vcv_log_target = {
-					blockoverride "side_none" { visible = "[LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_lps6'), '(CFixedPoint)1')]" }
-					blockoverride "side_min_yours" { visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_lps6'), '(CFixedPoint)1')]" }
-					blockoverride "side_max_yours" { visible = "[LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_lps6'), '(CFixedPoint)2')]" }
-					blockoverride "side_theirs" { visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_lps6'), '(CFixedPoint)2')]" }
-					blockoverride "text_yours" { text = "VAV_CV_LOG_YOURS_P6" }
-					blockoverride "text_theirs" { text = "VAV_CV_LOG_THEIRS_P6" }
-				}
-				text_single = { size = { 140 24 } autoresize = no text = "VAV_CV_LOG_CARD_O6" }
-				vcv_log_target = {
-					blockoverride "side_none" { visible = "[LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_los6'), '(CFixedPoint)1')]" }
-					blockoverride "side_min_yours" { visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_los6'), '(CFixedPoint)1')]" }
-					blockoverride "side_max_yours" { visible = "[LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_los6'), '(CFixedPoint)2')]" }
-					blockoverride "side_theirs" { visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_los6'), '(CFixedPoint)2')]" }
-					blockoverride "text_yours" { text = "VAV_CV_LOG_YOURS_O6" }
-					blockoverride "text_theirs" { text = "VAV_CV_LOG_THEIRS_O6" }
-				}
-			}
-
-			# --- turn 7 ---
-			hbox = {
-				spacing = 6
-				visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_lpc7'), '(CFixedPoint)1')]"
-				text_single = { size = { 36 24 } autoresize = no text = "VAV_CV_LOG_TURN_7" }
-				text_single = { size = { 90 24 } autoresize = no text = "VAV_CV_LOG_CARD_P7" }
-				vcv_log_target = {
-					blockoverride "side_none" { visible = "[LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_lps7'), '(CFixedPoint)1')]" }
-					blockoverride "side_min_yours" { visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_lps7'), '(CFixedPoint)1')]" }
-					blockoverride "side_max_yours" { visible = "[LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_lps7'), '(CFixedPoint)2')]" }
-					blockoverride "side_theirs" { visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_lps7'), '(CFixedPoint)2')]" }
-					blockoverride "text_yours" { text = "VAV_CV_LOG_YOURS_P7" }
-					blockoverride "text_theirs" { text = "VAV_CV_LOG_THEIRS_P7" }
-				}
-				text_single = { size = { 140 24 } autoresize = no text = "VAV_CV_LOG_CARD_O7" }
-				vcv_log_target = {
-					blockoverride "side_none" { visible = "[LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_los7'), '(CFixedPoint)1')]" }
-					blockoverride "side_min_yours" { visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_los7'), '(CFixedPoint)1')]" }
-					blockoverride "side_max_yours" { visible = "[LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_los7'), '(CFixedPoint)2')]" }
-					blockoverride "side_theirs" { visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_los7'), '(CFixedPoint)2')]" }
-					blockoverride "text_yours" { text = "VAV_CV_LOG_YOURS_O7" }
-					blockoverride "text_theirs" { text = "VAV_CV_LOG_THEIRS_O7" }
-				}
-			}
-
-			# --- turn 8 ---
-			hbox = {
-				spacing = 6
-				visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_lpc8'), '(CFixedPoint)1')]"
-				text_single = { size = { 36 24 } autoresize = no text = "VAV_CV_LOG_TURN_8" }
-				text_single = { size = { 90 24 } autoresize = no text = "VAV_CV_LOG_CARD_P8" }
-				vcv_log_target = {
-					blockoverride "side_none" { visible = "[LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_lps8'), '(CFixedPoint)1')]" }
-					blockoverride "side_min_yours" { visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_lps8'), '(CFixedPoint)1')]" }
-					blockoverride "side_max_yours" { visible = "[LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_lps8'), '(CFixedPoint)2')]" }
-					blockoverride "side_theirs" { visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_lps8'), '(CFixedPoint)2')]" }
-					blockoverride "text_yours" { text = "VAV_CV_LOG_YOURS_P8" }
-					blockoverride "text_theirs" { text = "VAV_CV_LOG_THEIRS_P8" }
-				}
-				text_single = { size = { 140 24 } autoresize = no text = "VAV_CV_LOG_CARD_O8" }
-				vcv_log_target = {
-					blockoverride "side_none" { visible = "[LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_los8'), '(CFixedPoint)1')]" }
-					blockoverride "side_min_yours" { visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_los8'), '(CFixedPoint)1')]" }
-					blockoverride "side_max_yours" { visible = "[LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_los8'), '(CFixedPoint)2')]" }
-					blockoverride "side_theirs" { visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_los8'), '(CFixedPoint)2')]" }
-					blockoverride "text_yours" { text = "VAV_CV_LOG_YOURS_O8" }
-					blockoverride "text_theirs" { text = "VAV_CV_LOG_THEIRS_O8" }
-				}
-			}
-
-			# --- turn 9 ---
-			hbox = {
-				spacing = 6
-				visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_lpc9'), '(CFixedPoint)1')]"
-				text_single = { size = { 36 24 } autoresize = no text = "VAV_CV_LOG_TURN_9" }
-				text_single = { size = { 90 24 } autoresize = no text = "VAV_CV_LOG_CARD_P9" }
-				vcv_log_target = {
-					blockoverride "side_none" { visible = "[LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_lps9'), '(CFixedPoint)1')]" }
-					blockoverride "side_min_yours" { visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_lps9'), '(CFixedPoint)1')]" }
-					blockoverride "side_max_yours" { visible = "[LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_lps9'), '(CFixedPoint)2')]" }
-					blockoverride "side_theirs" { visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_lps9'), '(CFixedPoint)2')]" }
-					blockoverride "text_yours" { text = "VAV_CV_LOG_YOURS_P9" }
-					blockoverride "text_theirs" { text = "VAV_CV_LOG_THEIRS_P9" }
-				}
-				text_single = { size = { 140 24 } autoresize = no text = "VAV_CV_LOG_CARD_O9" }
-				vcv_log_target = {
-					blockoverride "side_none" { visible = "[LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_los9'), '(CFixedPoint)1')]" }
-					blockoverride "side_min_yours" { visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_los9'), '(CFixedPoint)1')]" }
-					blockoverride "side_max_yours" { visible = "[LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_los9'), '(CFixedPoint)2')]" }
-					blockoverride "side_theirs" { visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_los9'), '(CFixedPoint)2')]" }
-					blockoverride "text_yours" { text = "VAV_CV_LOG_YOURS_O9" }
-					blockoverride "text_theirs" { text = "VAV_CV_LOG_THEIRS_O9" }
-				}
-			}
-
 			expand = {}
 		}
 	}

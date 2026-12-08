@@ -88,6 +88,18 @@ situation_panel = {
 			spacing = 8
 
 			############################################################
+			##### VAULT-TEC DATA HUB (PROTOTYPE): opens / closes the full
+			##### overview window (gui/fallout_vault_hub.gui)
+			############################################################
+			button_regular = {
+				layoutpolicy_horizontal = expanding
+				size = { 0 38 }
+				text = "FO_HUB_OPEN"
+				tooltip = "FO_HUB_OPEN_TT"
+				onclick = "[GetVariableSystem.Toggle('fo_vault_hub')]"
+			}
+
+			############################################################
 			##### WINDOW 0: VAULT-SPECIFIC CONTENT (always on top)
 			##### Only shown if the player's Vault has own content
 			##### (script_values/fallout_vault_custom_values.txt)
@@ -178,11 +190,9 @@ situation_panel = {
 										text = "VAULT_MGMT_VAV_BLACKJACK"
 										enabled = "[GetScriptedGui('vav_blackjack_open').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
 										onclick = "[GetScriptedGui('vav_blackjack_open').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-										tooltip = "VAULT_MGMT_VAV_BLACKJACK_TT"
+										tooltip = "[SelectLocalization(GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_active'), '(CFixedPoint)1'), 'VAV_CASINO_IN_GAME_TT', 'VAULT_MGMT_VAV_BLACKJACK_TT')]"
 									}
-									button_regular = {
-										size = { 32 32 }
-										text = "VAV_RULES_BUTTON"
+									fo_button_help = {	# gui/fallout_buttons.gui
 										onclick = "[GetScriptedGui('vav_rules_blackjack').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
 										tooltip = "VAV_RULES_BUTTON_TT"
 									}
@@ -195,11 +205,9 @@ situation_panel = {
 										text = "VAULT_MGMT_VAV_ROULETTE"
 										enabled = "[GetScriptedGui('vav_roulette_open').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
 										onclick = "[GetScriptedGui('vav_roulette_open').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-										tooltip = "VAULT_MGMT_VAV_ROULETTE_TT"
+										tooltip = "[SelectLocalization(GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_active'), '(CFixedPoint)1'), 'VAV_CASINO_IN_GAME_TT', 'VAULT_MGMT_VAV_ROULETTE_TT')]"
 									}
-									button_regular = {
-										size = { 32 32 }
-										text = "VAV_RULES_BUTTON"
+									fo_button_help = {
 										onclick = "[GetScriptedGui('vav_rules_roulette').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
 										tooltip = "VAV_RULES_BUTTON_TT"
 									}
@@ -210,17 +218,23 @@ situation_panel = {
 									button_regular = {
 										size = { 362 32 }
 										text = "VAULT_MGMT_VAV_CARAVAN"
-										visible = "[LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_active'), '(CFixedPoint)1')]"
 										enabled = "[GetScriptedGui('vav_caravan_open').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
 										onclick = "[GetScriptedGui('vav_caravan_open').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-										tooltip = "VAULT_MGMT_VAV_CARAVAN_TT"
+										tooltip = "[SelectLocalization(GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_active'), '(CFixedPoint)1'), 'VAV_CASINO_IN_GAME_TT', 'VAULT_MGMT_VAV_CARAVAN_TT')]"
 									}
-									button_regular = {
-										size = { 32 32 }
-										text = "VAV_RULES_BUTTON"
+									fo_button_help = {
 										onclick = "[GetScriptedGui('vav_rules_caravan').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
 										tooltip = "VAV_RULES_BUTTON_TT"
 									}
+								}
+								# Card Collection: deck backs won as trophies (gui/fallout_caravan_collection.gui).
+								# Opens / closes the window, locked during a Caravan game.
+								button_regular = {
+									size = { 400 32 }
+									text = "VAULT_MGMT_VAV_COLLECTION"
+									enabled = "[LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_active'), '(CFixedPoint)1')]"
+									onclick = "[GetVariableSystem.Toggle('fo_collection')]"
+									tooltip = "[SelectLocalization(GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_active'), '(CFixedPoint)1'), 'VAV_CASINO_IN_GAME_TT', 'VAULT_MGMT_VAV_COLLECTION_TT')]"
 								}
 							}
 						}

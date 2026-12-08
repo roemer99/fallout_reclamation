@@ -1,0 +1,123 @@
+﻿# Fallout Reclamation: strip every vanilla/DLC clothing accessory from all characters of all countries.
+# Priority 1000 beats vanilla (1), DLC (2-4), historical characters (99) and traits (100).
+# Kept on purpose: headwear_special_disfigured / headwear_special_eyes (trait visuals), hair, beards.
+
+fallout_strip_headwear = {
+	usage = game
+	selection_behavior = weighted_random
+	priority = 1000
+
+	fallout_strip_headwear = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headwear
+				template = no_headwear
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 1000
+		}
+	}
+}
+
+fallout_strip_headwear_additive = {
+	usage = game
+	selection_behavior = weighted_random
+	priority = 1000
+
+	fallout_strip_headwear_additive = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = headwear_additive
+				template = no_headwear_additive
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 1000
+		}
+	}
+}
+
+fallout_strip_capes = {
+	usage = game
+	selection_behavior = weighted_random
+	priority = 1000
+
+	fallout_strip_capes = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = capes
+				template = no_cape
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 1000
+		}
+	}
+}
+
+fallout_strip_neckware_neck = {
+	usage = game
+	selection_behavior = weighted_random
+	priority = 1000
+
+	fallout_strip_neckware_neck = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = neckware_neck
+				template = no_neckware_neck
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 1000
+		}
+	}
+}
+
+fallout_strip_neckware_inner = {
+	usage = game
+	selection_behavior = weighted_random
+	priority = 1000
+
+	fallout_strip_neckware_inner = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = neckware_inner
+				template = no_neckware_inner
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 1000
+		}
+	}
+}
+
+fallout_strip_neckware_outer = {
+	usage = game
+	selection_behavior = weighted_random
+	priority = 1000
+
+	fallout_strip_neckware_outer = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = neckware_outer
+				template = no_neckware_outer
+				range = { 0 1 }
+			}
+		}
+		weight = {
+			base = 1000
+		}
+	}
+}

@@ -51,3 +51,30 @@ vault_collapsed = {
 	global_production_efficiency = -0.5
 	research_speed_modifier = -0.5
 }
+
+# Vault 21: the Vault's fortune (var vav_fortune, 0-100) affects the Overseer Authority.
+# Set every month by fallout_vault_resources_monthly_effect (one tier at a time).
+vav_fortune_lucky = {		# fortune 75+
+	game_data = {
+		category = country
+	}
+	monthly_legitimacy = 0.1	# Overseer Authority
+}
+vav_fortune_good = {		# fortune 60-74
+	game_data = {
+		category = country
+	}
+	monthly_legitimacy = 0.05
+}
+vav_fortune_bad = {			# fortune 26-40
+	game_data = {
+		category = country
+	}
+	monthly_legitimacy = -0.05
+}
+vav_fortune_cursed = {		# fortune 0-25
+	game_data = {
+		category = country
+	}
+	monthly_legitimacy = -0.1
+}

@@ -1,37 +1,27 @@
-﻿vaultian_culture = { #culture for all (human) vaults
+﻿# FALLOUT RECLAMATION - cultures of North America after the Great War
+#
+# Vaults: own graphics tag vaults_gfx first (all Vault graphics are assigned to it:
+# event backgrounds vaults_*, pop icons gfx/interface/graphical_cultures/vaults_gfx,
+# throne room in in_game/gfx/images/fallout_vault_images.txt), then the English /
+# western European chain as placeholder - no Native American assets (no wooden huts).
+# The other North American cultures keep north_american_gfx (unchanged).
+# 2026-12-04: american_culture + southern_florida_culture get wasteland_gfx FIRST -> ruined 1950s box-house
+# dioramas for pop housing (in_game/gfx/map/city_data/fallout_wasteland_houses.txt). Any other asset lookup
+# falls through to the next tags (north_american_gfx ...), since only city_data defines wasteland_gfx.
+
+# vaultian_culture removed 2026-12-06 (user): Vaults take the regional culture of their location.
+
+# southern_florida_culture -> fallout_us_regional_cultures.txt (region 22, 2026-12-06)
+
+# american_culture removed 2026-12-06 (user): every US location has its regional culture, occupied
+# overseas areas (China, Manchuria ...) take the Washington culture us_mid_atlantic_culture.
+
+enclave_culture = { #Enclave (oil rig, Navarro, Raven Rock) - own gfx tag so the rig island shows no houses
 	language = english_dialect
-	
-	color = map_VAA
 
-	tags = { north_american_gfx american_gfx vaults_gfx }
+	color = map_ENC
 
-	opinions = {
-	}
-	culture_groups = {
-		north_american_group
-	}
-}
-
-southern_florida_culture = {
-	language = english_dialect
-	
-	color = map_VAA
-
-	tags = { north_american_gfx american_gfx vaults_gfx }
-
-	opinions = {
-	}
-	culture_groups = {
-		north_american_group
-	}
-}
-
-american_culture = { #base for everyone for now, should represent pre-war preservation (BoS)
-	language = english_dialect
-	
-	color = map_american
-
-	tags = { native_american_tag north_american_gfx american_gfx central_plains_coa_gfx }
+	tags = { enclave_gfx american_gfx english_gfx british_gfx western_european_gfx european_gfx }
 
 	opinions = {
 	}

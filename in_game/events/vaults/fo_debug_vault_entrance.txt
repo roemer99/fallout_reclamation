@@ -1,0 +1,32 @@
+﻿namespace = fo_debug
+
+# FALLOUT RECLAMATION - DEBUG events for testing the Vault entrance map model (not fired by the game).
+# Console (play a Vault country, e.g. "tag VAA"):  event fo_debug.1  -> blast door DAMAGED (destroyed model + smoke)
+#                                                  event fo_debug.2  -> blast door repaired (closed/open model again)
+# Effects: common/scripted_effects/fallout_vault_entrance_effects.txt (location scope = the Vault capital).
+
+fo_debug.1 = {
+	type = country_event
+	title = fo_debug.1.title
+	desc = fo_debug.1.desc
+	hide_portraits = yes
+
+	option = {
+		name = fo_debug.1.a
+		historical_option = no
+		capital = { fo_vault_door_damage = yes }
+	}
+}
+
+fo_debug.2 = {
+	type = country_event
+	title = fo_debug.2.title
+	desc = fo_debug.2.desc
+	hide_portraits = yes
+
+	option = {
+		name = fo_debug.2.a
+		historical_option = no
+		capital = { fo_vault_door_repair = yes }
+	}
+}

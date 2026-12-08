@@ -1,0 +1,41 @@
+﻿# FALLOUT RECLAMATION - Hoover Dam (2026-12-07, user: New Vegas power source for the robot army).
+# Hydroelectric plant on the Colorado in Black Canyon, EU5 location sebit (Las Vegas). Produces ENERGY with no fuel,
+# only tools for maintenance (pattern: vault_power_plant in vault_buildings.txt). Energy cannot be traded
+# (transport_cost 1000 in Fallout_goods.txt), so it powers the Las Vegas market = the NVG robot regiments.
+# Map model: in_game/gfx/map/city_data/fallout_landmark_hoover_dam.txt (shown while the building stands).
+# Output values are a first guess (robot regiment upkeep = 0.8 energy, zz_fallout_robot_demands.txt).
+hoover_dam = {
+	is_special = yes
+	is_foreign = no
+	pop_type = laborers
+	max_levels = 5			# the 17 generators come back online one after another
+	employment_size = 0.045
+
+	category = infrastructure_category
+
+	town = yes
+	city = yes
+	rural_settlement = yes
+
+	location_potential = {
+		this = location:sebit
+	}
+
+	expensive = yes
+	build_time = generic_town_build_time
+
+	unique_production_methods = {
+		hydroelectric_generators = {
+			tools = 0.0125
+			produced = energy
+			output = 2
+
+			category = guild_input
+		}
+	}
+
+	construction_demand = town_building_construction
+
+	modifier = {
+	}
+}

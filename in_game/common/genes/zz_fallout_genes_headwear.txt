@@ -1,0 +1,24 @@
+﻿accessory_genes = {
+
+	INJECT_OR_CREATE:headwear = {
+
+		# Vault-Tec security helmet for Vault military (generals/admirals), portrait_modifiers/zz_fallout_headwear.txt.
+		# Vanilla + DLC headwear indexes end at 216.
+		fo_vault_security_helmet = {
+			index = 900
+			male = {
+				1 = male_headwear_fo_vault_security_helmet
+			}
+			female = {
+				1 = female_headwear_fo_vault_security_helmet
+			}
+			boy = {
+				1 = empty
+			}
+			girl = boy
+			adolescent_boy = boy
+			adolescent_girl = boy
+			infant = boy
+		}
+	}
+}

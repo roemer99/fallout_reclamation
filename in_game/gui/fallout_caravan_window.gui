@@ -13,8 +13,9 @@
 
 types FalloutCaravanWindow
 {
-type vcv_caravan_window = widget {
+type vcv_caravan_window = window {
 	name = "fallout_caravan_window"
+	movable = yes	# drag the table anywhere on the screen
 	size = { 1100 800 }
 	# The situation view root is only as wide as the Vault Management panel and the
 	# panel is drawn on top of it. So the window's LEFT edge is put on the root's
@@ -48,10 +49,10 @@ type vcv_caravan_window = widget {
 	# Semi-transparent shade on the right (deck, hand card, buttons and "Turn x of 9"):
 	# makes the text readable on the table. Full height of the window.
 	icon = {
-		size = { 300 100% }
+		size = { 250 788 }		# inside the frame (window 800 high, frame ~6 px)
 		parentanchor = right|top
 		widgetanchor = right|top
-		position = { 0 0 }
+		position = { -6 6 }
 		texture = "gfx/interface/fallout/caravan/table/shade.dds"
 		alpha = 0.55
 		alwaystransparent = yes
@@ -59,85 +60,222 @@ type vcv_caravan_window = widget {
 
 	vbox = {
 		size = { 100% 100% }
-		margin = { 30 22 }
+		margin_left = 30
+		margin_right = 6	# the right column lies exactly on the shade (250 wide)
+		margin_top = 22
+		margin_bottom = 22
 		spacing = 8
 
 		# --- title bar ---
 		hbox = {
 			layoutpolicy_horizontal = expanding
-			text_single = { text = "VAV_CV_TITLE" using = Font_Size_Big }
+			text_single = { text = "VAV_CV_TITLE" default_format = "#fo_menu_text" fontsize = 34 }	# main menu font (Roboto Condensed)
 			expand = {}
-			text_single = { text = "VAV_CV_TURN" visible = "[LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_over'), '(CFixedPoint)1')]" }
+			# turn and goal: two lines
+			vbox = {
+				visible = "[LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_over'), '(CFixedPoint)1')]"
+				text_single = { text = "VAV_CV_TURN" }
+				text_single = { text = "VAV_CV_TURN_GOAL" }
+			}
 			text_single = { text = "VAV_CV_GAME_OVER" visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_over'), '(CFixedPoint)1')]" }
+			widget = { size = { 40 1 } }	# room for the X button
 		}
 
 		hbox = {
 			layoutpolicy_horizontal = expanding
 			layoutpolicy_vertical = expanding
-			spacing = 40
+			spacing = 20
 
-			# --- caravans ---
+			expand = {}	# caravans centred between the left edge and the shade
+
+			# --- caravans: slightly larger (scale 1.08), value at the bottom right of each ---
 			vbox = {
-				spacing = 6
+				spacing = 4
+				# "Opponent" at the top edge, "Your caravans" at the bottom edge
 
-				text_single = { text = "VAV_CV_OPPONENT" }
+				text_single = { layoutpolicy_horizontal = expanding autoresize = no size = { -1 24 } align = center|nobaseline margin_right = 58 text = "VAV_CV_OPPONENT" }	# centred above the middle caravan (the value column on the right is excluded)
 				hbox = {
-					spacing = 40
-					vbox = { spacing = 2 text_single = { text = "VAV_CV_LANE_O1" } vcv_lane_o1 = {} }
-					vbox = { spacing = 2 text_single = { text = "VAV_CV_LANE_O2" } vcv_lane_o2 = {} }
-					vbox = { spacing = 2 text_single = { text = "VAV_CV_LANE_O3" } vcv_lane_o3 = {} }
+					spacing = 28
+					vbox = { spacing = 4 hbox = { spacing = 2 widget = { size = { 108 290 } allow_outside = yes vcv_lane_o1 = { scale = 1.08 } } vbox = { expand = {} text_single = { text = "VAV_CV_DIR_UP" visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_o1dir'), '(CFixedPoint)1')]" } text_single = { text = "VAV_CV_DIR_DOWN" visible = "[LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_o1dir'), '(CFixedPoint)0')]" } text_single = { text = "VAV_CV_LANE_O1" } } } button_regular = { size = { 108 26 } text = "VAV_CV_FACE" tooltip = "[SelectLocalization(GetScriptedGui('vav_cv_face_o1').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), 'VAV_CV_FACE_TT', 'VAV_CV_FACE_BLOCKED_TT')]" enabled = "[GetScriptedGui('vav_cv_face_o1').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" onclick = "[GetScriptedGui('Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" } widget = { size = { 57 1 } } } }	# face card button centred under the caravan
+					vbox = { spacing = 4 hbox = { spacing = 2 widget = { size = { 108 290 } allow_outside = yes vcv_lane_o2 = { scale = 1.08 } } vbox = { expand = {} text_single = { text = "VAV_CV_DIR_UP" visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_o2dir'), '(CFixedPoint)1')]" } text_single = { text = "VAV_CV_DIR_DOWN" visible = "[LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_o2dir'), '(CFixedPoint)0')]" } text_single = { text = "VAV_CV_LANE_O2" } } } button_regular = { size = { 108 26 } text = "VAV_CV_FACE" tooltip = "[SelectLocalization(GetScriptedGui('vav_cv_face_o2').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), 'VAV_CV_FACE_TT', 'VAV_CV_FACE_BLOCKED_TT')]" enabled = "[GetScriptedGui('vav_cv_face_o2').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" onclick = "[GetScriptedGui('vav_cv_face_o2').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" } widget = { size = { 57 1 } } } }
+					vbox = { spacing = 4 hbox = { spacing = 2 widget = { size = { 108 290 } allow_outside = yes vcv_lane_o3 = { scale = 1.08 } } vbox = { expand = {} text_single = { text = "VAV_CV_DIR_UP" visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_o3dir'), '(CFixedPoint)1')]" } text_single = { text = "VAV_CV_DIR_DOWN" visible = "[LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_o3dir'), '(CFixedPoint)0')]" } text_single = { text = "VAV_CV_LANE_O3" } } } button_regular = { size = { 108 26 } text = "VAV_CV_FACE" tooltip = "[SelectLocalization(GetScriptedGui('vav_cv_face_o3').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), 'VAV_CV_FACE_TT', 'VAV_CV_FACE_BLOCKED_TT')]" enabled = "[GetScriptedGui('vav_cv_face_o3').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" onclick = "[GetScriptedGui('vav_cv_face_o3').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" } widget = { size = { 57 1 } } } }
 				}
 
-				text_single = { text = "VAV_CV_YOU" }
+				expand = {}
 				hbox = {
-					spacing = 40
+					spacing = 28
 					vbox = {
-						spacing = 2
-						text_single = { text = "VAV_CV_LANE_P1" }
-						vcv_lane_p1 = {}
-						button_regular = { size = { 100 30 } text = "VAV_CV_PLAY" tooltip = "VAV_CV_PLAY_TT" enabled = "[GetScriptedGui('vav_cv_play_1').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" onclick = "[GetScriptedGui('vav_cv_play_1').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" }
+						spacing = 4
+						hbox = { spacing = 2 widget = { size = { 108 220 } allow_outside = yes vcv_lane_p1 = { scale = 1.08 } } vbox = { expand = {} text_single = { text = "VAV_CV_DIR_UP" visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_p1dir'), '(CFixedPoint)1')]" } text_single = { text = "VAV_CV_DIR_DOWN" visible = "[LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_p1dir'), '(CFixedPoint)0')]" } text_single = { text = "VAV_CV_LANE_P1" } } }
+						button_regular = { size = { 108 30 } text = "VAV_CV_PLAY" tooltip = "[SelectLocalization(GetScriptedGui('vav_cv_play_1').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), 'VAV_CV_PLAY_TT', 'VAV_CV_PLAY_BLOCKED_TT')]" enabled = "[GetScriptedGui('vav_cv_play_1').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" onclick = "[GetScriptedGui('vav_cv_play_1').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" }
+						button_regular = { size = { 108 26 } text = "VAV_CV_DISBAND" tooltip = "[SelectLocalization(GetScriptedGui('vav_cv_disband_1').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), 'VAV_CV_DISBAND_TT', 'VAV_CV_DISBAND_BLOCKED_TT')]" enabled = "[GetScriptedGui('vav_cv_disband_1').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" onclick = "[GetScriptedGui('vav_cv_disband_1').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" }
 					}
 					vbox = {
-						spacing = 2
-						text_single = { text = "VAV_CV_LANE_P2" }
-						vcv_lane_p2 = {}
-						button_regular = { size = { 100 30 } text = "VAV_CV_PLAY" tooltip = "VAV_CV_PLAY_TT" enabled = "[GetScriptedGui('vav_cv_play_2').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" onclick = "[GetScriptedGui('vav_cv_play_2').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" }
+						spacing = 4
+						hbox = { spacing = 2 widget = { size = { 108 220 } allow_outside = yes vcv_lane_p2 = { scale = 1.08 } } vbox = { expand = {} text_single = { text = "VAV_CV_DIR_UP" visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_p2dir'), '(CFixedPoint)1')]" } text_single = { text = "VAV_CV_DIR_DOWN" visible = "[LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_p2dir'), '(CFixedPoint)0')]" } text_single = { text = "VAV_CV_LANE_P2" } } }
+						button_regular = { size = { 108 30 } text = "VAV_CV_PLAY" tooltip = "[SelectLocalization(GetScriptedGui('vav_cv_play_2').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), 'VAV_CV_PLAY_TT', 'VAV_CV_PLAY_BLOCKED_TT')]" enabled = "[GetScriptedGui('vav_cv_play_2').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" onclick = "[GetScriptedGui('vav_cv_play_2').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" }
+						button_regular = { size = { 108 26 } text = "VAV_CV_DISBAND" tooltip = "[SelectLocalization(GetScriptedGui('vav_cv_disband_2').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), 'VAV_CV_DISBAND_TT', 'VAV_CV_DISBAND_BLOCKED_TT')]" enabled = "[GetScriptedGui('vav_cv_disband_2').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" onclick = "[GetScriptedGui('vav_cv_disband_2').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" }
 					}
 					vbox = {
-						spacing = 2
-						text_single = { text = "VAV_CV_LANE_P3" }
-						vcv_lane_p3 = {}
-						button_regular = { size = { 100 30 } text = "VAV_CV_PLAY" tooltip = "VAV_CV_PLAY_TT" enabled = "[GetScriptedGui('vav_cv_play_3').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" onclick = "[GetScriptedGui('vav_cv_play_3').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" }
+						spacing = 4
+						hbox = { spacing = 2 widget = { size = { 108 220 } allow_outside = yes vcv_lane_p3 = { scale = 1.08 } } vbox = { expand = {} text_single = { text = "VAV_CV_DIR_UP" visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_p3dir'), '(CFixedPoint)1')]" } text_single = { text = "VAV_CV_DIR_DOWN" visible = "[LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_p3dir'), '(CFixedPoint)0')]" } text_single = { text = "VAV_CV_LANE_P3" } } }
+						button_regular = { size = { 108 30 } text = "VAV_CV_PLAY" tooltip = "[SelectLocalization(GetScriptedGui('vav_cv_play_3').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), 'VAV_CV_PLAY_TT', 'VAV_CV_PLAY_BLOCKED_TT')]" enabled = "[GetScriptedGui('vav_cv_play_3').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" onclick = "[GetScriptedGui('vav_cv_play_3').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" }
+						button_regular = { size = { 108 26 } text = "VAV_CV_DISBAND" tooltip = "[SelectLocalization(GetScriptedGui('vav_cv_disband_3').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End), 'VAV_CV_DISBAND_TT', 'VAV_CV_DISBAND_BLOCKED_TT')]" enabled = "[GetScriptedGui('vav_cv_disband_3').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" onclick = "[GetScriptedGui('vav_cv_disband_3').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" }
 					}
 				}
+				text_single = { layoutpolicy_horizontal = expanding autoresize = no size = { -1 24 } align = center|nobaseline margin_right = 58 text = "VAV_CV_YOU" }
 			}
 
 			expand = {}
 
 			# --- deck, hand card, actions ---
 			vbox = {
+				minimumsize = { 250 -1 }	# exactly the shade: everything centred on it
+				maximumsize = { 250 -1 }
+				layoutpolicy_vertical = expanding
 				spacing = 8
 				text_single = { text = "VAV_CV_DECK" }
-				vcv_card_back = { tooltip = "VAV_CV_DECK_TT" }
-				button_regular = { size = { 160 30 } text = "VAV_CV_NEXT_DECK" tooltip = "VAV_CV_NEXT_DECK_TT" onclick = "[GetScriptedGui('vav_cv_next_deck').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" }
+				vcv_card_back = { size = { 80 120 } tooltip = "VAV_CV_DECK_TT" }
+				# (decks are chosen in the Card Collection, not during a game)
 				# Move log on / off (gui/fallout_caravan_log.gui)
 				button_regular = { size = { 160 30 } text = "VAV_CV_LOG_BUTTON" tooltip = "VAV_CV_LOG_BUTTON_TT" onclick = "[GetScriptedGui('vav_cv_toggle_log').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" }
 				text_single = { text = "VAV_CV_HAND" }
-				vcv_hand_card = { tooltip = "VAV_CV_HAND_TT" }
+				vcv_hand_card = { size = { 100 150 } tooltip = "VAV_CV_HAND_TT" }
 				vcv_hand_hint = {}
+				# --- hand: 5 cards, click to select (the selected one is shown big above) ---
+				hbox = {
+					spacing = 3
+					button = {	# hand card 1
+						size = { 44 66 }
+						onclick = "[GetScriptedGui('vav_cv_hand_1').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+						enabled = "[GetScriptedGui('vav_cv_hand_1').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+						tooltip = "VAV_CV_HAND_SLOT_TT"
+						widget = { size = { 40 60 } position = { 2 3 } alwaystransparent = yes
+							vcv_card_1 = {}
+							vcv_card_2 = { visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_h1'), '(CFixedPoint)2')]" }
+							vcv_card_3 = { visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_h1'), '(CFixedPoint)3')]" }
+							vcv_card_4 = { visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_h1'), '(CFixedPoint)4')]" }
+							vcv_card_5 = { visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_h1'), '(CFixedPoint)5')]" }
+							vcv_card_6 = { visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_h1'), '(CFixedPoint)6')]" }
+							vcv_card_7 = { visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_h1'), '(CFixedPoint)7')]" }
+							vcv_card_8 = { visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_h1'), '(CFixedPoint)8')]" }
+							vcv_card_9 = { visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_h1'), '(CFixedPoint)9')]" }
+							vcv_card_10 = { visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_h1'), '(CFixedPoint)10')]" }
+							vcv_card_11 = { visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_h1'), '(CFixedPoint)11')]" }
+							vcv_card_12 = { visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_h1'), '(CFixedPoint)12')]" }
+							vcv_card_13 = { visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_h1'), '(CFixedPoint)13')]" }
+							vcv_card_14 = { visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_h1'), '(CFixedPoint)14')]" }
+						}
+						widget = { size = { 44 66 } alwaystransparent = yes background = { using = bg_expeditions_card_frame_texture } visible = "[And(GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_sel'), '(CFixedPoint)1'), LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_sel'), '(CFixedPoint)2'))]" }
+					}
+					button = {	# hand card 2
+						size = { 44 66 }
+						onclick = "[GetScriptedGui('vav_cv_hand_2').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+						enabled = "[GetScriptedGui('vav_cv_hand_2').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+						tooltip = "VAV_CV_HAND_SLOT_TT"
+						widget = { size = { 40 60 } position = { 2 3 } alwaystransparent = yes
+							vcv_card_1 = {}
+							vcv_card_2 = { visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_h2'), '(CFixedPoint)2')]" }
+							vcv_card_3 = { visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_h2'), '(CFixedPoint)3')]" }
+							vcv_card_4 = { visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_h2'), '(CFixedPoint)4')]" }
+							vcv_card_5 = { visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_h2'), '(CFixedPoint)5')]" }
+							vcv_card_6 = { visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_h2'), '(CFixedPoint)6')]" }
+							vcv_card_7 = { visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_h2'), '(CFixedPoint)7')]" }
+							vcv_card_8 = { visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_h2'), '(CFixedPoint)8')]" }
+							vcv_card_9 = { visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_h2'), '(CFixedPoint)9')]" }
+							vcv_card_10 = { visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_h2'), '(CFixedPoint)10')]" }
+							vcv_card_11 = { visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_h2'), '(CFixedPoint)11')]" }
+							vcv_card_12 = { visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_h2'), '(CFixedPoint)12')]" }
+							vcv_card_13 = { visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_h2'), '(CFixedPoint)13')]" }
+							vcv_card_14 = { visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_h2'), '(CFixedPoint)14')]" }
+						}
+						widget = { size = { 44 66 } alwaystransparent = yes background = { using = bg_expeditions_card_frame_texture } visible = "[And(GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_sel'), '(CFixedPoint)2'), LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_sel'), '(CFixedPoint)3'))]" }
+					}
+					button = {	# hand card 3
+						size = { 44 66 }
+						onclick = "[GetScriptedGui('vav_cv_hand_3').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+						enabled = "[GetScriptedGui('vav_cv_hand_3').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+						tooltip = "VAV_CV_HAND_SLOT_TT"
+						widget = { size = { 40 60 } position = { 2 3 } alwaystransparent = yes
+							vcv_card_1 = {}
+							vcv_card_2 = { visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_h3'), '(CFixedPoint)2')]" }
+							vcv_card_3 = { visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_h3'), '(CFixedPoint)3')]" }
+							vcv_card_4 = { visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_h3'), '(CFixedPoint)4')]" }
+							vcv_card_5 = { visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_h3'), '(CFixedPoint)5')]" }
+							vcv_card_6 = { visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_h3'), '(CFixedPoint)6')]" }
+							vcv_card_7 = { visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_h3'), '(CFixedPoint)7')]" }
+							vcv_card_8 = { visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_h3'), '(CFixedPoint)8')]" }
+							vcv_card_9 = { visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_h3'), '(CFixedPoint)9')]" }
+							vcv_card_10 = { visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_h3'), '(CFixedPoint)10')]" }
+							vcv_card_11 = { visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_h3'), '(CFixedPoint)11')]" }
+							vcv_card_12 = { visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_h3'), '(CFixedPoint)12')]" }
+							vcv_card_13 = { visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_h3'), '(CFixedPoint)13')]" }
+							vcv_card_14 = { visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_h3'), '(CFixedPoint)14')]" }
+						}
+						widget = { size = { 44 66 } alwaystransparent = yes background = { using = bg_expeditions_card_frame_texture } visible = "[And(GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_sel'), '(CFixedPoint)3'), LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_sel'), '(CFixedPoint)4'))]" }
+					}
+					button = {	# hand card 4
+						size = { 44 66 }
+						onclick = "[GetScriptedGui('vav_cv_hand_4').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+						enabled = "[GetScriptedGui('vav_cv_hand_4').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+						tooltip = "VAV_CV_HAND_SLOT_TT"
+						widget = { size = { 40 60 } position = { 2 3 } alwaystransparent = yes
+							vcv_card_1 = {}
+							vcv_card_2 = { visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_h4'), '(CFixedPoint)2')]" }
+							vcv_card_3 = { visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_h4'), '(CFixedPoint)3')]" }
+							vcv_card_4 = { visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_h4'), '(CFixedPoint)4')]" }
+							vcv_card_5 = { visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_h4'), '(CFixedPoint)5')]" }
+							vcv_card_6 = { visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_h4'), '(CFixedPoint)6')]" }
+							vcv_card_7 = { visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_h4'), '(CFixedPoint)7')]" }
+							vcv_card_8 = { visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_h4'), '(CFixedPoint)8')]" }
+							vcv_card_9 = { visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_h4'), '(CFixedPoint)9')]" }
+							vcv_card_10 = { visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_h4'), '(CFixedPoint)10')]" }
+							vcv_card_11 = { visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_h4'), '(CFixedPoint)11')]" }
+							vcv_card_12 = { visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_h4'), '(CFixedPoint)12')]" }
+							vcv_card_13 = { visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_h4'), '(CFixedPoint)13')]" }
+							vcv_card_14 = { visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_h4'), '(CFixedPoint)14')]" }
+						}
+						widget = { size = { 44 66 } alwaystransparent = yes background = { using = bg_expeditions_card_frame_texture } visible = "[And(GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_sel'), '(CFixedPoint)4'), LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_sel'), '(CFixedPoint)5'))]" }
+					}
+					button = {	# hand card 5
+						size = { 44 66 }
+						onclick = "[GetScriptedGui('vav_cv_hand_5').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+						enabled = "[GetScriptedGui('vav_cv_hand_5').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+						tooltip = "VAV_CV_HAND_SLOT_TT"
+						widget = { size = { 40 60 } position = { 2 3 } alwaystransparent = yes
+							vcv_card_1 = {}
+							vcv_card_2 = { visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_h5'), '(CFixedPoint)2')]" }
+							vcv_card_3 = { visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_h5'), '(CFixedPoint)3')]" }
+							vcv_card_4 = { visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_h5'), '(CFixedPoint)4')]" }
+							vcv_card_5 = { visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_h5'), '(CFixedPoint)5')]" }
+							vcv_card_6 = { visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_h5'), '(CFixedPoint)6')]" }
+							vcv_card_7 = { visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_h5'), '(CFixedPoint)7')]" }
+							vcv_card_8 = { visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_h5'), '(CFixedPoint)8')]" }
+							vcv_card_9 = { visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_h5'), '(CFixedPoint)9')]" }
+							vcv_card_10 = { visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_h5'), '(CFixedPoint)10')]" }
+							vcv_card_11 = { visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_h5'), '(CFixedPoint)11')]" }
+							vcv_card_12 = { visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_h5'), '(CFixedPoint)12')]" }
+							vcv_card_13 = { visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_h5'), '(CFixedPoint)13')]" }
+							vcv_card_14 = { visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_h5'), '(CFixedPoint)14')]" }
+						}
+						widget = { size = { 44 66 } alwaystransparent = yes background = { using = bg_expeditions_card_frame_texture } visible = "[And(GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_sel'), '(CFixedPoint)5'), LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_sel'), '(CFixedPoint)6'))]" }
+					}
+				}
+				# opening (turns 1-3): reminder of the opening rule
+				text_multi = { size = { 200 54 } autoresize = no text = "VAV_CV_OPENING_HINT" visible = "[LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_turn'), '(CFixedPoint)4')]" }
+				# buttons at the bottom of the shade
+				expand = {}
 				button_regular = { size = { 160 32 } text = "VAV_CV_DISCARD" tooltip = "VAV_CV_DISCARD_TT" enabled = "[GetScriptedGui('vav_cv_discard').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" onclick = "[GetScriptedGui('vav_cv_discard').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" }
 				button_regular = { size = { 160 32 } text = "VAV_CV_FORFEIT" tooltip = "VAV_CV_FORFEIT_TT" enabled = "[GetScriptedGui('vav_cv_forfeit').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" onclick = "[GetScriptedGui('vav_cv_forfeit').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]" }
-				# After the last turn: appears once the last moves have been played back
+				# Always shown, greyed out until the last turn has been played
 				button_regular = {
 					size = { 160 40 }
 					text = "VAV_CV_SEE_RESULT"
 					tooltip = "VAV_CV_SEE_RESULT_TT"
-					visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_over'), '(CFixedPoint)1')]"
+					enabled = "[GetScriptedGui('vav_cv_finish').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
 					onclick = "[GetScriptedGui('vav_cv_finish').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
-					alpha = 0
-					state = { name = _show delay = 2.5 duration = 0.4 alpha = 1 }
 				}
-				expand = {}
+				widget = { size = { 1 6 } }
 			}
 		}
 	}
@@ -147,16 +285,29 @@ type vcv_caravan_window = widget {
 		position = { 30 70 }
 	}
 
-	# Input blocker (gui/fallout_caravan_fx.gui): one per turn, so it starts again at every
-	# turn change and blocks all clicks on the table while the move is being played back.
-	widget = { size = { 0 0 } allow_outside = yes visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_turn'), '(CFixedPoint)2')]" widget = { size = { 0 0 } allow_outside = yes visible = "[LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_turn'), '(CFixedPoint)3')]" vcv_input_blocker = {} } }
-	widget = { size = { 0 0 } allow_outside = yes visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_turn'), '(CFixedPoint)3')]" widget = { size = { 0 0 } allow_outside = yes visible = "[LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_turn'), '(CFixedPoint)4')]" vcv_input_blocker = {} } }
-	widget = { size = { 0 0 } allow_outside = yes visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_turn'), '(CFixedPoint)4')]" widget = { size = { 0 0 } allow_outside = yes visible = "[LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_turn'), '(CFixedPoint)5')]" vcv_input_blocker = {} } }
-	widget = { size = { 0 0 } allow_outside = yes visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_turn'), '(CFixedPoint)5')]" widget = { size = { 0 0 } allow_outside = yes visible = "[LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_turn'), '(CFixedPoint)6')]" vcv_input_blocker = {} } }
-	widget = { size = { 0 0 } allow_outside = yes visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_turn'), '(CFixedPoint)6')]" widget = { size = { 0 0 } allow_outside = yes visible = "[LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_turn'), '(CFixedPoint)7')]" vcv_input_blocker = {} } }
-	widget = { size = { 0 0 } allow_outside = yes visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_turn'), '(CFixedPoint)7')]" widget = { size = { 0 0 } allow_outside = yes visible = "[LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_turn'), '(CFixedPoint)8')]" vcv_input_blocker = {} } }
-	widget = { size = { 0 0 } allow_outside = yes visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_turn'), '(CFixedPoint)8')]" widget = { size = { 0 0 } allow_outside = yes visible = "[LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_turn'), '(CFixedPoint)9')]" vcv_input_blocker = {} } }
-	widget = { size = { 0 0 } allow_outside = yes visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_turn'), '(CFixedPoint)9')]" widget = { size = { 0 0 } allow_outside = yes visible = "[LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_turn'), '(CFixedPoint)10')]" vcv_input_blocker = {} } }
-	widget = { size = { 0 0 } allow_outside = yes visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_turn'), '(CFixedPoint)10')]" widget = { size = { 0 0 } allow_outside = yes visible = "[LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_turn'), '(CFixedPoint)11')]" vcv_input_blocker = {} } }	# last turn
+	# Close button "X" (top right). During a game: closing = forfeit (counts as a loss,
+	# see tooltip). After the last turn: shows the result like "See result".
+	fo_button_close = {	# gui/fallout_buttons.gui - top right corner, inside the frame
+		parentanchor = right|top
+		widgetanchor = right|top
+		position = { -6 6 }
+		tooltip = "VAV_CV_CLOSE_X_TT"
+		visible = "[LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_over'), '(CFixedPoint)1')]"
+		onclick = "[GetScriptedGui('vav_cv_forfeit').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+	}
+	fo_button_close = {
+		parentanchor = right|top
+		widgetanchor = right|top
+		position = { -6 6 }
+		tooltip = "VAV_CV_SEE_RESULT_TT"
+		visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_over'), '(CFixedPoint)1')]"
+		onclick = "[GetScriptedGui('vav_cv_finish').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+	}
+
+	# Input blocker (gui/fallout_caravan_fx.gui): two instances that alternate with the turn
+	# parity. Each move makes the other one visible: it covers the table at once and shrinks
+	# to nothing after 2.5 s (while the move is played back).
+	vcv_input_blocker = { visible = "[GreaterThanOrEqualTo_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_turn_odd'), '(CFixedPoint)1')]" }
+	vcv_input_blocker = { visible = "[LessThan_CFixedPoint(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('vcv_turn_odd'), '(CFixedPoint)1')]" }
 }
 }

@@ -1,0 +1,12 @@
+﻿# =============================================================================
+# FALLOUT RECLAMATION - character static modifiers
+# =============================================================================
+
+# Mr. House (character nvg_robert_house) lives on in his life-support chamber: he never dies.
+# Added at game start and re-checked every month (common/on_action/fallout_on_actions.txt).
+fallout_house_life_support = {
+	game_data = {
+		category = character
+	}
+	# is_immortal = yes		# DISABLED 2026-12-06: suspected cause of 2 crashes (bisect); definition kept so saves still load
+}

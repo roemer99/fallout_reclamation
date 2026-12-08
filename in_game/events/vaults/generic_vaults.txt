@@ -22,10 +22,29 @@ flavor_vaults.1 = {
 	option = {
 		name = flavor_vaults.1.a
 		historical_option = no
+		# A small feast: a little food and water for a little morale
+		add_stability = 1
+		custom_tooltip = flavor_vaults.1.a.cost_tt
+		hidden_effect = {
+			change_variable = { name = vault_food add = -1 }
+			change_variable = { name = vault_water add = -1 }
+		}
+		# Vault 21 celebrates at the Caravan table (common/scripted_effects/fallout_vav_caravan_effects.txt).
+		# hidden_effect: the card draw (random_list) would list every card as a "possible outcome".
+		if = {
+			limit = {
+				tag = VAV
+				NOT = { has_variable = vav_cv_active }
+			}
+			custom_tooltip = flavor_vaults.1.a.vav_tt
+			hidden_effect = { fallout_vav_cv_new_game_effect = yes }
+		}
 	}
 	option = {
 		name = flavor_vaults.1.b
 		historical_option = no
+		# Strict rationing on the anniversary: the dwellers resent the Overseer
+		add_legitimacy = -5
 	}
 }
 

@@ -78,4 +78,41 @@ fallout_vav_bj_fortune_effect = {
 	change_variable = { name = vav_fortune add = $AMOUNT$ }
 	if = { limit = { var:vav_fortune > 100 } set_variable = { name = vav_fortune value = 100 } }
 	if = { limit = { var:vav_fortune < 0 } set_variable = { name = vav_fortune value = 0 } }
+	# An open dispute (fallout_vav_dispute_effects.txt) is decided by this game: + = won, - = lost
+	set_variable = { name = vav_tmp_amount value = $AMOUNT$ }
+	if = {
+		limit = { var:vav_tmp_amount > 0 }
+		fallout_vav_dispute_resolve_effect = { WON = yes }
+	}
+	else_if = {
+		limit = { var:vav_tmp_amount < 0 }
+		fallout_vav_dispute_resolve_effect = { WON = no }
+	}
+	fallout_vav_fortune_authority_effect = yes	# update the Authority tier at once
+}
+
+# Root = country (Vault 21). Fortune affects the Overseer Authority: exactly one of the
+# static modifiers vav_fortune_lucky / _good / _bad / _cursed (or none at 41-59).
+# Called monthly (fallout_vault_resources_monthly_effect) and after every casino game.
+fallout_vav_fortune_authority_effect = {
+	if = { limit = { has_country_modifier = vav_fortune_lucky } remove_country_modifier = vav_fortune_lucky }
+	if = { limit = { has_country_modifier = vav_fortune_good } remove_country_modifier = vav_fortune_good }
+	if = { limit = { has_country_modifier = vav_fortune_bad } remove_country_modifier = vav_fortune_bad }
+	if = { limit = { has_country_modifier = vav_fortune_cursed } remove_country_modifier = vav_fortune_cursed }
+	if = {
+		limit = { var:vav_fortune >= 75 }
+		add_country_modifier = { modifier = vav_fortune_lucky days = -1 }
+	}
+	else_if = {
+		limit = { var:vav_fortune >= 60 }
+		add_country_modifier = { modifier = vav_fortune_good days = -1 }
+	}
+	else_if = {
+		limit = { var:vav_fortune <= 25 }
+		add_country_modifier = { modifier = vav_fortune_cursed days = -1 }
+	}
+	else_if = {
+		limit = { var:vav_fortune <= 40 }
+		add_country_modifier = { modifier = vav_fortune_bad days = -1 }
+	}
 }

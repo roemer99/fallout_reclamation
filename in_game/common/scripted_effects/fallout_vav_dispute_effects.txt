@@ -1,0 +1,157 @@
+﻿# =============================================================================
+# FALLOUT RECLAMATION - Vault 21: disputes settled at the casino tables
+# =============================================================================
+# In Vault 21 every quarrel is decided by a game of chance. A dispute event
+# (events/vaults/vav_disputes.txt) asks how to settle it:
+#   Blackjack / Roulette / Caravan -> the game decides (win: the Overseer prevails,
+#                                     lose: his authority suffers)
+#   Overseer decree                -> no game, but it breaks Vault tradition (-Authority)
+#
+# Variable vav_dispute (root = Vault 21): the open dispute
+#   1 = a new law, 2 = rations, 3 = living quarters, 4 = council debate
+#
+# Result: every casino game calls fallout_vav_bj_fortune_effect with +AMOUNT (win)
+# or -AMOUNT (loss); that effect calls fallout_vav_dispute_resolve_effect.
+# A tie / push leaves the dispute open (it can be settled in the next game).
+# Lost law dispute: the new law is revoked - the replaced policy comes back
+# (remembered by on_deactivate of every policy: fallout_vav_remember_policy_effect).
+#
+# Triggers:
+#   - a new Vault law (on_activate of every policy in common/laws/01_vaults.txt): 35 %
+#   - randomly every month: 3 % (fallout_vault_resources_monthly_effect)
+# =============================================================================
+
+# Root = country. Called from on_activate of every Vault law policy.
+fallout_vav_law_dispute_effect = {
+	if = {
+		limit = {
+			tag = VAV
+			NOT = { has_variable = vav_dispute }
+			NOT = { has_variable = vav_cv_active }
+			NOT = { has_variable = vav_reverting }	# not when a lost dispute brings the old law back
+			has_variable = vav_prev_policy			# the policy that was replaced
+			# not for the laws set at game start
+			has_variable = vault_months_since_start
+			var:vault_months_since_start >= 1
+		}
+		random = {
+			chance = 35
+			set_variable = { name = vav_dispute value = 1 }
+			# keep the old policy: a lost dispute brings it back
+			set_variable = { name = vav_dispute_policy value = var:vav_prev_policy }
+			trigger_event_non_silently = vav_disputes.1
+		}
+	}
+}
+
+# Root = country. Called from on_deactivate of every Vault law policy POLICY:
+# remembers the policy that is being replaced (for a lost law dispute).
+fallout_vav_remember_policy_effect = {
+	if = {
+		limit = {
+			tag = VAV
+			NOT = { has_variable = vav_reverting }
+		}
+		set_variable = { name = vav_prev_policy value = policy:$POLICY$ }
+	}
+}
+
+# Root = country. A lost law dispute: the new law is revoked, the old policy comes back.
+fallout_vav_revert_law_effect = {
+	if = {
+		limit = { has_variable = vav_dispute_policy }
+		set_variable = vav_reverting
+		add_policy = var:vav_dispute_policy
+		remove_variable = vav_reverting
+		remove_variable = vav_dispute_policy
+	}
+}
+
+# Root = country (Vault 21). Called monthly: small chance of a random dispute.
+fallout_vav_random_dispute_effect = {
+	if = {
+		limit = {
+			NOT = { has_variable = vav_dispute }
+			NOT = { has_variable = vav_cv_active }
+		}
+		random = {
+			chance = 3
+			random_list = {
+				1 = {
+					set_variable = { name = vav_dispute value = 2 }
+					trigger_event_non_silently = vav_disputes.2
+				}
+				1 = {
+					set_variable = { name = vav_dispute value = 3 }
+					trigger_event_non_silently = vav_disputes.3
+				}
+				1 = {
+					set_variable = { name = vav_dispute value = 4 }
+					trigger_event_non_silently = vav_disputes.4
+				}
+			}
+		}
+	}
+}
+
+# Root = country. WON = yes / no. Settles the open dispute (if any) and shows the result.
+# A law dispute (1) weighs more than the everyday quarrels.
+fallout_vav_dispute_resolve_effect = {
+	if = {
+		limit = { has_variable = vav_dispute }
+		if = {
+			limit = { always = $WON$ }
+			if = {
+				limit = { var:vav_dispute = 1 }
+				add_legitimacy = 8
+			}
+			else = {
+				add_legitimacy = 5
+			}
+			trigger_event_non_silently = vav_disputes.10
+		}
+		else = {
+			if = {
+				limit = { var:vav_dispute = 1 }
+				add_legitimacy = -8
+				fallout_vav_revert_law_effect = yes	# the new law is revoked
+				trigger_event_non_silently = vav_disputes.12
+			}
+			else = {
+				add_legitimacy = -5
+				trigger_event_non_silently = vav_disputes.11
+			}
+		}
+		remove_variable = vav_dispute
+		if = { limit = { has_variable = vav_dispute_policy } remove_variable = vav_dispute_policy }
+	}
+}
+
+# Root = country. The Overseer settles the dispute by decree, without a game.
+fallout_vav_dispute_decree_effect = {
+	add_legitimacy = -3
+	add_stability = -1
+	remove_variable = vav_dispute
+	if = { limit = { has_variable = vav_dispute_policy } remove_variable = vav_dispute_policy }	# a decree keeps the new law
+}
+
+# Root = country. Settle the dispute at a table (ignores the monthly cooldown:
+# a dispute must be settled). Same starts as the panel buttons
+# (scripted_guis/fallout_vav_blackjack.txt).
+fallout_vav_dispute_play_blackjack_effect = {
+	fallout_vav_bj_new_game_effect = yes
+	if = {
+		limit = { var:vav_bj_player = 21 }
+		trigger_event_non_silently = vav_blackjack.5	# natural blackjack
+	}
+	else = {
+		trigger_event_non_silently = vav_blackjack.1
+	}
+}
+fallout_vav_dispute_play_roulette_effect = {
+	set_variable = { name = vav_rl_cooldown value = 1 days = 30 }
+	trigger_event_non_silently = vav_roulette.1
+}
+fallout_vav_dispute_play_caravan_effect = {
+	fallout_vav_cv_new_game_effect = yes	# the table opens with the Vault Management panel
+}

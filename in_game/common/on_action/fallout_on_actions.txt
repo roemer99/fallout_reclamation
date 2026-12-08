@@ -15,6 +15,7 @@ on_game_start = {
 monthly_country_pulse = {
 	on_actions = {
 		fallout_vault_monthly_pulse
+		fallout_country_monthly_pulse
 	}
 }
 
@@ -23,12 +24,21 @@ monthly_country_pulse = {
 weather_monthly_pulse = {
 	on_actions = {
 		fallout_radiation_monthly_pulse
+		fallout_house_life_support_pulse
 	}
 }
 
 # root = none (global), fires once when a new game starts
 fallout_on_game_start = {
 	effect = {
+		# Mr. House: life-support chamber = immortal
+		fallout_house_life_support_effect = yes
+		# Mr. House: his portrait is the Lucky 38 terminal -> GUI CRT flicker overlay (in_game/gui/shared/portraits.gui)
+		if = {
+			limit = { exists = character:nvg_robert_house }
+			character:nvg_robert_house = { set_variable = fo_crt_screen }
+		}
+
 		# Situation (common/situations/): Vault Management (only Vaults see it)
 		# Radiation is a disaster now (common/disasters/radiation_contamination.txt)
 		activate_situation = situation:vault_management
@@ -52,6 +62,75 @@ fallout_on_game_start = {
 
 		# Radiation from the Great War (see scripted_effects/fallout_radiation_effects.txt)
 		fallout_setup_nuclear_strikes_effect = yes
+
+		# Pre-war nuclear power plants (2026-12-07): ADDED on top of the location's normal start buildings.
+		# NOT via town_setup in main_menu/setup/2078/07_cities_and_buildings.txt: a location takes only ONE
+		# town_setup and that replaces its default buildings. The vault sites (Vault 32 ventureno, Vault 68
+		# allegheny) use town_setup vault_town_nuclear (= vault_town + plant) instead.
+		# Same effect as vanilla flavor_AZT (construct_building ... instant = yes).
+		fallout_nuclear_start_plant_effect = yes
+
+		# New Vegas starts with a standing robot army in its capital (2026-12-07, user: "standing army at game start
+		# so I can see the models"). Pattern = vanilla flavor_ARA (capital ?= { create_sub_unit_with_owner }).
+		# Both unit types use the Securitron model (constructor securitron_tag, own skeleton + idle/move/attack anims).
+		if = {
+			limit = { exists = c:NVG }
+			c:NVG = {
+				# robots cost no money (static_modifiers/Fallout_world_modifiers.txt), 2026-12-08
+				add_country_modifier = { modifier = fallout_robot_no_upkeep days = -1 }
+				capital ?= {
+					while = {
+						count = 4
+						create_sub_unit_with_owner = {
+							type = a_nvg_securitron
+							owner = c:NVG
+							origin = c:NVG.capital
+							experience = 50
+						}
+					}
+					while = {
+						count = 4
+						create_sub_unit_with_owner = {
+							type = a_nvg_robot_regiment
+							owner = c:NVG
+							origin = c:NVG.capital
+							experience = 50
+						}
+					}
+				}
+			}
+			debug_log = "FALLOUT DEBUG: NVG robot army spawned"
+		}
+
+		# PLACEHOLDER enemy south of New Vegas (2026-12-07, user): the Fiends (FND, Blythe + Brawley) get an army and
+		# are at war with New Vegas from the start. declare_war = c:X pattern: vanilla events/debug/000_johan_debug.txt.
+		if = {
+			limit = { exists = c:FND exists = c:NVG }
+			c:FND = {
+				capital ?= {
+					while = {
+						count = 4
+						# 2026-12-08: explicit type. create_sub_unit_of_category spawned NOTHING for the Fiends (in game,
+						# user) - no "best unit" for a tribe at tech 2. a_fo_raiders: unit_types/zz_fallout_raiders.txt
+						create_sub_unit_with_owner = {
+							type = a_fo_raiders
+							owner = c:FND
+							origin = c:FND.capital
+						}
+					}
+				}
+				declare_war = c:NVG
+			}
+			debug_log = "FALLOUT DEBUG: FND army spawned, war on NVG declared"
+		}
+
+		# Pre-War education: literacy everywhere heads towards 100 %
+		# (static_modifiers/Fallout_world_modifiers.txt)
+		every_country = {
+			add_country_modifier = { modifier = fallout_pre_war_education days = -1 }
+			# start value: literacy jumps close to 100 % within the first month
+			add_country_modifier = { modifier = fallout_pre_war_education_start days = 90 }
+		}
 		every_country = {
 			limit = { is_vault_country = yes }
 
@@ -87,9 +166,28 @@ fallout_vault_monthly_pulse = {
 	}
 }
 
+# root = country, every country: countries created during the game get the
+# Pre-War education too (literacy towards 100 %)
+fallout_country_monthly_pulse = {
+	trigger = {
+		NOT = { has_country_modifier = fallout_pre_war_education }
+	}
+	effect = {
+		add_country_modifier = { modifier = fallout_pre_war_education days = -1 }
+	}
+}
+
 # Global, monthly: radiation transport + decay
 fallout_radiation_monthly_pulse = {
 	effect = {
 		fallout_radiation_monthly_effect = yes
+	}
+}
+
+# Mr. House never dies (static_modifiers/Fallout_character_modifiers.txt). Global monthly check so it also
+# reaches games that were started before this was added; game start adds it right away.
+fallout_house_life_support_pulse = {
+	effect = {
+		fallout_house_life_support_effect = yes
 	}
 }

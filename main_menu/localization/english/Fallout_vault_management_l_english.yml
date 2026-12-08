@@ -42,7 +42,7 @@
  # Vault 21: Gambling
  VAULT_MGMT_VAV_TITLE: "#T The House Always Wins#!"
  VAULT_MGMT_VAV_PCT: "#bold Fortune: [GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('fallout_vav_fortune')|0]%#!"
- VAULT_MGMT_VAV_DESC: "In Vault 21 every dispute, every law and every distribution of resources is settled by a game of chance. The Vault's fortune rises and falls with every game at the tables, and slowly returns to even when nobody plays."
+ VAULT_MGMT_VAV_DESC: "In [vault_21|e] every [vav_dispute|e], every [law|e] and every distribution of resources is settled by a game of chance. The Vault's [vav_fortune|e] rises and falls with every game at the tables, and slowly returns to even when nobody plays.\n\nHigh fortune strengthens the [legitimacy|e] (#P 60+: +0.05, 75+: +0.1 per month#!), low fortune weakens it (#N 40 or less: -0.05, 25 or less: -0.1#!)."
  VAULT_MGMT_AUTHORITY_VALUE: "[GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('fallout_vault_authority_display')|0] / 100"
  VAULT_MGMT_WATER_TITLE: "#T Water#!"
  VAULT_MGMT_WATER_VALUE: "Reserves: [GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('fallout_vault_water_display')|1] / 100"

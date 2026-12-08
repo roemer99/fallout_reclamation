@@ -1,0 +1,89 @@
+﻿### FALLOUT RECLAMATION - Fallout fonts
+### Roboto Condensed Bold, as in the Fallout 76 main menu.
+### The TTF must be at:
+###   <mod>/loading_screen/fonts/RobotoCondensed/RobotoCondensed-Bold.ttf
+### Used in the GUI with: font = FalloutMenuFont  (e.g. main_menu/gui/fallout_main_menu.gui)
+### Asian languages fall back to the vanilla Noto fonts (Roboto has no CJK glyphs).
+
+fontfiles = {
+	name = "RobotoCondensed-Bold"
+	always_load = no
+
+	group = {
+		languages = { "l_english" "l_french" "l_german" "l_russian" "l_spanish" "l_polish" "l_braz_por" "l_turkish" }
+		files = { "fonts/RobotoCondensed/RobotoCondensed-Bold.ttf" "fonts/NotoSans/NotoSans-Medium.ttf" "fonts/NotoSansSC/NotoSansSC-Regular.ttf" "fonts/NotoSansJP/NotoSansJP-Regular.ttf" "fonts/NotoSansKR/NotoSansKR-Regular.ttf" }
+	}
+
+	group = {
+		languages = { "l_simp_chinese" }
+		files = { "fonts/RobotoCondensed/RobotoCondensed-Bold.ttf" "fonts/NotoSansSC/NotoSansSC-Regular.ttf" "fonts/NotoSansJP/NotoSansJP-Regular.ttf" "fonts/NotoSansKR/NotoSansKR-Regular.ttf" }
+	}
+
+	group = {
+		languages = { "l_korean" }
+		files = { "fonts/RobotoCondensed/RobotoCondensed-Bold.ttf" "fonts/NotoSansKR/NotoSansKR-Regular.ttf" "fonts/NotoSansSC/NotoSansSC-Regular.ttf" "fonts/NotoSansJP/NotoSansJP-Regular.ttf" }
+	}
+
+	group = {
+		languages = { "l_japanese" }
+		files = { "fonts/RobotoCondensed/RobotoCondensed-Bold.ttf" "fonts/NotoSansJP/NotoSansJP-Regular.ttf" "fonts/NotoSansSC/NotoSansSC-Regular.ttf" "fonts/NotoSansKR/NotoSansKR-Regular.ttf" }
+	}
+}
+
+font = {
+	name = "FalloutMenuFont"
+
+	fontstyle = {
+		style = regular
+		fontfiles = "RobotoCondensed-Bold"
+	}
+
+	fontstyle = {
+		style = bold
+		fontfiles = "RobotoCondensed-Bold"
+	}
+
+	fontstyle = {
+		style = italic
+		fontfiles = "RobotoCondensed-Bold"
+	}
+
+	fontstyle = {
+		style = bold|italic
+		fontfiles = "RobotoCondensed-Bold"
+	}
+
+	underlineformats = {
+		default = {
+			thickness = 1
+			offset = 0.12
+		}
+	}
+}
+
+### Terminal font (FalloutTerminalFont): Pip-Boy main menu, search fields, top bar date screen.
+### 2026-12-06: Share Tech Mono (user's choice, OFL, loading_screen/fonts/ShareTechMono/), Latin only ->
+### the vanilla Noto fonts stay as fallback for other scripts. Before: Noto Sans Mono SemiCondensed.
+fontfiles = {
+	name = "FalloutTerminalMono"
+	always_load = no
+
+	group = {
+		languages = { "l_english" "l_french" "l_german" "l_russian" "l_spanish" "l_polish" "l_braz_por" "l_turkish" "l_simp_chinese" "l_korean" "l_japanese" }
+		files = { "fonts/ShareTechMono/ShareTechMono-Regular.ttf" "fonts/MapNamesFonts/NotoSansMono_SemiCondensed-Medium.ttf" "fonts/NotoSans/NotoSans-Medium.ttf" "fonts/NotoSansSC/NotoSansSC-Regular.ttf" "fonts/NotoSansJP/NotoSansJP-Regular.ttf" "fonts/NotoSansKR/NotoSansKR-Regular.ttf" }
+	}
+}
+
+font = {
+	name = "FalloutTerminalFont"
+	fontstyle = { style = regular fontfiles = "FalloutTerminalMono" }
+	fontstyle = { style = bold fontfiles = "FalloutTerminalMono" }
+	fontstyle = { style = italic fontfiles = "FalloutTerminalMono" }
+	fontstyle = { style = bold|italic fontfiles = "FalloutTerminalMono" }
+	underlineformats = {
+		default = {
+			thickness = 1
+			offset = 0.12
+		}
+	}
+}

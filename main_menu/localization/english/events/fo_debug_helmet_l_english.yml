@@ -1,0 +1,6 @@
+﻿l_english:
+ fo_debug_helmet.1.title: "DEBUG: Vault-Tec security helmet"
+ fo_debug_helmet.1.desc: "Test event. Your ruler is replaced by a military leader (or becomes one), who then wears the Vault-Tec security helmet in the portrait."
+ fo_debug_helmet.1.a: "New military ruler (male)"
+ fo_debug_helmet.1.b: "New military ruler (female)"
+ fo_debug_helmet.1.c: "Make the current ruler military"

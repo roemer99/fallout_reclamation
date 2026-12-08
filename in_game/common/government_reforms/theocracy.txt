@@ -1,0 +1,2 @@
+﻿# FALLOUT RECLAMATION: empty override - all vanilla reforms of this file are removed.
+# The mod's reforms are in common.txt.

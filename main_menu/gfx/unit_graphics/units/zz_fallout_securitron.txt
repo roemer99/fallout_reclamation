@@ -1,0 +1,15 @@
+﻿# FALLOUT RECLAMATION - Securitron (New Vegas special infantry, unit type a_nvg_securitron).
+# Constructor name = gfx tag (like vanilla elephant_tag / camel_tag).
+# v8 2026-12-07: OWN skeleton + animations (pattern = vanilla field cannon): fo_securitron_schematic
+# (in_game/gfx/models/schematics) uses unit_fo_securitron_mesh as mesh AND skeleton (bones sec_root/wheel/body/
+# arm_r/arm_l/muzzle_smg/muzzle_laser), state machine fo_securitron_state_machine (idle / move = wheel rolls /
+# attack = arms raise + SMG bursts + laser pulses with muzzle particles). Built by _work/securitron/unit_anim.py.
+# Old version (vanilla infantry skeleton + attach securitron): _work/_backups/securitron_v7_unit_pre_anim_2026-12-07
+securitron_tag = {
+	schematic_name = fo_securitron_schematic
+
+	size = 2	# robot is ~1.9 m wide (shoulder pods) -> more room in formations / when marching
+	width = 2
+
+	animation_state_machine_name = fo_securitron_state_machine
+}

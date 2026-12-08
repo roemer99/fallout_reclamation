@@ -4,8 +4,9 @@
 # Shown by the "Log" button of the Caravan window (gui/fallout_caravan_log.gui).
 # Per turn t (1-9) and player W (p = player, o = opponent):
 #   vav_cv_lg_W_c_t  card (1-14, 0 = no entry)
-#   vav_cv_lg_W_s_t  side: 0 = discarded, 1 = player's caravan, 2 = opponent's caravan
-#   vav_cv_lg_W_l_t  caravan (1-3)
+#   vav_cv_lg_W_s_t  side: 0 = discarded, 1 = player's caravan, 2 = opponent's caravan,
+#                    3 = caravan disbanded
+#   vav_cv_lg_W_l_t  caravan (1-3)   (t = turn 1-15)
 # A move is first written to vav_cv_lg_card / _side / _lane, then stored under
 # the current turn (vav_cv_turn).
 # =============================================================================
@@ -21,6 +22,12 @@ fallout_vav_cv_log_reset_effect = {
 	fallout_vav_cv_log_reset_turn_effect = { T = 7 }
 	fallout_vav_cv_log_reset_turn_effect = { T = 8 }
 	fallout_vav_cv_log_reset_turn_effect = { T = 9 }
+	fallout_vav_cv_log_reset_turn_effect = { T = 10 }
+	fallout_vav_cv_log_reset_turn_effect = { T = 11 }
+	fallout_vav_cv_log_reset_turn_effect = { T = 12 }
+	fallout_vav_cv_log_reset_turn_effect = { T = 13 }
+	fallout_vav_cv_log_reset_turn_effect = { T = 14 }
+	fallout_vav_cv_log_reset_turn_effect = { T = 15 }
 }
 fallout_vav_cv_log_reset_turn_effect = {
 	set_variable = { name = vav_cv_lg_p_c_$T$ value = 0 }
@@ -42,6 +49,12 @@ fallout_vav_cv_log_store_effect = {
 	if = { limit = { var:vav_cv_turn = 7 } fallout_vav_cv_log_store_turn_effect = { WHO = $WHO$ T = 7 } }
 	if = { limit = { var:vav_cv_turn = 8 } fallout_vav_cv_log_store_turn_effect = { WHO = $WHO$ T = 8 } }
 	if = { limit = { var:vav_cv_turn = 9 } fallout_vav_cv_log_store_turn_effect = { WHO = $WHO$ T = 9 } }
+	if = { limit = { var:vav_cv_turn = 10 } fallout_vav_cv_log_store_turn_effect = { WHO = $WHO$ T = 10 } }
+	if = { limit = { var:vav_cv_turn = 11 } fallout_vav_cv_log_store_turn_effect = { WHO = $WHO$ T = 11 } }
+	if = { limit = { var:vav_cv_turn = 12 } fallout_vav_cv_log_store_turn_effect = { WHO = $WHO$ T = 12 } }
+	if = { limit = { var:vav_cv_turn = 13 } fallout_vav_cv_log_store_turn_effect = { WHO = $WHO$ T = 13 } }
+	if = { limit = { var:vav_cv_turn = 14 } fallout_vav_cv_log_store_turn_effect = { WHO = $WHO$ T = 14 } }
+	if = { limit = { var:vav_cv_turn = 15 } fallout_vav_cv_log_store_turn_effect = { WHO = $WHO$ T = 15 } }
 }
 fallout_vav_cv_log_store_turn_effect = {
 	set_variable = { name = vav_cv_lg_$WHO$_c_$T$ value = var:vav_cv_lg_card }
@@ -79,6 +92,12 @@ fallout_vav_cv_log_opponent_effect = {
 		set_variable = { name = vav_cv_lg_side value = 2 }
 		set_variable = { name = vav_cv_lg_lane value = var:vav_cv_f2t }
 		change_variable = { name = vav_cv_lg_lane add = -3 }
+	}
+	# the card was of no use and a busted caravan was disbanded instead
+	if = {
+		limit = { var:vav_cv_odisband >= 1 }
+		set_variable = { name = vav_cv_lg_side value = 3 }
+		set_variable = { name = vav_cv_lg_lane value = var:vav_cv_odisband }
 	}
 	fallout_vav_cv_log_store_effect = { WHO = o }
 }

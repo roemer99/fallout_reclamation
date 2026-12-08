@@ -5,11 +5,25 @@
 # Short names on purpose (they are repeated ~500 times in the GUI).
 # =============================================================================
 
-# Number of available card backs (decks). Card back N is
+# Number of decks (card backs). Card back N is
 # main_menu/gfx/interface/fallout/caravan/backs/back_N.dds
-# To add a card back: put back_2.dds (back_3.dds, ...) there and raise this value
-# (the window supports up to 5 card backs).
-fallout_vav_cv_deck_count = { value = 1 }
+# Decks are trophies: deck 1 is owned from the start, the others are won
+# (fallout_vav_cv_unlock_deck_effect). Names / how to win them: VAV_CV_DECK_NAME_N /
+# VAV_CV_DECK_HINT_N. A new deck needs: back_N.dds, a tile in
+# gui/fallout_caravan_collection.gui, a layer in vcv_card_back (gui/fallout_caravan_cards.gui),
+# vav_cv_select_deck_N (scripted_guis/fallout_vav_blackjack.txt) and vcv_deck_owned_N below.
+fallout_vav_cv_deck_count = { value = 9 }
+
+# Deck N in the collection (1 / 0); deck 1 is always owned
+vcv_deck_owned_1 = { value = 1 }
+vcv_deck_owned_2 = { value = 0 if = { limit = { has_variable = vav_cv_deck_owned_2 } value = 1 } }
+vcv_deck_owned_3 = { value = 0 if = { limit = { has_variable = vav_cv_deck_owned_3 } value = 1 } }
+vcv_deck_owned_4 = { value = 0 if = { limit = { has_variable = vav_cv_deck_owned_4 } value = 1 } }
+vcv_deck_owned_5 = { value = 0 if = { limit = { has_variable = vav_cv_deck_owned_5 } value = 1 } }
+vcv_deck_owned_6 = { value = 0 if = { limit = { has_variable = vav_cv_deck_owned_6 } value = 1 } }
+vcv_deck_owned_7 = { value = 0 if = { limit = { has_variable = vav_cv_deck_owned_7 } value = 1 } }
+vcv_deck_owned_8 = { value = 0 if = { limit = { has_variable = vav_cv_deck_owned_8 } value = 1 } }
+vcv_deck_owned_9 = { value = 0 if = { limit = { has_variable = vav_cv_deck_owned_9 } value = 1 } }
 
 # Chosen card back (1 = default)
 vcv_deck = { value = 1 if = { limit = { has_variable = vav_cv_deck } value = var:vav_cv_deck } }
@@ -25,6 +39,19 @@ vcv_hand = { value = 0 if = { limit = { has_variable = vav_cv_card } value = var
 
 # Current turn (1-9): every turn has its own animation container in the GUI
 vcv_turn = { value = 0 if = { limit = { has_variable = vav_cv_turn } value = var:vav_cv_turn } }
+
+# 1 on odd turns, 0 on even turns. The move animations (gui/fallout_caravan_fx.gui) come in
+# two sets that alternate with this value: every move makes the other set visible, and an
+# animation (_show) only starts on a widget whose OWN visibility changes.
+vcv_turn_odd = { value = vcv_turn modulo = 2 }
+
+# Direction of each caravan (rule of Fallout: New Vegas): 1 ascending, -1 descending, 0 open
+vcv_p1dir = { value = 0 if = { limit = { has_variable = vav_cv_p1_dir } value = var:vav_cv_p1_dir } }
+vcv_p2dir = { value = 0 if = { limit = { has_variable = vav_cv_p2_dir } value = var:vav_cv_p2_dir } }
+vcv_p3dir = { value = 0 if = { limit = { has_variable = vav_cv_p3_dir } value = var:vav_cv_p3_dir } }
+vcv_o1dir = { value = 0 if = { limit = { has_variable = vav_cv_o1_dir } value = var:vav_cv_o1_dir } }
+vcv_o2dir = { value = 0 if = { limit = { has_variable = vav_cv_o2_dir } value = var:vav_cv_o2_dir } }
+vcv_o3dir = { value = 0 if = { limit = { has_variable = vav_cv_o3_dir } value = var:vav_cv_o3_dir } }
 
 # Face cards of the last move (table animation, see fallout_vav_cv_clear_fx_effect)
 # f1 = player's face card, f2 = opponent's face card (11-14, 0 = none)
@@ -92,6 +119,119 @@ vcv_lol8 = { value = 0 if = { limit = { has_variable = vav_cv_lg_o_l_8 } value =
 vcv_loc9 = { value = 0 if = { limit = { has_variable = vav_cv_lg_o_c_9 } value = var:vav_cv_lg_o_c_9 } }
 vcv_los9 = { value = 0 if = { limit = { has_variable = vav_cv_lg_o_s_9 } value = var:vav_cv_lg_o_s_9 } }
 vcv_lol9 = { value = 0 if = { limit = { has_variable = vav_cv_lg_o_l_9 } value = var:vav_cv_lg_o_l_9 } }
+vcv_lpc10 = { value = 0 if = { limit = { has_variable = vav_cv_lg_p_c_10 } value = var:vav_cv_lg_p_c_10 } }
+vcv_lps10 = { value = 0 if = { limit = { has_variable = vav_cv_lg_p_s_10 } value = var:vav_cv_lg_p_s_10 } }
+vcv_lpl10 = { value = 0 if = { limit = { has_variable = vav_cv_lg_p_l_10 } value = var:vav_cv_lg_p_l_10 } }
+vcv_lpc11 = { value = 0 if = { limit = { has_variable = vav_cv_lg_p_c_11 } value = var:vav_cv_lg_p_c_11 } }
+vcv_lps11 = { value = 0 if = { limit = { has_variable = vav_cv_lg_p_s_11 } value = var:vav_cv_lg_p_s_11 } }
+vcv_lpl11 = { value = 0 if = { limit = { has_variable = vav_cv_lg_p_l_11 } value = var:vav_cv_lg_p_l_11 } }
+vcv_lpc12 = { value = 0 if = { limit = { has_variable = vav_cv_lg_p_c_12 } value = var:vav_cv_lg_p_c_12 } }
+vcv_lps12 = { value = 0 if = { limit = { has_variable = vav_cv_lg_p_s_12 } value = var:vav_cv_lg_p_s_12 } }
+vcv_lpl12 = { value = 0 if = { limit = { has_variable = vav_cv_lg_p_l_12 } value = var:vav_cv_lg_p_l_12 } }
+vcv_lpc13 = { value = 0 if = { limit = { has_variable = vav_cv_lg_p_c_13 } value = var:vav_cv_lg_p_c_13 } }
+vcv_lps13 = { value = 0 if = { limit = { has_variable = vav_cv_lg_p_s_13 } value = var:vav_cv_lg_p_s_13 } }
+vcv_lpl13 = { value = 0 if = { limit = { has_variable = vav_cv_lg_p_l_13 } value = var:vav_cv_lg_p_l_13 } }
+vcv_lpc14 = { value = 0 if = { limit = { has_variable = vav_cv_lg_p_c_14 } value = var:vav_cv_lg_p_c_14 } }
+vcv_lps14 = { value = 0 if = { limit = { has_variable = vav_cv_lg_p_s_14 } value = var:vav_cv_lg_p_s_14 } }
+vcv_lpl14 = { value = 0 if = { limit = { has_variable = vav_cv_lg_p_l_14 } value = var:vav_cv_lg_p_l_14 } }
+vcv_lpc15 = { value = 0 if = { limit = { has_variable = vav_cv_lg_p_c_15 } value = var:vav_cv_lg_p_c_15 } }
+vcv_lps15 = { value = 0 if = { limit = { has_variable = vav_cv_lg_p_s_15 } value = var:vav_cv_lg_p_s_15 } }
+vcv_lpl15 = { value = 0 if = { limit = { has_variable = vav_cv_lg_p_l_15 } value = var:vav_cv_lg_p_l_15 } }
+vcv_loc10 = { value = 0 if = { limit = { has_variable = vav_cv_lg_o_c_10 } value = var:vav_cv_lg_o_c_10 } }
+vcv_los10 = { value = 0 if = { limit = { has_variable = vav_cv_lg_o_s_10 } value = var:vav_cv_lg_o_s_10 } }
+vcv_lol10 = { value = 0 if = { limit = { has_variable = vav_cv_lg_o_l_10 } value = var:vav_cv_lg_o_l_10 } }
+vcv_loc11 = { value = 0 if = { limit = { has_variable = vav_cv_lg_o_c_11 } value = var:vav_cv_lg_o_c_11 } }
+vcv_los11 = { value = 0 if = { limit = { has_variable = vav_cv_lg_o_s_11 } value = var:vav_cv_lg_o_s_11 } }
+vcv_lol11 = { value = 0 if = { limit = { has_variable = vav_cv_lg_o_l_11 } value = var:vav_cv_lg_o_l_11 } }
+vcv_loc12 = { value = 0 if = { limit = { has_variable = vav_cv_lg_o_c_12 } value = var:vav_cv_lg_o_c_12 } }
+vcv_los12 = { value = 0 if = { limit = { has_variable = vav_cv_lg_o_s_12 } value = var:vav_cv_lg_o_s_12 } }
+vcv_lol12 = { value = 0 if = { limit = { has_variable = vav_cv_lg_o_l_12 } value = var:vav_cv_lg_o_l_12 } }
+vcv_loc13 = { value = 0 if = { limit = { has_variable = vav_cv_lg_o_c_13 } value = var:vav_cv_lg_o_c_13 } }
+vcv_los13 = { value = 0 if = { limit = { has_variable = vav_cv_lg_o_s_13 } value = var:vav_cv_lg_o_s_13 } }
+vcv_lol13 = { value = 0 if = { limit = { has_variable = vav_cv_lg_o_l_13 } value = var:vav_cv_lg_o_l_13 } }
+vcv_loc14 = { value = 0 if = { limit = { has_variable = vav_cv_lg_o_c_14 } value = var:vav_cv_lg_o_c_14 } }
+vcv_los14 = { value = 0 if = { limit = { has_variable = vav_cv_lg_o_s_14 } value = var:vav_cv_lg_o_s_14 } }
+vcv_lol14 = { value = 0 if = { limit = { has_variable = vav_cv_lg_o_l_14 } value = var:vav_cv_lg_o_l_14 } }
+vcv_loc15 = { value = 0 if = { limit = { has_variable = vav_cv_lg_o_c_15 } value = var:vav_cv_lg_o_c_15 } }
+vcv_los15 = { value = 0 if = { limit = { has_variable = vav_cv_lg_o_s_15 } value = var:vav_cv_lg_o_s_15 } }
+vcv_lol15 = { value = 0 if = { limit = { has_variable = vav_cv_lg_o_l_15 } value = var:vav_cv_lg_o_l_15 } }
+
+# Hand of 5 cards (vav_cv_h1-5) and the selected slot (vav_cv_sel)
+vcv_h1 = { value = 0 if = { limit = { has_variable = vav_cv_h1 } value = var:vav_cv_h1 } }
+vcv_h2 = { value = 0 if = { limit = { has_variable = vav_cv_h2 } value = var:vav_cv_h2 } }
+vcv_h3 = { value = 0 if = { limit = { has_variable = vav_cv_h3 } value = var:vav_cv_h3 } }
+vcv_h4 = { value = 0 if = { limit = { has_variable = vav_cv_h4 } value = var:vav_cv_h4 } }
+vcv_h5 = { value = 0 if = { limit = { has_variable = vav_cv_h5 } value = var:vav_cv_h5 } }
+vcv_sel = { value = 0 if = { limit = { has_variable = vav_cv_sel } value = var:vav_cv_sel } }
+
+# Suits (1 spades, 2 hearts, 3 diamonds, 4 clubs): card K of each caravan (vcv_p1u1 ...),
+# current suit of each caravan (vcv_p1su ...), hand cards (vcv_hu1-5), selected card (vcv_csuit)
+vcv_p1u1 = { value = 0 if = { limit = { has_variable = vav_cv_p1_u1 } value = var:vav_cv_p1_u1 } }
+vcv_p1u2 = { value = 0 if = { limit = { has_variable = vav_cv_p1_u2 } value = var:vav_cv_p1_u2 } }
+vcv_p1u3 = { value = 0 if = { limit = { has_variable = vav_cv_p1_u3 } value = var:vav_cv_p1_u3 } }
+vcv_p1u4 = { value = 0 if = { limit = { has_variable = vav_cv_p1_u4 } value = var:vav_cv_p1_u4 } }
+vcv_p1u5 = { value = 0 if = { limit = { has_variable = vav_cv_p1_u5 } value = var:vav_cv_p1_u5 } }
+vcv_p1u6 = { value = 0 if = { limit = { has_variable = vav_cv_p1_u6 } value = var:vav_cv_p1_u6 } }
+vcv_p1u7 = { value = 0 if = { limit = { has_variable = vav_cv_p1_u7 } value = var:vav_cv_p1_u7 } }
+vcv_p1u8 = { value = 0 if = { limit = { has_variable = vav_cv_p1_u8 } value = var:vav_cv_p1_u8 } }
+vcv_p1u9 = { value = 0 if = { limit = { has_variable = vav_cv_p1_u9 } value = var:vav_cv_p1_u9 } }
+vcv_p1su = { value = 0 if = { limit = { has_variable = vav_cv_p1_su } value = var:vav_cv_p1_su } }
+vcv_p2u1 = { value = 0 if = { limit = { has_variable = vav_cv_p2_u1 } value = var:vav_cv_p2_u1 } }
+vcv_p2u2 = { value = 0 if = { limit = { has_variable = vav_cv_p2_u2 } value = var:vav_cv_p2_u2 } }
+vcv_p2u3 = { value = 0 if = { limit = { has_variable = vav_cv_p2_u3 } value = var:vav_cv_p2_u3 } }
+vcv_p2u4 = { value = 0 if = { limit = { has_variable = vav_cv_p2_u4 } value = var:vav_cv_p2_u4 } }
+vcv_p2u5 = { value = 0 if = { limit = { has_variable = vav_cv_p2_u5 } value = var:vav_cv_p2_u5 } }
+vcv_p2u6 = { value = 0 if = { limit = { has_variable = vav_cv_p2_u6 } value = var:vav_cv_p2_u6 } }
+vcv_p2u7 = { value = 0 if = { limit = { has_variable = vav_cv_p2_u7 } value = var:vav_cv_p2_u7 } }
+vcv_p2u8 = { value = 0 if = { limit = { has_variable = vav_cv_p2_u8 } value = var:vav_cv_p2_u8 } }
+vcv_p2u9 = { value = 0 if = { limit = { has_variable = vav_cv_p2_u9 } value = var:vav_cv_p2_u9 } }
+vcv_p2su = { value = 0 if = { limit = { has_variable = vav_cv_p2_su } value = var:vav_cv_p2_su } }
+vcv_p3u1 = { value = 0 if = { limit = { has_variable = vav_cv_p3_u1 } value = var:vav_cv_p3_u1 } }
+vcv_p3u2 = { value = 0 if = { limit = { has_variable = vav_cv_p3_u2 } value = var:vav_cv_p3_u2 } }
+vcv_p3u3 = { value = 0 if = { limit = { has_variable = vav_cv_p3_u3 } value = var:vav_cv_p3_u3 } }
+vcv_p3u4 = { value = 0 if = { limit = { has_variable = vav_cv_p3_u4 } value = var:vav_cv_p3_u4 } }
+vcv_p3u5 = { value = 0 if = { limit = { has_variable = vav_cv_p3_u5 } value = var:vav_cv_p3_u5 } }
+vcv_p3u6 = { value = 0 if = { limit = { has_variable = vav_cv_p3_u6 } value = var:vav_cv_p3_u6 } }
+vcv_p3u7 = { value = 0 if = { limit = { has_variable = vav_cv_p3_u7 } value = var:vav_cv_p3_u7 } }
+vcv_p3u8 = { value = 0 if = { limit = { has_variable = vav_cv_p3_u8 } value = var:vav_cv_p3_u8 } }
+vcv_p3u9 = { value = 0 if = { limit = { has_variable = vav_cv_p3_u9 } value = var:vav_cv_p3_u9 } }
+vcv_p3su = { value = 0 if = { limit = { has_variable = vav_cv_p3_su } value = var:vav_cv_p3_su } }
+vcv_o1u1 = { value = 0 if = { limit = { has_variable = vav_cv_o1_u1 } value = var:vav_cv_o1_u1 } }
+vcv_o1u2 = { value = 0 if = { limit = { has_variable = vav_cv_o1_u2 } value = var:vav_cv_o1_u2 } }
+vcv_o1u3 = { value = 0 if = { limit = { has_variable = vav_cv_o1_u3 } value = var:vav_cv_o1_u3 } }
+vcv_o1u4 = { value = 0 if = { limit = { has_variable = vav_cv_o1_u4 } value = var:vav_cv_o1_u4 } }
+vcv_o1u5 = { value = 0 if = { limit = { has_variable = vav_cv_o1_u5 } value = var:vav_cv_o1_u5 } }
+vcv_o1u6 = { value = 0 if = { limit = { has_variable = vav_cv_o1_u6 } value = var:vav_cv_o1_u6 } }
+vcv_o1u7 = { value = 0 if = { limit = { has_variable = vav_cv_o1_u7 } value = var:vav_cv_o1_u7 } }
+vcv_o1u8 = { value = 0 if = { limit = { has_variable = vav_cv_o1_u8 } value = var:vav_cv_o1_u8 } }
+vcv_o1u9 = { value = 0 if = { limit = { has_variable = vav_cv_o1_u9 } value = var:vav_cv_o1_u9 } }
+vcv_o1su = { value = 0 if = { limit = { has_variable = vav_cv_o1_su } value = var:vav_cv_o1_su } }
+vcv_o2u1 = { value = 0 if = { limit = { has_variable = vav_cv_o2_u1 } value = var:vav_cv_o2_u1 } }
+vcv_o2u2 = { value = 0 if = { limit = { has_variable = vav_cv_o2_u2 } value = var:vav_cv_o2_u2 } }
+vcv_o2u3 = { value = 0 if = { limit = { has_variable = vav_cv_o2_u3 } value = var:vav_cv_o2_u3 } }
+vcv_o2u4 = { value = 0 if = { limit = { has_variable = vav_cv_o2_u4 } value = var:vav_cv_o2_u4 } }
+vcv_o2u5 = { value = 0 if = { limit = { has_variable = vav_cv_o2_u5 } value = var:vav_cv_o2_u5 } }
+vcv_o2u6 = { value = 0 if = { limit = { has_variable = vav_cv_o2_u6 } value = var:vav_cv_o2_u6 } }
+vcv_o2u7 = { value = 0 if = { limit = { has_variable = vav_cv_o2_u7 } value = var:vav_cv_o2_u7 } }
+vcv_o2u8 = { value = 0 if = { limit = { has_variable = vav_cv_o2_u8 } value = var:vav_cv_o2_u8 } }
+vcv_o2u9 = { value = 0 if = { limit = { has_variable = vav_cv_o2_u9 } value = var:vav_cv_o2_u9 } }
+vcv_o2su = { value = 0 if = { limit = { has_variable = vav_cv_o2_su } value = var:vav_cv_o2_su } }
+vcv_o3u1 = { value = 0 if = { limit = { has_variable = vav_cv_o3_u1 } value = var:vav_cv_o3_u1 } }
+vcv_o3u2 = { value = 0 if = { limit = { has_variable = vav_cv_o3_u2 } value = var:vav_cv_o3_u2 } }
+vcv_o3u3 = { value = 0 if = { limit = { has_variable = vav_cv_o3_u3 } value = var:vav_cv_o3_u3 } }
+vcv_o3u4 = { value = 0 if = { limit = { has_variable = vav_cv_o3_u4 } value = var:vav_cv_o3_u4 } }
+vcv_o3u5 = { value = 0 if = { limit = { has_variable = vav_cv_o3_u5 } value = var:vav_cv_o3_u5 } }
+vcv_o3u6 = { value = 0 if = { limit = { has_variable = vav_cv_o3_u6 } value = var:vav_cv_o3_u6 } }
+vcv_o3u7 = { value = 0 if = { limit = { has_variable = vav_cv_o3_u7 } value = var:vav_cv_o3_u7 } }
+vcv_o3u8 = { value = 0 if = { limit = { has_variable = vav_cv_o3_u8 } value = var:vav_cv_o3_u8 } }
+vcv_o3u9 = { value = 0 if = { limit = { has_variable = vav_cv_o3_u9 } value = var:vav_cv_o3_u9 } }
+vcv_o3su = { value = 0 if = { limit = { has_variable = vav_cv_o3_su } value = var:vav_cv_o3_su } }
+vcv_hu1 = { value = 0 if = { limit = { has_variable = vav_cv_hu1 } value = var:vav_cv_hu1 } }
+vcv_hu2 = { value = 0 if = { limit = { has_variable = vav_cv_hu2 } value = var:vav_cv_hu2 } }
+vcv_hu3 = { value = 0 if = { limit = { has_variable = vav_cv_hu3 } value = var:vav_cv_hu3 } }
+vcv_hu4 = { value = 0 if = { limit = { has_variable = vav_cv_hu4 } value = var:vav_cv_hu4 } }
+vcv_hu5 = { value = 0 if = { limit = { has_variable = vav_cv_hu5 } value = var:vav_cv_hu5 } }
+vcv_csuit = { value = 0 if = { limit = { has_variable = vav_cv_csuit } value = var:vav_cv_csuit } }
 
 # Cards per caravan (vcv_p1n ...) and the card values (vcv_p1c1 ... vcv_o3c9)
 vcv_p1n = { value = 0 if = { limit = { has_variable = vav_cv_p1_n } value = var:vav_cv_p1_n } }

@@ -1,0 +1,13 @@
+﻿# FALLOUT RECLAMATION - state of the Vault entrance map model (in_game/gfx/map/city_data/fallout_vault_entrance.txt)
+# closed / open follow the Vault's isolation law automatically (laws/01_vaults.txt):
+#   isolation_isolationism (or no policy) = closed door | isolation_limited_contacts / isolation_unrestricted = open door
+# destroyed (+ smoke) = the blast door is DAMAGED: location variable fo_vault_door_damaged (wins over open).
+# Scope of the effects below: LOCATION (the Vault's capital with the building vault_blast_door).
+
+fo_vault_door_damage = {
+	set_variable = fo_vault_door_damaged
+}
+
+fo_vault_door_repair = {
+	remove_variable = fo_vault_door_damaged
+}

@@ -1,0 +1,8 @@
+﻿# FALLOUT RECLAMATION - 2D illustration of the Securitron unit (rendered from the 3D model, _work/securitron/render_illustration.py)
+a_nvg_securitron = {
+	texture = "gfx/interface/illustrations/units/a_nvg_securitron.dds"
+	priority = 900000
+	trigger = {
+		is_unit_type = a_nvg_securitron
+	}
+}

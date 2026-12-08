@@ -1,13 +1,14 @@
 ﻿# FALLOUT RECLAMATION: override of the vanilla file. Only change: the Caravan
 # pop-up window (gui/fallout_caravan_window.gui, type vcv_caravan_window) is
 # placed in the full-screen situation view root, so it opens centred on screen
-# while a Caravan game is running. Everything else is vanilla 1.4.
+# while a Caravan game is running. Everything else is vanilla (synced with patch 2026-11-19).
 widget = {
 	name = "situation_view"
 	size = {100% 100%}
-	allow_outside = yes	# FALLOUT: the Caravan window sits outside this widget and must still get clicks
+	allow_outside = yes	# FALLOUT: the Card Collection window sits outside this widget and must still get clicks
 
-	vcv_caravan_window = {}
+	# (the Caravan table itself is hosted in in_game/gui/ingame_topbar.gui, always present)
+	vcv_collection_window = {}	# FALLOUT: Card Collection (gui/fallout_caravan_collection.gui)
 }
 
 template Situation_Law_tooltip {
@@ -53,7 +54,7 @@ template Situation_Law_tooltip {
 						text = "LAW_SITUATION_TOOLTIP_POLICY_ACTIVE"
 					}
 
-					textcontext = "[SituationView.GetInternationalOrganizationForLaws.GetImplementedPolicyForLaw(Law.Self).GetModifierText]"
+					textcontext = "[SituationView.GetInternationalOrganizationForLaws.GetImplementedPolicyForLaw(Law.Self).GetModifierTextForOrganization(SituationView.GetInternationalOrganizationForLaws.Self)]"
 				}
 
 				TooltipStringPairList = {
@@ -64,14 +65,14 @@ template Situation_Law_tooltip {
 						text = "LAW_SITUATION_TOOLTIP_POLICY_IMPLEMENTING"
 					}
 
-					textcontext = "[SituationView.GetInternationalOrganizationForLaws.GetImplementedPolicyForLaw(Law.Self).GetModifierText]"
+					textcontext = "[SituationView.GetInternationalOrganizationForLaws.GetImplementedPolicyForLaw(Law.Self).GetModifierTextForOrganization(SituationView.GetInternationalOrganizationForLaws.Self)]"
 				}
 			}
 
 			TooltipRowList = {
-				visible = "[Not(StringIsEmpty(SituationView.GetInternationalOrganizationForLaws.GetPolicyForLaw(Law.Self).GetEffectOnlyText))]"
+				visible = "[Not(StringIsEmpty(SituationView.GetInternationalOrganizationForLaws.GetPolicyForLaw(Law.Self).GetEffectOnlyTextFor(SituationView.GetInternationalOrganizationForLaws)))]"
 				ontextcontextchanged = "[SetRowListWithTitleFromTextContext(PdxGuiWidget.AccessSelf)]"
-				textcontext = "[SituationView.GetInternationalOrganizationForLaws.GetPolicyForLaw(Law.Self).GetEffectOnlyText]"
+				textcontext = "[SituationView.GetInternationalOrganizationForLaws.GetPolicyForLaw(Law.Self).GetEffectOnlyTextFor(SituationView.GetInternationalOrganizationForLaws)]"
 			}
 
 			TooltipStringPairList = {

@@ -1,0 +1,4 @@
+# Nur spielbare Mod-Dateien auf GitHub. Arbeitsdateien + Notizen bleiben lokal
+# (Skripte, Renders, Backups, .blend, Rohsounds, Doku).
+_work/
+_docs/

@@ -1,4 +1,4 @@
-current_age = age_1_traditions
+﻿current_age = age_1_traditions
 
 # own_control_core
 # own_control_integrated
@@ -195,9 +195,9 @@ countries = {
 			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
 
 			own_control_core = {
-				sebit
+				hwalbay
 			}
-			capital = sebit
+			capital = hwalbay
 
 			government = {
 				ruler = random
@@ -221,9 +221,9 @@ countries = {
 			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
 
 			own_control_core = {
-				shawmut
+				woonsocket
 			}
-			capital = shawmut
+			capital = woonsocket
 
 			government = {
 				ruler = random
@@ -239,6 +239,1510 @@ countries = {
 			capital = naumkeag
 
 			government = {
+				ruler = random
+			}
+		}
+
+		VAB = {	# Vault 1
+			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
+
+			own_control_core = {
+				peoria
+			}
+			capital = peoria
+
+			government = {
+				ruler = random
+			}
+		}
+
+		VAD = {	# Vault 3
+			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
+
+			own_control_core = {
+				aha_macav
+			}
+			capital = aha_macav
+
+			government = {
+				ruler = random
+			}
+		}
+
+		VAE = {	# Vault 4
+			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
+
+			own_control_core = {
+				kitanemuk
+			}
+			capital = kitanemuk
+
+			government = {
+				ruler = random
+			}
+		}
+
+		VAM = {	# Vault 12
+			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
+
+			own_control_core = {
+				koyeti
+			}
+			capital = koyeti
+
+			government = {
+				ruler = random
+			}
+		}
+
+		VAR = {	# Vault 17
+			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
+
+			own_control_core = {
+				maidu
+			}
+			capital = maidu
+
+			government = {
+				ruler = random
+			}
+		}
+
+		VAT = {	# Vault 19
+			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
+
+			own_control_core = {
+				ivanpah
+			}
+			capital = ivanpah
+
+			government = {
+				ruler = random
+			}
+		}
+
+		VAW = {	# Vault 22
+			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
+
+			own_control_core = {
+				pah_rimpi
+			}
+			capital = pah_rimpi
+
+			government = {
+				ruler = random
+			}
+		}
+
+		VAY = {	# Vault 24
+			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
+
+			own_control_core = {
+				parrusit
+			}
+			capital = parrusit
+
+			government = {
+				ruler = random
+			}
+		}
+
+		VBB = {	# Vault 27
+			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
+
+			own_control_core = {
+				kitsai
+			}
+			capital = kitsai
+
+			government = {
+				ruler = random
+			}
+		}
+
+		VBF = {	# Vault 31
+			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
+
+			own_control_core = {
+				kukamonga
+			}
+			capital = kukamonga
+
+			government = {
+				ruler = random
+			}
+		}
+
+		VBG = {	# Vault 32
+			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
+
+			own_control_core = {
+				ventureno
+			}
+			capital = ventureno
+
+			government = {
+				ruler = random
+			}
+		}
+
+		VBI = {	# Vault 34
+			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
+
+			own_control_core = {
+				amargosa
+			}
+			capital = amargosa
+
+			government = {
+				ruler = random
+			}
+		}
+
+		VBK = {	# Vault 36
+			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
+
+			own_control_core = {
+				omaha
+			}
+			capital = omaha
+
+			government = {
+				ruler = random
+			}
+		}
+
+		VBN = {	# Vault 39
+			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
+
+			own_control_core = {
+				ajehuac_yana
+			}
+			capital = ajehuac_yana
+
+			government = {
+				ruler = random
+			}
+		}
+
+		VBQ = {	# Vault 42
+			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
+
+			own_control_core = {
+				pakanahuili
+			}
+			capital = pakanahuili
+
+			government = {
+				ruler = random
+			}
+		}
+
+		VBR = {	# Vault 43
+			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
+
+			own_control_core = {
+				kansas
+			}
+			capital = kansas
+
+			government = {
+				ruler = random
+			}
+		}
+
+		VBZ = {	# Vault 51
+			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
+
+			own_control_core = {
+				monongahela
+			}
+			capital = monongahela
+
+			government = {
+				ruler = random
+			}
+		}
+
+		VCB = {	# Vault 53
+			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
+
+			own_control_core = {
+				doeg
+			}
+			capital = doeg
+
+			government = {
+				ruler = random
+			}
+		}
+
+		VCD = {	# Vault 55
+			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
+
+			own_control_core = {
+				checagou
+			}
+			capital = checagou
+
+			government = {
+				ruler = random
+			}
+		}
+
+		VCE = {	# Vault 56
+			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
+
+			own_control_core = {
+				spithota
+			}
+			capital = spithota
+
+			government = {
+				ruler = random
+			}
+		}
+
+		VCL = {	# Vault 63
+			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
+
+			own_control_core = {
+				tsalagi
+			}
+			capital = tsalagi
+
+			government = {
+				ruler = random
+			}
+		}
+
+		VCQ = {	# Vault 68
+			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
+
+			own_control_core = {
+				allegheny
+			}
+			capital = allegheny
+
+			government = {
+				ruler = random
+			}
+		}
+
+		VCR = {	# Vault 69
+			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
+
+			own_control_core = {
+				bulbancha
+			}
+			capital = bulbancha
+
+			government = {
+				ruler = random
+			}
+		}
+
+		VCX = {	# Vault 75
+			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
+
+			own_control_core = {
+				weshacum
+			}
+			capital = weshacum
+
+			government = {
+				ruler = random
+			}
+		}
+
+		VCZ = {	# Vault 77
+			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
+
+			own_control_core = {
+				lewekeomi
+			}
+			capital = lewekeomi
+
+			government = {
+				ruler = random
+			}
+		}
+
+		VDB = {	# Vault 79
+			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
+
+			own_control_core = {
+				calicuas
+			}
+			capital = calicuas
+
+			government = {
+				ruler = random
+			}
+		}
+
+		VDJ = {	# Vault 87
+			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
+
+			own_control_core = {
+				onandagoa
+			}
+			capital = onandagoa
+
+			government = {
+				ruler = random
+			}
+		}
+
+		VDK = {	# Vault 88
+			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
+
+			own_control_core = {
+				patuxet
+			}
+			capital = patuxet
+
+			government = {
+				ruler = random
+			}
+		}
+
+		VDO = {	# Vault 92
+			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
+
+			own_control_core = {
+				monocacy
+			}
+			capital = monocacy
+
+			government = {
+				ruler = random
+			}
+		}
+
+		VDQ = {	# Vault 94
+			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
+
+			own_control_core = {
+				ashby
+			}
+			capital = ashby
+
+			government = {
+				ruler = random
+			}
+		}
+
+		VDS = {	# Vault 96
+			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
+
+			own_control_core = {
+				patna_us
+			}
+			capital = patna_us
+
+			government = {
+				ruler = random
+			}
+		}
+
+		VEC = {	# Vault 106
+			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
+
+			own_control_core = {
+				patawomeck
+			}
+			capital = patawomeck
+
+			government = {
+				ruler = random
+			}
+		}
+
+		VEE = {	# Vault 108
+			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
+
+			own_control_core = {
+				anacostia
+			}
+			capital = anacostia
+
+			government = {
+				ruler = random
+			}
+		}
+
+		VEI = {	# Vault 112
+			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
+
+			own_control_core = {
+				tegninateo
+			}
+			capital = tegninateo
+
+			government = {
+				ruler = random
+			}
+		}
+
+		VAC = {	# Vault 2
+			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
+
+			own_control_core = {
+				toyal
+			}
+			capital = toyal
+
+			government = {
+				ruler = random
+			}
+		}
+
+		VAF = {	# Vault 5
+			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
+
+			own_control_core = {
+				han
+			}
+			capital = han
+
+			government = {
+				ruler = random
+			}
+		}
+
+		VAH = {	# Vault 7
+			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
+
+			own_control_core = {
+				toho
+			}
+			capital = toho
+
+			government = {
+				ruler = random
+			}
+		}
+
+		VAJ = {	# Vault 9
+			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
+
+			own_control_core = {
+				patiri
+			}
+			capital = patiri
+
+			government = {
+				ruler = random
+			}
+		}
+
+		VAK = {	# Vault 10
+			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
+
+			own_control_core = {
+				assonet
+			}
+			capital = assonet
+
+			government = {
+				ruler = random
+			}
+		}
+
+		VAO = {	# Vault 14
+			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
+
+			own_control_core = {
+				yanaguana
+			}
+			capital = yanaguana
+
+			government = {
+				ruler = random
+			}
+		}
+
+		VAQ = {	# Vault 16
+			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
+
+			own_control_core = {
+				manso
+			}
+			capital = manso
+
+			government = {
+				ruler = random
+			}
+		}
+
+		VAS = {	# Vault 18
+			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
+
+			own_control_core = {
+				piguique
+			}
+			capital = piguique
+
+			government = {
+				ruler = random
+			}
+		}
+
+		VAU = {	# Vault 20
+			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
+
+			own_control_core = {
+				kasumne
+			}
+			capital = kasumne
+
+			government = {
+				ruler = random
+			}
+		}
+
+		VAX = {	# Vault 23
+			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
+
+			own_control_core = {
+				yashikumne
+			}
+			capital = yashikumne
+
+			government = {
+				ruler = random
+			}
+		}
+
+		VAZ = {	# Vault 25
+			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
+
+			own_control_core = {
+				kumeyaay
+			}
+			capital = kumeyaay
+
+			government = {
+				ruler = random
+			}
+		}
+
+		VBA = {	# Vault 26
+			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
+
+			own_control_core = {
+				payomkawichum
+			}
+			capital = payomkawichum
+
+			government = {
+				ruler = random
+			}
+		}
+
+		VBC = {	# Vault 28
+			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
+
+			own_control_core = {
+				powhatan
+			}
+			capital = powhatan
+
+			government = {
+				ruler = random
+			}
+		}
+
+		VBE = {	# Vault 30
+			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
+
+			own_control_core = {
+				sangamon
+			}
+			capital = sangamon
+
+			government = {
+				ruler = random
+			}
+		}
+
+		VBJ = {	# Vault 35
+			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
+
+			own_control_core = {
+				duwamish
+			}
+			capital = duwamish
+
+			government = {
+				ruler = random
+			}
+		}
+
+		VBL = {	# Vault 37
+			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
+
+			own_control_core = {
+				kaniksu
+			}
+			capital = kaniksu
+
+			government = {
+				ruler = random
+			}
+		}
+
+		VBM = {	# Vault 38
+			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
+
+			own_control_core = {
+				uintah
+			}
+			capital = uintah
+
+			government = {
+				ruler = random
+			}
+		}
+
+		VBO = {	# Vault 40
+			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
+
+			own_control_core = {
+				tybee
+			}
+			capital = tybee
+
+			government = {
+				ruler = random
+			}
+		}
+
+		VBP = {	# Vault 41
+			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
+
+			own_control_core = {
+				ni_haunchi_to
+			}
+			capital = ni_haunchi_to
+
+			government = {
+				ruler = random
+			}
+		}
+
+		VBS = {	# Vault 44
+			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
+
+			own_control_core = {
+				paxtang
+			}
+			capital = paxtang
+
+			government = {
+				ruler = random
+			}
+		}
+
+		VBT = {	# Vault 45
+			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
+
+			own_control_core = {
+				shackamaxon
+			}
+			capital = shackamaxon
+
+			government = {
+				ruler = random
+			}
+		}
+
+		VBU = {	# Vault 46
+			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
+
+			own_control_core = {
+				oyate_shisha
+			}
+			capital = oyate_shisha
+
+			government = {
+				ruler = random
+			}
+		}
+
+		VBV = {	# Vault 47
+			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
+
+			own_control_core = {
+				awaxaawi_ishiibisha
+			}
+			capital = awaxaawi_ishiibisha
+
+			government = {
+				ruler = random
+			}
+		}
+
+		VBW = {	# Vault 48
+			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
+
+			own_control_core = {
+				shichah
+			}
+			capital = shichah
+
+			government = {
+				ruler = random
+			}
+		}
+
+		VBX = {	# Vault 49
+			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
+
+			own_control_core = {
+				tu_dotlizh_ndee
+			}
+			capital = tu_dotlizh_ndee
+
+			government = {
+				ruler = random
+			}
+		}
+
+		VBY = {	# Vault 50
+			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
+
+			own_control_core = {
+				guwevkabaya
+			}
+			capital = guwevkabaya
+
+			government = {
+				ruler = random
+			}
+		}
+
+		VCA = {	# Vault 52
+			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
+
+			own_control_core = {
+				yahandeka
+			}
+			capital = yahandeka
+
+			government = {
+				ruler = random
+			}
+		}
+
+		VCC = {	# Vault 54
+			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
+
+			own_control_core = {
+				dembimbosaage
+			}
+			capital = dembimbosaage
+
+			government = {
+				ruler = random
+			}
+		}
+
+		VCF = {	# Vault 57
+			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
+
+			own_control_core = {
+				shuntaneshnanga
+			}
+			capital = shuntaneshnanga
+
+			government = {
+				ruler = random
+			}
+		}
+
+		VCG = {	# Vault 58
+			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
+
+			own_control_core = {
+				quivira
+			}
+			capital = quivira
+
+			government = {
+				ruler = random
+			}
+		}
+
+		VCH = {	# Vault 59
+			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
+
+			own_control_core = {
+				itihumma
+			}
+			capital = itihumma
+
+			government = {
+				ruler = random
+			}
+		}
+
+		VCI = {	# Vault 60
+			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
+
+			own_control_core = {
+				minnetonka
+			}
+			capital = minnetonka
+
+			government = {
+				ruler = random
+			}
+		}
+
+		VCJ = {	# Vault 61
+			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
+
+			own_control_core = {
+				nemadji
+			}
+			capital = nemadji
+
+			government = {
+				ruler = random
+			}
+		}
+
+		VCK = {	# Vault 62
+			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
+
+			own_control_core = {
+				emasulia
+			}
+			capital = emasulia
+
+			government = {
+				ruler = random
+			}
+		}
+
+		VCM = {	# Vault 64
+			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
+
+			own_control_core = {
+				binmatshua
+			}
+			capital = binmatshua
+
+			government = {
+				ruler = random
+			}
+		}
+
+		VCN = {	# Vault 65
+			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
+
+			own_control_core = {
+				wihlink
+			}
+			capital = wihlink
+
+			government = {
+				ruler = random
+			}
+		}
+
+		VCO = {	# Vault 66
+			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
+
+			own_control_core = {
+				iichiilikaaashaashe
+			}
+			capital = iichiilikaaashaashe
+
+			government = {
+				ruler = random
+			}
+		}
+
+		VCP = {	# Vault 67
+			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
+
+			own_control_core = {
+				manhattan
+			}
+			capital = manhattan
+
+			government = {
+				ruler = random
+			}
+		}
+
+		VCT = {	# Vault 71
+			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
+
+			own_control_core = {
+				mahicannituck
+			}
+			capital = mahicannituck
+
+			government = {
+				ruler = random
+			}
+		}
+
+		VCU = {	# Vault 72
+			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
+
+			own_control_core = {
+				iswa
+			}
+			capital = iswa
+
+			government = {
+				ruler = random
+			}
+		}
+
+		VCV = {	# Vault 73
+			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
+
+			own_control_core = {
+				sissipahaw
+			}
+			capital = sissipahaw
+
+			government = {
+				ruler = random
+			}
+		}
+
+		VCW = {	# Vault 74
+			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
+
+			own_control_core = {
+				powalu
+			}
+			capital = powalu
+
+			government = {
+				ruler = random
+			}
+		}
+
+		VDA = {	# Vault 78
+			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
+
+			own_control_core = {
+				olentangy
+			}
+			capital = olentangy
+
+			government = {
+				ruler = random
+			}
+		}
+
+		VDC = {	# Vault 80
+			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
+
+			own_control_core = {
+				oheyandewa
+			}
+			capital = oheyandewa
+
+			government = {
+				ruler = random
+			}
+		}
+
+		VDE = {	# Vault 82
+			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
+
+			own_control_core = {
+				oktahutchee
+			}
+			capital = oktahutchee
+
+			government = {
+				ruler = random
+			}
+		}
+
+		VDF = {	# Vault 83
+			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
+
+			own_control_core = {
+				tulsa
+			}
+			capital = tulsa
+
+			government = {
+				ruler = random
+			}
+		}
+
+		VDG = {	# Vault 84
+			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
+
+			own_control_core = {
+				multnomah
+			}
+			capital = multnomah
+
+			government = {
+				ruler = random
+			}
+		}
+
+		VDH = {	# Vault 85
+			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
+
+			own_control_core = {
+				atfalati
+			}
+			capital = atfalati
+
+			government = {
+				ruler = random
+			}
+		}
+
+		VDI = {	# Vault 86
+			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
+
+			own_control_core = {
+				chucalissa
+			}
+			capital = chucalissa
+
+			government = {
+				ruler = random
+			}
+		}
+
+		VDL = {	# Vault 89
+			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
+
+			own_control_core = {
+				mendota
+			}
+			capital = mendota
+
+			government = {
+				ruler = random
+			}
+		}
+
+		VDM = {	# Vault 90
+			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
+
+			own_control_core = {
+				talisi
+			}
+			capital = talisi
+
+			government = {
+				ruler = random
+			}
+		}
+
+		VDN = {	# Vault 91
+			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
+
+			own_control_core = {
+				than_u_ge
+			}
+			capital = than_u_ge
+
+			government = {
+				ruler = random
+			}
+		}
+
+		VDP = {	# Vault 93
+			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
+
+			own_control_core = {
+				matootonha
+			}
+			capital = matootonha
+
+			government = {
+				ruler = random
+			}
+		}
+
+		VDT = {	# Vault 97
+			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
+
+			own_control_core = {
+				utiangue
+			}
+			capital = utiangue
+
+			government = {
+				ruler = random
+			}
+		}
+
+		VDU = {	# Vault 98
+			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
+
+			own_control_core = {
+				kiosaquay
+			}
+			capital = kiosaquay
+
+			government = {
+				ruler = random
+			}
+		}
+
+		VDV = {	# Vault 99
+			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
+
+			own_control_core = {
+				wabenasibi
+			}
+			capital = wabenasibi
+
+			government = {
+				ruler = random
+			}
+		}
+
+		VDW = {	# Vault 100
+			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
+
+			own_control_core = {
+				potapoco
+			}
+			capital = potapoco
+
+			government = {
+				ruler = random
+			}
+		}
+
+		VDY = {	# Vault 102
+			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
+
+			own_control_core = {
+				mosco
+			}
+			capital = mosco
+
+			government = {
+				ruler = random
+			}
+		}
+
+		VDZ = {	# Vault 103
+			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
+
+			own_control_core = {
+				cohansey
+			}
+			capital = cohansey
+
+			government = {
+				ruler = random
+			}
+		}
+
+		VEA = {	# Vault 104
+			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
+
+			own_control_core = {
+				congaree
+			}
+			capital = congaree
+
+			government = {
+				ruler = random
+			}
+		}
+
+		VEB = {	# Vault 105
+			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
+
+			own_control_core = {
+				winooski
+			}
+			capital = winooski
+
+			government = {
+				ruler = random
+			}
+		}
+
+		VED = {	# Vault 107
+			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
+
+			own_control_core = {
+				ce_eiinox
+			}
+			capital = ce_eiinox
+
+			government = {
+				ruler = random
+			}
+		}
+
+		VEF = {	# Vault 109
+			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
+
+			own_control_core = {
+				uzachile
+			}
+			capital = uzachile
+
+			government = {
+				ruler = random
+			}
+		}
+
+		VEG = {	# Vault 110
+			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
+
+			own_control_core = {
+				acuera
+			}
+			capital = acuera
+
+			government = {
+				ruler = random
+			}
+		}
+
+		VEJ = {	# Vault 113
+			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
+
+			own_control_core = {
+				agawam
+			}
+			capital = agawam
+
+			government = {
+				ruler = random
+			}
+		}
+
+		VEL = {	# Vault 115
+			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
+
+			own_control_core = {
+				tkaronto
+			}
+			capital = tkaronto
+
+			government = {
+				ruler = random
+			}
+		}
+
+		VEM = {	# Vault 116
+			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
+
+			own_control_core = {
+				akwaala
+			}
+			capital = akwaala
+
+			government = {
+				ruler = random
+			}
+		}
+
+		VEN = {	# Vault 117
+			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
+
+			own_control_core = {
+				pocumtuck
+			}
+			capital = pocumtuck
+
+			government = {
+				ruler = random
+			}
+		}
+
+		VEP = {	# Vault 119
+			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
+
+			own_control_core = {
+				wawassan
+			}
+			capital = wawassan
+
+			government = {
+				ruler = random
+			}
+		}
+
+		VEQ = {	# Vault 120
+			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
+
+			own_control_core = {
+				nauset
+			}
+			capital = nauset
+
+			government = {
+				ruler = random
+			}
+		}
+
+		VER = {	# Vault 121
+			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
+
+			own_control_core = {
+				mahaiwe
+			}
+			capital = mahaiwe
+
+			government = {
+				ruler = random
+			}
+		}
+
+		##################
+		#### FACTIONS ####
+		##################
+		ENC = {	# Enclave
+			own_control_core = {
+				poseidon_oil_rig
+				kulanapan
+				catoctin
+			}
+			capital = poseidon_oil_rig
+			starting_technology_level = 2
+			discovered_regions = {
+				west_coast_region
+				east_coast_region
+			}
+			country_rank = rank_duchy
+
+			government = {
+				type = republic
+				heir_selection = oligarchic_elective
+				ruler = random
+			}
+		}
+
+		CEG = {	# Charleston Emergency Government
+			own_control_core = {
+				mohetan
+				kanawha
+			}
+			capital = mohetan
+			starting_technology_level = 2
+			discovered_regions = {
+				east_coast_region
+			}
+			country_rank = rank_duchy
+
+			government = {
+				type = republic
+				heir_selection = oligarchic_elective
+				ruler = random
+			}
+		}
+
+		BHS = {	# Brotherhood of Steel
+			own_control_core = {
+				tachi
+			}
+			capital = tachi
+			starting_technology_level = 2
+			discovered_regions = {
+				west_coast_region
+			}
+			country_rank = rank_duchy
+
+			government = {
+				type = theocracy
+				heir_selection = theocratic_elective
+				ruler = bhs_roger_maxson
+			}
+		}
+
+		FST = {	# Free States
+			own_control_core = {
+				opequon
+				antietam
+			}
+			capital = opequon
+			starting_technology_level = 2
+			discovered_regions = {
+				east_coast_region
+			}
+			country_rank = rank_duchy
+
+			government = {
+				type = republic
+				heir_selection = oligarchic_elective
+				ruler = fst_raleigh_clay
+			}
+		}
+
+		NVG = {	# New Vegas
+			own_control_core = {
+				sebit
+			}
+			capital = sebit
+			starting_technology_level = 2
+			discovered_regions = {
+				west_coast_region
+			}
+			discovered_areas = {
+				shiewhibak_area		# 2026-12-07 user: the land south of New Vegas (Searchlight, Kingman, Blythe, Arizona)
+			}
+			country_rank = rank_duchy
+
+			government = {
+				type = monarchy
+				heir_selection = cognatic_primogeniture
+				ruler = nvg_robert_house
+			}
+		}
+
+		FND = {	# Fiends - PLACEHOLDER enemy south of New Vegas (2026-12-07). At war with NVG from game start
+			own_control_core = {	# (fallout_on_game_start declares the war and spawns their army)
+				halchidoma		# Blythe
+				kwatsaan		# Brawley
+			}
+			capital = halchidoma
+			starting_technology_level = 2
+			discovered_areas = {
+				shiewhibak_area
+				great_basin_area
+			}
+			country_rank = rank_county
+
+			government = {
+				type = tribe
+				heir_selection = tribal_oldest_male
+				ruler = random
+			}
+		}
+
+		CMW = {	# Commonwealth
+			own_control_core = {
+				shawmut
+			}
+			capital = shawmut
+			starting_technology_level = 2
+			discovered_regions = {
+				east_coast_region
+			}
+			country_rank = rank_duchy
+
+			government = {
+				type = republic
+				heir_selection = oligarchic_elective
 				ruler = random
 			}
 		}

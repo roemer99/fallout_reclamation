@@ -1,0 +1,68 @@
+﻿# Fallout Reclamation: Mr. House (character nvg_robert_house, ruler of New Vegas / NVG) always gets his
+# slicked-back side-part hair and his chevron mustache. Same mechanism as vanilla historical characters
+# (01_historical_chr.txt, priority 99); priority 150 also beats trait visuals (100). Headwear is already
+# stripped for everyone by zz_fallout_strip_vanilla_clothing.txt.
+# Templates fo_house_hair / fo_house_beard (index 900) live in in_game/common/genes/zz_fallout_genes_mr_house.txt.
+
+fallout_mr_house = {
+	usage = game
+	selection_behavior = max
+	priority = 150
+
+	nvg_robert_house = {
+		dna_modifiers = {
+			accessory = {
+				mode = replace
+				gene = hair_styles
+				template = no_hair				# 2026-12-07 Securitron: head hidden in the screen housing, hair would poke out
+				accessory = empty
+			}
+			accessory = {
+				mode = add			# vanilla 01_beards.txt uses add with no_beard
+				gene = beards
+				template = no_beard				# 2026-12-07 Securitron: no beard poking out of the housing
+				accessory = empty
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 500
+				exists = this
+				exists = character:nvg_robert_house
+				this = character:nvg_robert_house
+			}
+		}
+	}
+}
+
+# 2026-12-06 (user): Mr. House is only shown as his terminal (FNV: he lives in a life-support chamber, you talk to
+# a screen). Clothes slot = terminal model that encloses the head. Priority 1100 beats the global
+# vault-jumpsuit group (zz_fallout_clothes.txt, 1000).
+fallout_mr_house_terminal = {
+	usage = game
+	selection_behavior = max
+	priority = 1100
+
+	nvg_robert_house_terminal = {
+		dna_modifiers = {
+			accessory = {
+				mode = add			# 2026-12-06: replace on the clothes gene crashed the game (vanilla only ever uses add here)
+				gene = clothes
+				template = fo_securitron		# 2026-12-07: Securitron (was fo_house_terminal / male_clothes_fo_house_terminal)
+				accessory = male_clothes_fo_securitron
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 500
+				exists = this
+				exists = character:nvg_robert_house
+				this = character:nvg_robert_house
+			}
+		}
+	}
+}
+# 2026-12-07 (user): Mr. House = Securitron (NO SIGNAL screen) instead of the terminal; group name kept.
+# Mustache no longer added; hair = no_hair, beard = no_beard. Backup: _work/_backups/securitron_portrait_2026-12-07.
