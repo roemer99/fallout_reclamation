@@ -37,7 +37,10 @@ fo_pw_location_generation = {
 }
 
 # ---------------------------------------------------------------- location: demand
-# 0.5 GWh per 1000 people + 5 GWh per building level; a charging station level takes 100 GWh in total.
+# 0.5 GWh per 1000 people + 5 GWh per building level + 15 GWh more per level of a PRODUCTION building
+# (= consumes input goods; user 2026-12-08: "Production should need energy demand too"). The engine has no
+# trigger for the ACTIVE production method, so production always needs power (not only fo_elec_ methods).
+# A charging station level takes 100 GWh in total.
 fo_pw_location_demand = {
 	value = population
 	multiply = 0.5
@@ -46,8 +49,21 @@ fo_pw_location_demand = {
 		multiply = 5
 	}
 	add = {
+		value = fo_pw_location_industry_levels
+		multiply = 15
+	}
+	add = {
 		value = "location_building_level(building_type:fo_fusion_core_charger)"
 		multiply = 95
+	}
+}
+
+# Levels of production buildings (buildings with input goods) in the location
+fo_pw_location_industry_levels = {
+	value = 0
+	every_buildings_in_location = {
+		limit = { building_goods_input > 0 }
+		add = building_level
 	}
 }
 
