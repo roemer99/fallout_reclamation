@@ -24,9 +24,9 @@ countries = {
 			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
 
 			own_control_core = {
-				mutsisooni_yohe
+				fo_vault_0
 			}
-			capital = mutsisooni_yohe
+			capital = fo_vault_0
 			dynasty = calculator_dynasty
 
 			government = {
@@ -38,9 +38,9 @@ countries = {
 			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
 
 			own_control_core = {
-				kawich
+				fo_vault_15
 			}
-			capital = kawich
+			capital = fo_vault_15
 
 			government = {
 				ruler = random
@@ -51,9 +51,9 @@ countries = {
 			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
 
 			own_control_core = {
-				yaanga
+				fo_vault_33
 			}
-			capital = yaanga
+			capital = fo_vault_33
 
 			government = {
 				ruler = random
@@ -64,9 +64,9 @@ countries = {
 			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
 
 			own_control_core = {
-				onimgohow
+				fo_vault_76
 			}
-			capital = onimgohow
+			capital = fo_vault_76
 			dynasty = barbeau_dynasty
 
 			government = {
@@ -78,9 +78,9 @@ countries = {
 			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
 
 			own_control_core = {
-				manassas
+				fo_vault_101
 			}
-			capital = manassas
+			capital = fo_vault_101
 
 			government = {
 				ruler = random
@@ -91,9 +91,9 @@ countries = {
 			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
 
 			own_control_core = {
-				moapa
+				fo_vault_11
 			}
-			capital = moapa
+			capital = fo_vault_11
 
 			government = {
 				ruler = random
@@ -104,9 +104,9 @@ countries = {
 			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
 
 			own_control_core = {
-				assabet
+				fo_vault_111
 			}
-			capital = assabet
+			capital = fo_vault_111
 
 			government = {
 				ruler = random
@@ -117,9 +117,9 @@ countries = {
 			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
 
 			own_control_core = {
-				pemetic
+				fo_vault_118
 			}
-			capital = pemetic
+			capital = fo_vault_118
 
 			government = {
 				ruler = random
@@ -130,9 +130,9 @@ countries = {
 			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
 
 			own_control_core = {
-				nih_iitkotousi_l
+				fo_vault_29
 			}
-			capital = nih_iitkotousi_l
+			capital = fo_vault_29
 
 			government = {
 				ruler = random
@@ -143,9 +143,9 @@ countries = {
 			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
 
 			own_control_core = {
-				pio_gwut
+				fo_vault_70
 			}
-			capital = pio_gwut
+			capital = fo_vault_70
 
 			government = {
 				ruler = random
@@ -156,9 +156,9 @@ countries = {
 			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
 
 			own_control_core = {
-				klikitat
+				fo_vault_6
 			}
-			capital = klikitat
+			capital = fo_vault_6
 
 			government = {
 				ruler = random
@@ -169,9 +169,9 @@ countries = {
 			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
 
 			own_control_core = {
-				koop_ticutta
+				fo_vault_8
 			}
-			capital = koop_ticutta
+			capital = fo_vault_8
 
 			government = {
 				ruler = random
@@ -182,9 +182,9 @@ countries = {
 			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
 
 			own_control_core = {
-				tubatulabam
+				fo_vault_13
 			}
-			capital = tubatulabam
+			capital = fo_vault_13
 
 			government = {
 				ruler = random
@@ -195,9 +195,9 @@ countries = {
 			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
 
 			own_control_core = {
-				hwalbay
+				fo_vault_21
 			}
-			capital = hwalbay
+			capital = fo_vault_21
 
 			government = {
 				ruler = random
@@ -208,9 +208,9 @@ countries = {
 			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
 
 			own_control_core = {
-				quinsigamond
+				fo_vault_95
 			}
-			capital = quinsigamond
+			capital = fo_vault_95
 
 			government = {
 				ruler = random
@@ -221,9 +221,9 @@ countries = {
 			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
 
 			own_control_core = {
-				woonsocket
+				fo_vault_114
 			}
-			capital = woonsocket
+			capital = fo_vault_114
 
 			government = {
 				ruler = random
@@ -234,9 +234,9 @@ countries = {
 			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
 
 			own_control_core = {
-				naumkeag
+				fo_vault_81
 			}
-			capital = naumkeag
+			capital = fo_vault_81
 
 			government = {
 				ruler = random
@@ -247,9 +247,9 @@ countries = {
 			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
 
 			own_control_core = {
-				peoria
+				fo_vault_1
 			}
-			capital = peoria
+			capital = fo_vault_1
 
 			government = {
 				ruler = random
@@ -260,9 +260,9 @@ countries = {
 			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
 
 			own_control_core = {
-				aha_macav
+				fo_vault_3
 			}
-			capital = aha_macav
+			capital = fo_vault_3
 
 			government = {
 				ruler = random
@@ -273,9 +273,9 @@ countries = {
 			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
 
 			own_control_core = {
-				kitanemuk
+				fo_vault_4
 			}
-			capital = kitanemuk
+			capital = fo_vault_4
 
 			government = {
 				ruler = random
@@ -286,9 +286,9 @@ countries = {
 			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
 
 			own_control_core = {
-				koyeti
+				fo_vault_12
 			}
-			capital = koyeti
+			capital = fo_vault_12
 
 			government = {
 				ruler = random
@@ -299,9 +299,9 @@ countries = {
 			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
 
 			own_control_core = {
-				maidu
+				fo_vault_17
 			}
-			capital = maidu
+			capital = fo_vault_17
 
 			government = {
 				ruler = random
@@ -312,9 +312,9 @@ countries = {
 			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
 
 			own_control_core = {
-				ivanpah
+				fo_vault_19
 			}
-			capital = ivanpah
+			capital = fo_vault_19
 
 			government = {
 				ruler = random
@@ -325,9 +325,9 @@ countries = {
 			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
 
 			own_control_core = {
-				pah_rimpi
+				fo_vault_22
 			}
-			capital = pah_rimpi
+			capital = fo_vault_22
 
 			government = {
 				ruler = random
@@ -338,9 +338,9 @@ countries = {
 			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
 
 			own_control_core = {
-				parrusit
+				fo_vault_24
 			}
-			capital = parrusit
+			capital = fo_vault_24
 
 			government = {
 				ruler = random
@@ -351,9 +351,9 @@ countries = {
 			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
 
 			own_control_core = {
-				kitsai
+				fo_vault_27
 			}
-			capital = kitsai
+			capital = fo_vault_27
 
 			government = {
 				ruler = random
@@ -364,9 +364,9 @@ countries = {
 			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
 
 			own_control_core = {
-				kukamonga
+				fo_vault_31
 			}
-			capital = kukamonga
+			capital = fo_vault_31
 
 			government = {
 				ruler = random
@@ -377,9 +377,9 @@ countries = {
 			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
 
 			own_control_core = {
-				ventureno
+				fo_vault_32
 			}
-			capital = ventureno
+			capital = fo_vault_32
 
 			government = {
 				ruler = random
@@ -390,9 +390,9 @@ countries = {
 			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
 
 			own_control_core = {
-				amargosa
+				fo_vault_34
 			}
-			capital = amargosa
+			capital = fo_vault_34
 
 			government = {
 				ruler = random
@@ -403,9 +403,9 @@ countries = {
 			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
 
 			own_control_core = {
-				omaha
+				fo_vault_36
 			}
-			capital = omaha
+			capital = fo_vault_36
 
 			government = {
 				ruler = random
@@ -416,9 +416,9 @@ countries = {
 			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
 
 			own_control_core = {
-				ajehuac_yana
+				fo_vault_39
 			}
-			capital = ajehuac_yana
+			capital = fo_vault_39
 
 			government = {
 				ruler = random
@@ -429,9 +429,9 @@ countries = {
 			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
 
 			own_control_core = {
-				pakanahuili
+				fo_vault_42
 			}
-			capital = pakanahuili
+			capital = fo_vault_42
 
 			government = {
 				ruler = random
@@ -442,9 +442,9 @@ countries = {
 			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
 
 			own_control_core = {
-				kansas
+				fo_vault_43
 			}
-			capital = kansas
+			capital = fo_vault_43
 
 			government = {
 				ruler = random
@@ -455,9 +455,9 @@ countries = {
 			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
 
 			own_control_core = {
-				monongahela
+				fo_vault_51
 			}
-			capital = monongahela
+			capital = fo_vault_51
 
 			government = {
 				ruler = random
@@ -468,9 +468,9 @@ countries = {
 			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
 
 			own_control_core = {
-				doeg
+				fo_vault_53
 			}
-			capital = doeg
+			capital = fo_vault_53
 
 			government = {
 				ruler = random
@@ -481,9 +481,9 @@ countries = {
 			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
 
 			own_control_core = {
-				checagou
+				fo_vault_55
 			}
-			capital = checagou
+			capital = fo_vault_55
 
 			government = {
 				ruler = random
@@ -494,9 +494,9 @@ countries = {
 			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
 
 			own_control_core = {
-				spithota
+				fo_vault_56
 			}
-			capital = spithota
+			capital = fo_vault_56
 
 			government = {
 				ruler = random
@@ -507,9 +507,9 @@ countries = {
 			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
 
 			own_control_core = {
-				tsalagi
+				fo_vault_63
 			}
-			capital = tsalagi
+			capital = fo_vault_63
 
 			government = {
 				ruler = random
@@ -520,9 +520,9 @@ countries = {
 			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
 
 			own_control_core = {
-				allegheny
+				fo_vault_68
 			}
-			capital = allegheny
+			capital = fo_vault_68
 
 			government = {
 				ruler = random
@@ -533,9 +533,9 @@ countries = {
 			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
 
 			own_control_core = {
-				bulbancha
+				fo_vault_69
 			}
-			capital = bulbancha
+			capital = fo_vault_69
 
 			government = {
 				ruler = random
@@ -546,9 +546,9 @@ countries = {
 			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
 
 			own_control_core = {
-				weshacum
+				fo_vault_75
 			}
-			capital = weshacum
+			capital = fo_vault_75
 
 			government = {
 				ruler = random
@@ -559,9 +559,9 @@ countries = {
 			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
 
 			own_control_core = {
-				lewekeomi
+				fo_vault_77
 			}
-			capital = lewekeomi
+			capital = fo_vault_77
 
 			government = {
 				ruler = random
@@ -572,9 +572,9 @@ countries = {
 			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
 
 			own_control_core = {
-				calicuas
+				fo_vault_79
 			}
-			capital = calicuas
+			capital = fo_vault_79
 
 			government = {
 				ruler = random
@@ -585,9 +585,9 @@ countries = {
 			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
 
 			own_control_core = {
-				onandagoa
+				fo_vault_87
 			}
-			capital = onandagoa
+			capital = fo_vault_87
 
 			government = {
 				ruler = random
@@ -598,9 +598,9 @@ countries = {
 			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
 
 			own_control_core = {
-				patuxet
+				fo_vault_88
 			}
-			capital = patuxet
+			capital = fo_vault_88
 
 			government = {
 				ruler = random
@@ -611,9 +611,9 @@ countries = {
 			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
 
 			own_control_core = {
-				monocacy
+				fo_vault_92
 			}
-			capital = monocacy
+			capital = fo_vault_92
 
 			government = {
 				ruler = random
@@ -624,9 +624,9 @@ countries = {
 			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
 
 			own_control_core = {
-				ashby
+				fo_vault_94
 			}
-			capital = ashby
+			capital = fo_vault_94
 
 			government = {
 				ruler = random
@@ -637,9 +637,9 @@ countries = {
 			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
 
 			own_control_core = {
-				patna_us
+				fo_vault_96
 			}
-			capital = patna_us
+			capital = fo_vault_96
 
 			government = {
 				ruler = random
@@ -650,9 +650,9 @@ countries = {
 			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
 
 			own_control_core = {
-				patawomeck
+				fo_vault_106
 			}
-			capital = patawomeck
+			capital = fo_vault_106
 
 			government = {
 				ruler = random
@@ -663,9 +663,9 @@ countries = {
 			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
 
 			own_control_core = {
-				anacostia
+				fo_vault_108
 			}
-			capital = anacostia
+			capital = fo_vault_108
 
 			government = {
 				ruler = random
@@ -676,9 +676,9 @@ countries = {
 			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
 
 			own_control_core = {
-				tegninateo
+				fo_vault_112
 			}
-			capital = tegninateo
+			capital = fo_vault_112
 
 			government = {
 				ruler = random
@@ -689,9 +689,9 @@ countries = {
 			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
 
 			own_control_core = {
-				toyal
+				fo_vault_2
 			}
-			capital = toyal
+			capital = fo_vault_2
 
 			government = {
 				ruler = random
@@ -702,9 +702,9 @@ countries = {
 			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
 
 			own_control_core = {
-				han
+				fo_vault_5
 			}
-			capital = han
+			capital = fo_vault_5
 
 			government = {
 				ruler = random
@@ -715,9 +715,9 @@ countries = {
 			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
 
 			own_control_core = {
-				toho
+				fo_vault_7
 			}
-			capital = toho
+			capital = fo_vault_7
 
 			government = {
 				ruler = random
@@ -728,9 +728,9 @@ countries = {
 			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
 
 			own_control_core = {
-				patiri
+				fo_vault_9
 			}
-			capital = patiri
+			capital = fo_vault_9
 
 			government = {
 				ruler = random
@@ -741,9 +741,9 @@ countries = {
 			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
 
 			own_control_core = {
-				assonet
+				fo_vault_10
 			}
-			capital = assonet
+			capital = fo_vault_10
 
 			government = {
 				ruler = random
@@ -754,9 +754,9 @@ countries = {
 			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
 
 			own_control_core = {
-				yanaguana
+				fo_vault_14
 			}
-			capital = yanaguana
+			capital = fo_vault_14
 
 			government = {
 				ruler = random
@@ -767,9 +767,9 @@ countries = {
 			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
 
 			own_control_core = {
-				manso
+				fo_vault_16
 			}
-			capital = manso
+			capital = fo_vault_16
 
 			government = {
 				ruler = random
@@ -780,9 +780,9 @@ countries = {
 			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
 
 			own_control_core = {
-				piguique
+				fo_vault_18
 			}
-			capital = piguique
+			capital = fo_vault_18
 
 			government = {
 				ruler = random
@@ -793,9 +793,9 @@ countries = {
 			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
 
 			own_control_core = {
-				kasumne
+				fo_vault_20
 			}
-			capital = kasumne
+			capital = fo_vault_20
 
 			government = {
 				ruler = random
@@ -806,9 +806,9 @@ countries = {
 			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
 
 			own_control_core = {
-				yashikumne
+				fo_vault_23
 			}
-			capital = yashikumne
+			capital = fo_vault_23
 
 			government = {
 				ruler = random
@@ -819,9 +819,9 @@ countries = {
 			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
 
 			own_control_core = {
-				kumeyaay
+				fo_vault_25
 			}
-			capital = kumeyaay
+			capital = fo_vault_25
 
 			government = {
 				ruler = random
@@ -832,9 +832,9 @@ countries = {
 			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
 
 			own_control_core = {
-				payomkawichum
+				fo_vault_26
 			}
-			capital = payomkawichum
+			capital = fo_vault_26
 
 			government = {
 				ruler = random
@@ -845,9 +845,9 @@ countries = {
 			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
 
 			own_control_core = {
-				powhatan
+				fo_vault_28
 			}
-			capital = powhatan
+			capital = fo_vault_28
 
 			government = {
 				ruler = random
@@ -858,9 +858,9 @@ countries = {
 			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
 
 			own_control_core = {
-				sangamon
+				fo_vault_30
 			}
-			capital = sangamon
+			capital = fo_vault_30
 
 			government = {
 				ruler = random
@@ -871,9 +871,9 @@ countries = {
 			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
 
 			own_control_core = {
-				duwamish
+				fo_vault_35
 			}
-			capital = duwamish
+			capital = fo_vault_35
 
 			government = {
 				ruler = random
@@ -884,9 +884,9 @@ countries = {
 			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
 
 			own_control_core = {
-				kaniksu
+				fo_vault_37
 			}
-			capital = kaniksu
+			capital = fo_vault_37
 
 			government = {
 				ruler = random
@@ -897,9 +897,9 @@ countries = {
 			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
 
 			own_control_core = {
-				uintah
+				fo_vault_38
 			}
-			capital = uintah
+			capital = fo_vault_38
 
 			government = {
 				ruler = random
@@ -910,9 +910,9 @@ countries = {
 			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
 
 			own_control_core = {
-				tybee
+				fo_vault_40
 			}
-			capital = tybee
+			capital = fo_vault_40
 
 			government = {
 				ruler = random
@@ -923,9 +923,9 @@ countries = {
 			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
 
 			own_control_core = {
-				ni_haunchi_to
+				fo_vault_41
 			}
-			capital = ni_haunchi_to
+			capital = fo_vault_41
 
 			government = {
 				ruler = random
@@ -936,9 +936,9 @@ countries = {
 			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
 
 			own_control_core = {
-				paxtang
+				fo_vault_44
 			}
-			capital = paxtang
+			capital = fo_vault_44
 
 			government = {
 				ruler = random
@@ -949,9 +949,9 @@ countries = {
 			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
 
 			own_control_core = {
-				shackamaxon
+				fo_vault_45
 			}
-			capital = shackamaxon
+			capital = fo_vault_45
 
 			government = {
 				ruler = random
@@ -962,9 +962,9 @@ countries = {
 			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
 
 			own_control_core = {
-				oyate_shisha
+				fo_vault_46
 			}
-			capital = oyate_shisha
+			capital = fo_vault_46
 
 			government = {
 				ruler = random
@@ -975,9 +975,9 @@ countries = {
 			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
 
 			own_control_core = {
-				awaxaawi_ishiibisha
+				fo_vault_47
 			}
-			capital = awaxaawi_ishiibisha
+			capital = fo_vault_47
 
 			government = {
 				ruler = random
@@ -988,9 +988,9 @@ countries = {
 			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
 
 			own_control_core = {
-				shichah
+				fo_vault_48
 			}
-			capital = shichah
+			capital = fo_vault_48
 
 			government = {
 				ruler = random
@@ -1001,9 +1001,9 @@ countries = {
 			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
 
 			own_control_core = {
-				tu_dotlizh_ndee
+				fo_vault_49
 			}
-			capital = tu_dotlizh_ndee
+			capital = fo_vault_49
 
 			government = {
 				ruler = random
@@ -1014,9 +1014,9 @@ countries = {
 			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
 
 			own_control_core = {
-				guwevkabaya
+				fo_vault_50
 			}
-			capital = guwevkabaya
+			capital = fo_vault_50
 
 			government = {
 				ruler = random
@@ -1027,9 +1027,9 @@ countries = {
 			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
 
 			own_control_core = {
-				yahandeka
+				fo_vault_52
 			}
-			capital = yahandeka
+			capital = fo_vault_52
 
 			government = {
 				ruler = random
@@ -1040,9 +1040,9 @@ countries = {
 			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
 
 			own_control_core = {
-				dembimbosaage
+				fo_vault_54
 			}
-			capital = dembimbosaage
+			capital = fo_vault_54
 
 			government = {
 				ruler = random
@@ -1053,9 +1053,9 @@ countries = {
 			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
 
 			own_control_core = {
-				shuntaneshnanga
+				fo_vault_57
 			}
-			capital = shuntaneshnanga
+			capital = fo_vault_57
 
 			government = {
 				ruler = random
@@ -1066,9 +1066,9 @@ countries = {
 			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
 
 			own_control_core = {
-				quivira
+				fo_vault_58
 			}
-			capital = quivira
+			capital = fo_vault_58
 
 			government = {
 				ruler = random
@@ -1079,9 +1079,9 @@ countries = {
 			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
 
 			own_control_core = {
-				itihumma
+				fo_vault_59
 			}
-			capital = itihumma
+			capital = fo_vault_59
 
 			government = {
 				ruler = random
@@ -1092,9 +1092,9 @@ countries = {
 			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
 
 			own_control_core = {
-				minnetonka
+				fo_vault_60
 			}
-			capital = minnetonka
+			capital = fo_vault_60
 
 			government = {
 				ruler = random
@@ -1105,9 +1105,9 @@ countries = {
 			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
 
 			own_control_core = {
-				nemadji
+				fo_vault_61
 			}
-			capital = nemadji
+			capital = fo_vault_61
 
 			government = {
 				ruler = random
@@ -1118,9 +1118,9 @@ countries = {
 			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
 
 			own_control_core = {
-				emasulia
+				fo_vault_62
 			}
-			capital = emasulia
+			capital = fo_vault_62
 
 			government = {
 				ruler = random
@@ -1131,9 +1131,9 @@ countries = {
 			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
 
 			own_control_core = {
-				binmatshua
+				fo_vault_64
 			}
-			capital = binmatshua
+			capital = fo_vault_64
 
 			government = {
 				ruler = random
@@ -1144,9 +1144,9 @@ countries = {
 			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
 
 			own_control_core = {
-				wihlink
+				fo_vault_65
 			}
-			capital = wihlink
+			capital = fo_vault_65
 
 			government = {
 				ruler = random
@@ -1157,9 +1157,9 @@ countries = {
 			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
 
 			own_control_core = {
-				iichiilikaaashaashe
+				fo_vault_66
 			}
-			capital = iichiilikaaashaashe
+			capital = fo_vault_66
 
 			government = {
 				ruler = random
@@ -1170,9 +1170,9 @@ countries = {
 			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
 
 			own_control_core = {
-				manhattan
+				fo_vault_67
 			}
-			capital = manhattan
+			capital = fo_vault_67
 
 			government = {
 				ruler = random
@@ -1183,9 +1183,9 @@ countries = {
 			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
 
 			own_control_core = {
-				mahicannituck
+				fo_vault_71
 			}
-			capital = mahicannituck
+			capital = fo_vault_71
 
 			government = {
 				ruler = random
@@ -1196,9 +1196,9 @@ countries = {
 			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
 
 			own_control_core = {
-				iswa
+				fo_vault_72
 			}
-			capital = iswa
+			capital = fo_vault_72
 
 			government = {
 				ruler = random
@@ -1209,9 +1209,9 @@ countries = {
 			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
 
 			own_control_core = {
-				sissipahaw
+				fo_vault_73
 			}
-			capital = sissipahaw
+			capital = fo_vault_73
 
 			government = {
 				ruler = random
@@ -1222,9 +1222,9 @@ countries = {
 			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
 
 			own_control_core = {
-				powalu
+				fo_vault_74
 			}
-			capital = powalu
+			capital = fo_vault_74
 
 			government = {
 				ruler = random
@@ -1235,9 +1235,9 @@ countries = {
 			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
 
 			own_control_core = {
-				olentangy
+				fo_vault_78
 			}
-			capital = olentangy
+			capital = fo_vault_78
 
 			government = {
 				ruler = random
@@ -1248,9 +1248,9 @@ countries = {
 			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
 
 			own_control_core = {
-				oheyandewa
+				fo_vault_80
 			}
-			capital = oheyandewa
+			capital = fo_vault_80
 
 			government = {
 				ruler = random
@@ -1261,9 +1261,9 @@ countries = {
 			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
 
 			own_control_core = {
-				oktahutchee
+				fo_vault_82
 			}
-			capital = oktahutchee
+			capital = fo_vault_82
 
 			government = {
 				ruler = random
@@ -1274,9 +1274,9 @@ countries = {
 			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
 
 			own_control_core = {
-				tulsa
+				fo_vault_83
 			}
-			capital = tulsa
+			capital = fo_vault_83
 
 			government = {
 				ruler = random
@@ -1287,9 +1287,9 @@ countries = {
 			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
 
 			own_control_core = {
-				multnomah
+				fo_vault_84
 			}
-			capital = multnomah
+			capital = fo_vault_84
 
 			government = {
 				ruler = random
@@ -1300,9 +1300,9 @@ countries = {
 			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
 
 			own_control_core = {
-				atfalati
+				fo_vault_85
 			}
-			capital = atfalati
+			capital = fo_vault_85
 
 			government = {
 				ruler = random
@@ -1313,9 +1313,9 @@ countries = {
 			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
 
 			own_control_core = {
-				chucalissa
+				fo_vault_86
 			}
-			capital = chucalissa
+			capital = fo_vault_86
 
 			government = {
 				ruler = random
@@ -1326,9 +1326,9 @@ countries = {
 			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
 
 			own_control_core = {
-				mendota
+				fo_vault_89
 			}
-			capital = mendota
+			capital = fo_vault_89
 
 			government = {
 				ruler = random
@@ -1339,9 +1339,9 @@ countries = {
 			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
 
 			own_control_core = {
-				talisi
+				fo_vault_90
 			}
-			capital = talisi
+			capital = fo_vault_90
 
 			government = {
 				ruler = random
@@ -1352,9 +1352,9 @@ countries = {
 			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
 
 			own_control_core = {
-				than_u_ge
+				fo_vault_91
 			}
-			capital = than_u_ge
+			capital = fo_vault_91
 
 			government = {
 				ruler = random
@@ -1365,9 +1365,9 @@ countries = {
 			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
 
 			own_control_core = {
-				matootonha
+				fo_vault_93
 			}
-			capital = matootonha
+			capital = fo_vault_93
 
 			government = {
 				ruler = random
@@ -1378,9 +1378,9 @@ countries = {
 			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
 
 			own_control_core = {
-				utiangue
+				fo_vault_97
 			}
-			capital = utiangue
+			capital = fo_vault_97
 
 			government = {
 				ruler = random
@@ -1391,9 +1391,9 @@ countries = {
 			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
 
 			own_control_core = {
-				kiosaquay
+				fo_vault_98
 			}
-			capital = kiosaquay
+			capital = fo_vault_98
 
 			government = {
 				ruler = random
@@ -1404,9 +1404,9 @@ countries = {
 			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
 
 			own_control_core = {
-				wabenasibi
+				fo_vault_99
 			}
-			capital = wabenasibi
+			capital = fo_vault_99
 
 			government = {
 				ruler = random
@@ -1417,9 +1417,9 @@ countries = {
 			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
 
 			own_control_core = {
-				potapoco
+				fo_vault_100
 			}
-			capital = potapoco
+			capital = fo_vault_100
 
 			government = {
 				ruler = random
@@ -1430,9 +1430,9 @@ countries = {
 			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
 
 			own_control_core = {
-				mosco
+				fo_vault_102
 			}
-			capital = mosco
+			capital = fo_vault_102
 
 			government = {
 				ruler = random
@@ -1443,9 +1443,9 @@ countries = {
 			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
 
 			own_control_core = {
-				cohansey
+				fo_vault_103
 			}
-			capital = cohansey
+			capital = fo_vault_103
 
 			government = {
 				ruler = random
@@ -1456,9 +1456,9 @@ countries = {
 			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
 
 			own_control_core = {
-				congaree
+				fo_vault_104
 			}
-			capital = congaree
+			capital = fo_vault_104
 
 			government = {
 				ruler = random
@@ -1469,9 +1469,9 @@ countries = {
 			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
 
 			own_control_core = {
-				winooski
+				fo_vault_105
 			}
-			capital = winooski
+			capital = fo_vault_105
 
 			government = {
 				ruler = random
@@ -1482,9 +1482,9 @@ countries = {
 			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
 
 			own_control_core = {
-				ce_eiinox
+				fo_vault_107
 			}
-			capital = ce_eiinox
+			capital = fo_vault_107
 
 			government = {
 				ruler = random
@@ -1495,9 +1495,9 @@ countries = {
 			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
 
 			own_control_core = {
-				uzachile
+				fo_vault_109
 			}
-			capital = uzachile
+			capital = fo_vault_109
 
 			government = {
 				ruler = random
@@ -1508,9 +1508,9 @@ countries = {
 			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
 
 			own_control_core = {
-				acuera
+				fo_vault_110
 			}
-			capital = acuera
+			capital = fo_vault_110
 
 			government = {
 				ruler = random
@@ -1521,9 +1521,9 @@ countries = {
 			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
 
 			own_control_core = {
-				agawam
+				fo_vault_113
 			}
-			capital = agawam
+			capital = fo_vault_113
 
 			government = {
 				ruler = random
@@ -1534,9 +1534,9 @@ countries = {
 			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
 
 			own_control_core = {
-				tkaronto
+				fo_vault_115
 			}
-			capital = tkaronto
+			capital = fo_vault_115
 
 			government = {
 				ruler = random
@@ -1547,9 +1547,9 @@ countries = {
 			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
 
 			own_control_core = {
-				akwaala
+				fo_vault_116
 			}
-			capital = akwaala
+			capital = fo_vault_116
 
 			government = {
 				ruler = random
@@ -1560,9 +1560,9 @@ countries = {
 			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
 
 			own_control_core = {
-				pocumtuck
+				fo_vault_117
 			}
-			capital = pocumtuck
+			capital = fo_vault_117
 
 			government = {
 				ruler = random
@@ -1573,9 +1573,9 @@ countries = {
 			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
 
 			own_control_core = {
-				wawassan
+				fo_vault_119
 			}
-			capital = wawassan
+			capital = fo_vault_119
 
 			government = {
 				ruler = random
@@ -1586,9 +1586,9 @@ countries = {
 			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
 
 			own_control_core = {
-				nauset
+				fo_vault_120
 			}
-			capital = nauset
+			capital = fo_vault_120
 
 			government = {
 				ruler = random
@@ -1599,9 +1599,9 @@ countries = {
 			include = "vault_template"	# main_menu/setup/templates/vault_template.txt
 
 			own_control_core = {
-				mahaiwe
+				fo_vault_121
 			}
-			capital = mahaiwe
+			capital = fo_vault_121
 
 			government = {
 				ruler = random

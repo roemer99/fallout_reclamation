@@ -83275,13 +83275,7 @@ ossossane = {
 }
 lake_simcoe = {
 }
-tkaronto = {	# Vault 115: 1000 dwellers
-	define_pop = {	type = nobles	size = 0.025	culture = ca_southern_ontario_culture	religion = lutheran }
-	define_pop = {	type = clergy	size = 0.010	culture = ca_southern_ontario_culture	religion = lutheran }
-	define_pop = {	type = burghers	size = 0.075	culture = ca_southern_ontario_culture	religion = lutheran }
-	define_pop = {	type = laborers	size = 0.580	culture = ca_southern_ontario_culture	religion = lutheran }
-	define_pop = {	type = soldiers	size = 0.060	culture = ca_southern_ontario_culture	religion = lutheran }
-	define_pop = {	type = peasants	size = 0.250	culture = ca_southern_ontario_culture	religion = lutheran }
+tkaronto = {
 	define_pop = {	type = tribesmen	size = 373.730	culture = ca_southern_ontario_culture	religion = lutheran }
 }
 oshawa = {
@@ -85102,97 +85096,37 @@ shawmut = {	# Commonwealth
 	define_pop = {	type = laborers	size = 402.118	culture = us_new_england_culture	religion = lutheran }
 	define_pop = {	type = peasants	size = 134.039	culture = us_new_england_culture	religion = lutheran }
 }
-naumkeag = {	# Vault: 1000 dwellers
-	define_pop = {	type = nobles	size = 0.025	culture = us_new_england_culture	religion = lutheran }
-	define_pop = {	type = clergy	size = 0.010	culture = us_new_england_culture	religion = lutheran }
-	define_pop = {	type = burghers	size = 0.075	culture = us_new_england_culture	religion = lutheran }
-	define_pop = {	type = laborers	size = 0.580	culture = us_new_england_culture	religion = lutheran }
-	define_pop = {	type = soldiers	size = 0.060	culture = us_new_england_culture	religion = lutheran }
-	define_pop = {	type = peasants	size = 0.250	culture = us_new_england_culture	religion = lutheran }
+naumkeag = {
 	define_pop = {	type = tribesmen	size = 342.255	culture = us_new_england_culture	religion = lutheran }
 }
-assabet = {	# Vault: 1000 dwellers
-	define_pop = {	type = nobles	size = 0.025	culture = us_new_england_culture	religion = lutheran }
-	define_pop = {	type = clergy	size = 0.010	culture = us_new_england_culture	religion = lutheran }
-	define_pop = {	type = burghers	size = 0.075	culture = us_new_england_culture	religion = lutheran }
-	define_pop = {	type = laborers	size = 0.580	culture = us_new_england_culture	religion = lutheran }
-	define_pop = {	type = soldiers	size = 0.060	culture = us_new_england_culture	religion = lutheran }
-	define_pop = {	type = peasants	size = 0.250	culture = us_new_england_culture	religion = lutheran }
+assabet = {
 	define_pop = {	type = tribesmen	size = 417.436	culture = us_new_england_culture	religion = lutheran }
 }
-quinsigamond = {	# Vault: 1000 dwellers
-	define_pop = {	type = nobles	size = 0.025	culture = us_new_england_culture	religion = lutheran }
-	define_pop = {	type = clergy	size = 0.010	culture = us_new_england_culture	religion = lutheran }
-	define_pop = {	type = burghers	size = 0.075	culture = us_new_england_culture	religion = lutheran }
-	define_pop = {	type = laborers	size = 0.580	culture = us_new_england_culture	religion = lutheran }
-	define_pop = {	type = soldiers	size = 0.060	culture = us_new_england_culture	religion = lutheran }
-	define_pop = {	type = peasants	size = 0.250	culture = us_new_england_culture	religion = lutheran }
+quinsigamond = {
 	define_pop = {	type = tribesmen	size = 279.972	culture = us_new_england_culture	religion = lutheran }
 }
-weshacum = {	# Vault 75: 1000 dwellers
-	define_pop = {	type = nobles	size = 0.025	culture = us_new_england_culture	religion = lutheran }
-	define_pop = {	type = clergy	size = 0.010	culture = us_new_england_culture	religion = lutheran }
-	define_pop = {	type = burghers	size = 0.075	culture = us_new_england_culture	religion = lutheran }
-	define_pop = {	type = laborers	size = 0.580	culture = us_new_england_culture	religion = lutheran }
-	define_pop = {	type = soldiers	size = 0.060	culture = us_new_england_culture	religion = lutheran }
-	define_pop = {	type = peasants	size = 0.250	culture = us_new_england_culture	religion = lutheran }
+weshacum = {
 	define_pop = {	type = tribesmen	size = 101.032	culture = us_new_england_culture	religion = lutheran }
 }
-patuxet = {	# Vault 88: 500 dwellers
-	define_pop = {	type = nobles	size = 0.013	culture = us_new_england_culture	religion = lutheran }
-	define_pop = {	type = clergy	size = 0.005	culture = us_new_england_culture	religion = lutheran }
-	define_pop = {	type = burghers	size = 0.037	culture = us_new_england_culture	religion = lutheran }
-	define_pop = {	type = laborers	size = 0.290	culture = us_new_england_culture	religion = lutheran }
-	define_pop = {	type = soldiers	size = 0.030	culture = us_new_england_culture	religion = lutheran }
-	define_pop = {	type = peasants	size = 0.125	culture = us_new_england_culture	religion = lutheran }
+patuxet = {
 	define_pop = {	type = tribesmen	size = 355.666	culture = us_new_england_culture	religion = lutheran }
 }
-assonet = {	# Vault 10: 1000 dwellers
-	define_pop = {	type = nobles	size = 0.025	culture = us_new_england_culture	religion = lutheran }
-	define_pop = {	type = clergy	size = 0.010	culture = us_new_england_culture	religion = lutheran }
-	define_pop = {	type = burghers	size = 0.075	culture = us_new_england_culture	religion = lutheran }
-	define_pop = {	type = laborers	size = 0.580	culture = us_new_england_culture	religion = lutheran }
-	define_pop = {	type = soldiers	size = 0.060	culture = us_new_england_culture	religion = lutheran }
-	define_pop = {	type = peasants	size = 0.250	culture = us_new_england_culture	religion = lutheran }
+assonet = {
 	define_pop = {	type = tribesmen	size = 461.813	culture = us_new_england_culture	religion = lutheran }
 }
-nauset = {	# Vault 120: 1000 dwellers
-	define_pop = {	type = nobles	size = 0.025	culture = us_new_england_culture	religion = lutheran }
-	define_pop = {	type = clergy	size = 0.010	culture = us_new_england_culture	religion = lutheran }
-	define_pop = {	type = burghers	size = 0.075	culture = us_new_england_culture	religion = lutheran }
-	define_pop = {	type = laborers	size = 0.580	culture = us_new_england_culture	religion = lutheran }
-	define_pop = {	type = soldiers	size = 0.060	culture = us_new_england_culture	religion = lutheran }
-	define_pop = {	type = peasants	size = 0.250	culture = us_new_england_culture	religion = lutheran }
+nauset = {
 	define_pop = {	type = tribesmen	size = 61.348	culture = us_new_england_culture	religion = lutheran }
 }
 nantucket = {
 	define_pop = {	type = tribesmen	size = 61.348	culture = us_new_england_culture	religion = lutheran }
 }
-agawam = {	# Vault 113: 1000 dwellers
-	define_pop = {	type = nobles	size = 0.025	culture = us_new_england_culture	religion = lutheran }
-	define_pop = {	type = clergy	size = 0.010	culture = us_new_england_culture	religion = lutheran }
-	define_pop = {	type = burghers	size = 0.075	culture = us_new_england_culture	religion = lutheran }
-	define_pop = {	type = laborers	size = 0.580	culture = us_new_england_culture	religion = lutheran }
-	define_pop = {	type = soldiers	size = 0.060	culture = us_new_england_culture	religion = lutheran }
-	define_pop = {	type = peasants	size = 0.250	culture = us_new_england_culture	religion = lutheran }
+agawam = {
 	define_pop = {	type = tribesmen	size = 329.250	culture = us_new_england_culture	religion = lutheran }
 }
-pocumtuck = {	# Vault 117: 1000 dwellers
-	define_pop = {	type = nobles	size = 0.025	culture = us_new_england_culture	religion = lutheran }
-	define_pop = {	type = clergy	size = 0.010	culture = us_new_england_culture	religion = lutheran }
-	define_pop = {	type = burghers	size = 0.075	culture = us_new_england_culture	religion = lutheran }
-	define_pop = {	type = laborers	size = 0.580	culture = us_new_england_culture	religion = lutheran }
-	define_pop = {	type = soldiers	size = 0.060	culture = us_new_england_culture	religion = lutheran }
-	define_pop = {	type = peasants	size = 0.250	culture = us_new_england_culture	religion = lutheran }
+pocumtuck = {
 	define_pop = {	type = tribesmen	size = 68.601	culture = us_new_england_culture	religion = lutheran }
 }
-mahaiwe = {	# Vault 121: 1000 dwellers
-	define_pop = {	type = nobles	size = 0.025	culture = us_new_england_culture	religion = lutheran }
-	define_pop = {	type = clergy	size = 0.010	culture = us_new_england_culture	religion = lutheran }
-	define_pop = {	type = burghers	size = 0.075	culture = us_new_england_culture	religion = lutheran }
-	define_pop = {	type = laborers	size = 0.580	culture = us_new_england_culture	religion = lutheran }
-	define_pop = {	type = soldiers	size = 0.060	culture = us_new_england_culture	religion = lutheran }
-	define_pop = {	type = peasants	size = 0.250	culture = us_new_england_culture	religion = lutheran }
+mahaiwe = {
 	define_pop = {	type = tribesmen	size = 77.696	culture = us_new_england_culture	religion = lutheran }
 }
 pontoosuck = {
@@ -85201,13 +85135,7 @@ pontoosuck = {
 seekonk = {
 	define_pop = {	type = tribesmen	size = 281.879	culture = us_new_england_culture	religion = lutheran }
 }
-woonsocket = {	# Vault: 1000 dwellers
-	define_pop = {	type = nobles	size = 0.025	culture = us_new_england_culture	religion = lutheran }
-	define_pop = {	type = clergy	size = 0.010	culture = us_new_england_culture	religion = lutheran }
-	define_pop = {	type = burghers	size = 0.075	culture = us_new_england_culture	religion = lutheran }
-	define_pop = {	type = laborers	size = 0.580	culture = us_new_england_culture	religion = lutheran }
-	define_pop = {	type = soldiers	size = 0.060	culture = us_new_england_culture	religion = lutheran }
-	define_pop = {	type = peasants	size = 0.250	culture = us_new_england_culture	religion = lutheran }
+woonsocket = {
 	define_pop = {	type = tribesmen	size = 161.224	culture = us_new_england_culture	religion = lutheran }
 }
 pawcatuck = {
@@ -85234,13 +85162,7 @@ rippowam = {
 scatacook = {
 	define_pop = {	type = tribesmen	size = 115.431	culture = us_new_england_culture	religion = lutheran }
 }
-winooski = {	# Vault 105: 1000 dwellers
-	define_pop = {	type = nobles	size = 0.025	culture = us_new_england_culture	religion = lutheran }
-	define_pop = {	type = clergy	size = 0.010	culture = us_new_england_culture	religion = lutheran }
-	define_pop = {	type = burghers	size = 0.075	culture = us_new_england_culture	religion = lutheran }
-	define_pop = {	type = laborers	size = 0.580	culture = us_new_england_culture	religion = lutheran }
-	define_pop = {	type = soldiers	size = 0.060	culture = us_new_england_culture	religion = lutheran }
-	define_pop = {	type = peasants	size = 0.250	culture = us_new_england_culture	religion = lutheran }
+winooski = {
 	define_pop = {	type = tribesmen	size = 21.340	culture = us_new_england_culture	religion = lutheran }
 }
 gwenaska = {
@@ -85369,13 +85291,7 @@ piscataquis = {
 passagassawkeag = {
 	define_pop = {	type = tribesmen	size = 19.604	culture = us_new_england_culture	religion = lutheran }
 }
-pemetic = {	# Vault: 1000 dwellers
-	define_pop = {	type = nobles	size = 0.025	culture = us_new_england_culture	religion = lutheran }
-	define_pop = {	type = clergy	size = 0.010	culture = us_new_england_culture	religion = lutheran }
-	define_pop = {	type = burghers	size = 0.075	culture = us_new_england_culture	religion = lutheran }
-	define_pop = {	type = laborers	size = 0.580	culture = us_new_england_culture	religion = lutheran }
-	define_pop = {	type = soldiers	size = 0.060	culture = us_new_england_culture	religion = lutheran }
-	define_pop = {	type = peasants	size = 0.250	culture = us_new_england_culture	religion = lutheran }
+pemetic = {
 	define_pop = {	type = tribesmen	size = 19.604	culture = us_new_england_culture	religion = lutheran }
 }
 millinocket = {
@@ -85405,13 +85321,7 @@ nicatous = {
 maatawamkeag = {
 	define_pop = {	type = tribesmen	size = 19.604	culture = us_new_england_culture	religion = lutheran }
 }
-manhattan = {	# Vault 67: 1000 dwellers
-	define_pop = {	type = nobles	size = 0.025	culture = us_nyc_metro_culture	religion = lutheran }
-	define_pop = {	type = clergy	size = 0.010	culture = us_nyc_metro_culture	religion = lutheran }
-	define_pop = {	type = burghers	size = 0.075	culture = us_nyc_metro_culture	religion = lutheran }
-	define_pop = {	type = laborers	size = 0.580	culture = us_nyc_metro_culture	religion = lutheran }
-	define_pop = {	type = soldiers	size = 0.060	culture = us_nyc_metro_culture	religion = lutheran }
-	define_pop = {	type = peasants	size = 0.250	culture = us_nyc_metro_culture	religion = lutheran }
+manhattan = {
 	define_pop = {	type = tribesmen	size = 2266.863	culture = us_nyc_metro_culture	religion = lutheran }
 }
 tappan = {
@@ -85441,13 +85351,7 @@ minisink = {
 kitchawanc = {
 	define_pop = {	type = tribesmen	size = 241.474	culture = us_upstate_ny_culture	religion = lutheran }
 }
-mahicannituck = {	# Vault 71: 1000 dwellers
-	define_pop = {	type = nobles	size = 0.025	culture = us_upstate_ny_culture	religion = lutheran }
-	define_pop = {	type = clergy	size = 0.010	culture = us_upstate_ny_culture	religion = lutheran }
-	define_pop = {	type = burghers	size = 0.075	culture = us_upstate_ny_culture	religion = lutheran }
-	define_pop = {	type = laborers	size = 0.580	culture = us_upstate_ny_culture	religion = lutheran }
-	define_pop = {	type = soldiers	size = 0.060	culture = us_upstate_ny_culture	religion = lutheran }
-	define_pop = {	type = peasants	size = 0.250	culture = us_upstate_ny_culture	religion = lutheran }
+mahicannituck = {
 	define_pop = {	type = tribesmen	size = 254.963	culture = us_upstate_ny_culture	religion = lutheran }
 }
 horicon = {
@@ -85628,13 +85532,7 @@ tetamekanch = {
 kechemeche = {
 	define_pop = {	type = tribesmen	size = 78.988	culture = us_mid_atlantic_culture	religion = lutheran }
 }
-cohansey = {	# Vault 103: 1000 dwellers
-	define_pop = {	type = nobles	size = 0.025	culture = us_mid_atlantic_culture	religion = lutheran }
-	define_pop = {	type = clergy	size = 0.010	culture = us_mid_atlantic_culture	religion = lutheran }
-	define_pop = {	type = burghers	size = 0.075	culture = us_mid_atlantic_culture	religion = lutheran }
-	define_pop = {	type = laborers	size = 0.580	culture = us_mid_atlantic_culture	religion = lutheran }
-	define_pop = {	type = soldiers	size = 0.060	culture = us_mid_atlantic_culture	religion = lutheran }
-	define_pop = {	type = peasants	size = 0.250	culture = us_mid_atlantic_culture	religion = lutheran }
+cohansey = {
 	define_pop = {	type = tribesmen	size = 60.333	culture = us_mid_atlantic_culture	religion = lutheran }
 }
 amintonck = {
@@ -85649,34 +85547,16 @@ muscotnetcong = {
 hopatcong = {
 	define_pop = {	type = tribesmen	size = 397.913	culture = us_nyc_metro_culture	religion = lutheran }
 }
-shackamaxon = {	# Vault 45: 1000 dwellers
-	define_pop = {	type = nobles	size = 0.025	culture = us_mid_atlantic_culture	religion = lutheran }
-	define_pop = {	type = clergy	size = 0.010	culture = us_mid_atlantic_culture	religion = lutheran }
-	define_pop = {	type = burghers	size = 0.075	culture = us_mid_atlantic_culture	religion = lutheran }
-	define_pop = {	type = laborers	size = 0.580	culture = us_mid_atlantic_culture	religion = lutheran }
-	define_pop = {	type = soldiers	size = 0.060	culture = us_mid_atlantic_culture	religion = lutheran }
-	define_pop = {	type = peasants	size = 0.250	culture = us_mid_atlantic_culture	religion = lutheran }
+shackamaxon = {
 	define_pop = {	type = tribesmen	size = 1031.611	culture = us_mid_atlantic_culture	religion = lutheran }
 }
-wawassan = {	# Vault 119: 1000 dwellers
-	define_pop = {	type = nobles	size = 0.025	culture = us_mid_atlantic_culture	religion = lutheran }
-	define_pop = {	type = clergy	size = 0.010	culture = us_mid_atlantic_culture	religion = lutheran }
-	define_pop = {	type = burghers	size = 0.075	culture = us_mid_atlantic_culture	religion = lutheran }
-	define_pop = {	type = laborers	size = 0.580	culture = us_mid_atlantic_culture	religion = lutheran }
-	define_pop = {	type = soldiers	size = 0.060	culture = us_mid_atlantic_culture	religion = lutheran }
-	define_pop = {	type = peasants	size = 0.250	culture = us_mid_atlantic_culture	religion = lutheran }
+wawassan = {
 	define_pop = {	type = tribesmen	size = 556.474	culture = us_mid_atlantic_culture	religion = lutheran }
 }
 wyomissing = {
 	define_pop = {	type = tribesmen	size = 486.159	culture = us_mid_atlantic_culture	religion = lutheran }
 }
-paxtang = {	# Vault 44: 1000 dwellers
-	define_pop = {	type = nobles	size = 0.025	culture = us_northern_appalachian_culture	religion = lutheran }
-	define_pop = {	type = clergy	size = 0.010	culture = us_northern_appalachian_culture	religion = lutheran }
-	define_pop = {	type = burghers	size = 0.075	culture = us_northern_appalachian_culture	religion = lutheran }
-	define_pop = {	type = laborers	size = 0.580	culture = us_northern_appalachian_culture	religion = lutheran }
-	define_pop = {	type = soldiers	size = 0.060	culture = us_northern_appalachian_culture	religion = lutheran }
-	define_pop = {	type = peasants	size = 0.250	culture = us_northern_appalachian_culture	religion = lutheran }
+paxtang = {
 	define_pop = {	type = tribesmen	size = 175.818	culture = us_northern_appalachian_culture	religion = lutheran }
 }
 connatachequa = {
@@ -85770,13 +85650,7 @@ andastoerrhonon = {
 susquehannock = {
 	define_pop = {	type = tribesmen	size = 52.127	culture = us_northern_appalachian_culture	religion = lutheran }
 }
-allegheny = {	# Vault 68: 1000 dwellers
-	define_pop = {	type = nobles	size = 0.025	culture = us_northern_appalachian_culture	religion = lutheran }
-	define_pop = {	type = clergy	size = 0.010	culture = us_northern_appalachian_culture	religion = lutheran }
-	define_pop = {	type = burghers	size = 0.075	culture = us_northern_appalachian_culture	religion = lutheran }
-	define_pop = {	type = laborers	size = 0.580	culture = us_northern_appalachian_culture	religion = lutheran }
-	define_pop = {	type = soldiers	size = 0.060	culture = us_northern_appalachian_culture	religion = lutheran }
-	define_pop = {	type = peasants	size = 0.250	culture = us_northern_appalachian_culture	religion = lutheran }
+allegheny = {
 	define_pop = {	type = tribesmen	size = 1036.000	culture = us_northern_appalachian_culture	religion = lutheran }
 }
 loyalhanna = {
@@ -85830,31 +85704,13 @@ nentego = {
 patuxent = {
 	define_pop = {	type = tribesmen	size = 29.413	culture = us_chesapeake_culture	religion = lutheran }
 }
-anacostia = {	# Vault 108: 1000 dwellers
-	define_pop = {	type = nobles	size = 0.025	culture = us_mid_atlantic_culture	religion = lutheran }
-	define_pop = {	type = clergy	size = 0.010	culture = us_mid_atlantic_culture	religion = lutheran }
-	define_pop = {	type = burghers	size = 0.075	culture = us_mid_atlantic_culture	religion = lutheran }
-	define_pop = {	type = laborers	size = 0.580	culture = us_mid_atlantic_culture	religion = lutheran }
-	define_pop = {	type = soldiers	size = 0.060	culture = us_mid_atlantic_culture	religion = lutheran }
-	define_pop = {	type = peasants	size = 0.250	culture = us_mid_atlantic_culture	religion = lutheran }
+anacostia = {
 	define_pop = {	type = tribesmen	size = 260.076	culture = us_mid_atlantic_culture	religion = lutheran }
 }
-monocacy = {	# Vault 92: 1000 dwellers
-	define_pop = {	type = nobles	size = 0.025	culture = us_mid_atlantic_culture	religion = lutheran }
-	define_pop = {	type = clergy	size = 0.010	culture = us_mid_atlantic_culture	religion = lutheran }
-	define_pop = {	type = burghers	size = 0.075	culture = us_mid_atlantic_culture	religion = lutheran }
-	define_pop = {	type = laborers	size = 0.580	culture = us_mid_atlantic_culture	religion = lutheran }
-	define_pop = {	type = soldiers	size = 0.060	culture = us_mid_atlantic_culture	religion = lutheran }
-	define_pop = {	type = peasants	size = 0.250	culture = us_mid_atlantic_culture	religion = lutheran }
+monocacy = {
 	define_pop = {	type = tribesmen	size = 242.809	culture = us_mid_atlantic_culture	religion = lutheran }
 }
-potapoco = {	# Vault 100: 1000 dwellers
-	define_pop = {	type = nobles	size = 0.025	culture = us_chesapeake_culture	religion = lutheran }
-	define_pop = {	type = clergy	size = 0.010	culture = us_chesapeake_culture	religion = lutheran }
-	define_pop = {	type = burghers	size = 0.075	culture = us_chesapeake_culture	religion = lutheran }
-	define_pop = {	type = laborers	size = 0.580	culture = us_chesapeake_culture	religion = lutheran }
-	define_pop = {	type = soldiers	size = 0.060	culture = us_chesapeake_culture	religion = lutheran }
-	define_pop = {	type = peasants	size = 0.250	culture = us_chesapeake_culture	religion = lutheran }
+potapoco = {
 	define_pop = {	type = tribesmen	size = 36.080	culture = us_chesapeake_culture	religion = lutheran }
 }
 catoctin = {	# Enclave
@@ -85882,13 +85738,7 @@ wapocomo = {
 werowocomoco = {
 	define_pop = {	type = tribesmen	size = 38.790	culture = us_chesapeake_culture	religion = lutheran }
 }
-patawomeck = {	# Vault 106: 1000 dwellers
-	define_pop = {	type = nobles	size = 0.025	culture = us_mid_atlantic_south_culture	religion = lutheran }
-	define_pop = {	type = clergy	size = 0.010	culture = us_mid_atlantic_south_culture	religion = lutheran }
-	define_pop = {	type = burghers	size = 0.075	culture = us_mid_atlantic_south_culture	religion = lutheran }
-	define_pop = {	type = laborers	size = 0.580	culture = us_mid_atlantic_south_culture	religion = lutheran }
-	define_pop = {	type = soldiers	size = 0.060	culture = us_mid_atlantic_south_culture	religion = lutheran }
-	define_pop = {	type = peasants	size = 0.250	culture = us_mid_atlantic_south_culture	religion = lutheran }
+patawomeck = {
 	define_pop = {	type = tribesmen	size = 47.899	culture = us_mid_atlantic_south_culture	religion = lutheran }
 }
 wicocomico = {
@@ -85916,13 +85766,7 @@ weyanock = {
 	define_pop = {	type = clergy	size = 0.141	culture = us_mid_atlantic_south_culture	religion = lutheran }
 	define_pop = {	type = tribesmen	size = 38.649	culture = us_mid_atlantic_south_culture	religion = lutheran }
 }
-powhatan = {	# Vault 28: 1000 dwellers
-	define_pop = {	type = nobles	size = 0.025	culture = us_mid_atlantic_south_culture	religion = lutheran }
-	define_pop = {	type = clergy	size = 0.010	culture = us_mid_atlantic_south_culture	religion = lutheran }
-	define_pop = {	type = burghers	size = 0.075	culture = us_mid_atlantic_south_culture	religion = lutheran }
-	define_pop = {	type = laborers	size = 0.580	culture = us_mid_atlantic_south_culture	religion = lutheran }
-	define_pop = {	type = soldiers	size = 0.060	culture = us_mid_atlantic_south_culture	religion = lutheran }
-	define_pop = {	type = peasants	size = 0.250	culture = us_mid_atlantic_south_culture	religion = lutheran }
+powhatan = {
 	define_pop = {	type = tribesmen	size = 185.606	culture = us_mid_atlantic_south_culture	religion = lutheran }
 }
 appamatuck = {
@@ -85939,31 +85783,13 @@ pamunkey = {
 	define_pop = {	type = clergy	size = 0.276	culture = us_mid_atlantic_south_culture	religion = lutheran }
 	define_pop = {	type = tribesmen	size = 85.237	culture = us_mid_atlantic_south_culture	religion = lutheran }
 }
-doeg = {	# Vault 53: 1000 dwellers
-	define_pop = {	type = nobles	size = 0.025	culture = us_mid_atlantic_culture	religion = lutheran }
-	define_pop = {	type = clergy	size = 0.010	culture = us_mid_atlantic_culture	religion = lutheran }
-	define_pop = {	type = burghers	size = 0.075	culture = us_mid_atlantic_culture	religion = lutheran }
-	define_pop = {	type = laborers	size = 0.580	culture = us_mid_atlantic_culture	religion = lutheran }
-	define_pop = {	type = soldiers	size = 0.060	culture = us_mid_atlantic_culture	religion = lutheran }
-	define_pop = {	type = peasants	size = 0.250	culture = us_mid_atlantic_culture	religion = lutheran }
+doeg = {
 	define_pop = {	type = tribesmen	size = 763.725	culture = us_mid_atlantic_culture	religion = lutheran }
 }
-manassas = {	# Vault: 1000 dwellers
-	define_pop = {	type = nobles	size = 0.025	culture = us_mid_atlantic_culture	religion = lutheran }
-	define_pop = {	type = clergy	size = 0.010	culture = us_mid_atlantic_culture	religion = lutheran }
-	define_pop = {	type = burghers	size = 0.075	culture = us_mid_atlantic_culture	religion = lutheran }
-	define_pop = {	type = laborers	size = 0.580	culture = us_mid_atlantic_culture	religion = lutheran }
-	define_pop = {	type = soldiers	size = 0.060	culture = us_mid_atlantic_culture	religion = lutheran }
-	define_pop = {	type = peasants	size = 0.250	culture = us_mid_atlantic_culture	religion = lutheran }
+manassas = {
 	define_pop = {	type = tribesmen	size = 72.535	culture = us_mid_atlantic_culture	religion = lutheran }
 }
-tegninateo = {	# Vault 112: 100 dwellers
-	define_pop = {	type = nobles	size = 0.003	culture = us_mid_atlantic_south_culture	religion = lutheran }
-	define_pop = {	type = clergy	size = 0.001	culture = us_mid_atlantic_south_culture	religion = lutheran }
-	define_pop = {	type = burghers	size = 0.007	culture = us_mid_atlantic_south_culture	religion = lutheran }
-	define_pop = {	type = laborers	size = 0.058	culture = us_mid_atlantic_south_culture	religion = lutheran }
-	define_pop = {	type = soldiers	size = 0.006	culture = us_mid_atlantic_south_culture	religion = lutheran }
-	define_pop = {	type = peasants	size = 0.025	culture = us_mid_atlantic_south_culture	religion = lutheran }
+tegninateo = {
 	define_pop = {	type = tribesmen	size = 38.790	culture = us_mid_atlantic_south_culture	religion = lutheran }
 }
 rassawek = {
@@ -86018,13 +85844,7 @@ mondongachate = {
 }
 cumberland_mountains_6 = {
 }
-onandagoa = {	# Vault 87: 1000 dwellers
-	define_pop = {	type = nobles	size = 0.025	culture = us_southern_appalachian_culture	religion = lutheran }
-	define_pop = {	type = clergy	size = 0.010	culture = us_southern_appalachian_culture	religion = lutheran }
-	define_pop = {	type = burghers	size = 0.075	culture = us_southern_appalachian_culture	religion = lutheran }
-	define_pop = {	type = laborers	size = 0.580	culture = us_southern_appalachian_culture	religion = lutheran }
-	define_pop = {	type = soldiers	size = 0.060	culture = us_southern_appalachian_culture	religion = lutheran }
-	define_pop = {	type = peasants	size = 0.250	culture = us_southern_appalachian_culture	religion = lutheran }
+onandagoa = {
 	define_pop = {	type = tribesmen	size = 38.790	culture = us_southern_appalachian_culture	religion = lutheran }
 }
 massanutten = {
@@ -86060,34 +85880,16 @@ cumberland_mountains_5 = {
 wappacoma = {
 	define_pop = {	type = tribesmen	size = 49.362	culture = us_southern_appalachian_culture	religion = lutheran }
 }
-ashby = {	# Vault 94: 1000 dwellers
-	define_pop = {	type = nobles	size = 0.025	culture = us_northern_appalachian_culture	religion = lutheran }
-	define_pop = {	type = clergy	size = 0.010	culture = us_northern_appalachian_culture	religion = lutheran }
-	define_pop = {	type = burghers	size = 0.075	culture = us_northern_appalachian_culture	religion = lutheran }
-	define_pop = {	type = laborers	size = 0.580	culture = us_northern_appalachian_culture	religion = lutheran }
-	define_pop = {	type = soldiers	size = 0.060	culture = us_northern_appalachian_culture	religion = lutheran }
-	define_pop = {	type = peasants	size = 0.250	culture = us_northern_appalachian_culture	religion = lutheran }
+ashby = {
 	define_pop = {	type = tribesmen	size = 49.362	culture = us_northern_appalachian_culture	religion = lutheran }
 }
 conococheague = {
 	define_pop = {	type = tribesmen	size = 49.362	culture = us_northern_appalachian_culture	religion = lutheran }
 }
-patna_us = {	# Vault 96: 1000 dwellers
-	define_pop = {	type = nobles	size = 0.025	culture = us_southern_appalachian_culture	religion = lutheran }
-	define_pop = {	type = clergy	size = 0.010	culture = us_southern_appalachian_culture	religion = lutheran }
-	define_pop = {	type = burghers	size = 0.075	culture = us_southern_appalachian_culture	religion = lutheran }
-	define_pop = {	type = laborers	size = 0.580	culture = us_southern_appalachian_culture	religion = lutheran }
-	define_pop = {	type = soldiers	size = 0.060	culture = us_southern_appalachian_culture	religion = lutheran }
-	define_pop = {	type = peasants	size = 0.250	culture = us_southern_appalachian_culture	religion = lutheran }
+patna_us = {
 	define_pop = {	type = tribesmen	size = 49.362	culture = us_southern_appalachian_culture	religion = lutheran }
 }
-calicuas = {	# Vault 79: 400 dwellers
-	define_pop = {	type = nobles	size = 0.010	culture = us_southern_appalachian_culture	religion = lutheran }
-	define_pop = {	type = clergy	size = 0.004	culture = us_southern_appalachian_culture	religion = lutheran }
-	define_pop = {	type = burghers	size = 0.030	culture = us_southern_appalachian_culture	religion = lutheran }
-	define_pop = {	type = laborers	size = 0.232	culture = us_southern_appalachian_culture	religion = lutheran }
-	define_pop = {	type = soldiers	size = 0.024	culture = us_southern_appalachian_culture	religion = lutheran }
-	define_pop = {	type = peasants	size = 0.100	culture = us_southern_appalachian_culture	religion = lutheran }
+calicuas = {
 	define_pop = {	type = tribesmen	size = 49.362	culture = us_southern_appalachian_culture	religion = lutheran }
 }
 cumberland_mountains_7 = {
@@ -86119,43 +85921,19 @@ chinquetana = {
 weotowe = {
 	define_pop = {	type = tribesmen	size = 49.362	culture = us_southern_appalachian_culture	religion = lutheran }
 }
-tsalagi = {	# Vault 63: 1000 dwellers
-	define_pop = {	type = nobles	size = 0.025	culture = us_southern_appalachian_culture	religion = lutheran }
-	define_pop = {	type = clergy	size = 0.010	culture = us_southern_appalachian_culture	religion = lutheran }
-	define_pop = {	type = burghers	size = 0.075	culture = us_southern_appalachian_culture	religion = lutheran }
-	define_pop = {	type = laborers	size = 0.580	culture = us_southern_appalachian_culture	religion = lutheran }
-	define_pop = {	type = soldiers	size = 0.060	culture = us_southern_appalachian_culture	religion = lutheran }
-	define_pop = {	type = peasants	size = 0.250	culture = us_southern_appalachian_culture	religion = lutheran }
+tsalagi = {
 	define_pop = {	type = tribesmen	size = 60.612	culture = us_southern_appalachian_culture	religion = lutheran }
 }
 anigiduwagi = {
 	define_pop = {	type = tribesmen	size = 49.362	culture = us_southern_appalachian_culture	religion = lutheran }
 }
-wihlink = {	# Vault 65: 1000 dwellers
-	define_pop = {	type = nobles	size = 0.025	culture = us_northern_appalachian_culture	religion = lutheran }
-	define_pop = {	type = clergy	size = 0.010	culture = us_northern_appalachian_culture	religion = lutheran }
-	define_pop = {	type = burghers	size = 0.075	culture = us_northern_appalachian_culture	religion = lutheran }
-	define_pop = {	type = laborers	size = 0.580	culture = us_northern_appalachian_culture	religion = lutheran }
-	define_pop = {	type = soldiers	size = 0.060	culture = us_northern_appalachian_culture	religion = lutheran }
-	define_pop = {	type = peasants	size = 0.250	culture = us_northern_appalachian_culture	religion = lutheran }
+wihlink = {
 	define_pop = {	type = tribesmen	size = 189.741	culture = us_northern_appalachian_culture	religion = lutheran }
 }
-monongahela = {	# Vault 51: 1000 dwellers
-	define_pop = {	type = nobles	size = 0.025	culture = us_northern_appalachian_culture	religion = lutheran }
-	define_pop = {	type = clergy	size = 0.010	culture = us_northern_appalachian_culture	religion = lutheran }
-	define_pop = {	type = burghers	size = 0.075	culture = us_northern_appalachian_culture	religion = lutheran }
-	define_pop = {	type = laborers	size = 0.580	culture = us_northern_appalachian_culture	religion = lutheran }
-	define_pop = {	type = soldiers	size = 0.060	culture = us_northern_appalachian_culture	religion = lutheran }
-	define_pop = {	type = peasants	size = 0.250	culture = us_northern_appalachian_culture	religion = lutheran }
+monongahela = {
 	define_pop = {	type = tribesmen	size = 49.362	culture = us_northern_appalachian_culture	religion = lutheran }
 }
-onimgohow = {	# Vault: 1000 dwellers
-	define_pop = {	type = nobles	size = 0.025	culture = us_northern_appalachian_culture	religion = lutheran }
-	define_pop = {	type = clergy	size = 0.010	culture = us_northern_appalachian_culture	religion = lutheran }
-	define_pop = {	type = burghers	size = 0.075	culture = us_northern_appalachian_culture	religion = lutheran }
-	define_pop = {	type = laborers	size = 0.580	culture = us_northern_appalachian_culture	religion = lutheran }
-	define_pop = {	type = soldiers	size = 0.060	culture = us_northern_appalachian_culture	religion = lutheran }
-	define_pop = {	type = peasants	size = 0.250	culture = us_northern_appalachian_culture	religion = lutheran }
+onimgohow = {
 	define_pop = {	type = tribesmen	size = 49.362	culture = us_northern_appalachian_culture	religion = lutheran }
 }
 calicua = {
@@ -86234,13 +86012,7 @@ adshusheer = {
 eno = {
 	define_pop = {	type = tribesmen	size = 70.659	culture = us_mid_atlantic_south_culture	religion = lutheran }
 }
-sissipahaw = {	# Vault 73: 1000 dwellers
-	define_pop = {	type = nobles	size = 0.025	culture = us_mid_atlantic_south_culture	religion = lutheran }
-	define_pop = {	type = clergy	size = 0.010	culture = us_mid_atlantic_south_culture	religion = lutheran }
-	define_pop = {	type = burghers	size = 0.075	culture = us_mid_atlantic_south_culture	religion = lutheran }
-	define_pop = {	type = laborers	size = 0.580	culture = us_mid_atlantic_south_culture	religion = lutheran }
-	define_pop = {	type = soldiers	size = 0.060	culture = us_mid_atlantic_south_culture	religion = lutheran }
-	define_pop = {	type = peasants	size = 0.250	culture = us_mid_atlantic_south_culture	religion = lutheran }
+sissipahaw = {
 	define_pop = {	type = tribesmen	size = 209.696	culture = us_mid_atlantic_south_culture	religion = lutheran }
 }
 uwharrie = {
@@ -86269,13 +86041,7 @@ joara = {
 	define_pop = {	type = clergy	size = 0.326	culture = us_southern_appalachian_culture	religion = lutheran }
 	define_pop = {	type = tribesmen	size = 54.838	culture = us_southern_appalachian_culture	religion = lutheran }
 }
-iswa = {	# Vault 72: 1000 dwellers
-	define_pop = {	type = nobles	size = 0.025	culture = us_mid_atlantic_south_culture	religion = lutheran }
-	define_pop = {	type = clergy	size = 0.010	culture = us_mid_atlantic_south_culture	religion = lutheran }
-	define_pop = {	type = burghers	size = 0.075	culture = us_mid_atlantic_south_culture	religion = lutheran }
-	define_pop = {	type = laborers	size = 0.580	culture = us_mid_atlantic_south_culture	religion = lutheran }
-	define_pop = {	type = soldiers	size = 0.060	culture = us_mid_atlantic_south_culture	religion = lutheran }
-	define_pop = {	type = peasants	size = 0.250	culture = us_mid_atlantic_south_culture	religion = lutheran }
+iswa = {
 	define_pop = {	type = tribesmen	size = 196.401	culture = us_mid_atlantic_south_culture	religion = lutheran }
 }
 guaquili = {
@@ -86431,13 +86197,7 @@ saluda = {
 	define_pop = {	type = clergy	size = 0.720	culture = us_southern_appalachian_culture	religion = lutheran }
 	define_pop = {	type = tribesmen	size = 41.385	culture = us_southern_appalachian_culture	religion = lutheran }
 }
-congaree = {	# Vault 104: 1000 dwellers
-	define_pop = {	type = nobles	size = 0.025	culture = us_mid_atlantic_south_culture	religion = lutheran }
-	define_pop = {	type = clergy	size = 0.010	culture = us_mid_atlantic_south_culture	religion = lutheran }
-	define_pop = {	type = burghers	size = 0.075	culture = us_mid_atlantic_south_culture	religion = lutheran }
-	define_pop = {	type = laborers	size = 0.580	culture = us_mid_atlantic_south_culture	religion = lutheran }
-	define_pop = {	type = soldiers	size = 0.060	culture = us_mid_atlantic_south_culture	religion = lutheran }
-	define_pop = {	type = peasants	size = 0.250	culture = us_mid_atlantic_south_culture	religion = lutheran }
+congaree = {
 	define_pop = {	type = tribesmen	size = 170.943	culture = us_mid_atlantic_south_culture	religion = lutheran }
 }
 kosalu = {
@@ -86594,13 +86354,7 @@ tamathli = {
 icafui = {
 	define_pop = {	type = tribesmen	size = 32.818	culture = us_deep_south_culture	religion = lutheran }
 }
-tybee = {	# Vault 40: 1000 dwellers
-	define_pop = {	type = nobles	size = 0.025	culture = us_mid_atlantic_south_culture	religion = lutheran }
-	define_pop = {	type = clergy	size = 0.010	culture = us_mid_atlantic_south_culture	religion = lutheran }
-	define_pop = {	type = burghers	size = 0.075	culture = us_mid_atlantic_south_culture	religion = lutheran }
-	define_pop = {	type = laborers	size = 0.580	culture = us_mid_atlantic_south_culture	religion = lutheran }
-	define_pop = {	type = soldiers	size = 0.060	culture = us_mid_atlantic_south_culture	religion = lutheran }
-	define_pop = {	type = peasants	size = 0.250	culture = us_mid_atlantic_south_culture	religion = lutheran }
+tybee = {
 	define_pop = {	type = tribesmen	size = 111.225	culture = us_mid_atlantic_south_culture	religion = lutheran }
 }
 ossabaw = {
@@ -86625,13 +86379,7 @@ kealedji = {
 	define_pop = {	type = clergy	size = 0.142	culture = us_deep_south_culture	religion = lutheran }
 	define_pop = {	type = tribesmen	size = 32.676	culture = us_deep_south_culture	religion = lutheran }
 }
-pakanahuili = {	# Vault 42: 1000 dwellers
-	define_pop = {	type = nobles	size = 0.025	culture = us_deep_south_culture	religion = lutheran }
-	define_pop = {	type = clergy	size = 0.010	culture = us_deep_south_culture	religion = lutheran }
-	define_pop = {	type = burghers	size = 0.075	culture = us_deep_south_culture	religion = lutheran }
-	define_pop = {	type = laborers	size = 0.580	culture = us_deep_south_culture	religion = lutheran }
-	define_pop = {	type = soldiers	size = 0.060	culture = us_deep_south_culture	religion = lutheran }
-	define_pop = {	type = peasants	size = 0.250	culture = us_deep_south_culture	religion = lutheran }
+pakanahuili = {
 	define_pop = {	type = tribesmen	size = 403.107	culture = us_deep_south_culture	religion = lutheran }
 }
 tussahaw = {
@@ -86678,13 +86426,7 @@ george_lake_fl = {
 jororo = {
 	define_pop = {	type = tribesmen	size = 25.627	culture = us_central_florida_culture	religion = lutheran }
 }
-acuera = {	# Vault 110: 1000 dwellers
-	define_pop = {	type = nobles	size = 0.025	culture = us_central_florida_culture	religion = lutheran }
-	define_pop = {	type = clergy	size = 0.010	culture = us_central_florida_culture	religion = lutheran }
-	define_pop = {	type = burghers	size = 0.075	culture = us_central_florida_culture	religion = lutheran }
-	define_pop = {	type = laborers	size = 0.580	culture = us_central_florida_culture	religion = lutheran }
-	define_pop = {	type = soldiers	size = 0.060	culture = us_central_florida_culture	religion = lutheran }
-	define_pop = {	type = peasants	size = 0.250	culture = us_central_florida_culture	religion = lutheran }
+acuera = {
 	define_pop = {	type = tribesmen	size = 107.992	culture = us_central_florida_culture	religion = lutheran }
 }
 surruque = {
@@ -86762,13 +86504,7 @@ azile = {
 	define_pop = {	type = clergy	size = 0.310	culture = us_gulf_coast_culture	religion = lutheran }
 	define_pop = {	type = tribesmen	size = 25.317	culture = us_gulf_coast_culture	religion = lutheran }
 }
-uzachile = {	# Vault 109: 1000 dwellers
-	define_pop = {	type = nobles	size = 0.025	culture = us_gulf_coast_culture	religion = lutheran }
-	define_pop = {	type = clergy	size = 0.010	culture = us_gulf_coast_culture	religion = lutheran }
-	define_pop = {	type = burghers	size = 0.075	culture = us_gulf_coast_culture	religion = lutheran }
-	define_pop = {	type = laborers	size = 0.580	culture = us_gulf_coast_culture	religion = lutheran }
-	define_pop = {	type = soldiers	size = 0.060	culture = us_gulf_coast_culture	religion = lutheran }
-	define_pop = {	type = peasants	size = 0.250	culture = us_gulf_coast_culture	religion = lutheran }
+uzachile = {
 	define_pop = {	type = tribesmen	size = 25.627	culture = us_gulf_coast_culture	religion = lutheran }
 }
 pensacola = {
@@ -86869,22 +86605,10 @@ shawanoe = {
 	define_pop = {	type = clergy	size = 0.227	culture = us_upper_south_culture	religion = lutheran }
 	define_pop = {	type = tribesmen	size = 42.404	culture = us_upper_south_culture	religion = lutheran }
 }
-spithota = {	# Vault 56: 1000 dwellers
-	define_pop = {	type = nobles	size = 0.025	culture = us_upper_south_culture	religion = lutheran }
-	define_pop = {	type = clergy	size = 0.010	culture = us_upper_south_culture	religion = lutheran }
-	define_pop = {	type = burghers	size = 0.075	culture = us_upper_south_culture	religion = lutheran }
-	define_pop = {	type = laborers	size = 0.580	culture = us_upper_south_culture	religion = lutheran }
-	define_pop = {	type = soldiers	size = 0.060	culture = us_upper_south_culture	religion = lutheran }
-	define_pop = {	type = peasants	size = 0.250	culture = us_upper_south_culture	religion = lutheran }
+spithota = {
 	define_pop = {	type = tribesmen	size = 257.757	culture = us_upper_south_culture	religion = lutheran }
 }
-chucalissa = {	# Vault 86: 1000 dwellers
-	define_pop = {	type = nobles	size = 0.025	culture = us_deep_south_culture	religion = lutheran }
-	define_pop = {	type = clergy	size = 0.010	culture = us_deep_south_culture	religion = lutheran }
-	define_pop = {	type = burghers	size = 0.075	culture = us_deep_south_culture	religion = lutheran }
-	define_pop = {	type = laborers	size = 0.580	culture = us_deep_south_culture	religion = lutheran }
-	define_pop = {	type = soldiers	size = 0.060	culture = us_deep_south_culture	religion = lutheran }
-	define_pop = {	type = peasants	size = 0.250	culture = us_deep_south_culture	religion = lutheran }
+chucalissa = {
 	define_pop = {	type = tribesmen	size = 387.850	culture = us_deep_south_culture	religion = lutheran }
 }
 hatchie = {
@@ -86958,8 +86682,7 @@ chenoka = {
 adena = {
 	define_pop = {	type = tribesmen	size = 92.005	culture = us_upper_south_culture	religion = lutheran }
 }
-lewekeomi = {	# Vault 77: 1 dwellers
-	define_pop = {	type = nobles	size = 0.001	culture = us_upper_south_culture	religion = lutheran }
+lewekeomi = {
 	define_pop = {	type = tribesmen	size = 159.194	culture = us_upper_south_culture	religion = lutheran }
 }
 cuttawba = {
@@ -87016,13 +86739,7 @@ captina = {
 conotton = {
 	define_pop = {	type = tribesmen	size = 116.868	culture = us_ohio_valley_culture	religion = lutheran }
 }
-olentangy = {	# Vault 78: 1000 dwellers
-	define_pop = {	type = nobles	size = 0.025	culture = us_ohio_valley_culture	religion = lutheran }
-	define_pop = {	type = clergy	size = 0.010	culture = us_ohio_valley_culture	religion = lutheran }
-	define_pop = {	type = burghers	size = 0.075	culture = us_ohio_valley_culture	religion = lutheran }
-	define_pop = {	type = laborers	size = 0.580	culture = us_ohio_valley_culture	religion = lutheran }
-	define_pop = {	type = soldiers	size = 0.060	culture = us_ohio_valley_culture	religion = lutheran }
-	define_pop = {	type = peasants	size = 0.250	culture = us_ohio_valley_culture	religion = lutheran }
+olentangy = {
 	define_pop = {	type = tribesmen	size = 435.695	culture = us_ohio_valley_culture	religion = lutheran }
 }
 chianouske = {
@@ -87064,13 +86781,7 @@ mineami = {
 pickawillany = {
 	define_pop = {	type = tribesmen	size = 345.599	culture = us_ohio_valley_culture	religion = lutheran }
 }
-oheyandewa = {	# Vault 80: 1000 dwellers
-	define_pop = {	type = nobles	size = 0.025	culture = us_ohio_valley_culture	religion = lutheran }
-	define_pop = {	type = clergy	size = 0.010	culture = us_ohio_valley_culture	religion = lutheran }
-	define_pop = {	type = burghers	size = 0.075	culture = us_ohio_valley_culture	religion = lutheran }
-	define_pop = {	type = laborers	size = 0.580	culture = us_ohio_valley_culture	religion = lutheran }
-	define_pop = {	type = soldiers	size = 0.060	culture = us_ohio_valley_culture	religion = lutheran }
-	define_pop = {	type = peasants	size = 0.250	culture = us_ohio_valley_culture	religion = lutheran }
+oheyandewa = {
 	define_pop = {	type = tribesmen	size = 103.683	culture = us_ohio_valley_culture	religion = lutheran }
 }
 aankwaahsakwa = {
@@ -87166,13 +86877,7 @@ onekama = {
 mastigon = {
 	define_pop = {	type = tribesmen	size = 63.226	culture = us_great_lakes_culture	religion = lutheran }
 }
-wabenasibi = {	# Vault 99: 1000 dwellers
-	define_pop = {	type = nobles	size = 0.025	culture = us_great_lakes_culture	religion = lutheran }
-	define_pop = {	type = clergy	size = 0.010	culture = us_great_lakes_culture	religion = lutheran }
-	define_pop = {	type = burghers	size = 0.075	culture = us_great_lakes_culture	religion = lutheran }
-	define_pop = {	type = laborers	size = 0.580	culture = us_great_lakes_culture	religion = lutheran }
-	define_pop = {	type = soldiers	size = 0.060	culture = us_great_lakes_culture	religion = lutheran }
-	define_pop = {	type = peasants	size = 0.250	culture = us_great_lakes_culture	religion = lutheran }
+wabenasibi = {
 	define_pop = {	type = tribesmen	size = 186.416	culture = us_great_lakes_culture	religion = lutheran }
 }
 owashtanong = {
@@ -87211,13 +86916,7 @@ chicagon = {
 ontonagon = {
 	define_pop = {	type = tribesmen	size = 63.226	culture = us_northwoods_culture	religion = lutheran }
 }
-checagou = {	# Vault 55: 1000 dwellers
-	define_pop = {	type = nobles	size = 0.025	culture = us_great_lakes_culture	religion = lutheran }
-	define_pop = {	type = clergy	size = 0.010	culture = us_great_lakes_culture	religion = lutheran }
-	define_pop = {	type = burghers	size = 0.075	culture = us_great_lakes_culture	religion = lutheran }
-	define_pop = {	type = laborers	size = 0.580	culture = us_great_lakes_culture	religion = lutheran }
-	define_pop = {	type = soldiers	size = 0.060	culture = us_great_lakes_culture	religion = lutheran }
-	define_pop = {	type = peasants	size = 0.250	culture = us_great_lakes_culture	religion = lutheran }
+checagou = {
 	define_pop = {	type = tribesmen	size = 2358.215	culture = us_great_lakes_culture	religion = lutheran }
 }
 tiatiki = {
@@ -87244,13 +86943,7 @@ peewareewa = {
 	define_pop = {	type = peasants	size = 39.297	culture = us_lower_midwest_culture	religion = lutheran }
 	define_pop = {	type = tribesmen	size = 41.095	culture = us_lower_midwest_culture	religion = lutheran }
 }
-peoria = {	# Vault 1: 1000 dwellers
-	define_pop = {	type = nobles	size = 0.025	culture = us_lower_midwest_culture	religion = lutheran }
-	define_pop = {	type = clergy	size = 0.010	culture = us_lower_midwest_culture	religion = lutheran }
-	define_pop = {	type = burghers	size = 0.075	culture = us_lower_midwest_culture	religion = lutheran }
-	define_pop = {	type = laborers	size = 0.580	culture = us_lower_midwest_culture	religion = lutheran }
-	define_pop = {	type = soldiers	size = 0.060	culture = us_lower_midwest_culture	religion = lutheran }
-	define_pop = {	type = peasants	size = 0.250	culture = us_lower_midwest_culture	religion = lutheran }
+peoria = {
 	define_pop = {	type = tribesmen	size = 260.368	culture = us_lower_midwest_culture	religion = lutheran }
 }
 theakeiki = {
@@ -87259,13 +86952,7 @@ theakeiki = {
 waupecan = {
 	define_pop = {	type = tribesmen	size = 225.063	culture = us_ohio_valley_culture	religion = lutheran }
 }
-sangamon = {	# Vault 30: 1000 dwellers
-	define_pop = {	type = nobles	size = 0.025	culture = us_lower_midwest_culture	religion = lutheran }
-	define_pop = {	type = clergy	size = 0.010	culture = us_lower_midwest_culture	religion = lutheran }
-	define_pop = {	type = burghers	size = 0.075	culture = us_lower_midwest_culture	religion = lutheran }
-	define_pop = {	type = laborers	size = 0.580	culture = us_lower_midwest_culture	religion = lutheran }
-	define_pop = {	type = soldiers	size = 0.060	culture = us_lower_midwest_culture	religion = lutheran }
-	define_pop = {	type = peasants	size = 0.250	culture = us_lower_midwest_culture	religion = lutheran }
+sangamon = {
 	define_pop = {	type = tribesmen	size = 174.421	culture = us_lower_midwest_culture	religion = lutheran }
 }
 matsigame = {
@@ -87375,13 +87062,7 @@ kakaling = {
 	define_pop = {	type = clergy	size = 0.284	culture = us_great_lakes_culture	religion = lutheran }
 	define_pop = {	type = tribesmen	size = 55.729	culture = us_great_lakes_culture	religion = lutheran }
 }
-mendota = {	# Vault 89: 1000 dwellers
-	define_pop = {	type = nobles	size = 0.025	culture = us_upper_midwest_culture	religion = lutheran }
-	define_pop = {	type = clergy	size = 0.010	culture = us_upper_midwest_culture	religion = lutheran }
-	define_pop = {	type = burghers	size = 0.075	culture = us_upper_midwest_culture	religion = lutheran }
-	define_pop = {	type = laborers	size = 0.580	culture = us_upper_midwest_culture	religion = lutheran }
-	define_pop = {	type = soldiers	size = 0.060	culture = us_upper_midwest_culture	religion = lutheran }
-	define_pop = {	type = peasants	size = 0.250	culture = us_upper_midwest_culture	religion = lutheran }
+mendota = {
 	define_pop = {	type = tribesmen	size = 177.055	culture = us_upper_midwest_culture	religion = lutheran }
 }
 pecatonica_wi = {
@@ -87450,13 +87131,7 @@ ishtaboli = {
 hytop = {
 	define_pop = {	type = tribesmen	size = 44.948	culture = us_upper_south_culture	religion = lutheran }
 }
-talisi = {	# Vault 90: 1000 dwellers
-	define_pop = {	type = nobles	size = 0.025	culture = us_deep_south_culture	religion = lutheran }
-	define_pop = {	type = clergy	size = 0.010	culture = us_deep_south_culture	religion = lutheran }
-	define_pop = {	type = burghers	size = 0.075	culture = us_deep_south_culture	religion = lutheran }
-	define_pop = {	type = laborers	size = 0.580	culture = us_deep_south_culture	religion = lutheran }
-	define_pop = {	type = soldiers	size = 0.060	culture = us_deep_south_culture	religion = lutheran }
-	define_pop = {	type = peasants	size = 0.250	culture = us_deep_south_culture	religion = lutheran }
+talisi = {
 	define_pop = {	type = tribesmen	size = 368.256	culture = us_deep_south_culture	religion = lutheran }
 }
 casiste = {
@@ -87596,13 +87271,7 @@ pascagoula = {
 	define_pop = {	type = clergy	size = 1.076	culture = us_gulf_coast_culture	religion = lutheran }
 	define_pop = {	type = tribesmen	size = 61.888	culture = us_gulf_coast_culture	religion = lutheran }
 }
-mosco = {	# Vault 102: 1000 dwellers
-	define_pop = {	type = nobles	size = 0.025	culture = us_deep_south_culture	religion = lutheran }
-	define_pop = {	type = clergy	size = 0.010	culture = us_deep_south_culture	religion = lutheran }
-	define_pop = {	type = burghers	size = 0.075	culture = us_deep_south_culture	religion = lutheran }
-	define_pop = {	type = laborers	size = 0.580	culture = us_deep_south_culture	religion = lutheran }
-	define_pop = {	type = soldiers	size = 0.060	culture = us_deep_south_culture	religion = lutheran }
-	define_pop = {	type = peasants	size = 0.250	culture = us_deep_south_culture	religion = lutheran }
+mosco = {
 	define_pop = {	type = tribesmen	size = 165.133	culture = us_deep_south_culture	religion = lutheran }
 }
 caftacha = {
@@ -87750,13 +87419,7 @@ schoodic_ridge = {
 }
 canada_high_sea22 = {
 }
-bulbancha = {	# Vault 69: 1000 dwellers
-	define_pop = {	type = nobles	size = 0.025	culture = us_cajun_culture	religion = lutheran }
-	define_pop = {	type = clergy	size = 0.010	culture = us_cajun_culture	religion = lutheran }
-	define_pop = {	type = burghers	size = 0.075	culture = us_cajun_culture	religion = lutheran }
-	define_pop = {	type = laborers	size = 0.580	culture = us_cajun_culture	religion = lutheran }
-	define_pop = {	type = soldiers	size = 0.060	culture = us_cajun_culture	religion = lutheran }
-	define_pop = {	type = peasants	size = 0.250	culture = us_cajun_culture	religion = lutheran }
+bulbancha = {
 	define_pop = {	type = tribesmen	size = 194.387	culture = us_cajun_culture	religion = lutheran }
 }
 bogue_chitto = {
@@ -87765,13 +87428,7 @@ bogue_chitto = {
 tangipahoa = {
 	define_pop = {	type = tribesmen	size = 69.989	culture = us_cajun_culture	religion = lutheran }
 }
-itihumma = {	# Vault 59: 1000 dwellers
-	define_pop = {	type = nobles	size = 0.025	culture = us_cajun_culture	religion = lutheran }
-	define_pop = {	type = clergy	size = 0.010	culture = us_cajun_culture	religion = lutheran }
-	define_pop = {	type = burghers	size = 0.075	culture = us_cajun_culture	religion = lutheran }
-	define_pop = {	type = laborers	size = 0.580	culture = us_cajun_culture	religion = lutheran }
-	define_pop = {	type = soldiers	size = 0.060	culture = us_cajun_culture	religion = lutheran }
-	define_pop = {	type = peasants	size = 0.250	culture = us_cajun_culture	religion = lutheran }
+itihumma = {
 	define_pop = {	type = tribesmen	size = 172.453	culture = us_cajun_culture	religion = lutheran }
 }
 lake_pontchartrain = {
@@ -87924,13 +87581,7 @@ quipana = {
 tula_ark = {
 	define_pop = {	type = tribesmen	size = 47.175	culture = us_ozark_culture	religion = lutheran }
 }
-utiangue = {	# Vault 97: 1000 dwellers
-	define_pop = {	type = nobles	size = 0.025	culture = us_deep_south_culture	religion = lutheran }
-	define_pop = {	type = clergy	size = 0.010	culture = us_deep_south_culture	religion = lutheran }
-	define_pop = {	type = burghers	size = 0.075	culture = us_deep_south_culture	religion = lutheran }
-	define_pop = {	type = laborers	size = 0.580	culture = us_deep_south_culture	religion = lutheran }
-	define_pop = {	type = soldiers	size = 0.060	culture = us_deep_south_culture	religion = lutheran }
-	define_pop = {	type = peasants	size = 0.250	culture = us_deep_south_culture	religion = lutheran }
+utiangue = {
 	define_pop = {	type = tribesmen	size = 188.270	culture = us_deep_south_culture	religion = lutheran }
 }
 tutilcoya = {
@@ -87967,13 +87618,7 @@ oahaha = {
 	define_pop = {	type = peasants	size = 34.893	culture = us_lower_midwest_culture	religion = lutheran }
 	define_pop = {	type = tribesmen	size = 35.741	culture = us_lower_midwest_culture	religion = lutheran }
 }
-emasulia = {	# Vault 62: 1000 dwellers
-	define_pop = {	type = nobles	size = 0.025	culture = us_lower_midwest_culture	religion = lutheran }
-	define_pop = {	type = clergy	size = 0.010	culture = us_lower_midwest_culture	religion = lutheran }
-	define_pop = {	type = burghers	size = 0.075	culture = us_lower_midwest_culture	religion = lutheran }
-	define_pop = {	type = laborers	size = 0.580	culture = us_lower_midwest_culture	religion = lutheran }
-	define_pop = {	type = soldiers	size = 0.060	culture = us_lower_midwest_culture	religion = lutheran }
-	define_pop = {	type = peasants	size = 0.250	culture = us_lower_midwest_culture	religion = lutheran }
+emasulia = {
 	define_pop = {	type = tribesmen	size = 71.044	culture = us_lower_midwest_culture	religion = lutheran }
 }
 chariton = {
@@ -88060,13 +87705,7 @@ hahawakpa = {
 lahontan = {
 	define_pop = {	type = tribesmen	size = 69.175	culture = us_upper_midwest_culture	religion = lutheran }
 }
-minnetonka = {	# Vault 60: 1000 dwellers
-	define_pop = {	type = nobles	size = 0.025	culture = us_upper_midwest_culture	religion = lutheran }
-	define_pop = {	type = clergy	size = 0.010	culture = us_upper_midwest_culture	religion = lutheran }
-	define_pop = {	type = burghers	size = 0.075	culture = us_upper_midwest_culture	religion = lutheran }
-	define_pop = {	type = laborers	size = 0.580	culture = us_upper_midwest_culture	religion = lutheran }
-	define_pop = {	type = soldiers	size = 0.060	culture = us_upper_midwest_culture	religion = lutheran }
-	define_pop = {	type = peasants	size = 0.250	culture = us_upper_midwest_culture	religion = lutheran }
+minnetonka = {
 	define_pop = {	type = tribesmen	size = 692.053	culture = us_upper_midwest_culture	religion = lutheran }
 }
 wabezi = {
@@ -88116,13 +87755,7 @@ pabaska = {
 chagu = {
 	define_pop = {	type = tribesmen	size = 19.841	culture = us_northern_plains_culture	religion = lutheran }
 }
-oyate_shisha = {	# Vault 46: 1000 dwellers
-	define_pop = {	type = nobles	size = 0.025	culture = us_northern_plains_culture	religion = lutheran }
-	define_pop = {	type = clergy	size = 0.010	culture = us_northern_plains_culture	religion = lutheran }
-	define_pop = {	type = burghers	size = 0.075	culture = us_northern_plains_culture	religion = lutheran }
-	define_pop = {	type = laborers	size = 0.580	culture = us_northern_plains_culture	religion = lutheran }
-	define_pop = {	type = soldiers	size = 0.060	culture = us_northern_plains_culture	religion = lutheran }
-	define_pop = {	type = peasants	size = 0.250	culture = us_northern_plains_culture	religion = lutheran }
+oyate_shisha = {
 	define_pop = {	type = tribesmen	size = 70.692	culture = us_northern_plains_culture	religion = lutheran }
 }
 wakmua_oin = {
@@ -88183,13 +87816,7 @@ iowa = {
 	define_pop = {	type = clergy	size = 2.483	culture = us_lower_midwest_culture	religion = lutheran }
 	define_pop = {	type = tribesmen	size = 179.607	culture = us_lower_midwest_culture	religion = lutheran }
 }
-kiosaquay = {	# Vault 98: 1000 dwellers
-	define_pop = {	type = nobles	size = 0.025	culture = us_lower_midwest_culture	religion = lutheran }
-	define_pop = {	type = clergy	size = 0.010	culture = us_lower_midwest_culture	religion = lutheran }
-	define_pop = {	type = burghers	size = 0.075	culture = us_lower_midwest_culture	religion = lutheran }
-	define_pop = {	type = laborers	size = 0.580	culture = us_lower_midwest_culture	religion = lutheran }
-	define_pop = {	type = soldiers	size = 0.060	culture = us_lower_midwest_culture	religion = lutheran }
-	define_pop = {	type = peasants	size = 0.250	culture = us_lower_midwest_culture	religion = lutheran }
+kiosaquay = {
 	define_pop = {	type = tribesmen	size = 269.469	culture = us_lower_midwest_culture	religion = lutheran }
 }
 inyanshashawatpa = {
@@ -88222,13 +87849,7 @@ minnewawa = {
 }
 mille_lacs_lake = {
 }
-nemadji = {	# Vault 61: 1000 dwellers
-	define_pop = {	type = nobles	size = 0.025	culture = us_northwoods_culture	religion = lutheran }
-	define_pop = {	type = clergy	size = 0.010	culture = us_northwoods_culture	religion = lutheran }
-	define_pop = {	type = burghers	size = 0.075	culture = us_northwoods_culture	religion = lutheran }
-	define_pop = {	type = laborers	size = 0.580	culture = us_northwoods_culture	religion = lutheran }
-	define_pop = {	type = soldiers	size = 0.060	culture = us_northwoods_culture	religion = lutheran }
-	define_pop = {	type = peasants	size = 0.250	culture = us_northwoods_culture	religion = lutheran }
+nemadji = {
 	define_pop = {	type = tribesmen	size = 213.284	culture = us_northwoods_culture	religion = lutheran }
 }
 wissakode = {
@@ -88265,13 +87886,7 @@ marapa = {
 cerwecerna = {
 	define_pop = {	type = tribesmen	size = 19.841	culture = us_northern_plains_culture	religion = lutheran }
 }
-shichah = {	# Vault 48: 1000 dwellers
-	define_pop = {	type = nobles	size = 0.025	culture = us_northern_plains_culture	religion = lutheran }
-	define_pop = {	type = clergy	size = 0.010	culture = us_northern_plains_culture	religion = lutheran }
-	define_pop = {	type = burghers	size = 0.075	culture = us_northern_plains_culture	religion = lutheran }
-	define_pop = {	type = laborers	size = 0.580	culture = us_northern_plains_culture	religion = lutheran }
-	define_pop = {	type = soldiers	size = 0.060	culture = us_northern_plains_culture	religion = lutheran }
-	define_pop = {	type = peasants	size = 0.250	culture = us_northern_plains_culture	religion = lutheran }
+shichah = {
 	define_pop = {	type = tribesmen	size = 19.841	culture = us_northern_plains_culture	religion = lutheran }
 }
 kaya_paha = {
@@ -88300,13 +87915,7 @@ mistaiyohe = {
 he_sapa = {
 	define_pop = {	type = tribesmen	size = 19.841	culture = us_northern_plains_culture	religion = lutheran }
 }
-awaxaawi_ishiibisha = {	# Vault 47: 1000 dwellers
-	define_pop = {	type = nobles	size = 0.025	culture = us_northern_plains_culture	religion = lutheran }
-	define_pop = {	type = clergy	size = 0.010	culture = us_northern_plains_culture	religion = lutheran }
-	define_pop = {	type = burghers	size = 0.075	culture = us_northern_plains_culture	religion = lutheran }
-	define_pop = {	type = laborers	size = 0.580	culture = us_northern_plains_culture	religion = lutheran }
-	define_pop = {	type = soldiers	size = 0.060	culture = us_northern_plains_culture	religion = lutheran }
-	define_pop = {	type = peasants	size = 0.250	culture = us_northern_plains_culture	religion = lutheran }
+awaxaawi_ishiibisha = {
 	define_pop = {	type = tribesmen	size = 19.841	culture = us_northern_plains_culture	religion = lutheran }
 }
 histahayo = {
@@ -88321,13 +87930,7 @@ skahuukaawiat = {
 iyawakagapi = {
 	define_pop = {	type = tribesmen	size = 17.489	culture = us_northern_plains_culture	religion = lutheran }
 }
-matootonha = {	# Vault 93: 1000 dwellers
-	define_pop = {	type = nobles	size = 0.025	culture = us_northern_plains_culture	religion = lutheran }
-	define_pop = {	type = clergy	size = 0.010	culture = us_northern_plains_culture	religion = lutheran }
-	define_pop = {	type = burghers	size = 0.075	culture = us_northern_plains_culture	religion = lutheran }
-	define_pop = {	type = laborers	size = 0.580	culture = us_northern_plains_culture	religion = lutheran }
-	define_pop = {	type = soldiers	size = 0.060	culture = us_northern_plains_culture	religion = lutheran }
-	define_pop = {	type = peasants	size = 0.250	culture = us_northern_plains_culture	religion = lutheran }
+matootonha = {
 	define_pop = {	type = tribesmen	size = 17.489	culture = us_northern_plains_culture	religion = lutheran }
 }
 nd_badlands = {
@@ -88370,13 +87973,7 @@ aahkawirahkata = {
 aashbiliihkupe = {
 	define_pop = {	type = tribesmen	size = 7.046	culture = us_rocky_mountain_culture	religion = lutheran }
 }
-iichiilikaaashaashe = {	# Vault 66: 1000 dwellers
-	define_pop = {	type = nobles	size = 0.025	culture = us_rocky_mountain_culture	religion = lutheran }
-	define_pop = {	type = clergy	size = 0.010	culture = us_rocky_mountain_culture	religion = lutheran }
-	define_pop = {	type = burghers	size = 0.075	culture = us_rocky_mountain_culture	religion = lutheran }
-	define_pop = {	type = laborers	size = 0.580	culture = us_rocky_mountain_culture	religion = lutheran }
-	define_pop = {	type = soldiers	size = 0.060	culture = us_rocky_mountain_culture	religion = lutheran }
-	define_pop = {	type = peasants	size = 0.250	culture = us_rocky_mountain_culture	religion = lutheran }
+iichiilikaaashaashe = {
 	define_pop = {	type = tribesmen	size = 47.154	culture = us_rocky_mountain_culture	religion = lutheran }
 }
 little_belt_mountains = {
@@ -88466,13 +88063,7 @@ baashalapache = {
 aashise = {
 	define_pop = {	type = tribesmen	size = 7.046	culture = us_rocky_mountain_culture	religion = lutheran }
 }
-binmatshua = {	# Vault 64: 1000 dwellers
-	define_pop = {	type = nobles	size = 0.025	culture = us_rocky_mountain_culture	religion = lutheran }
-	define_pop = {	type = clergy	size = 0.010	culture = us_rocky_mountain_culture	religion = lutheran }
-	define_pop = {	type = burghers	size = 0.075	culture = us_rocky_mountain_culture	religion = lutheran }
-	define_pop = {	type = laborers	size = 0.580	culture = us_rocky_mountain_culture	religion = lutheran }
-	define_pop = {	type = soldiers	size = 0.060	culture = us_rocky_mountain_culture	religion = lutheran }
-	define_pop = {	type = peasants	size = 0.250	culture = us_rocky_mountain_culture	religion = lutheran }
+binmatshua = {
 	define_pop = {	type = tribesmen	size = 7.046	culture = us_rocky_mountain_culture	religion = lutheran }
 }
 cuthuhogwa = {
@@ -88515,22 +88106,10 @@ cahe = {
 canhewincasta = {
 	define_pop = {	type = tribesmen	size = 35.051	culture = ca_prairie_culture	religion = lutheran }
 }
-shuntaneshnanga = {	# Vault 57: 1000 dwellers
-	define_pop = {	type = nobles	size = 0.025	culture = us_lower_midwest_culture	religion = lutheran }
-	define_pop = {	type = clergy	size = 0.010	culture = us_lower_midwest_culture	religion = lutheran }
-	define_pop = {	type = burghers	size = 0.075	culture = us_lower_midwest_culture	religion = lutheran }
-	define_pop = {	type = laborers	size = 0.580	culture = us_lower_midwest_culture	religion = lutheran }
-	define_pop = {	type = soldiers	size = 0.060	culture = us_lower_midwest_culture	religion = lutheran }
-	define_pop = {	type = peasants	size = 0.250	culture = us_lower_midwest_culture	religion = lutheran }
+shuntaneshnanga = {
 	define_pop = {	type = tribesmen	size = 193.986	culture = us_lower_midwest_culture	religion = lutheran }
 }
-kansas = {	# Vault 43: 31 dwellers
-	define_pop = {	type = nobles	size = 0.001	culture = us_lower_midwest_culture	religion = lutheran }
-	define_pop = {	type = clergy	size = 0.001	culture = us_lower_midwest_culture	religion = lutheran }
-	define_pop = {	type = burghers	size = 0.002	culture = us_lower_midwest_culture	religion = lutheran }
-	define_pop = {	type = laborers	size = 0.018	culture = us_lower_midwest_culture	religion = lutheran }
-	define_pop = {	type = soldiers	size = 0.002	culture = us_lower_midwest_culture	religion = lutheran }
-	define_pop = {	type = peasants	size = 0.008	culture = us_lower_midwest_culture	religion = lutheran }
+kansas = {
 	define_pop = {	type = tribesmen	size = 115.917	culture = us_lower_midwest_culture	religion = lutheran }
 }
 monecato = {
@@ -88557,13 +88136,7 @@ wasetihoge = {
 etzanoa = {
 	define_pop = {	type = tribesmen	size = 40.714	culture = us_southern_plains_culture	religion = lutheran }
 }
-quivira = {	# Vault 58: 1000 dwellers
-	define_pop = {	type = nobles	size = 0.025	culture = us_southern_plains_culture	religion = lutheran }
-	define_pop = {	type = clergy	size = 0.010	culture = us_southern_plains_culture	religion = lutheran }
-	define_pop = {	type = burghers	size = 0.075	culture = us_southern_plains_culture	religion = lutheran }
-	define_pop = {	type = laborers	size = 0.580	culture = us_southern_plains_culture	religion = lutheran }
-	define_pop = {	type = soldiers	size = 0.060	culture = us_southern_plains_culture	religion = lutheran }
-	define_pop = {	type = peasants	size = 0.250	culture = us_southern_plains_culture	religion = lutheran }
+quivira = {
 	define_pop = {	type = tribesmen	size = 199.715	culture = us_southern_plains_culture	religion = lutheran }
 }
 harahey = {
@@ -88602,13 +88175,7 @@ wakhakukdhin = {
 pasukhdin = {
 	define_pop = {	type = tribesmen	size = 65.906	culture = us_southern_plains_culture	religion = lutheran }
 }
-tulsa = {	# Vault 83: 1000 dwellers
-	define_pop = {	type = nobles	size = 0.025	culture = us_southern_plains_culture	religion = lutheran }
-	define_pop = {	type = clergy	size = 0.010	culture = us_southern_plains_culture	religion = lutheran }
-	define_pop = {	type = burghers	size = 0.075	culture = us_southern_plains_culture	religion = lutheran }
-	define_pop = {	type = laborers	size = 0.580	culture = us_southern_plains_culture	religion = lutheran }
-	define_pop = {	type = soldiers	size = 0.060	culture = us_southern_plains_culture	religion = lutheran }
-	define_pop = {	type = peasants	size = 0.250	culture = us_southern_plains_culture	religion = lutheran }
+tulsa = {
 	define_pop = {	type = tribesmen	size = 246.394	culture = us_southern_plains_culture	religion = lutheran }
 }
 tawehash = {
@@ -88644,13 +88211,7 @@ kicpahat = {
 gulvau = {
 	define_pop = {	type = tribesmen	size = 65.906	culture = us_southern_plains_culture	religion = lutheran }
 }
-oktahutchee = {	# Vault 82: 1000 dwellers
-	define_pop = {	type = nobles	size = 0.025	culture = us_southern_plains_culture	religion = lutheran }
-	define_pop = {	type = clergy	size = 0.010	culture = us_southern_plains_culture	religion = lutheran }
-	define_pop = {	type = burghers	size = 0.075	culture = us_southern_plains_culture	religion = lutheran }
-	define_pop = {	type = laborers	size = 0.580	culture = us_southern_plains_culture	religion = lutheran }
-	define_pop = {	type = soldiers	size = 0.060	culture = us_southern_plains_culture	religion = lutheran }
-	define_pop = {	type = peasants	size = 0.250	culture = us_southern_plains_culture	religion = lutheran }
+oktahutchee = {
 	define_pop = {	type = tribesmen	size = 65.906	culture = us_southern_plains_culture	religion = lutheran }
 }
 nixgu = {
@@ -88677,13 +88238,7 @@ mnitanka = {
 minatare = {
 	define_pop = {	type = tribesmen	size = 29.519	culture = us_southern_plains_culture	religion = lutheran }
 }
-omaha = {	# Vault 36: 1000 dwellers
-	define_pop = {	type = nobles	size = 0.025	culture = us_lower_midwest_culture	religion = lutheran }
-	define_pop = {	type = clergy	size = 0.010	culture = us_lower_midwest_culture	religion = lutheran }
-	define_pop = {	type = burghers	size = 0.075	culture = us_lower_midwest_culture	religion = lutheran }
-	define_pop = {	type = laborers	size = 0.580	culture = us_lower_midwest_culture	religion = lutheran }
-	define_pop = {	type = soldiers	size = 0.060	culture = us_lower_midwest_culture	religion = lutheran }
-	define_pop = {	type = peasants	size = 0.250	culture = us_lower_midwest_culture	religion = lutheran }
+omaha = {
 	define_pop = {	type = tribesmen	size = 273.034	culture = us_lower_midwest_culture	religion = lutheran }
 }
 nemaha = {
@@ -88692,13 +88247,7 @@ nemaha = {
 nebraska = {
 	define_pop = {	type = tribesmen	size = 29.519	culture = us_southern_plains_culture	religion = lutheran }
 }
-ni_haunchi_to = {	# Vault 41: 1000 dwellers
-	define_pop = {	type = nobles	size = 0.025	culture = us_southern_plains_culture	religion = lutheran }
-	define_pop = {	type = clergy	size = 0.010	culture = us_southern_plains_culture	religion = lutheran }
-	define_pop = {	type = burghers	size = 0.075	culture = us_southern_plains_culture	religion = lutheran }
-	define_pop = {	type = laborers	size = 0.580	culture = us_southern_plains_culture	religion = lutheran }
-	define_pop = {	type = soldiers	size = 0.060	culture = us_southern_plains_culture	religion = lutheran }
-	define_pop = {	type = peasants	size = 0.250	culture = us_southern_plains_culture	religion = lutheran }
+ni_haunchi_to = {
 	define_pop = {	type = tribesmen	size = 115.465	culture = us_southern_plains_culture	religion = lutheran }
 }
 kanpeska = {
@@ -88757,22 +88306,10 @@ niineniiniicie = {
 neenowuxoote_i = {
 	define_pop = {	type = tribesmen	size = 15.248	culture = us_rocky_mountain_culture	religion = lutheran }
 }
-ce_eiinox = {	# Vault 107: 1000 dwellers
-	define_pop = {	type = nobles	size = 0.025	culture = us_rocky_mountain_culture	religion = lutheran }
-	define_pop = {	type = clergy	size = 0.010	culture = us_rocky_mountain_culture	religion = lutheran }
-	define_pop = {	type = burghers	size = 0.075	culture = us_rocky_mountain_culture	religion = lutheran }
-	define_pop = {	type = laborers	size = 0.580	culture = us_rocky_mountain_culture	religion = lutheran }
-	define_pop = {	type = soldiers	size = 0.060	culture = us_rocky_mountain_culture	religion = lutheran }
-	define_pop = {	type = peasants	size = 0.250	culture = us_rocky_mountain_culture	religion = lutheran }
+ce_eiinox = {
 	define_pop = {	type = tribesmen	size = 37.917	culture = us_rocky_mountain_culture	religion = lutheran }
 }
-nih_iitkotousi_l = {	# Vault: 1000 dwellers
-	define_pop = {	type = nobles	size = 0.025	culture = us_rocky_mountain_culture	religion = lutheran }
-	define_pop = {	type = clergy	size = 0.010	culture = us_rocky_mountain_culture	religion = lutheran }
-	define_pop = {	type = burghers	size = 0.075	culture = us_rocky_mountain_culture	religion = lutheran }
-	define_pop = {	type = laborers	size = 0.580	culture = us_rocky_mountain_culture	religion = lutheran }
-	define_pop = {	type = soldiers	size = 0.060	culture = us_rocky_mountain_culture	religion = lutheran }
-	define_pop = {	type = peasants	size = 0.250	culture = us_rocky_mountain_culture	religion = lutheran }
+nih_iitkotousi_l = {
 	define_pop = {	type = tribesmen	size = 4.254	culture = us_rocky_mountain_culture	religion = lutheran }
 }
 phankeska_wakpa = {
@@ -91618,22 +91155,8 @@ nakipa = {
 koleeu = {
 	define_pop = {	type = tribesmen	size = 0.381	culture = mx_baja_california_culture	religion = lutheran }
 }
-akwaala = {	# Vault 116: 1000 dwellers
-	define_pop = {	type = nobles	size = 0.025	culture = mx_baja_california_culture	religion = lutheran }
-	define_pop = {	type = clergy	size = 0.010	culture = mx_baja_california_culture	religion = lutheran }
-	define_pop = {	type = burghers	size = 0.075	culture = mx_baja_california_culture	religion = lutheran }
-	define_pop = {	type = laborers	size = 0.580	culture = mx_baja_california_culture	religion = lutheran }
-	define_pop = {	type = soldiers	size = 0.060	culture = mx_baja_california_culture	religion = lutheran }
-	define_pop = {	type = peasants	size = 0.250	culture = mx_baja_california_culture	religion = lutheran }
-}
-kumeyaay = {	# Vault 25: 1000 dwellers
-	define_pop = {	type = nobles	size = 0.025	culture = mx_baja_california_culture	religion = lutheran }
-	define_pop = {	type = clergy	size = 0.010	culture = mx_baja_california_culture	religion = lutheran }
-	define_pop = {	type = burghers	size = 0.075	culture = mx_baja_california_culture	religion = lutheran }
-	define_pop = {	type = laborers	size = 0.580	culture = mx_baja_california_culture	religion = lutheran }
-	define_pop = {	type = soldiers	size = 0.060	culture = mx_baja_california_culture	religion = lutheran }
-	define_pop = {	type = peasants	size = 0.250	culture = mx_baja_california_culture	religion = lutheran }
-}
+
+
 salton_lake = {
 }
 salada_lagoon = {
@@ -92020,13 +91543,7 @@ east_hanos = {
 west_hanos = {
 	define_pop = {	type = tribesmen	size = 0.890	culture = mx_sonora_culture	religion = lutheran }
 }
-manso = {	# Vault 16: 1000 dwellers
-	define_pop = {	type = nobles	size = 0.025	culture = us_southwestern_culture	religion = lutheran }
-	define_pop = {	type = clergy	size = 0.010	culture = us_southwestern_culture	religion = lutheran }
-	define_pop = {	type = burghers	size = 0.075	culture = us_southwestern_culture	religion = lutheran }
-	define_pop = {	type = laborers	size = 0.580	culture = us_southwestern_culture	religion = lutheran }
-	define_pop = {	type = soldiers	size = 0.060	culture = us_southwestern_culture	religion = lutheran }
-	define_pop = {	type = peasants	size = 0.250	culture = us_southwestern_culture	religion = lutheran }
+manso = {
 	define_pop = {	type = tribesmen	size = 172.553	culture = us_southwestern_culture	religion = lutheran }
 }
 hue_hue_ri_gi_ta = {
@@ -92089,13 +91606,7 @@ tsel_tatli_dsha = {
 tinapihuaya = {
 	define_pop = {	type = tribesmen	size = 32.890	culture = us_rio_grande_culture	religion = coahuilteco_religion }
 }
-piguique = {	# Vault 18: 1000 dwellers
-	define_pop = {	type = nobles	size = 0.025	culture = us_rio_grande_culture	religion = lutheran }
-	define_pop = {	type = clergy	size = 0.010	culture = us_rio_grande_culture	religion = lutheran }
-	define_pop = {	type = burghers	size = 0.075	culture = us_rio_grande_culture	religion = lutheran }
-	define_pop = {	type = laborers	size = 0.580	culture = us_rio_grande_culture	religion = lutheran }
-	define_pop = {	type = soldiers	size = 0.060	culture = us_rio_grande_culture	religion = lutheran }
-	define_pop = {	type = peasants	size = 0.250	culture = us_rio_grande_culture	religion = lutheran }
+piguique = {
 	define_pop = {	type = tribesmen	size = 151.067	culture = us_rio_grande_culture	religion = lutheran }
 }
 capoque = {
@@ -92149,13 +91660,7 @@ nokoni = {
 tanimuu = {
 	define_pop = {	type = tribesmen	size = 32.890	culture = us_texas_heartland_culture	religion = lutheran }
 }
-kitsai = {	# Vault 27: 2000 dwellers
-	define_pop = {	type = nobles	size = 0.050	culture = us_southern_plains_culture	religion = lutheran }
-	define_pop = {	type = clergy	size = 0.020	culture = us_southern_plains_culture	religion = lutheran }
-	define_pop = {	type = burghers	size = 0.150	culture = us_southern_plains_culture	religion = lutheran }
-	define_pop = {	type = laborers	size = 1.160	culture = us_southern_plains_culture	religion = lutheran }
-	define_pop = {	type = soldiers	size = 0.120	culture = us_southern_plains_culture	religion = lutheran }
-	define_pop = {	type = peasants	size = 0.500	culture = us_southern_plains_culture	religion = lutheran }
+kitsai = {
 	define_pop = {	type = tribesmen	size = 731.922	culture = us_southern_plains_culture	religion = lutheran }
 }
 taovaya = {
@@ -92204,13 +91709,7 @@ saxop_wan_pupako = {
 chayopin = {
 	define_pop = {	type = tribesmen	size = 32.890	culture = us_texas_heartland_culture	religion = coahuilteco_religion }
 }
-yanaguana = {	# Vault 14: 1000 dwellers
-	define_pop = {	type = nobles	size = 0.025	culture = us_texas_heartland_culture	religion = lutheran }
-	define_pop = {	type = clergy	size = 0.010	culture = us_texas_heartland_culture	religion = lutheran }
-	define_pop = {	type = burghers	size = 0.075	culture = us_texas_heartland_culture	religion = lutheran }
-	define_pop = {	type = laborers	size = 0.580	culture = us_texas_heartland_culture	religion = lutheran }
-	define_pop = {	type = soldiers	size = 0.060	culture = us_texas_heartland_culture	religion = lutheran }
-	define_pop = {	type = peasants	size = 0.250	culture = us_texas_heartland_culture	religion = lutheran }
+yanaguana = {
 	define_pop = {	type = tribesmen	size = 391.001	culture = us_texas_heartland_culture	religion = lutheran }
 }
 nasoni = {
@@ -92265,25 +91764,13 @@ deadose = {
 bidai = {
 	define_pop = {	type = tribesmen	size = 32.890	culture = us_texas_heartland_culture	religion = lutheran }
 }
-patiri = {	# Vault 9: 1000 dwellers
-	define_pop = {	type = nobles	size = 0.025	culture = us_texas_heartland_culture	religion = lutheran }
-	define_pop = {	type = clergy	size = 0.010	culture = us_texas_heartland_culture	religion = lutheran }
-	define_pop = {	type = burghers	size = 0.075	culture = us_texas_heartland_culture	religion = lutheran }
-	define_pop = {	type = laborers	size = 0.580	culture = us_texas_heartland_culture	religion = lutheran }
-	define_pop = {	type = soldiers	size = 0.060	culture = us_texas_heartland_culture	religion = lutheran }
-	define_pop = {	type = peasants	size = 0.250	culture = us_texas_heartland_culture	religion = lutheran }
+patiri = {
 	define_pop = {	type = tribesmen	size = 104.268	culture = us_texas_heartland_culture	religion = lutheran }
 }
 ishak = {
 	define_pop = {	type = tribesmen	size = 46.751	culture = us_cajun_culture	religion = lutheran }
 }
-han = {	# Vault 5: 1000 dwellers
-	define_pop = {	type = nobles	size = 0.025	culture = us_texas_heartland_culture	religion = lutheran }
-	define_pop = {	type = clergy	size = 0.010	culture = us_texas_heartland_culture	religion = lutheran }
-	define_pop = {	type = burghers	size = 0.075	culture = us_texas_heartland_culture	religion = lutheran }
-	define_pop = {	type = laborers	size = 0.580	culture = us_texas_heartland_culture	religion = lutheran }
-	define_pop = {	type = soldiers	size = 0.060	culture = us_texas_heartland_culture	religion = lutheran }
-	define_pop = {	type = peasants	size = 0.250	culture = us_texas_heartland_culture	religion = lutheran }
+han = {
 	define_pop = {	type = tribesmen	size = 141.223	culture = us_texas_heartland_culture	religion = lutheran }
 }
 orcoquisac = {
@@ -92292,13 +91779,7 @@ orcoquisac = {
 caux = {
 	define_pop = {	type = tribesmen	size = 43.114	culture = us_texas_heartland_culture	religion = lutheran }
 }
-toyal = {	# Vault 2: 1000 dwellers
-	define_pop = {	type = nobles	size = 0.025	culture = us_texas_heartland_culture	religion = lutheran }
-	define_pop = {	type = clergy	size = 0.010	culture = us_texas_heartland_culture	religion = lutheran }
-	define_pop = {	type = burghers	size = 0.075	culture = us_texas_heartland_culture	religion = lutheran }
-	define_pop = {	type = laborers	size = 0.580	culture = us_texas_heartland_culture	religion = lutheran }
-	define_pop = {	type = soldiers	size = 0.060	culture = us_texas_heartland_culture	religion = lutheran }
-	define_pop = {	type = peasants	size = 0.250	culture = us_texas_heartland_culture	religion = lutheran }
+toyal = {
 	define_pop = {	type = tribesmen	size = 512.103	culture = us_texas_heartland_culture	religion = lutheran }
 }
 pachina = {
@@ -92318,22 +91799,10 @@ yojuane = {
 cantona = {
 	define_pop = {	type = tribesmen	size = 32.890	culture = us_texas_heartland_culture	religion = coahuilteco_religion }
 }
-toho = {	# Vault 7: 1000 dwellers
-	define_pop = {	type = nobles	size = 0.025	culture = us_texas_heartland_culture	religion = lutheran }
-	define_pop = {	type = clergy	size = 0.010	culture = us_texas_heartland_culture	religion = lutheran }
-	define_pop = {	type = burghers	size = 0.075	culture = us_texas_heartland_culture	religion = lutheran }
-	define_pop = {	type = laborers	size = 0.580	culture = us_texas_heartland_culture	religion = lutheran }
-	define_pop = {	type = soldiers	size = 0.060	culture = us_texas_heartland_culture	religion = lutheran }
-	define_pop = {	type = peasants	size = 0.250	culture = us_texas_heartland_culture	religion = lutheran }
+toho = {
 	define_pop = {	type = tribesmen	size = 32.890	culture = us_texas_heartland_culture	religion = lutheran }
 }
-ajehuac_yana = {	# Vault 39: 1000 dwellers
-	define_pop = {	type = nobles	size = 0.025	culture = us_texas_heartland_culture	religion = lutheran }
-	define_pop = {	type = clergy	size = 0.010	culture = us_texas_heartland_culture	religion = lutheran }
-	define_pop = {	type = burghers	size = 0.075	culture = us_texas_heartland_culture	religion = lutheran }
-	define_pop = {	type = laborers	size = 0.580	culture = us_texas_heartland_culture	religion = lutheran }
-	define_pop = {	type = soldiers	size = 0.060	culture = us_texas_heartland_culture	religion = lutheran }
-	define_pop = {	type = peasants	size = 0.250	culture = us_texas_heartland_culture	religion = lutheran }
+ajehuac_yana = {
 	define_pop = {	type = tribesmen	size = 148.202	culture = us_texas_heartland_culture	religion = lutheran }
 }
 sana_tx = {
@@ -92383,13 +91852,7 @@ tuf_shur_tia = {
 	define_pop = {	type = peasants	size = 10.213	culture = us_southwestern_culture	religion = lutheran }
 	define_pop = {	type = tribesmen	size = 14.396	culture = us_southwestern_culture	religion = lutheran }
 }
-than_u_ge = {	# Vault 91: 1000 dwellers
-	define_pop = {	type = nobles	size = 0.025	culture = us_southwestern_culture	religion = lutheran }
-	define_pop = {	type = clergy	size = 0.010	culture = us_southwestern_culture	religion = lutheran }
-	define_pop = {	type = burghers	size = 0.075	culture = us_southwestern_culture	religion = lutheran }
-	define_pop = {	type = laborers	size = 0.580	culture = us_southwestern_culture	religion = lutheran }
-	define_pop = {	type = soldiers	size = 0.060	culture = us_southwestern_culture	religion = lutheran }
-	define_pop = {	type = peasants	size = 0.250	culture = us_southwestern_culture	religion = lutheran }
+than_u_ge = {
 	define_pop = {	type = tribesmen	size = 14.743	culture = us_southwestern_culture	religion = lutheran }
 }
 ohkweeo_owingeh = {
@@ -92453,34 +91916,16 @@ kwatsaan = {
 halchidoma = {
 	define_pop = {	type = tribesmen	size = 6.390	culture = us_southwestern_culture	religion = lutheran }
 }
-aha_macav = {	# Vault 3: 1000 dwellers
-	define_pop = {	type = nobles	size = 0.025	culture = us_southwestern_culture	religion = lutheran }
-	define_pop = {	type = clergy	size = 0.010	culture = us_southwestern_culture	religion = lutheran }
-	define_pop = {	type = burghers	size = 0.075	culture = us_southwestern_culture	religion = lutheran }
-	define_pop = {	type = laborers	size = 0.580	culture = us_southwestern_culture	religion = lutheran }
-	define_pop = {	type = soldiers	size = 0.060	culture = us_southwestern_culture	religion = lutheran }
-	define_pop = {	type = peasants	size = 0.250	culture = us_southwestern_culture	religion = lutheran }
+aha_macav = {
 	define_pop = {	type = tribesmen	size = 6.390	culture = us_southwestern_culture	religion = lutheran }
 }
-hwalbay = {	# Vault: 1000 dwellers
-	define_pop = {	type = nobles	size = 0.025	culture = us_southwestern_culture	religion = lutheran }
-	define_pop = {	type = clergy	size = 0.010	culture = us_southwestern_culture	religion = lutheran }
-	define_pop = {	type = burghers	size = 0.075	culture = us_southwestern_culture	religion = lutheran }
-	define_pop = {	type = laborers	size = 0.580	culture = us_southwestern_culture	religion = lutheran }
-	define_pop = {	type = soldiers	size = 0.060	culture = us_southwestern_culture	religion = lutheran }
-	define_pop = {	type = peasants	size = 0.250	culture = us_southwestern_culture	religion = lutheran }
+hwalbay = {
 	define_pop = {	type = tribesmen	size = 6.390	culture = us_southwestern_culture	religion = lutheran }
 }
 havasubaaja = {
 	define_pop = {	type = tribesmen	size = 6.390	culture = us_southwestern_culture	religion = lutheran }
 }
-tu_dotlizh_ndee = {	# Vault 49: 1000 dwellers
-	define_pop = {	type = nobles	size = 0.025	culture = us_southwestern_culture	religion = lutheran }
-	define_pop = {	type = clergy	size = 0.010	culture = us_southwestern_culture	religion = lutheran }
-	define_pop = {	type = burghers	size = 0.075	culture = us_southwestern_culture	religion = lutheran }
-	define_pop = {	type = laborers	size = 0.580	culture = us_southwestern_culture	religion = lutheran }
-	define_pop = {	type = soldiers	size = 0.060	culture = us_southwestern_culture	religion = lutheran }
-	define_pop = {	type = peasants	size = 0.250	culture = us_southwestern_culture	religion = lutheran }
+tu_dotlizh_ndee = {
 	define_pop = {	type = tribesmen	size = 6.390	culture = us_southwestern_culture	religion = lutheran }
 }
 grand_canyon = {
@@ -92524,13 +91969,7 @@ kohatk = {
 }
 dzil_ligai_mountains = {
 }
-guwevkabaya = {	# Vault 50: 1000 dwellers
-	define_pop = {	type = nobles	size = 0.025	culture = us_southwestern_culture	religion = lutheran }
-	define_pop = {	type = clergy	size = 0.010	culture = us_southwestern_culture	religion = lutheran }
-	define_pop = {	type = burghers	size = 0.075	culture = us_southwestern_culture	religion = lutheran }
-	define_pop = {	type = laborers	size = 0.580	culture = us_southwestern_culture	religion = lutheran }
-	define_pop = {	type = soldiers	size = 0.060	culture = us_southwestern_culture	religion = lutheran }
-	define_pop = {	type = peasants	size = 0.250	culture = us_southwestern_culture	religion = lutheran }
+guwevkabaya = {
 	define_pop = {	type = tribesmen	size = 244.176	culture = us_southwestern_culture	religion = lutheran }
 }
 dolkabaya = {
@@ -94091,40 +93530,16 @@ north_pacific_high_sea50 = {
 }
 north_pacific_high_sea55 = {
 }
-payomkawichum = {	# Vault 26: 1000 dwellers
-	define_pop = {	type = nobles	size = 0.025	culture = us_socal_culture	religion = lutheran }
-	define_pop = {	type = clergy	size = 0.010	culture = us_socal_culture	religion = lutheran }
-	define_pop = {	type = burghers	size = 0.075	culture = us_socal_culture	religion = lutheran }
-	define_pop = {	type = laborers	size = 0.580	culture = us_socal_culture	religion = lutheran }
-	define_pop = {	type = soldiers	size = 0.060	culture = us_socal_culture	religion = lutheran }
-	define_pop = {	type = peasants	size = 0.250	culture = us_socal_culture	religion = lutheran }
+payomkawichum = {
 	define_pop = {	type = tribesmen	size = 489.602	culture = us_socal_culture	religion = lutheran }
 }
-kukamonga = {	# Vault 31: 300 dwellers
-	define_pop = {	type = nobles	size = 0.007	culture = us_socal_culture	religion = lutheran }
-	define_pop = {	type = clergy	size = 0.003	culture = us_socal_culture	religion = lutheran }
-	define_pop = {	type = burghers	size = 0.022	culture = us_socal_culture	religion = lutheran }
-	define_pop = {	type = laborers	size = 0.174	culture = us_socal_culture	religion = lutheran }
-	define_pop = {	type = soldiers	size = 0.018	culture = us_socal_culture	religion = lutheran }
-	define_pop = {	type = peasants	size = 0.075	culture = us_socal_culture	religion = lutheran }
+kukamonga = {
 	define_pop = {	type = tribesmen	size = 994.350	culture = us_socal_culture	religion = lutheran }
 }
-yaanga = {	# Vault: 1000 dwellers
-	define_pop = {	type = nobles	size = 0.025	culture = us_socal_culture	religion = lutheran }
-	define_pop = {	type = clergy	size = 0.010	culture = us_socal_culture	religion = lutheran }
-	define_pop = {	type = burghers	size = 0.075	culture = us_socal_culture	religion = lutheran }
-	define_pop = {	type = laborers	size = 0.580	culture = us_socal_culture	religion = lutheran }
-	define_pop = {	type = soldiers	size = 0.060	culture = us_socal_culture	religion = lutheran }
-	define_pop = {	type = peasants	size = 0.250	culture = us_socal_culture	religion = lutheran }
+yaanga = {
 	define_pop = {	type = tribesmen	size = 1613.785	culture = us_socal_culture	religion = lutheran }
 }
-ventureno = {	# Vault 32: 1000 dwellers
-	define_pop = {	type = nobles	size = 0.025	culture = us_socal_culture	religion = lutheran }
-	define_pop = {	type = clergy	size = 0.010	culture = us_socal_culture	religion = lutheran }
-	define_pop = {	type = burghers	size = 0.075	culture = us_socal_culture	religion = lutheran }
-	define_pop = {	type = laborers	size = 0.580	culture = us_socal_culture	religion = lutheran }
-	define_pop = {	type = soldiers	size = 0.060	culture = us_socal_culture	religion = lutheran }
-	define_pop = {	type = peasants	size = 0.250	culture = us_socal_culture	religion = lutheran }
+ventureno = {
 	define_pop = {	type = tribesmen	size = 462.382	culture = us_socal_culture	religion = lutheran }
 }
 ineseno = {
@@ -94156,13 +93571,7 @@ tawalimni = {
 chawchila = {
 	define_pop = {	type = tribesmen	size = 14.123	culture = us_central_valley_culture	religion = lutheran }
 }
-yashikumne = {	# Vault 23: 1000 dwellers
-	define_pop = {	type = nobles	size = 0.025	culture = us_central_valley_culture	religion = lutheran }
-	define_pop = {	type = clergy	size = 0.010	culture = us_central_valley_culture	religion = lutheran }
-	define_pop = {	type = burghers	size = 0.075	culture = us_central_valley_culture	religion = lutheran }
-	define_pop = {	type = laborers	size = 0.580	culture = us_central_valley_culture	religion = lutheran }
-	define_pop = {	type = soldiers	size = 0.060	culture = us_central_valley_culture	religion = lutheran }
-	define_pop = {	type = peasants	size = 0.250	culture = us_central_valley_culture	religion = lutheran }
+yashikumne = {
 	define_pop = {	type = tribesmen	size = 131.873	culture = us_central_valley_culture	religion = lutheran }
 }
 noptinte = {
@@ -94180,13 +93589,7 @@ tachi = {	# Brotherhood of Steel
 pitkachi = {
 	define_pop = {	type = tribesmen	size = 212.516	culture = us_central_valley_culture	religion = lutheran }
 }
-koyeti = {	# Vault 12: 1000 dwellers
-	define_pop = {	type = nobles	size = 0.025	culture = us_central_valley_culture	religion = lutheran }
-	define_pop = {	type = clergy	size = 0.010	culture = us_central_valley_culture	religion = lutheran }
-	define_pop = {	type = burghers	size = 0.075	culture = us_central_valley_culture	religion = lutheran }
-	define_pop = {	type = laborers	size = 0.580	culture = us_central_valley_culture	religion = lutheran }
-	define_pop = {	type = soldiers	size = 0.060	culture = us_central_valley_culture	religion = lutheran }
-	define_pop = {	type = peasants	size = 0.250	culture = us_central_valley_culture	religion = lutheran }
+koyeti = {
 	define_pop = {	type = tribesmen	size = 171.857	culture = us_central_valley_culture	religion = lutheran }
 }
 yawdanshi = {
@@ -94234,13 +93637,7 @@ tuolomne = {
 mokelumne = {
 	define_pop = {	type = tribesmen	size = 14.123	culture = us_norcal_culture	religion = lutheran }
 }
-kasumne = {	# Vault 20: 1000 dwellers
-	define_pop = {	type = nobles	size = 0.025	culture = us_central_valley_culture	religion = lutheran }
-	define_pop = {	type = clergy	size = 0.010	culture = us_central_valley_culture	religion = lutheran }
-	define_pop = {	type = burghers	size = 0.075	culture = us_central_valley_culture	religion = lutheran }
-	define_pop = {	type = laborers	size = 0.580	culture = us_central_valley_culture	religion = lutheran }
-	define_pop = {	type = soldiers	size = 0.060	culture = us_central_valley_culture	religion = lutheran }
-	define_pop = {	type = peasants	size = 0.250	culture = us_central_valley_culture	religion = lutheran }
+kasumne = {
 	define_pop = {	type = tribesmen	size = 193.876	culture = us_central_valley_culture	religion = lutheran }
 }
 sierra_nevada_c = {
@@ -94268,13 +93665,7 @@ koyoongkawi = {
 mechoopda = {
 	define_pop = {	type = tribesmen	size = 14.123	culture = us_central_valley_culture	religion = lutheran }
 }
-maidu = {	# Vault 17: 1000 dwellers
-	define_pop = {	type = nobles	size = 0.025	culture = us_central_valley_culture	religion = lutheran }
-	define_pop = {	type = clergy	size = 0.010	culture = us_central_valley_culture	religion = lutheran }
-	define_pop = {	type = burghers	size = 0.075	culture = us_central_valley_culture	religion = lutheran }
-	define_pop = {	type = laborers	size = 0.580	culture = us_central_valley_culture	religion = lutheran }
-	define_pop = {	type = soldiers	size = 0.060	culture = us_central_valley_culture	religion = lutheran }
-	define_pop = {	type = peasants	size = 0.250	culture = us_central_valley_culture	religion = lutheran }
+maidu = {
 	define_pop = {	type = tribesmen	size = 14.123	culture = us_central_valley_culture	religion = lutheran }
 }
 yupu = {
@@ -94383,13 +93774,7 @@ modokni = {
 iviatim = {
 	define_pop = {	type = tribesmen	size = 14.123	culture = us_socal_culture	religion = lutheran }
 }
-kitanemuk = {	# Vault 4: 1000 dwellers
-	define_pop = {	type = nobles	size = 0.025	culture = us_socal_culture	religion = lutheran }
-	define_pop = {	type = clergy	size = 0.010	culture = us_socal_culture	religion = lutheran }
-	define_pop = {	type = burghers	size = 0.075	culture = us_socal_culture	religion = lutheran }
-	define_pop = {	type = laborers	size = 0.580	culture = us_socal_culture	religion = lutheran }
-	define_pop = {	type = soldiers	size = 0.060	culture = us_socal_culture	religion = lutheran }
-	define_pop = {	type = peasants	size = 0.250	culture = us_socal_culture	religion = lutheran }
+kitanemuk = {
 	define_pop = {	type = tribesmen	size = 322.239	culture = us_socal_culture	religion = lutheran }
 }
 taaqtam = {
@@ -94401,13 +93786,7 @@ vanyume = {
 kawaiisu = {
 	define_pop = {	type = tribesmen	size = 14.123	culture = us_great_basin_culture	religion = lutheran }
 }
-tubatulabam = {	# Vault: 1000 dwellers
-	define_pop = {	type = nobles	size = 0.025	culture = us_southwestern_culture	religion = lutheran }
-	define_pop = {	type = clergy	size = 0.010	culture = us_southwestern_culture	religion = lutheran }
-	define_pop = {	type = burghers	size = 0.075	culture = us_southwestern_culture	religion = lutheran }
-	define_pop = {	type = laborers	size = 0.580	culture = us_southwestern_culture	religion = lutheran }
-	define_pop = {	type = soldiers	size = 0.060	culture = us_southwestern_culture	religion = lutheran }
-	define_pop = {	type = peasants	size = 0.250	culture = us_southwestern_culture	religion = lutheran }
+tubatulabam = {
 	define_pop = {	type = tribesmen	size = 14.123	culture = us_southwestern_culture	religion = lutheran }
 }
 timbisha = {
@@ -94427,31 +93806,13 @@ tumpisa = {
 havasu = {
 	define_pop = {	type = tribesmen	size = 14.123	culture = us_southwestern_culture	religion = lutheran }
 }
-ivanpah = {	# Vault 19: 1000 dwellers
-	define_pop = {	type = nobles	size = 0.025	culture = us_southwestern_culture	religion = lutheran }
-	define_pop = {	type = clergy	size = 0.010	culture = us_southwestern_culture	religion = lutheran }
-	define_pop = {	type = burghers	size = 0.075	culture = us_southwestern_culture	religion = lutheran }
-	define_pop = {	type = laborers	size = 0.580	culture = us_southwestern_culture	religion = lutheran }
-	define_pop = {	type = soldiers	size = 0.060	culture = us_southwestern_culture	religion = lutheran }
-	define_pop = {	type = peasants	size = 0.250	culture = us_southwestern_culture	religion = lutheran }
+ivanpah = {
 	define_pop = {	type = tribesmen	size = 14.123	culture = us_southwestern_culture	religion = lutheran }
 }
-pah_rimpi = {	# Vault 22: 1000 dwellers
-	define_pop = {	type = nobles	size = 0.025	culture = us_southwestern_culture	religion = lutheran }
-	define_pop = {	type = clergy	size = 0.010	culture = us_southwestern_culture	religion = lutheran }
-	define_pop = {	type = burghers	size = 0.075	culture = us_southwestern_culture	religion = lutheran }
-	define_pop = {	type = laborers	size = 0.580	culture = us_southwestern_culture	religion = lutheran }
-	define_pop = {	type = soldiers	size = 0.060	culture = us_southwestern_culture	religion = lutheran }
-	define_pop = {	type = peasants	size = 0.250	culture = us_southwestern_culture	religion = lutheran }
+pah_rimpi = {
 	define_pop = {	type = tribesmen	size = 14.123	culture = us_southwestern_culture	religion = lutheran }
 }
-moapa = {	# Vault: 1000 dwellers
-	define_pop = {	type = nobles	size = 0.025	culture = us_southwestern_culture	religion = lutheran }
-	define_pop = {	type = clergy	size = 0.010	culture = us_southwestern_culture	religion = lutheran }
-	define_pop = {	type = burghers	size = 0.075	culture = us_southwestern_culture	religion = lutheran }
-	define_pop = {	type = laborers	size = 0.580	culture = us_southwestern_culture	religion = lutheran }
-	define_pop = {	type = soldiers	size = 0.060	culture = us_southwestern_culture	religion = lutheran }
-	define_pop = {	type = peasants	size = 0.250	culture = us_southwestern_culture	religion = lutheran }
+moapa = {
 	define_pop = {	type = tribesmen	size = 14.123	culture = us_southwestern_culture	religion = lutheran }
 }
 sebit = {	# New Vegas
@@ -94461,24 +93822,12 @@ sebit = {	# New Vegas
 	define_pop = {	type = laborers	size = 17.900	culture = us_southwestern_culture	religion = lutheran }
 	define_pop = {	type = peasants	size = 5.370	culture = us_southwestern_culture	religion = lutheran }
 }
-amargosa = {	# Vault 34: 1000 dwellers
-	define_pop = {	type = nobles	size = 0.025	culture = us_southwestern_culture	religion = lutheran }
-	define_pop = {	type = clergy	size = 0.010	culture = us_southwestern_culture	religion = lutheran }
-	define_pop = {	type = burghers	size = 0.075	culture = us_southwestern_culture	religion = lutheran }
-	define_pop = {	type = laborers	size = 0.580	culture = us_southwestern_culture	religion = lutheran }
-	define_pop = {	type = soldiers	size = 0.060	culture = us_southwestern_culture	religion = lutheran }
-	define_pop = {	type = peasants	size = 0.250	culture = us_southwestern_culture	religion = lutheran }
+amargosa = {
 	define_pop = {	type = tribesmen	size = 1.779	culture = us_southwestern_culture	religion = lutheran }
 }
 nuwuvi_desert = {
 }
-parrusit = {	# Vault 24: 1000 dwellers
-	define_pop = {	type = nobles	size = 0.025	culture = us_southwestern_culture	religion = lutheran }
-	define_pop = {	type = clergy	size = 0.010	culture = us_southwestern_culture	religion = lutheran }
-	define_pop = {	type = burghers	size = 0.075	culture = us_southwestern_culture	religion = lutheran }
-	define_pop = {	type = laborers	size = 0.580	culture = us_southwestern_culture	religion = lutheran }
-	define_pop = {	type = soldiers	size = 0.060	culture = us_southwestern_culture	religion = lutheran }
-	define_pop = {	type = peasants	size = 0.250	culture = us_southwestern_culture	religion = lutheran }
+parrusit = {
 	define_pop = {	type = tribesmen	size = 6.390	culture = us_southwestern_culture	religion = lutheran }
 }
 uinkaret = {
@@ -94507,13 +93856,7 @@ tooele = {
 unkagarit = {
 	define_pop = {	type = tribesmen	size = 9.844	culture = us_great_basin_culture	religion = lutheran }
 }
-pio_gwut = {	# Vault: 1000 dwellers
-	define_pop = {	type = nobles	size = 0.025	culture = us_great_basin_culture	religion = lutheran }
-	define_pop = {	type = clergy	size = 0.010	culture = us_great_basin_culture	religion = lutheran }
-	define_pop = {	type = burghers	size = 0.075	culture = us_great_basin_culture	religion = lutheran }
-	define_pop = {	type = laborers	size = 0.580	culture = us_great_basin_culture	religion = lutheran }
-	define_pop = {	type = soldiers	size = 0.060	culture = us_great_basin_culture	religion = lutheran }
-	define_pop = {	type = peasants	size = 0.250	culture = us_great_basin_culture	religion = lutheran }
+pio_gwut = {
 	define_pop = {	type = tribesmen	size = 200.688	culture = us_great_basin_culture	religion = lutheran }
 }
 seuhubeogoi = {
@@ -94523,13 +93866,7 @@ pagayuat = {
 }
 salt_lake = {
 }
-kawich = {	# Vault: 1000 dwellers
-	define_pop = {	type = nobles	size = 0.025	culture = us_great_basin_culture	religion = lutheran }
-	define_pop = {	type = clergy	size = 0.010	culture = us_great_basin_culture	religion = lutheran }
-	define_pop = {	type = burghers	size = 0.075	culture = us_great_basin_culture	religion = lutheran }
-	define_pop = {	type = laborers	size = 0.580	culture = us_great_basin_culture	religion = lutheran }
-	define_pop = {	type = soldiers	size = 0.060	culture = us_great_basin_culture	religion = lutheran }
-	define_pop = {	type = peasants	size = 0.250	culture = us_great_basin_culture	religion = lutheran }
+kawich = {
 	define_pop = {	type = tribesmen	size = 1.779	culture = us_great_basin_culture	religion = lutheran }
 }
 akamba = {
@@ -94580,13 +93917,7 @@ tosa_konoki = {
 tanalelti = {
 	define_pop = {	type = tribesmen	size = 14.123	culture = us_norcal_culture	religion = lutheran }
 }
-powalu = {	# Vault 74: 1000 dwellers
-	define_pop = {	type = nobles	size = 0.025	culture = us_norcal_culture	religion = lutheran }
-	define_pop = {	type = clergy	size = 0.010	culture = us_norcal_culture	religion = lutheran }
-	define_pop = {	type = burghers	size = 0.075	culture = us_norcal_culture	religion = lutheran }
-	define_pop = {	type = laborers	size = 0.580	culture = us_norcal_culture	religion = lutheran }
-	define_pop = {	type = soldiers	size = 0.060	culture = us_norcal_culture	religion = lutheran }
-	define_pop = {	type = peasants	size = 0.250	culture = us_norcal_culture	religion = lutheran }
+powalu = {
 	define_pop = {	type = tribesmen	size = 37.590	culture = us_norcal_culture	religion = lutheran }
 }
 toedokado = {
@@ -94605,13 +93936,7 @@ toyabe = {
 agai_ticutta = {
 	define_pop = {	type = tribesmen	size = 14.123	culture = us_norcal_culture	religion = lutheran }
 }
-koop_ticutta = {	# Vault: 1000 dwellers
-	define_pop = {	type = nobles	size = 0.025	culture = us_norcal_culture	religion = lutheran }
-	define_pop = {	type = clergy	size = 0.010	culture = us_norcal_culture	religion = lutheran }
-	define_pop = {	type = burghers	size = 0.075	culture = us_norcal_culture	religion = lutheran }
-	define_pop = {	type = laborers	size = 0.580	culture = us_norcal_culture	religion = lutheran }
-	define_pop = {	type = soldiers	size = 0.060	culture = us_norcal_culture	religion = lutheran }
-	define_pop = {	type = peasants	size = 0.250	culture = us_norcal_culture	religion = lutheran }
+koop_ticutta = {
 	define_pop = {	type = tribesmen	size = 1.779	culture = us_norcal_culture	religion = lutheran }
 }
 cui_yui_ticutta = {
@@ -94653,13 +93978,7 @@ tipanuk = {
 king_hill = {
 	define_pop = {	type = tribesmen	size = 9.525	culture = us_great_basin_culture	religion = lutheran }
 }
-yahandeka = {	# Vault 52: 1000 dwellers
-	define_pop = {	type = nobles	size = 0.025	culture = us_great_basin_culture	religion = lutheran }
-	define_pop = {	type = clergy	size = 0.010	culture = us_great_basin_culture	religion = lutheran }
-	define_pop = {	type = burghers	size = 0.075	culture = us_great_basin_culture	religion = lutheran }
-	define_pop = {	type = laborers	size = 0.580	culture = us_great_basin_culture	religion = lutheran }
-	define_pop = {	type = soldiers	size = 0.060	culture = us_great_basin_culture	religion = lutheran }
-	define_pop = {	type = peasants	size = 0.250	culture = us_great_basin_culture	religion = lutheran }
+yahandeka = {
 	define_pop = {	type = tribesmen	size = 59.660	culture = us_great_basin_culture	religion = lutheran }
 }
 toponisw = {
@@ -94719,13 +94038,7 @@ pohoko_ikkatee = {
 wapi = {
 	define_pop = {	type = tribesmen	size = 9.525	culture = us_great_basin_culture	religion = lutheran }
 }
-dembimbosaage = {	# Vault 54: 1000 dwellers
-	define_pop = {	type = nobles	size = 0.025	culture = us_great_basin_culture	religion = lutheran }
-	define_pop = {	type = clergy	size = 0.010	culture = us_great_basin_culture	religion = lutheran }
-	define_pop = {	type = burghers	size = 0.075	culture = us_great_basin_culture	religion = lutheran }
-	define_pop = {	type = laborers	size = 0.580	culture = us_great_basin_culture	religion = lutheran }
-	define_pop = {	type = soldiers	size = 0.060	culture = us_great_basin_culture	religion = lutheran }
-	define_pop = {	type = peasants	size = 0.250	culture = us_great_basin_culture	religion = lutheran }
+dembimbosaage = {
 	define_pop = {	type = tribesmen	size = 9.525	culture = us_great_basin_culture	religion = lutheran }
 }
 jefferson = {
@@ -94870,13 +94183,7 @@ nuchiu = {
 tavaputs = {
 	define_pop = {	type = tribesmen	size = 9.844	culture = us_rocky_mountain_culture	religion = lutheran }
 }
-uintah = {	# Vault 38: 1000 dwellers
-	define_pop = {	type = nobles	size = 0.025	culture = us_rocky_mountain_culture	religion = lutheran }
-	define_pop = {	type = clergy	size = 0.010	culture = us_rocky_mountain_culture	religion = lutheran }
-	define_pop = {	type = burghers	size = 0.075	culture = us_rocky_mountain_culture	religion = lutheran }
-	define_pop = {	type = laborers	size = 0.580	culture = us_rocky_mountain_culture	religion = lutheran }
-	define_pop = {	type = soldiers	size = 0.060	culture = us_rocky_mountain_culture	religion = lutheran }
-	define_pop = {	type = peasants	size = 0.250	culture = us_rocky_mountain_culture	religion = lutheran }
+uintah = {
 	define_pop = {	type = tribesmen	size = 15.248	culture = us_rocky_mountain_culture	religion = lutheran }
 }
 taveewach = {
@@ -94983,25 +94290,13 @@ central_cascade = {
 tillamook = {
 	define_pop = {	type = tribesmen	size = 33.808	culture = us_cascadian_culture	religion = lutheran }
 }
-atfalati = {	# Vault 85: 1000 dwellers
-	define_pop = {	type = nobles	size = 0.025	culture = us_cascadian_culture	religion = lutheran }
-	define_pop = {	type = clergy	size = 0.010	culture = us_cascadian_culture	religion = lutheran }
-	define_pop = {	type = burghers	size = 0.075	culture = us_cascadian_culture	religion = lutheran }
-	define_pop = {	type = laborers	size = 0.580	culture = us_cascadian_culture	religion = lutheran }
-	define_pop = {	type = soldiers	size = 0.060	culture = us_cascadian_culture	religion = lutheran }
-	define_pop = {	type = peasants	size = 0.250	culture = us_cascadian_culture	religion = lutheran }
+atfalati = {
 	define_pop = {	type = tribesmen	size = 64.026	culture = us_cascadian_culture	religion = lutheran }
 }
 chinook = {
 	define_pop = {	type = tribesmen	size = 12.748	culture = us_cascadian_culture	religion = lutheran }
 }
-multnomah = {	# Vault 84: 1000 dwellers
-	define_pop = {	type = nobles	size = 0.025	culture = us_cascadian_culture	religion = lutheran }
-	define_pop = {	type = clergy	size = 0.010	culture = us_cascadian_culture	religion = lutheran }
-	define_pop = {	type = burghers	size = 0.075	culture = us_cascadian_culture	religion = lutheran }
-	define_pop = {	type = laborers	size = 0.580	culture = us_cascadian_culture	religion = lutheran }
-	define_pop = {	type = soldiers	size = 0.060	culture = us_cascadian_culture	religion = lutheran }
-	define_pop = {	type = peasants	size = 0.250	culture = us_cascadian_culture	religion = lutheran }
+multnomah = {
 	define_pop = {	type = tribesmen	size = 380.530	culture = us_cascadian_culture	religion = lutheran }
 }
 watlala = {
@@ -95043,13 +94338,7 @@ liksiyu = {
 wishram = {
 	define_pop = {	type = tribesmen	size = 12.748	culture = us_columbia_plateau_culture	religion = lutheran }
 }
-klikitat = {	# Vault: 1000 dwellers
-	define_pop = {	type = nobles	size = 0.025	culture = us_cascadian_culture	religion = lutheran }
-	define_pop = {	type = clergy	size = 0.010	culture = us_cascadian_culture	religion = lutheran }
-	define_pop = {	type = burghers	size = 0.075	culture = us_cascadian_culture	religion = lutheran }
-	define_pop = {	type = laborers	size = 0.580	culture = us_cascadian_culture	religion = lutheran }
-	define_pop = {	type = soldiers	size = 0.060	culture = us_cascadian_culture	religion = lutheran }
-	define_pop = {	type = peasants	size = 0.250	culture = us_cascadian_culture	religion = lutheran }
+klikitat = {
 	define_pop = {	type = tribesmen	size = 145.249	culture = us_cascadian_culture	religion = lutheran }
 }
 mamachatpam = {
@@ -95139,13 +94428,7 @@ hungry_horse = {
 }
 selish_range_n = {
 }
-kaniksu = {	# Vault 37: 1000 dwellers
-	define_pop = {	type = nobles	size = 0.025	culture = us_columbia_plateau_culture	religion = lutheran }
-	define_pop = {	type = clergy	size = 0.010	culture = us_columbia_plateau_culture	religion = lutheran }
-	define_pop = {	type = burghers	size = 0.075	culture = us_columbia_plateau_culture	religion = lutheran }
-	define_pop = {	type = laborers	size = 0.580	culture = us_columbia_plateau_culture	religion = lutheran }
-	define_pop = {	type = soldiers	size = 0.060	culture = us_columbia_plateau_culture	religion = lutheran }
-	define_pop = {	type = peasants	size = 0.250	culture = us_columbia_plateau_culture	religion = lutheran }
+kaniksu = {
 	define_pop = {	type = tribesmen	size = 175.907	culture = us_columbia_plateau_culture	religion = lutheran }
 }
 skitswish = {
@@ -95217,13 +94500,7 @@ puyallup = {
 kittikas = {
 	define_pop = {	type = tribesmen	size = 19.910	culture = us_cascadian_culture	religion = lutheran }
 }
-duwamish = {	# Vault 35: 1000 dwellers
-	define_pop = {	type = nobles	size = 0.025	culture = us_cascadian_culture	religion = lutheran }
-	define_pop = {	type = clergy	size = 0.010	culture = us_cascadian_culture	religion = lutheran }
-	define_pop = {	type = burghers	size = 0.075	culture = us_cascadian_culture	religion = lutheran }
-	define_pop = {	type = laborers	size = 0.580	culture = us_cascadian_culture	religion = lutheran }
-	define_pop = {	type = soldiers	size = 0.060	culture = us_cascadian_culture	religion = lutheran }
-	define_pop = {	type = peasants	size = 0.250	culture = us_cascadian_culture	religion = lutheran }
+duwamish = {
 	define_pop = {	type = tribesmen	size = 522.267	culture = us_cascadian_culture	religion = lutheran }
 }
 snohomish = {
@@ -107792,5 +107069,978 @@ poseidon_oil_rig = {	# Enclave
 	define_pop = {	type = burghers	size = 0.080	culture = enclave_culture	religion = lutheran }
 	define_pop = {	type = soldiers	size = 0.150	culture = enclave_culture	religion = lutheran }
 	define_pop = {	type = laborers	size = 0.120	culture = enclave_culture	religion = lutheran }
+}
+
+# Vault locations (2026-12-08, _work/vault_split/apply.py)
+fo_vault_0 = {	# Vault 0: 1000 dwellers (added 2026-12-08, had none)
+	define_pop = {	type = nobles	size = 0.025	culture = us_rocky_mountain_culture	religion = lutheran }
+	define_pop = {	type = clergy	size = 0.010	culture = us_rocky_mountain_culture	religion = lutheran }
+	define_pop = {	type = burghers	size = 0.075	culture = us_rocky_mountain_culture	religion = lutheran }
+	define_pop = {	type = laborers	size = 0.580	culture = us_rocky_mountain_culture	religion = lutheran }
+	define_pop = {	type = soldiers	size = 0.060	culture = us_rocky_mountain_culture	religion = lutheran }
+	define_pop = {	type = peasants	size = 0.250	culture = us_rocky_mountain_culture	religion = lutheran }
+}
+fo_vault_1 = {	# Vault 1: 1000 dwellers
+	define_pop = {	type = nobles	size = 0.025	culture = us_lower_midwest_culture	religion = lutheran }
+	define_pop = {	type = clergy	size = 0.010	culture = us_lower_midwest_culture	religion = lutheran }
+	define_pop = {	type = burghers	size = 0.075	culture = us_lower_midwest_culture	religion = lutheran }
+	define_pop = {	type = laborers	size = 0.580	culture = us_lower_midwest_culture	religion = lutheran }
+	define_pop = {	type = soldiers	size = 0.060	culture = us_lower_midwest_culture	religion = lutheran }
+	define_pop = {	type = peasants	size = 0.250	culture = us_lower_midwest_culture	religion = lutheran }
+}
+fo_vault_2 = {	# Vault 2: 1000 dwellers
+	define_pop = {	type = nobles	size = 0.025	culture = us_texas_heartland_culture	religion = lutheran }
+	define_pop = {	type = clergy	size = 0.010	culture = us_texas_heartland_culture	religion = lutheran }
+	define_pop = {	type = burghers	size = 0.075	culture = us_texas_heartland_culture	religion = lutheran }
+	define_pop = {	type = laborers	size = 0.580	culture = us_texas_heartland_culture	religion = lutheran }
+	define_pop = {	type = soldiers	size = 0.060	culture = us_texas_heartland_culture	religion = lutheran }
+	define_pop = {	type = peasants	size = 0.250	culture = us_texas_heartland_culture	religion = lutheran }
+}
+fo_vault_3 = {	# Vault 3: 1000 dwellers
+	define_pop = {	type = nobles	size = 0.025	culture = us_southwestern_culture	religion = lutheran }
+	define_pop = {	type = clergy	size = 0.010	culture = us_southwestern_culture	religion = lutheran }
+	define_pop = {	type = burghers	size = 0.075	culture = us_southwestern_culture	religion = lutheran }
+	define_pop = {	type = laborers	size = 0.580	culture = us_southwestern_culture	religion = lutheran }
+	define_pop = {	type = soldiers	size = 0.060	culture = us_southwestern_culture	religion = lutheran }
+	define_pop = {	type = peasants	size = 0.250	culture = us_southwestern_culture	religion = lutheran }
+}
+fo_vault_4 = {	# Vault 4: 1000 dwellers
+	define_pop = {	type = nobles	size = 0.025	culture = us_socal_culture	religion = lutheran }
+	define_pop = {	type = clergy	size = 0.010	culture = us_socal_culture	religion = lutheran }
+	define_pop = {	type = burghers	size = 0.075	culture = us_socal_culture	religion = lutheran }
+	define_pop = {	type = laborers	size = 0.580	culture = us_socal_culture	religion = lutheran }
+	define_pop = {	type = soldiers	size = 0.060	culture = us_socal_culture	religion = lutheran }
+	define_pop = {	type = peasants	size = 0.250	culture = us_socal_culture	religion = lutheran }
+}
+fo_vault_5 = {	# Vault 5: 1000 dwellers
+	define_pop = {	type = nobles	size = 0.025	culture = us_texas_heartland_culture	religion = lutheran }
+	define_pop = {	type = clergy	size = 0.010	culture = us_texas_heartland_culture	religion = lutheran }
+	define_pop = {	type = burghers	size = 0.075	culture = us_texas_heartland_culture	religion = lutheran }
+	define_pop = {	type = laborers	size = 0.580	culture = us_texas_heartland_culture	religion = lutheran }
+	define_pop = {	type = soldiers	size = 0.060	culture = us_texas_heartland_culture	religion = lutheran }
+	define_pop = {	type = peasants	size = 0.250	culture = us_texas_heartland_culture	religion = lutheran }
+}
+fo_vault_6 = {	# Vault: 1000 dwellers
+	define_pop = {	type = nobles	size = 0.025	culture = us_cascadian_culture	religion = lutheran }
+	define_pop = {	type = clergy	size = 0.010	culture = us_cascadian_culture	religion = lutheran }
+	define_pop = {	type = burghers	size = 0.075	culture = us_cascadian_culture	religion = lutheran }
+	define_pop = {	type = laborers	size = 0.580	culture = us_cascadian_culture	religion = lutheran }
+	define_pop = {	type = soldiers	size = 0.060	culture = us_cascadian_culture	religion = lutheran }
+	define_pop = {	type = peasants	size = 0.250	culture = us_cascadian_culture	religion = lutheran }
+}
+fo_vault_7 = {	# Vault 7: 1000 dwellers
+	define_pop = {	type = nobles	size = 0.025	culture = us_texas_heartland_culture	religion = lutheran }
+	define_pop = {	type = clergy	size = 0.010	culture = us_texas_heartland_culture	religion = lutheran }
+	define_pop = {	type = burghers	size = 0.075	culture = us_texas_heartland_culture	religion = lutheran }
+	define_pop = {	type = laborers	size = 0.580	culture = us_texas_heartland_culture	religion = lutheran }
+	define_pop = {	type = soldiers	size = 0.060	culture = us_texas_heartland_culture	religion = lutheran }
+	define_pop = {	type = peasants	size = 0.250	culture = us_texas_heartland_culture	religion = lutheran }
+}
+fo_vault_8 = {	# Vault: 1000 dwellers
+	define_pop = {	type = nobles	size = 0.025	culture = us_norcal_culture	religion = lutheran }
+	define_pop = {	type = clergy	size = 0.010	culture = us_norcal_culture	religion = lutheran }
+	define_pop = {	type = burghers	size = 0.075	culture = us_norcal_culture	religion = lutheran }
+	define_pop = {	type = laborers	size = 0.580	culture = us_norcal_culture	religion = lutheran }
+	define_pop = {	type = soldiers	size = 0.060	culture = us_norcal_culture	religion = lutheran }
+	define_pop = {	type = peasants	size = 0.250	culture = us_norcal_culture	religion = lutheran }
+}
+fo_vault_9 = {	# Vault 9: 1000 dwellers
+	define_pop = {	type = nobles	size = 0.025	culture = us_texas_heartland_culture	religion = lutheran }
+	define_pop = {	type = clergy	size = 0.010	culture = us_texas_heartland_culture	religion = lutheran }
+	define_pop = {	type = burghers	size = 0.075	culture = us_texas_heartland_culture	religion = lutheran }
+	define_pop = {	type = laborers	size = 0.580	culture = us_texas_heartland_culture	religion = lutheran }
+	define_pop = {	type = soldiers	size = 0.060	culture = us_texas_heartland_culture	religion = lutheran }
+	define_pop = {	type = peasants	size = 0.250	culture = us_texas_heartland_culture	religion = lutheran }
+}
+fo_vault_10 = {	# Vault 10: 1000 dwellers
+	define_pop = {	type = nobles	size = 0.025	culture = us_new_england_culture	religion = lutheran }
+	define_pop = {	type = clergy	size = 0.010	culture = us_new_england_culture	religion = lutheran }
+	define_pop = {	type = burghers	size = 0.075	culture = us_new_england_culture	religion = lutheran }
+	define_pop = {	type = laborers	size = 0.580	culture = us_new_england_culture	religion = lutheran }
+	define_pop = {	type = soldiers	size = 0.060	culture = us_new_england_culture	religion = lutheran }
+	define_pop = {	type = peasants	size = 0.250	culture = us_new_england_culture	religion = lutheran }
+}
+fo_vault_11 = {	# Vault: 1000 dwellers
+	define_pop = {	type = nobles	size = 0.025	culture = us_southwestern_culture	religion = lutheran }
+	define_pop = {	type = clergy	size = 0.010	culture = us_southwestern_culture	religion = lutheran }
+	define_pop = {	type = burghers	size = 0.075	culture = us_southwestern_culture	religion = lutheran }
+	define_pop = {	type = laborers	size = 0.580	culture = us_southwestern_culture	religion = lutheran }
+	define_pop = {	type = soldiers	size = 0.060	culture = us_southwestern_culture	religion = lutheran }
+	define_pop = {	type = peasants	size = 0.250	culture = us_southwestern_culture	religion = lutheran }
+}
+fo_vault_12 = {	# Vault 12: 1000 dwellers
+	define_pop = {	type = nobles	size = 0.025	culture = us_central_valley_culture	religion = lutheran }
+	define_pop = {	type = clergy	size = 0.010	culture = us_central_valley_culture	religion = lutheran }
+	define_pop = {	type = burghers	size = 0.075	culture = us_central_valley_culture	religion = lutheran }
+	define_pop = {	type = laborers	size = 0.580	culture = us_central_valley_culture	religion = lutheran }
+	define_pop = {	type = soldiers	size = 0.060	culture = us_central_valley_culture	religion = lutheran }
+	define_pop = {	type = peasants	size = 0.250	culture = us_central_valley_culture	religion = lutheran }
+}
+fo_vault_13 = {	# Vault: 1000 dwellers
+	define_pop = {	type = nobles	size = 0.025	culture = us_southwestern_culture	religion = lutheran }
+	define_pop = {	type = clergy	size = 0.010	culture = us_southwestern_culture	religion = lutheran }
+	define_pop = {	type = burghers	size = 0.075	culture = us_southwestern_culture	religion = lutheran }
+	define_pop = {	type = laborers	size = 0.580	culture = us_southwestern_culture	religion = lutheran }
+	define_pop = {	type = soldiers	size = 0.060	culture = us_southwestern_culture	religion = lutheran }
+	define_pop = {	type = peasants	size = 0.250	culture = us_southwestern_culture	religion = lutheran }
+}
+fo_vault_14 = {	# Vault 14: 1000 dwellers
+	define_pop = {	type = nobles	size = 0.025	culture = us_texas_heartland_culture	religion = lutheran }
+	define_pop = {	type = clergy	size = 0.010	culture = us_texas_heartland_culture	religion = lutheran }
+	define_pop = {	type = burghers	size = 0.075	culture = us_texas_heartland_culture	religion = lutheran }
+	define_pop = {	type = laborers	size = 0.580	culture = us_texas_heartland_culture	religion = lutheran }
+	define_pop = {	type = soldiers	size = 0.060	culture = us_texas_heartland_culture	religion = lutheran }
+	define_pop = {	type = peasants	size = 0.250	culture = us_texas_heartland_culture	religion = lutheran }
+}
+fo_vault_15 = {	# Vault: 1000 dwellers
+	define_pop = {	type = nobles	size = 0.025	culture = us_great_basin_culture	religion = lutheran }
+	define_pop = {	type = clergy	size = 0.010	culture = us_great_basin_culture	religion = lutheran }
+	define_pop = {	type = burghers	size = 0.075	culture = us_great_basin_culture	religion = lutheran }
+	define_pop = {	type = laborers	size = 0.580	culture = us_great_basin_culture	religion = lutheran }
+	define_pop = {	type = soldiers	size = 0.060	culture = us_great_basin_culture	religion = lutheran }
+	define_pop = {	type = peasants	size = 0.250	culture = us_great_basin_culture	religion = lutheran }
+}
+fo_vault_16 = {	# Vault 16: 1000 dwellers
+	define_pop = {	type = nobles	size = 0.025	culture = us_southwestern_culture	religion = lutheran }
+	define_pop = {	type = clergy	size = 0.010	culture = us_southwestern_culture	religion = lutheran }
+	define_pop = {	type = burghers	size = 0.075	culture = us_southwestern_culture	religion = lutheran }
+	define_pop = {	type = laborers	size = 0.580	culture = us_southwestern_culture	religion = lutheran }
+	define_pop = {	type = soldiers	size = 0.060	culture = us_southwestern_culture	religion = lutheran }
+	define_pop = {	type = peasants	size = 0.250	culture = us_southwestern_culture	religion = lutheran }
+}
+fo_vault_17 = {	# Vault 17: 1000 dwellers
+	define_pop = {	type = nobles	size = 0.025	culture = us_central_valley_culture	religion = lutheran }
+	define_pop = {	type = clergy	size = 0.010	culture = us_central_valley_culture	religion = lutheran }
+	define_pop = {	type = burghers	size = 0.075	culture = us_central_valley_culture	religion = lutheran }
+	define_pop = {	type = laborers	size = 0.580	culture = us_central_valley_culture	religion = lutheran }
+	define_pop = {	type = soldiers	size = 0.060	culture = us_central_valley_culture	religion = lutheran }
+	define_pop = {	type = peasants	size = 0.250	culture = us_central_valley_culture	religion = lutheran }
+}
+fo_vault_18 = {	# Vault 18: 1000 dwellers
+	define_pop = {	type = nobles	size = 0.025	culture = us_rio_grande_culture	religion = lutheran }
+	define_pop = {	type = clergy	size = 0.010	culture = us_rio_grande_culture	religion = lutheran }
+	define_pop = {	type = burghers	size = 0.075	culture = us_rio_grande_culture	religion = lutheran }
+	define_pop = {	type = laborers	size = 0.580	culture = us_rio_grande_culture	religion = lutheran }
+	define_pop = {	type = soldiers	size = 0.060	culture = us_rio_grande_culture	religion = lutheran }
+	define_pop = {	type = peasants	size = 0.250	culture = us_rio_grande_culture	religion = lutheran }
+}
+fo_vault_19 = {	# Vault 19: 1000 dwellers
+	define_pop = {	type = nobles	size = 0.025	culture = us_southwestern_culture	religion = lutheran }
+	define_pop = {	type = clergy	size = 0.010	culture = us_southwestern_culture	religion = lutheran }
+	define_pop = {	type = burghers	size = 0.075	culture = us_southwestern_culture	religion = lutheran }
+	define_pop = {	type = laborers	size = 0.580	culture = us_southwestern_culture	religion = lutheran }
+	define_pop = {	type = soldiers	size = 0.060	culture = us_southwestern_culture	religion = lutheran }
+	define_pop = {	type = peasants	size = 0.250	culture = us_southwestern_culture	religion = lutheran }
+}
+fo_vault_20 = {	# Vault 20: 1000 dwellers
+	define_pop = {	type = nobles	size = 0.025	culture = us_central_valley_culture	religion = lutheran }
+	define_pop = {	type = clergy	size = 0.010	culture = us_central_valley_culture	religion = lutheran }
+	define_pop = {	type = burghers	size = 0.075	culture = us_central_valley_culture	religion = lutheran }
+	define_pop = {	type = laborers	size = 0.580	culture = us_central_valley_culture	religion = lutheran }
+	define_pop = {	type = soldiers	size = 0.060	culture = us_central_valley_culture	religion = lutheran }
+	define_pop = {	type = peasants	size = 0.250	culture = us_central_valley_culture	religion = lutheran }
+}
+fo_vault_21 = {	# Vault: 1000 dwellers
+	define_pop = {	type = nobles	size = 0.025	culture = us_southwestern_culture	religion = lutheran }
+	define_pop = {	type = clergy	size = 0.010	culture = us_southwestern_culture	religion = lutheran }
+	define_pop = {	type = burghers	size = 0.075	culture = us_southwestern_culture	religion = lutheran }
+	define_pop = {	type = laborers	size = 0.580	culture = us_southwestern_culture	religion = lutheran }
+	define_pop = {	type = soldiers	size = 0.060	culture = us_southwestern_culture	religion = lutheran }
+	define_pop = {	type = peasants	size = 0.250	culture = us_southwestern_culture	religion = lutheran }
+}
+fo_vault_22 = {	# Vault 22: 1000 dwellers
+	define_pop = {	type = nobles	size = 0.025	culture = us_southwestern_culture	religion = lutheran }
+	define_pop = {	type = clergy	size = 0.010	culture = us_southwestern_culture	religion = lutheran }
+	define_pop = {	type = burghers	size = 0.075	culture = us_southwestern_culture	religion = lutheran }
+	define_pop = {	type = laborers	size = 0.580	culture = us_southwestern_culture	religion = lutheran }
+	define_pop = {	type = soldiers	size = 0.060	culture = us_southwestern_culture	religion = lutheran }
+	define_pop = {	type = peasants	size = 0.250	culture = us_southwestern_culture	religion = lutheran }
+}
+fo_vault_23 = {	# Vault 23: 1000 dwellers
+	define_pop = {	type = nobles	size = 0.025	culture = us_central_valley_culture	religion = lutheran }
+	define_pop = {	type = clergy	size = 0.010	culture = us_central_valley_culture	religion = lutheran }
+	define_pop = {	type = burghers	size = 0.075	culture = us_central_valley_culture	religion = lutheran }
+	define_pop = {	type = laborers	size = 0.580	culture = us_central_valley_culture	religion = lutheran }
+	define_pop = {	type = soldiers	size = 0.060	culture = us_central_valley_culture	religion = lutheran }
+	define_pop = {	type = peasants	size = 0.250	culture = us_central_valley_culture	religion = lutheran }
+}
+fo_vault_24 = {	# Vault 24: 1000 dwellers
+	define_pop = {	type = nobles	size = 0.025	culture = us_southwestern_culture	religion = lutheran }
+	define_pop = {	type = clergy	size = 0.010	culture = us_southwestern_culture	religion = lutheran }
+	define_pop = {	type = burghers	size = 0.075	culture = us_southwestern_culture	religion = lutheran }
+	define_pop = {	type = laborers	size = 0.580	culture = us_southwestern_culture	religion = lutheran }
+	define_pop = {	type = soldiers	size = 0.060	culture = us_southwestern_culture	religion = lutheran }
+	define_pop = {	type = peasants	size = 0.250	culture = us_southwestern_culture	religion = lutheran }
+}
+fo_vault_25 = {	# Vault 25: 1000 dwellers
+	define_pop = {	type = nobles	size = 0.025	culture = mx_baja_california_culture	religion = lutheran }
+	define_pop = {	type = clergy	size = 0.010	culture = mx_baja_california_culture	religion = lutheran }
+	define_pop = {	type = burghers	size = 0.075	culture = mx_baja_california_culture	religion = lutheran }
+	define_pop = {	type = laborers	size = 0.580	culture = mx_baja_california_culture	religion = lutheran }
+	define_pop = {	type = soldiers	size = 0.060	culture = mx_baja_california_culture	religion = lutheran }
+	define_pop = {	type = peasants	size = 0.250	culture = mx_baja_california_culture	religion = lutheran }
+}
+fo_vault_26 = {	# Vault 26: 1000 dwellers
+	define_pop = {	type = nobles	size = 0.025	culture = us_socal_culture	religion = lutheran }
+	define_pop = {	type = clergy	size = 0.010	culture = us_socal_culture	religion = lutheran }
+	define_pop = {	type = burghers	size = 0.075	culture = us_socal_culture	religion = lutheran }
+	define_pop = {	type = laborers	size = 0.580	culture = us_socal_culture	religion = lutheran }
+	define_pop = {	type = soldiers	size = 0.060	culture = us_socal_culture	religion = lutheran }
+	define_pop = {	type = peasants	size = 0.250	culture = us_socal_culture	religion = lutheran }
+}
+fo_vault_27 = {	# Vault 27: 2000 dwellers
+	define_pop = {	type = nobles	size = 0.050	culture = us_southern_plains_culture	religion = lutheran }
+	define_pop = {	type = clergy	size = 0.020	culture = us_southern_plains_culture	religion = lutheran }
+	define_pop = {	type = burghers	size = 0.150	culture = us_southern_plains_culture	religion = lutheran }
+	define_pop = {	type = laborers	size = 1.160	culture = us_southern_plains_culture	religion = lutheran }
+	define_pop = {	type = soldiers	size = 0.120	culture = us_southern_plains_culture	religion = lutheran }
+	define_pop = {	type = peasants	size = 0.500	culture = us_southern_plains_culture	religion = lutheran }
+}
+fo_vault_28 = {	# Vault 28: 1000 dwellers
+	define_pop = {	type = nobles	size = 0.025	culture = us_mid_atlantic_south_culture	religion = lutheran }
+	define_pop = {	type = clergy	size = 0.010	culture = us_mid_atlantic_south_culture	religion = lutheran }
+	define_pop = {	type = burghers	size = 0.075	culture = us_mid_atlantic_south_culture	religion = lutheran }
+	define_pop = {	type = laborers	size = 0.580	culture = us_mid_atlantic_south_culture	religion = lutheran }
+	define_pop = {	type = soldiers	size = 0.060	culture = us_mid_atlantic_south_culture	religion = lutheran }
+	define_pop = {	type = peasants	size = 0.250	culture = us_mid_atlantic_south_culture	religion = lutheran }
+}
+fo_vault_29 = {	# Vault: 1000 dwellers
+	define_pop = {	type = nobles	size = 0.025	culture = us_rocky_mountain_culture	religion = lutheran }
+	define_pop = {	type = clergy	size = 0.010	culture = us_rocky_mountain_culture	religion = lutheran }
+	define_pop = {	type = burghers	size = 0.075	culture = us_rocky_mountain_culture	religion = lutheran }
+	define_pop = {	type = laborers	size = 0.580	culture = us_rocky_mountain_culture	religion = lutheran }
+	define_pop = {	type = soldiers	size = 0.060	culture = us_rocky_mountain_culture	religion = lutheran }
+	define_pop = {	type = peasants	size = 0.250	culture = us_rocky_mountain_culture	religion = lutheran }
+}
+fo_vault_30 = {	# Vault 30: 1000 dwellers
+	define_pop = {	type = nobles	size = 0.025	culture = us_lower_midwest_culture	religion = lutheran }
+	define_pop = {	type = clergy	size = 0.010	culture = us_lower_midwest_culture	religion = lutheran }
+	define_pop = {	type = burghers	size = 0.075	culture = us_lower_midwest_culture	religion = lutheran }
+	define_pop = {	type = laborers	size = 0.580	culture = us_lower_midwest_culture	religion = lutheran }
+	define_pop = {	type = soldiers	size = 0.060	culture = us_lower_midwest_culture	religion = lutheran }
+	define_pop = {	type = peasants	size = 0.250	culture = us_lower_midwest_culture	religion = lutheran }
+}
+fo_vault_31 = {	# Vault 31: 300 dwellers
+	define_pop = {	type = nobles	size = 0.007	culture = us_socal_culture	religion = lutheran }
+	define_pop = {	type = clergy	size = 0.003	culture = us_socal_culture	religion = lutheran }
+	define_pop = {	type = burghers	size = 0.022	culture = us_socal_culture	religion = lutheran }
+	define_pop = {	type = laborers	size = 0.174	culture = us_socal_culture	religion = lutheran }
+	define_pop = {	type = soldiers	size = 0.018	culture = us_socal_culture	religion = lutheran }
+	define_pop = {	type = peasants	size = 0.075	culture = us_socal_culture	religion = lutheran }
+}
+fo_vault_32 = {	# Vault 32: 1000 dwellers
+	define_pop = {	type = nobles	size = 0.025	culture = us_socal_culture	religion = lutheran }
+	define_pop = {	type = clergy	size = 0.010	culture = us_socal_culture	religion = lutheran }
+	define_pop = {	type = burghers	size = 0.075	culture = us_socal_culture	religion = lutheran }
+	define_pop = {	type = laborers	size = 0.580	culture = us_socal_culture	religion = lutheran }
+	define_pop = {	type = soldiers	size = 0.060	culture = us_socal_culture	religion = lutheran }
+	define_pop = {	type = peasants	size = 0.250	culture = us_socal_culture	religion = lutheran }
+}
+fo_vault_33 = {	# Vault: 1000 dwellers
+	define_pop = {	type = nobles	size = 0.025	culture = us_socal_culture	religion = lutheran }
+	define_pop = {	type = clergy	size = 0.010	culture = us_socal_culture	religion = lutheran }
+	define_pop = {	type = burghers	size = 0.075	culture = us_socal_culture	religion = lutheran }
+	define_pop = {	type = laborers	size = 0.580	culture = us_socal_culture	religion = lutheran }
+	define_pop = {	type = soldiers	size = 0.060	culture = us_socal_culture	religion = lutheran }
+	define_pop = {	type = peasants	size = 0.250	culture = us_socal_culture	religion = lutheran }
+}
+fo_vault_34 = {	# Vault 34: 1000 dwellers
+	define_pop = {	type = nobles	size = 0.025	culture = us_southwestern_culture	religion = lutheran }
+	define_pop = {	type = clergy	size = 0.010	culture = us_southwestern_culture	religion = lutheran }
+	define_pop = {	type = burghers	size = 0.075	culture = us_southwestern_culture	religion = lutheran }
+	define_pop = {	type = laborers	size = 0.580	culture = us_southwestern_culture	religion = lutheran }
+	define_pop = {	type = soldiers	size = 0.060	culture = us_southwestern_culture	religion = lutheran }
+	define_pop = {	type = peasants	size = 0.250	culture = us_southwestern_culture	religion = lutheran }
+}
+fo_vault_35 = {	# Vault 35: 1000 dwellers
+	define_pop = {	type = nobles	size = 0.025	culture = us_cascadian_culture	religion = lutheran }
+	define_pop = {	type = clergy	size = 0.010	culture = us_cascadian_culture	religion = lutheran }
+	define_pop = {	type = burghers	size = 0.075	culture = us_cascadian_culture	religion = lutheran }
+	define_pop = {	type = laborers	size = 0.580	culture = us_cascadian_culture	religion = lutheran }
+	define_pop = {	type = soldiers	size = 0.060	culture = us_cascadian_culture	religion = lutheran }
+	define_pop = {	type = peasants	size = 0.250	culture = us_cascadian_culture	religion = lutheran }
+}
+fo_vault_36 = {	# Vault 36: 1000 dwellers
+	define_pop = {	type = nobles	size = 0.025	culture = us_lower_midwest_culture	religion = lutheran }
+	define_pop = {	type = clergy	size = 0.010	culture = us_lower_midwest_culture	religion = lutheran }
+	define_pop = {	type = burghers	size = 0.075	culture = us_lower_midwest_culture	religion = lutheran }
+	define_pop = {	type = laborers	size = 0.580	culture = us_lower_midwest_culture	religion = lutheran }
+	define_pop = {	type = soldiers	size = 0.060	culture = us_lower_midwest_culture	religion = lutheran }
+	define_pop = {	type = peasants	size = 0.250	culture = us_lower_midwest_culture	religion = lutheran }
+}
+fo_vault_37 = {	# Vault 37: 1000 dwellers
+	define_pop = {	type = nobles	size = 0.025	culture = us_columbia_plateau_culture	religion = lutheran }
+	define_pop = {	type = clergy	size = 0.010	culture = us_columbia_plateau_culture	religion = lutheran }
+	define_pop = {	type = burghers	size = 0.075	culture = us_columbia_plateau_culture	religion = lutheran }
+	define_pop = {	type = laborers	size = 0.580	culture = us_columbia_plateau_culture	religion = lutheran }
+	define_pop = {	type = soldiers	size = 0.060	culture = us_columbia_plateau_culture	religion = lutheran }
+	define_pop = {	type = peasants	size = 0.250	culture = us_columbia_plateau_culture	religion = lutheran }
+}
+fo_vault_38 = {	# Vault 38: 1000 dwellers
+	define_pop = {	type = nobles	size = 0.025	culture = us_rocky_mountain_culture	religion = lutheran }
+	define_pop = {	type = clergy	size = 0.010	culture = us_rocky_mountain_culture	religion = lutheran }
+	define_pop = {	type = burghers	size = 0.075	culture = us_rocky_mountain_culture	religion = lutheran }
+	define_pop = {	type = laborers	size = 0.580	culture = us_rocky_mountain_culture	religion = lutheran }
+	define_pop = {	type = soldiers	size = 0.060	culture = us_rocky_mountain_culture	religion = lutheran }
+	define_pop = {	type = peasants	size = 0.250	culture = us_rocky_mountain_culture	religion = lutheran }
+}
+fo_vault_39 = {	# Vault 39: 1000 dwellers
+	define_pop = {	type = nobles	size = 0.025	culture = us_texas_heartland_culture	religion = lutheran }
+	define_pop = {	type = clergy	size = 0.010	culture = us_texas_heartland_culture	religion = lutheran }
+	define_pop = {	type = burghers	size = 0.075	culture = us_texas_heartland_culture	religion = lutheran }
+	define_pop = {	type = laborers	size = 0.580	culture = us_texas_heartland_culture	religion = lutheran }
+	define_pop = {	type = soldiers	size = 0.060	culture = us_texas_heartland_culture	religion = lutheran }
+	define_pop = {	type = peasants	size = 0.250	culture = us_texas_heartland_culture	religion = lutheran }
+}
+fo_vault_40 = {	# Vault 40: 1000 dwellers
+	define_pop = {	type = nobles	size = 0.025	culture = us_mid_atlantic_south_culture	religion = lutheran }
+	define_pop = {	type = clergy	size = 0.010	culture = us_mid_atlantic_south_culture	religion = lutheran }
+	define_pop = {	type = burghers	size = 0.075	culture = us_mid_atlantic_south_culture	religion = lutheran }
+	define_pop = {	type = laborers	size = 0.580	culture = us_mid_atlantic_south_culture	religion = lutheran }
+	define_pop = {	type = soldiers	size = 0.060	culture = us_mid_atlantic_south_culture	religion = lutheran }
+	define_pop = {	type = peasants	size = 0.250	culture = us_mid_atlantic_south_culture	religion = lutheran }
+}
+fo_vault_41 = {	# Vault 41: 1000 dwellers
+	define_pop = {	type = nobles	size = 0.025	culture = us_southern_plains_culture	religion = lutheran }
+	define_pop = {	type = clergy	size = 0.010	culture = us_southern_plains_culture	religion = lutheran }
+	define_pop = {	type = burghers	size = 0.075	culture = us_southern_plains_culture	religion = lutheran }
+	define_pop = {	type = laborers	size = 0.580	culture = us_southern_plains_culture	religion = lutheran }
+	define_pop = {	type = soldiers	size = 0.060	culture = us_southern_plains_culture	religion = lutheran }
+	define_pop = {	type = peasants	size = 0.250	culture = us_southern_plains_culture	religion = lutheran }
+}
+fo_vault_42 = {	# Vault 42: 1000 dwellers
+	define_pop = {	type = nobles	size = 0.025	culture = us_deep_south_culture	religion = lutheran }
+	define_pop = {	type = clergy	size = 0.010	culture = us_deep_south_culture	religion = lutheran }
+	define_pop = {	type = burghers	size = 0.075	culture = us_deep_south_culture	religion = lutheran }
+	define_pop = {	type = laborers	size = 0.580	culture = us_deep_south_culture	religion = lutheran }
+	define_pop = {	type = soldiers	size = 0.060	culture = us_deep_south_culture	religion = lutheran }
+	define_pop = {	type = peasants	size = 0.250	culture = us_deep_south_culture	religion = lutheran }
+}
+fo_vault_43 = {	# Vault 43: 31 dwellers
+	define_pop = {	type = nobles	size = 0.001	culture = us_lower_midwest_culture	religion = lutheran }
+	define_pop = {	type = clergy	size = 0.001	culture = us_lower_midwest_culture	religion = lutheran }
+	define_pop = {	type = burghers	size = 0.002	culture = us_lower_midwest_culture	religion = lutheran }
+	define_pop = {	type = laborers	size = 0.018	culture = us_lower_midwest_culture	religion = lutheran }
+	define_pop = {	type = soldiers	size = 0.002	culture = us_lower_midwest_culture	religion = lutheran }
+	define_pop = {	type = peasants	size = 0.008	culture = us_lower_midwest_culture	religion = lutheran }
+}
+fo_vault_44 = {	# Vault 44: 1000 dwellers
+	define_pop = {	type = nobles	size = 0.025	culture = us_northern_appalachian_culture	religion = lutheran }
+	define_pop = {	type = clergy	size = 0.010	culture = us_northern_appalachian_culture	religion = lutheran }
+	define_pop = {	type = burghers	size = 0.075	culture = us_northern_appalachian_culture	religion = lutheran }
+	define_pop = {	type = laborers	size = 0.580	culture = us_northern_appalachian_culture	religion = lutheran }
+	define_pop = {	type = soldiers	size = 0.060	culture = us_northern_appalachian_culture	religion = lutheran }
+	define_pop = {	type = peasants	size = 0.250	culture = us_northern_appalachian_culture	religion = lutheran }
+}
+fo_vault_45 = {	# Vault 45: 1000 dwellers
+	define_pop = {	type = nobles	size = 0.025	culture = us_mid_atlantic_culture	religion = lutheran }
+	define_pop = {	type = clergy	size = 0.010	culture = us_mid_atlantic_culture	religion = lutheran }
+	define_pop = {	type = burghers	size = 0.075	culture = us_mid_atlantic_culture	religion = lutheran }
+	define_pop = {	type = laborers	size = 0.580	culture = us_mid_atlantic_culture	religion = lutheran }
+	define_pop = {	type = soldiers	size = 0.060	culture = us_mid_atlantic_culture	religion = lutheran }
+	define_pop = {	type = peasants	size = 0.250	culture = us_mid_atlantic_culture	religion = lutheran }
+}
+fo_vault_46 = {	# Vault 46: 1000 dwellers
+	define_pop = {	type = nobles	size = 0.025	culture = us_northern_plains_culture	religion = lutheran }
+	define_pop = {	type = clergy	size = 0.010	culture = us_northern_plains_culture	religion = lutheran }
+	define_pop = {	type = burghers	size = 0.075	culture = us_northern_plains_culture	religion = lutheran }
+	define_pop = {	type = laborers	size = 0.580	culture = us_northern_plains_culture	religion = lutheran }
+	define_pop = {	type = soldiers	size = 0.060	culture = us_northern_plains_culture	religion = lutheran }
+	define_pop = {	type = peasants	size = 0.250	culture = us_northern_plains_culture	religion = lutheran }
+}
+fo_vault_47 = {	# Vault 47: 1000 dwellers
+	define_pop = {	type = nobles	size = 0.025	culture = us_northern_plains_culture	religion = lutheran }
+	define_pop = {	type = clergy	size = 0.010	culture = us_northern_plains_culture	religion = lutheran }
+	define_pop = {	type = burghers	size = 0.075	culture = us_northern_plains_culture	religion = lutheran }
+	define_pop = {	type = laborers	size = 0.580	culture = us_northern_plains_culture	religion = lutheran }
+	define_pop = {	type = soldiers	size = 0.060	culture = us_northern_plains_culture	religion = lutheran }
+	define_pop = {	type = peasants	size = 0.250	culture = us_northern_plains_culture	religion = lutheran }
+}
+fo_vault_48 = {	# Vault 48: 1000 dwellers
+	define_pop = {	type = nobles	size = 0.025	culture = us_northern_plains_culture	religion = lutheran }
+	define_pop = {	type = clergy	size = 0.010	culture = us_northern_plains_culture	religion = lutheran }
+	define_pop = {	type = burghers	size = 0.075	culture = us_northern_plains_culture	religion = lutheran }
+	define_pop = {	type = laborers	size = 0.580	culture = us_northern_plains_culture	religion = lutheran }
+	define_pop = {	type = soldiers	size = 0.060	culture = us_northern_plains_culture	religion = lutheran }
+	define_pop = {	type = peasants	size = 0.250	culture = us_northern_plains_culture	religion = lutheran }
+}
+fo_vault_49 = {	# Vault 49: 1000 dwellers
+	define_pop = {	type = nobles	size = 0.025	culture = us_southwestern_culture	religion = lutheran }
+	define_pop = {	type = clergy	size = 0.010	culture = us_southwestern_culture	religion = lutheran }
+	define_pop = {	type = burghers	size = 0.075	culture = us_southwestern_culture	religion = lutheran }
+	define_pop = {	type = laborers	size = 0.580	culture = us_southwestern_culture	religion = lutheran }
+	define_pop = {	type = soldiers	size = 0.060	culture = us_southwestern_culture	religion = lutheran }
+	define_pop = {	type = peasants	size = 0.250	culture = us_southwestern_culture	religion = lutheran }
+}
+fo_vault_50 = {	# Vault 50: 1000 dwellers
+	define_pop = {	type = nobles	size = 0.025	culture = us_southwestern_culture	religion = lutheran }
+	define_pop = {	type = clergy	size = 0.010	culture = us_southwestern_culture	religion = lutheran }
+	define_pop = {	type = burghers	size = 0.075	culture = us_southwestern_culture	religion = lutheran }
+	define_pop = {	type = laborers	size = 0.580	culture = us_southwestern_culture	religion = lutheran }
+	define_pop = {	type = soldiers	size = 0.060	culture = us_southwestern_culture	religion = lutheran }
+	define_pop = {	type = peasants	size = 0.250	culture = us_southwestern_culture	religion = lutheran }
+}
+fo_vault_51 = {	# Vault 51: 1000 dwellers
+	define_pop = {	type = nobles	size = 0.025	culture = us_northern_appalachian_culture	religion = lutheran }
+	define_pop = {	type = clergy	size = 0.010	culture = us_northern_appalachian_culture	religion = lutheran }
+	define_pop = {	type = burghers	size = 0.075	culture = us_northern_appalachian_culture	religion = lutheran }
+	define_pop = {	type = laborers	size = 0.580	culture = us_northern_appalachian_culture	religion = lutheran }
+	define_pop = {	type = soldiers	size = 0.060	culture = us_northern_appalachian_culture	religion = lutheran }
+	define_pop = {	type = peasants	size = 0.250	culture = us_northern_appalachian_culture	religion = lutheran }
+}
+fo_vault_52 = {	# Vault 52: 1000 dwellers
+	define_pop = {	type = nobles	size = 0.025	culture = us_great_basin_culture	religion = lutheran }
+	define_pop = {	type = clergy	size = 0.010	culture = us_great_basin_culture	religion = lutheran }
+	define_pop = {	type = burghers	size = 0.075	culture = us_great_basin_culture	religion = lutheran }
+	define_pop = {	type = laborers	size = 0.580	culture = us_great_basin_culture	religion = lutheran }
+	define_pop = {	type = soldiers	size = 0.060	culture = us_great_basin_culture	religion = lutheran }
+	define_pop = {	type = peasants	size = 0.250	culture = us_great_basin_culture	religion = lutheran }
+}
+fo_vault_53 = {	# Vault 53: 1000 dwellers
+	define_pop = {	type = nobles	size = 0.025	culture = us_mid_atlantic_culture	religion = lutheran }
+	define_pop = {	type = clergy	size = 0.010	culture = us_mid_atlantic_culture	religion = lutheran }
+	define_pop = {	type = burghers	size = 0.075	culture = us_mid_atlantic_culture	religion = lutheran }
+	define_pop = {	type = laborers	size = 0.580	culture = us_mid_atlantic_culture	religion = lutheran }
+	define_pop = {	type = soldiers	size = 0.060	culture = us_mid_atlantic_culture	religion = lutheran }
+	define_pop = {	type = peasants	size = 0.250	culture = us_mid_atlantic_culture	religion = lutheran }
+}
+fo_vault_54 = {	# Vault 54: 1000 dwellers
+	define_pop = {	type = nobles	size = 0.025	culture = us_great_basin_culture	religion = lutheran }
+	define_pop = {	type = clergy	size = 0.010	culture = us_great_basin_culture	religion = lutheran }
+	define_pop = {	type = burghers	size = 0.075	culture = us_great_basin_culture	religion = lutheran }
+	define_pop = {	type = laborers	size = 0.580	culture = us_great_basin_culture	religion = lutheran }
+	define_pop = {	type = soldiers	size = 0.060	culture = us_great_basin_culture	religion = lutheran }
+	define_pop = {	type = peasants	size = 0.250	culture = us_great_basin_culture	religion = lutheran }
+}
+fo_vault_55 = {	# Vault 55: 1000 dwellers
+	define_pop = {	type = nobles	size = 0.025	culture = us_great_lakes_culture	religion = lutheran }
+	define_pop = {	type = clergy	size = 0.010	culture = us_great_lakes_culture	religion = lutheran }
+	define_pop = {	type = burghers	size = 0.075	culture = us_great_lakes_culture	religion = lutheran }
+	define_pop = {	type = laborers	size = 0.580	culture = us_great_lakes_culture	religion = lutheran }
+	define_pop = {	type = soldiers	size = 0.060	culture = us_great_lakes_culture	religion = lutheran }
+	define_pop = {	type = peasants	size = 0.250	culture = us_great_lakes_culture	religion = lutheran }
+}
+fo_vault_56 = {	# Vault 56: 1000 dwellers
+	define_pop = {	type = nobles	size = 0.025	culture = us_upper_south_culture	religion = lutheran }
+	define_pop = {	type = clergy	size = 0.010	culture = us_upper_south_culture	religion = lutheran }
+	define_pop = {	type = burghers	size = 0.075	culture = us_upper_south_culture	religion = lutheran }
+	define_pop = {	type = laborers	size = 0.580	culture = us_upper_south_culture	religion = lutheran }
+	define_pop = {	type = soldiers	size = 0.060	culture = us_upper_south_culture	religion = lutheran }
+	define_pop = {	type = peasants	size = 0.250	culture = us_upper_south_culture	religion = lutheran }
+}
+fo_vault_57 = {	# Vault 57: 1000 dwellers
+	define_pop = {	type = nobles	size = 0.025	culture = us_lower_midwest_culture	religion = lutheran }
+	define_pop = {	type = clergy	size = 0.010	culture = us_lower_midwest_culture	religion = lutheran }
+	define_pop = {	type = burghers	size = 0.075	culture = us_lower_midwest_culture	religion = lutheran }
+	define_pop = {	type = laborers	size = 0.580	culture = us_lower_midwest_culture	religion = lutheran }
+	define_pop = {	type = soldiers	size = 0.060	culture = us_lower_midwest_culture	religion = lutheran }
+	define_pop = {	type = peasants	size = 0.250	culture = us_lower_midwest_culture	religion = lutheran }
+}
+fo_vault_58 = {	# Vault 58: 1000 dwellers
+	define_pop = {	type = nobles	size = 0.025	culture = us_southern_plains_culture	religion = lutheran }
+	define_pop = {	type = clergy	size = 0.010	culture = us_southern_plains_culture	religion = lutheran }
+	define_pop = {	type = burghers	size = 0.075	culture = us_southern_plains_culture	religion = lutheran }
+	define_pop = {	type = laborers	size = 0.580	culture = us_southern_plains_culture	religion = lutheran }
+	define_pop = {	type = soldiers	size = 0.060	culture = us_southern_plains_culture	religion = lutheran }
+	define_pop = {	type = peasants	size = 0.250	culture = us_southern_plains_culture	religion = lutheran }
+}
+fo_vault_59 = {	# Vault 59: 1000 dwellers
+	define_pop = {	type = nobles	size = 0.025	culture = us_cajun_culture	religion = lutheran }
+	define_pop = {	type = clergy	size = 0.010	culture = us_cajun_culture	religion = lutheran }
+	define_pop = {	type = burghers	size = 0.075	culture = us_cajun_culture	religion = lutheran }
+	define_pop = {	type = laborers	size = 0.580	culture = us_cajun_culture	religion = lutheran }
+	define_pop = {	type = soldiers	size = 0.060	culture = us_cajun_culture	religion = lutheran }
+	define_pop = {	type = peasants	size = 0.250	culture = us_cajun_culture	religion = lutheran }
+}
+fo_vault_60 = {	# Vault 60: 1000 dwellers
+	define_pop = {	type = nobles	size = 0.025	culture = us_upper_midwest_culture	religion = lutheran }
+	define_pop = {	type = clergy	size = 0.010	culture = us_upper_midwest_culture	religion = lutheran }
+	define_pop = {	type = burghers	size = 0.075	culture = us_upper_midwest_culture	religion = lutheran }
+	define_pop = {	type = laborers	size = 0.580	culture = us_upper_midwest_culture	religion = lutheran }
+	define_pop = {	type = soldiers	size = 0.060	culture = us_upper_midwest_culture	religion = lutheran }
+	define_pop = {	type = peasants	size = 0.250	culture = us_upper_midwest_culture	religion = lutheran }
+}
+fo_vault_61 = {	# Vault 61: 1000 dwellers
+	define_pop = {	type = nobles	size = 0.025	culture = us_northwoods_culture	religion = lutheran }
+	define_pop = {	type = clergy	size = 0.010	culture = us_northwoods_culture	religion = lutheran }
+	define_pop = {	type = burghers	size = 0.075	culture = us_northwoods_culture	religion = lutheran }
+	define_pop = {	type = laborers	size = 0.580	culture = us_northwoods_culture	religion = lutheran }
+	define_pop = {	type = soldiers	size = 0.060	culture = us_northwoods_culture	religion = lutheran }
+	define_pop = {	type = peasants	size = 0.250	culture = us_northwoods_culture	religion = lutheran }
+}
+fo_vault_62 = {	# Vault 62: 1000 dwellers
+	define_pop = {	type = nobles	size = 0.025	culture = us_lower_midwest_culture	religion = lutheran }
+	define_pop = {	type = clergy	size = 0.010	culture = us_lower_midwest_culture	religion = lutheran }
+	define_pop = {	type = burghers	size = 0.075	culture = us_lower_midwest_culture	religion = lutheran }
+	define_pop = {	type = laborers	size = 0.580	culture = us_lower_midwest_culture	religion = lutheran }
+	define_pop = {	type = soldiers	size = 0.060	culture = us_lower_midwest_culture	religion = lutheran }
+	define_pop = {	type = peasants	size = 0.250	culture = us_lower_midwest_culture	religion = lutheran }
+}
+fo_vault_63 = {	# Vault 63: 1000 dwellers
+	define_pop = {	type = nobles	size = 0.025	culture = us_southern_appalachian_culture	religion = lutheran }
+	define_pop = {	type = clergy	size = 0.010	culture = us_southern_appalachian_culture	religion = lutheran }
+	define_pop = {	type = burghers	size = 0.075	culture = us_southern_appalachian_culture	religion = lutheran }
+	define_pop = {	type = laborers	size = 0.580	culture = us_southern_appalachian_culture	religion = lutheran }
+	define_pop = {	type = soldiers	size = 0.060	culture = us_southern_appalachian_culture	religion = lutheran }
+	define_pop = {	type = peasants	size = 0.250	culture = us_southern_appalachian_culture	religion = lutheran }
+}
+fo_vault_64 = {	# Vault 64: 1000 dwellers
+	define_pop = {	type = nobles	size = 0.025	culture = us_rocky_mountain_culture	religion = lutheran }
+	define_pop = {	type = clergy	size = 0.010	culture = us_rocky_mountain_culture	religion = lutheran }
+	define_pop = {	type = burghers	size = 0.075	culture = us_rocky_mountain_culture	religion = lutheran }
+	define_pop = {	type = laborers	size = 0.580	culture = us_rocky_mountain_culture	religion = lutheran }
+	define_pop = {	type = soldiers	size = 0.060	culture = us_rocky_mountain_culture	religion = lutheran }
+	define_pop = {	type = peasants	size = 0.250	culture = us_rocky_mountain_culture	religion = lutheran }
+}
+fo_vault_65 = {	# Vault 65: 1000 dwellers
+	define_pop = {	type = nobles	size = 0.025	culture = us_northern_appalachian_culture	religion = lutheran }
+	define_pop = {	type = clergy	size = 0.010	culture = us_northern_appalachian_culture	religion = lutheran }
+	define_pop = {	type = burghers	size = 0.075	culture = us_northern_appalachian_culture	religion = lutheran }
+	define_pop = {	type = laborers	size = 0.580	culture = us_northern_appalachian_culture	religion = lutheran }
+	define_pop = {	type = soldiers	size = 0.060	culture = us_northern_appalachian_culture	religion = lutheran }
+	define_pop = {	type = peasants	size = 0.250	culture = us_northern_appalachian_culture	religion = lutheran }
+}
+fo_vault_66 = {	# Vault 66: 1000 dwellers
+	define_pop = {	type = nobles	size = 0.025	culture = us_rocky_mountain_culture	religion = lutheran }
+	define_pop = {	type = clergy	size = 0.010	culture = us_rocky_mountain_culture	religion = lutheran }
+	define_pop = {	type = burghers	size = 0.075	culture = us_rocky_mountain_culture	religion = lutheran }
+	define_pop = {	type = laborers	size = 0.580	culture = us_rocky_mountain_culture	religion = lutheran }
+	define_pop = {	type = soldiers	size = 0.060	culture = us_rocky_mountain_culture	religion = lutheran }
+	define_pop = {	type = peasants	size = 0.250	culture = us_rocky_mountain_culture	religion = lutheran }
+}
+fo_vault_67 = {	# Vault 67: 1000 dwellers
+	define_pop = {	type = nobles	size = 0.025	culture = us_nyc_metro_culture	religion = lutheran }
+	define_pop = {	type = clergy	size = 0.010	culture = us_nyc_metro_culture	religion = lutheran }
+	define_pop = {	type = burghers	size = 0.075	culture = us_nyc_metro_culture	religion = lutheran }
+	define_pop = {	type = laborers	size = 0.580	culture = us_nyc_metro_culture	religion = lutheran }
+	define_pop = {	type = soldiers	size = 0.060	culture = us_nyc_metro_culture	religion = lutheran }
+	define_pop = {	type = peasants	size = 0.250	culture = us_nyc_metro_culture	religion = lutheran }
+}
+fo_vault_68 = {	# Vault 68: 1000 dwellers
+	define_pop = {	type = nobles	size = 0.025	culture = us_northern_appalachian_culture	religion = lutheran }
+	define_pop = {	type = clergy	size = 0.010	culture = us_northern_appalachian_culture	religion = lutheran }
+	define_pop = {	type = burghers	size = 0.075	culture = us_northern_appalachian_culture	religion = lutheran }
+	define_pop = {	type = laborers	size = 0.580	culture = us_northern_appalachian_culture	religion = lutheran }
+	define_pop = {	type = soldiers	size = 0.060	culture = us_northern_appalachian_culture	religion = lutheran }
+	define_pop = {	type = peasants	size = 0.250	culture = us_northern_appalachian_culture	religion = lutheran }
+}
+fo_vault_69 = {	# Vault 69: 1000 dwellers
+	define_pop = {	type = nobles	size = 0.025	culture = us_cajun_culture	religion = lutheran }
+	define_pop = {	type = clergy	size = 0.010	culture = us_cajun_culture	religion = lutheran }
+	define_pop = {	type = burghers	size = 0.075	culture = us_cajun_culture	religion = lutheran }
+	define_pop = {	type = laborers	size = 0.580	culture = us_cajun_culture	religion = lutheran }
+	define_pop = {	type = soldiers	size = 0.060	culture = us_cajun_culture	religion = lutheran }
+	define_pop = {	type = peasants	size = 0.250	culture = us_cajun_culture	religion = lutheran }
+}
+fo_vault_70 = {	# Vault: 1000 dwellers
+	define_pop = {	type = nobles	size = 0.025	culture = us_great_basin_culture	religion = lutheran }
+	define_pop = {	type = clergy	size = 0.010	culture = us_great_basin_culture	religion = lutheran }
+	define_pop = {	type = burghers	size = 0.075	culture = us_great_basin_culture	religion = lutheran }
+	define_pop = {	type = laborers	size = 0.580	culture = us_great_basin_culture	religion = lutheran }
+	define_pop = {	type = soldiers	size = 0.060	culture = us_great_basin_culture	religion = lutheran }
+	define_pop = {	type = peasants	size = 0.250	culture = us_great_basin_culture	religion = lutheran }
+}
+fo_vault_71 = {	# Vault 71: 1000 dwellers
+	define_pop = {	type = nobles	size = 0.025	culture = us_upstate_ny_culture	religion = lutheran }
+	define_pop = {	type = clergy	size = 0.010	culture = us_upstate_ny_culture	religion = lutheran }
+	define_pop = {	type = burghers	size = 0.075	culture = us_upstate_ny_culture	religion = lutheran }
+	define_pop = {	type = laborers	size = 0.580	culture = us_upstate_ny_culture	religion = lutheran }
+	define_pop = {	type = soldiers	size = 0.060	culture = us_upstate_ny_culture	religion = lutheran }
+	define_pop = {	type = peasants	size = 0.250	culture = us_upstate_ny_culture	religion = lutheran }
+}
+fo_vault_72 = {	# Vault 72: 1000 dwellers
+	define_pop = {	type = nobles	size = 0.025	culture = us_mid_atlantic_south_culture	religion = lutheran }
+	define_pop = {	type = clergy	size = 0.010	culture = us_mid_atlantic_south_culture	religion = lutheran }
+	define_pop = {	type = burghers	size = 0.075	culture = us_mid_atlantic_south_culture	religion = lutheran }
+	define_pop = {	type = laborers	size = 0.580	culture = us_mid_atlantic_south_culture	religion = lutheran }
+	define_pop = {	type = soldiers	size = 0.060	culture = us_mid_atlantic_south_culture	religion = lutheran }
+	define_pop = {	type = peasants	size = 0.250	culture = us_mid_atlantic_south_culture	religion = lutheran }
+}
+fo_vault_73 = {	# Vault 73: 1000 dwellers
+	define_pop = {	type = nobles	size = 0.025	culture = us_mid_atlantic_south_culture	religion = lutheran }
+	define_pop = {	type = clergy	size = 0.010	culture = us_mid_atlantic_south_culture	religion = lutheran }
+	define_pop = {	type = burghers	size = 0.075	culture = us_mid_atlantic_south_culture	religion = lutheran }
+	define_pop = {	type = laborers	size = 0.580	culture = us_mid_atlantic_south_culture	religion = lutheran }
+	define_pop = {	type = soldiers	size = 0.060	culture = us_mid_atlantic_south_culture	religion = lutheran }
+	define_pop = {	type = peasants	size = 0.250	culture = us_mid_atlantic_south_culture	religion = lutheran }
+}
+fo_vault_74 = {	# Vault 74: 1000 dwellers
+	define_pop = {	type = nobles	size = 0.025	culture = us_norcal_culture	religion = lutheran }
+	define_pop = {	type = clergy	size = 0.010	culture = us_norcal_culture	religion = lutheran }
+	define_pop = {	type = burghers	size = 0.075	culture = us_norcal_culture	religion = lutheran }
+	define_pop = {	type = laborers	size = 0.580	culture = us_norcal_culture	religion = lutheran }
+	define_pop = {	type = soldiers	size = 0.060	culture = us_norcal_culture	religion = lutheran }
+	define_pop = {	type = peasants	size = 0.250	culture = us_norcal_culture	religion = lutheran }
+}
+fo_vault_75 = {	# Vault 75: 1000 dwellers
+	define_pop = {	type = nobles	size = 0.025	culture = us_new_england_culture	religion = lutheran }
+	define_pop = {	type = clergy	size = 0.010	culture = us_new_england_culture	religion = lutheran }
+	define_pop = {	type = burghers	size = 0.075	culture = us_new_england_culture	religion = lutheran }
+	define_pop = {	type = laborers	size = 0.580	culture = us_new_england_culture	religion = lutheran }
+	define_pop = {	type = soldiers	size = 0.060	culture = us_new_england_culture	religion = lutheran }
+	define_pop = {	type = peasants	size = 0.250	culture = us_new_england_culture	religion = lutheran }
+}
+fo_vault_76 = {	# Vault: 1000 dwellers
+	define_pop = {	type = nobles	size = 0.025	culture = us_northern_appalachian_culture	religion = lutheran }
+	define_pop = {	type = clergy	size = 0.010	culture = us_northern_appalachian_culture	religion = lutheran }
+	define_pop = {	type = burghers	size = 0.075	culture = us_northern_appalachian_culture	religion = lutheran }
+	define_pop = {	type = laborers	size = 0.580	culture = us_northern_appalachian_culture	religion = lutheran }
+	define_pop = {	type = soldiers	size = 0.060	culture = us_northern_appalachian_culture	religion = lutheran }
+	define_pop = {	type = peasants	size = 0.250	culture = us_northern_appalachian_culture	religion = lutheran }
+}
+fo_vault_77 = {	# Vault 77: 1 dwellers
+	define_pop = {	type = nobles	size = 0.001	culture = us_upper_south_culture	religion = lutheran }
+}
+fo_vault_78 = {	# Vault 78: 1000 dwellers
+	define_pop = {	type = nobles	size = 0.025	culture = us_ohio_valley_culture	religion = lutheran }
+	define_pop = {	type = clergy	size = 0.010	culture = us_ohio_valley_culture	religion = lutheran }
+	define_pop = {	type = burghers	size = 0.075	culture = us_ohio_valley_culture	religion = lutheran }
+	define_pop = {	type = laborers	size = 0.580	culture = us_ohio_valley_culture	religion = lutheran }
+	define_pop = {	type = soldiers	size = 0.060	culture = us_ohio_valley_culture	religion = lutheran }
+	define_pop = {	type = peasants	size = 0.250	culture = us_ohio_valley_culture	religion = lutheran }
+}
+fo_vault_79 = {	# Vault 79: 400 dwellers
+	define_pop = {	type = nobles	size = 0.010	culture = us_southern_appalachian_culture	religion = lutheran }
+	define_pop = {	type = clergy	size = 0.004	culture = us_southern_appalachian_culture	religion = lutheran }
+	define_pop = {	type = burghers	size = 0.030	culture = us_southern_appalachian_culture	religion = lutheran }
+	define_pop = {	type = laborers	size = 0.232	culture = us_southern_appalachian_culture	religion = lutheran }
+	define_pop = {	type = soldiers	size = 0.024	culture = us_southern_appalachian_culture	religion = lutheran }
+	define_pop = {	type = peasants	size = 0.100	culture = us_southern_appalachian_culture	religion = lutheran }
+}
+fo_vault_80 = {	# Vault 80: 1000 dwellers
+	define_pop = {	type = nobles	size = 0.025	culture = us_ohio_valley_culture	religion = lutheran }
+	define_pop = {	type = clergy	size = 0.010	culture = us_ohio_valley_culture	religion = lutheran }
+	define_pop = {	type = burghers	size = 0.075	culture = us_ohio_valley_culture	religion = lutheran }
+	define_pop = {	type = laborers	size = 0.580	culture = us_ohio_valley_culture	religion = lutheran }
+	define_pop = {	type = soldiers	size = 0.060	culture = us_ohio_valley_culture	religion = lutheran }
+	define_pop = {	type = peasants	size = 0.250	culture = us_ohio_valley_culture	religion = lutheran }
+}
+fo_vault_81 = {	# Vault: 1000 dwellers
+	define_pop = {	type = nobles	size = 0.025	culture = us_new_england_culture	religion = lutheran }
+	define_pop = {	type = clergy	size = 0.010	culture = us_new_england_culture	religion = lutheran }
+	define_pop = {	type = burghers	size = 0.075	culture = us_new_england_culture	religion = lutheran }
+	define_pop = {	type = laborers	size = 0.580	culture = us_new_england_culture	religion = lutheran }
+	define_pop = {	type = soldiers	size = 0.060	culture = us_new_england_culture	religion = lutheran }
+	define_pop = {	type = peasants	size = 0.250	culture = us_new_england_culture	religion = lutheran }
+}
+fo_vault_82 = {	# Vault 82: 1000 dwellers
+	define_pop = {	type = nobles	size = 0.025	culture = us_southern_plains_culture	religion = lutheran }
+	define_pop = {	type = clergy	size = 0.010	culture = us_southern_plains_culture	religion = lutheran }
+	define_pop = {	type = burghers	size = 0.075	culture = us_southern_plains_culture	religion = lutheran }
+	define_pop = {	type = laborers	size = 0.580	culture = us_southern_plains_culture	religion = lutheran }
+	define_pop = {	type = soldiers	size = 0.060	culture = us_southern_plains_culture	religion = lutheran }
+	define_pop = {	type = peasants	size = 0.250	culture = us_southern_plains_culture	religion = lutheran }
+}
+fo_vault_83 = {	# Vault 83: 1000 dwellers
+	define_pop = {	type = nobles	size = 0.025	culture = us_southern_plains_culture	religion = lutheran }
+	define_pop = {	type = clergy	size = 0.010	culture = us_southern_plains_culture	religion = lutheran }
+	define_pop = {	type = burghers	size = 0.075	culture = us_southern_plains_culture	religion = lutheran }
+	define_pop = {	type = laborers	size = 0.580	culture = us_southern_plains_culture	religion = lutheran }
+	define_pop = {	type = soldiers	size = 0.060	culture = us_southern_plains_culture	religion = lutheran }
+	define_pop = {	type = peasants	size = 0.250	culture = us_southern_plains_culture	religion = lutheran }
+}
+fo_vault_84 = {	# Vault 84: 1000 dwellers
+	define_pop = {	type = nobles	size = 0.025	culture = us_cascadian_culture	religion = lutheran }
+	define_pop = {	type = clergy	size = 0.010	culture = us_cascadian_culture	religion = lutheran }
+	define_pop = {	type = burghers	size = 0.075	culture = us_cascadian_culture	religion = lutheran }
+	define_pop = {	type = laborers	size = 0.580	culture = us_cascadian_culture	religion = lutheran }
+	define_pop = {	type = soldiers	size = 0.060	culture = us_cascadian_culture	religion = lutheran }
+	define_pop = {	type = peasants	size = 0.250	culture = us_cascadian_culture	religion = lutheran }
+}
+fo_vault_85 = {	# Vault 85: 1000 dwellers
+	define_pop = {	type = nobles	size = 0.025	culture = us_cascadian_culture	religion = lutheran }
+	define_pop = {	type = clergy	size = 0.010	culture = us_cascadian_culture	religion = lutheran }
+	define_pop = {	type = burghers	size = 0.075	culture = us_cascadian_culture	religion = lutheran }
+	define_pop = {	type = laborers	size = 0.580	culture = us_cascadian_culture	religion = lutheran }
+	define_pop = {	type = soldiers	size = 0.060	culture = us_cascadian_culture	religion = lutheran }
+	define_pop = {	type = peasants	size = 0.250	culture = us_cascadian_culture	religion = lutheran }
+}
+fo_vault_86 = {	# Vault 86: 1000 dwellers
+	define_pop = {	type = nobles	size = 0.025	culture = us_deep_south_culture	religion = lutheran }
+	define_pop = {	type = clergy	size = 0.010	culture = us_deep_south_culture	religion = lutheran }
+	define_pop = {	type = burghers	size = 0.075	culture = us_deep_south_culture	religion = lutheran }
+	define_pop = {	type = laborers	size = 0.580	culture = us_deep_south_culture	religion = lutheran }
+	define_pop = {	type = soldiers	size = 0.060	culture = us_deep_south_culture	religion = lutheran }
+	define_pop = {	type = peasants	size = 0.250	culture = us_deep_south_culture	religion = lutheran }
+}
+fo_vault_87 = {	# Vault 87: 1000 dwellers
+	define_pop = {	type = nobles	size = 0.025	culture = us_southern_appalachian_culture	religion = lutheran }
+	define_pop = {	type = clergy	size = 0.010	culture = us_southern_appalachian_culture	religion = lutheran }
+	define_pop = {	type = burghers	size = 0.075	culture = us_southern_appalachian_culture	religion = lutheran }
+	define_pop = {	type = laborers	size = 0.580	culture = us_southern_appalachian_culture	religion = lutheran }
+	define_pop = {	type = soldiers	size = 0.060	culture = us_southern_appalachian_culture	religion = lutheran }
+	define_pop = {	type = peasants	size = 0.250	culture = us_southern_appalachian_culture	religion = lutheran }
+}
+fo_vault_88 = {	# Vault 88: 500 dwellers
+	define_pop = {	type = nobles	size = 0.013	culture = us_new_england_culture	religion = lutheran }
+	define_pop = {	type = clergy	size = 0.005	culture = us_new_england_culture	religion = lutheran }
+	define_pop = {	type = burghers	size = 0.037	culture = us_new_england_culture	religion = lutheran }
+	define_pop = {	type = laborers	size = 0.290	culture = us_new_england_culture	religion = lutheran }
+	define_pop = {	type = soldiers	size = 0.030	culture = us_new_england_culture	religion = lutheran }
+	define_pop = {	type = peasants	size = 0.125	culture = us_new_england_culture	religion = lutheran }
+}
+fo_vault_89 = {	# Vault 89: 1000 dwellers
+	define_pop = {	type = nobles	size = 0.025	culture = us_upper_midwest_culture	religion = lutheran }
+	define_pop = {	type = clergy	size = 0.010	culture = us_upper_midwest_culture	religion = lutheran }
+	define_pop = {	type = burghers	size = 0.075	culture = us_upper_midwest_culture	religion = lutheran }
+	define_pop = {	type = laborers	size = 0.580	culture = us_upper_midwest_culture	religion = lutheran }
+	define_pop = {	type = soldiers	size = 0.060	culture = us_upper_midwest_culture	religion = lutheran }
+	define_pop = {	type = peasants	size = 0.250	culture = us_upper_midwest_culture	religion = lutheran }
+}
+fo_vault_90 = {	# Vault 90: 1000 dwellers
+	define_pop = {	type = nobles	size = 0.025	culture = us_deep_south_culture	religion = lutheran }
+	define_pop = {	type = clergy	size = 0.010	culture = us_deep_south_culture	religion = lutheran }
+	define_pop = {	type = burghers	size = 0.075	culture = us_deep_south_culture	religion = lutheran }
+	define_pop = {	type = laborers	size = 0.580	culture = us_deep_south_culture	religion = lutheran }
+	define_pop = {	type = soldiers	size = 0.060	culture = us_deep_south_culture	religion = lutheran }
+	define_pop = {	type = peasants	size = 0.250	culture = us_deep_south_culture	religion = lutheran }
+}
+fo_vault_91 = {	# Vault 91: 1000 dwellers
+	define_pop = {	type = nobles	size = 0.025	culture = us_southwestern_culture	religion = lutheran }
+	define_pop = {	type = clergy	size = 0.010	culture = us_southwestern_culture	religion = lutheran }
+	define_pop = {	type = burghers	size = 0.075	culture = us_southwestern_culture	religion = lutheran }
+	define_pop = {	type = laborers	size = 0.580	culture = us_southwestern_culture	religion = lutheran }
+	define_pop = {	type = soldiers	size = 0.060	culture = us_southwestern_culture	religion = lutheran }
+	define_pop = {	type = peasants	size = 0.250	culture = us_southwestern_culture	religion = lutheran }
+}
+fo_vault_92 = {	# Vault 92: 1000 dwellers
+	define_pop = {	type = nobles	size = 0.025	culture = us_mid_atlantic_culture	religion = lutheran }
+	define_pop = {	type = clergy	size = 0.010	culture = us_mid_atlantic_culture	religion = lutheran }
+	define_pop = {	type = burghers	size = 0.075	culture = us_mid_atlantic_culture	religion = lutheran }
+	define_pop = {	type = laborers	size = 0.580	culture = us_mid_atlantic_culture	religion = lutheran }
+	define_pop = {	type = soldiers	size = 0.060	culture = us_mid_atlantic_culture	religion = lutheran }
+	define_pop = {	type = peasants	size = 0.250	culture = us_mid_atlantic_culture	religion = lutheran }
+}
+fo_vault_93 = {	# Vault 93: 1000 dwellers
+	define_pop = {	type = nobles	size = 0.025	culture = us_northern_plains_culture	religion = lutheran }
+	define_pop = {	type = clergy	size = 0.010	culture = us_northern_plains_culture	religion = lutheran }
+	define_pop = {	type = burghers	size = 0.075	culture = us_northern_plains_culture	religion = lutheran }
+	define_pop = {	type = laborers	size = 0.580	culture = us_northern_plains_culture	religion = lutheran }
+	define_pop = {	type = soldiers	size = 0.060	culture = us_northern_plains_culture	religion = lutheran }
+	define_pop = {	type = peasants	size = 0.250	culture = us_northern_plains_culture	religion = lutheran }
+}
+fo_vault_94 = {	# Vault 94: 1000 dwellers
+	define_pop = {	type = nobles	size = 0.025	culture = us_northern_appalachian_culture	religion = lutheran }
+	define_pop = {	type = clergy	size = 0.010	culture = us_northern_appalachian_culture	religion = lutheran }
+	define_pop = {	type = burghers	size = 0.075	culture = us_northern_appalachian_culture	religion = lutheran }
+	define_pop = {	type = laborers	size = 0.580	culture = us_northern_appalachian_culture	religion = lutheran }
+	define_pop = {	type = soldiers	size = 0.060	culture = us_northern_appalachian_culture	religion = lutheran }
+	define_pop = {	type = peasants	size = 0.250	culture = us_northern_appalachian_culture	religion = lutheran }
+}
+fo_vault_95 = {	# Vault: 1000 dwellers
+	define_pop = {	type = nobles	size = 0.025	culture = us_new_england_culture	religion = lutheran }
+	define_pop = {	type = clergy	size = 0.010	culture = us_new_england_culture	religion = lutheran }
+	define_pop = {	type = burghers	size = 0.075	culture = us_new_england_culture	religion = lutheran }
+	define_pop = {	type = laborers	size = 0.580	culture = us_new_england_culture	religion = lutheran }
+	define_pop = {	type = soldiers	size = 0.060	culture = us_new_england_culture	religion = lutheran }
+	define_pop = {	type = peasants	size = 0.250	culture = us_new_england_culture	religion = lutheran }
+}
+fo_vault_96 = {	# Vault 96: 1000 dwellers
+	define_pop = {	type = nobles	size = 0.025	culture = us_southern_appalachian_culture	religion = lutheran }
+	define_pop = {	type = clergy	size = 0.010	culture = us_southern_appalachian_culture	religion = lutheran }
+	define_pop = {	type = burghers	size = 0.075	culture = us_southern_appalachian_culture	religion = lutheran }
+	define_pop = {	type = laborers	size = 0.580	culture = us_southern_appalachian_culture	religion = lutheran }
+	define_pop = {	type = soldiers	size = 0.060	culture = us_southern_appalachian_culture	religion = lutheran }
+	define_pop = {	type = peasants	size = 0.250	culture = us_southern_appalachian_culture	religion = lutheran }
+}
+fo_vault_97 = {	# Vault 97: 1000 dwellers
+	define_pop = {	type = nobles	size = 0.025	culture = us_deep_south_culture	religion = lutheran }
+	define_pop = {	type = clergy	size = 0.010	culture = us_deep_south_culture	religion = lutheran }
+	define_pop = {	type = burghers	size = 0.075	culture = us_deep_south_culture	religion = lutheran }
+	define_pop = {	type = laborers	size = 0.580	culture = us_deep_south_culture	religion = lutheran }
+	define_pop = {	type = soldiers	size = 0.060	culture = us_deep_south_culture	religion = lutheran }
+	define_pop = {	type = peasants	size = 0.250	culture = us_deep_south_culture	religion = lutheran }
+}
+fo_vault_98 = {	# Vault 98: 1000 dwellers
+	define_pop = {	type = nobles	size = 0.025	culture = us_lower_midwest_culture	religion = lutheran }
+	define_pop = {	type = clergy	size = 0.010	culture = us_lower_midwest_culture	religion = lutheran }
+	define_pop = {	type = burghers	size = 0.075	culture = us_lower_midwest_culture	religion = lutheran }
+	define_pop = {	type = laborers	size = 0.580	culture = us_lower_midwest_culture	religion = lutheran }
+	define_pop = {	type = soldiers	size = 0.060	culture = us_lower_midwest_culture	religion = lutheran }
+	define_pop = {	type = peasants	size = 0.250	culture = us_lower_midwest_culture	religion = lutheran }
+}
+fo_vault_99 = {	# Vault 99: 1000 dwellers
+	define_pop = {	type = nobles	size = 0.025	culture = us_great_lakes_culture	religion = lutheran }
+	define_pop = {	type = clergy	size = 0.010	culture = us_great_lakes_culture	religion = lutheran }
+	define_pop = {	type = burghers	size = 0.075	culture = us_great_lakes_culture	religion = lutheran }
+	define_pop = {	type = laborers	size = 0.580	culture = us_great_lakes_culture	religion = lutheran }
+	define_pop = {	type = soldiers	size = 0.060	culture = us_great_lakes_culture	religion = lutheran }
+	define_pop = {	type = peasants	size = 0.250	culture = us_great_lakes_culture	religion = lutheran }
+}
+fo_vault_100 = {	# Vault 100: 1000 dwellers
+	define_pop = {	type = nobles	size = 0.025	culture = us_chesapeake_culture	religion = lutheran }
+	define_pop = {	type = clergy	size = 0.010	culture = us_chesapeake_culture	religion = lutheran }
+	define_pop = {	type = burghers	size = 0.075	culture = us_chesapeake_culture	religion = lutheran }
+	define_pop = {	type = laborers	size = 0.580	culture = us_chesapeake_culture	religion = lutheran }
+	define_pop = {	type = soldiers	size = 0.060	culture = us_chesapeake_culture	religion = lutheran }
+	define_pop = {	type = peasants	size = 0.250	culture = us_chesapeake_culture	religion = lutheran }
+}
+fo_vault_101 = {	# Vault: 1000 dwellers
+	define_pop = {	type = nobles	size = 0.025	culture = us_mid_atlantic_culture	religion = lutheran }
+	define_pop = {	type = clergy	size = 0.010	culture = us_mid_atlantic_culture	religion = lutheran }
+	define_pop = {	type = burghers	size = 0.075	culture = us_mid_atlantic_culture	religion = lutheran }
+	define_pop = {	type = laborers	size = 0.580	culture = us_mid_atlantic_culture	religion = lutheran }
+	define_pop = {	type = soldiers	size = 0.060	culture = us_mid_atlantic_culture	religion = lutheran }
+	define_pop = {	type = peasants	size = 0.250	culture = us_mid_atlantic_culture	religion = lutheran }
+}
+fo_vault_102 = {	# Vault 102: 1000 dwellers
+	define_pop = {	type = nobles	size = 0.025	culture = us_deep_south_culture	religion = lutheran }
+	define_pop = {	type = clergy	size = 0.010	culture = us_deep_south_culture	religion = lutheran }
+	define_pop = {	type = burghers	size = 0.075	culture = us_deep_south_culture	religion = lutheran }
+	define_pop = {	type = laborers	size = 0.580	culture = us_deep_south_culture	religion = lutheran }
+	define_pop = {	type = soldiers	size = 0.060	culture = us_deep_south_culture	religion = lutheran }
+	define_pop = {	type = peasants	size = 0.250	culture = us_deep_south_culture	religion = lutheran }
+}
+fo_vault_103 = {	# Vault 103: 1000 dwellers
+	define_pop = {	type = nobles	size = 0.025	culture = us_mid_atlantic_culture	religion = lutheran }
+	define_pop = {	type = clergy	size = 0.010	culture = us_mid_atlantic_culture	religion = lutheran }
+	define_pop = {	type = burghers	size = 0.075	culture = us_mid_atlantic_culture	religion = lutheran }
+	define_pop = {	type = laborers	size = 0.580	culture = us_mid_atlantic_culture	religion = lutheran }
+	define_pop = {	type = soldiers	size = 0.060	culture = us_mid_atlantic_culture	religion = lutheran }
+	define_pop = {	type = peasants	size = 0.250	culture = us_mid_atlantic_culture	religion = lutheran }
+}
+fo_vault_104 = {	# Vault 104: 1000 dwellers
+	define_pop = {	type = nobles	size = 0.025	culture = us_mid_atlantic_south_culture	religion = lutheran }
+	define_pop = {	type = clergy	size = 0.010	culture = us_mid_atlantic_south_culture	religion = lutheran }
+	define_pop = {	type = burghers	size = 0.075	culture = us_mid_atlantic_south_culture	religion = lutheran }
+	define_pop = {	type = laborers	size = 0.580	culture = us_mid_atlantic_south_culture	religion = lutheran }
+	define_pop = {	type = soldiers	size = 0.060	culture = us_mid_atlantic_south_culture	religion = lutheran }
+	define_pop = {	type = peasants	size = 0.250	culture = us_mid_atlantic_south_culture	religion = lutheran }
+}
+fo_vault_105 = {	# Vault 105: 1000 dwellers
+	define_pop = {	type = nobles	size = 0.025	culture = us_new_england_culture	religion = lutheran }
+	define_pop = {	type = clergy	size = 0.010	culture = us_new_england_culture	religion = lutheran }
+	define_pop = {	type = burghers	size = 0.075	culture = us_new_england_culture	religion = lutheran }
+	define_pop = {	type = laborers	size = 0.580	culture = us_new_england_culture	religion = lutheran }
+	define_pop = {	type = soldiers	size = 0.060	culture = us_new_england_culture	religion = lutheran }
+	define_pop = {	type = peasants	size = 0.250	culture = us_new_england_culture	religion = lutheran }
+}
+fo_vault_106 = {	# Vault 106: 1000 dwellers
+	define_pop = {	type = nobles	size = 0.025	culture = us_mid_atlantic_south_culture	religion = lutheran }
+	define_pop = {	type = clergy	size = 0.010	culture = us_mid_atlantic_south_culture	religion = lutheran }
+	define_pop = {	type = burghers	size = 0.075	culture = us_mid_atlantic_south_culture	religion = lutheran }
+	define_pop = {	type = laborers	size = 0.580	culture = us_mid_atlantic_south_culture	religion = lutheran }
+	define_pop = {	type = soldiers	size = 0.060	culture = us_mid_atlantic_south_culture	religion = lutheran }
+	define_pop = {	type = peasants	size = 0.250	culture = us_mid_atlantic_south_culture	religion = lutheran }
+}
+fo_vault_107 = {	# Vault 107: 1000 dwellers
+	define_pop = {	type = nobles	size = 0.025	culture = us_rocky_mountain_culture	religion = lutheran }
+	define_pop = {	type = clergy	size = 0.010	culture = us_rocky_mountain_culture	religion = lutheran }
+	define_pop = {	type = burghers	size = 0.075	culture = us_rocky_mountain_culture	religion = lutheran }
+	define_pop = {	type = laborers	size = 0.580	culture = us_rocky_mountain_culture	religion = lutheran }
+	define_pop = {	type = soldiers	size = 0.060	culture = us_rocky_mountain_culture	religion = lutheran }
+	define_pop = {	type = peasants	size = 0.250	culture = us_rocky_mountain_culture	religion = lutheran }
+}
+fo_vault_108 = {	# Vault 108: 1000 dwellers
+	define_pop = {	type = nobles	size = 0.025	culture = us_mid_atlantic_culture	religion = lutheran }
+	define_pop = {	type = clergy	size = 0.010	culture = us_mid_atlantic_culture	religion = lutheran }
+	define_pop = {	type = burghers	size = 0.075	culture = us_mid_atlantic_culture	religion = lutheran }
+	define_pop = {	type = laborers	size = 0.580	culture = us_mid_atlantic_culture	religion = lutheran }
+	define_pop = {	type = soldiers	size = 0.060	culture = us_mid_atlantic_culture	religion = lutheran }
+	define_pop = {	type = peasants	size = 0.250	culture = us_mid_atlantic_culture	religion = lutheran }
+}
+fo_vault_109 = {	# Vault 109: 1000 dwellers
+	define_pop = {	type = nobles	size = 0.025	culture = us_gulf_coast_culture	religion = lutheran }
+	define_pop = {	type = clergy	size = 0.010	culture = us_gulf_coast_culture	religion = lutheran }
+	define_pop = {	type = burghers	size = 0.075	culture = us_gulf_coast_culture	religion = lutheran }
+	define_pop = {	type = laborers	size = 0.580	culture = us_gulf_coast_culture	religion = lutheran }
+	define_pop = {	type = soldiers	size = 0.060	culture = us_gulf_coast_culture	religion = lutheran }
+	define_pop = {	type = peasants	size = 0.250	culture = us_gulf_coast_culture	religion = lutheran }
+}
+fo_vault_110 = {	# Vault 110: 1000 dwellers
+	define_pop = {	type = nobles	size = 0.025	culture = us_central_florida_culture	religion = lutheran }
+	define_pop = {	type = clergy	size = 0.010	culture = us_central_florida_culture	religion = lutheran }
+	define_pop = {	type = burghers	size = 0.075	culture = us_central_florida_culture	religion = lutheran }
+	define_pop = {	type = laborers	size = 0.580	culture = us_central_florida_culture	religion = lutheran }
+	define_pop = {	type = soldiers	size = 0.060	culture = us_central_florida_culture	religion = lutheran }
+	define_pop = {	type = peasants	size = 0.250	culture = us_central_florida_culture	religion = lutheran }
+}
+fo_vault_111 = {	# Vault: 1000 dwellers
+	define_pop = {	type = nobles	size = 0.025	culture = us_new_england_culture	religion = lutheran }
+	define_pop = {	type = clergy	size = 0.010	culture = us_new_england_culture	religion = lutheran }
+	define_pop = {	type = burghers	size = 0.075	culture = us_new_england_culture	religion = lutheran }
+	define_pop = {	type = laborers	size = 0.580	culture = us_new_england_culture	religion = lutheran }
+	define_pop = {	type = soldiers	size = 0.060	culture = us_new_england_culture	religion = lutheran }
+	define_pop = {	type = peasants	size = 0.250	culture = us_new_england_culture	religion = lutheran }
+}
+fo_vault_112 = {	# Vault 112: 100 dwellers
+	define_pop = {	type = nobles	size = 0.003	culture = us_mid_atlantic_south_culture	religion = lutheran }
+	define_pop = {	type = clergy	size = 0.001	culture = us_mid_atlantic_south_culture	religion = lutheran }
+	define_pop = {	type = burghers	size = 0.007	culture = us_mid_atlantic_south_culture	religion = lutheran }
+	define_pop = {	type = laborers	size = 0.058	culture = us_mid_atlantic_south_culture	religion = lutheran }
+	define_pop = {	type = soldiers	size = 0.006	culture = us_mid_atlantic_south_culture	religion = lutheran }
+	define_pop = {	type = peasants	size = 0.025	culture = us_mid_atlantic_south_culture	religion = lutheran }
+}
+fo_vault_113 = {	# Vault 113: 1000 dwellers
+	define_pop = {	type = nobles	size = 0.025	culture = us_new_england_culture	religion = lutheran }
+	define_pop = {	type = clergy	size = 0.010	culture = us_new_england_culture	religion = lutheran }
+	define_pop = {	type = burghers	size = 0.075	culture = us_new_england_culture	religion = lutheran }
+	define_pop = {	type = laborers	size = 0.580	culture = us_new_england_culture	religion = lutheran }
+	define_pop = {	type = soldiers	size = 0.060	culture = us_new_england_culture	religion = lutheran }
+	define_pop = {	type = peasants	size = 0.250	culture = us_new_england_culture	religion = lutheran }
+}
+fo_vault_114 = {	# Vault: 1000 dwellers
+	define_pop = {	type = nobles	size = 0.025	culture = us_new_england_culture	religion = lutheran }
+	define_pop = {	type = clergy	size = 0.010	culture = us_new_england_culture	religion = lutheran }
+	define_pop = {	type = burghers	size = 0.075	culture = us_new_england_culture	religion = lutheran }
+	define_pop = {	type = laborers	size = 0.580	culture = us_new_england_culture	religion = lutheran }
+	define_pop = {	type = soldiers	size = 0.060	culture = us_new_england_culture	religion = lutheran }
+	define_pop = {	type = peasants	size = 0.250	culture = us_new_england_culture	religion = lutheran }
+}
+fo_vault_115 = {	# Vault 115: 1000 dwellers
+	define_pop = {	type = nobles	size = 0.025	culture = ca_southern_ontario_culture	religion = lutheran }
+	define_pop = {	type = clergy	size = 0.010	culture = ca_southern_ontario_culture	religion = lutheran }
+	define_pop = {	type = burghers	size = 0.075	culture = ca_southern_ontario_culture	religion = lutheran }
+	define_pop = {	type = laborers	size = 0.580	culture = ca_southern_ontario_culture	religion = lutheran }
+	define_pop = {	type = soldiers	size = 0.060	culture = ca_southern_ontario_culture	religion = lutheran }
+	define_pop = {	type = peasants	size = 0.250	culture = ca_southern_ontario_culture	religion = lutheran }
+}
+fo_vault_116 = {	# Vault 116: 1000 dwellers
+	define_pop = {	type = nobles	size = 0.025	culture = mx_baja_california_culture	religion = lutheran }
+	define_pop = {	type = clergy	size = 0.010	culture = mx_baja_california_culture	religion = lutheran }
+	define_pop = {	type = burghers	size = 0.075	culture = mx_baja_california_culture	religion = lutheran }
+	define_pop = {	type = laborers	size = 0.580	culture = mx_baja_california_culture	religion = lutheran }
+	define_pop = {	type = soldiers	size = 0.060	culture = mx_baja_california_culture	religion = lutheran }
+	define_pop = {	type = peasants	size = 0.250	culture = mx_baja_california_culture	religion = lutheran }
+}
+fo_vault_117 = {	# Vault 117: 1000 dwellers
+	define_pop = {	type = nobles	size = 0.025	culture = us_new_england_culture	religion = lutheran }
+	define_pop = {	type = clergy	size = 0.010	culture = us_new_england_culture	religion = lutheran }
+	define_pop = {	type = burghers	size = 0.075	culture = us_new_england_culture	religion = lutheran }
+	define_pop = {	type = laborers	size = 0.580	culture = us_new_england_culture	religion = lutheran }
+	define_pop = {	type = soldiers	size = 0.060	culture = us_new_england_culture	religion = lutheran }
+	define_pop = {	type = peasants	size = 0.250	culture = us_new_england_culture	religion = lutheran }
+}
+fo_vault_118 = {	# Vault: 1000 dwellers
+	define_pop = {	type = nobles	size = 0.025	culture = us_new_england_culture	religion = lutheran }
+	define_pop = {	type = clergy	size = 0.010	culture = us_new_england_culture	religion = lutheran }
+	define_pop = {	type = burghers	size = 0.075	culture = us_new_england_culture	religion = lutheran }
+	define_pop = {	type = laborers	size = 0.580	culture = us_new_england_culture	religion = lutheran }
+	define_pop = {	type = soldiers	size = 0.060	culture = us_new_england_culture	religion = lutheran }
+	define_pop = {	type = peasants	size = 0.250	culture = us_new_england_culture	religion = lutheran }
+}
+fo_vault_119 = {	# Vault 119: 1000 dwellers
+	define_pop = {	type = nobles	size = 0.025	culture = us_mid_atlantic_culture	religion = lutheran }
+	define_pop = {	type = clergy	size = 0.010	culture = us_mid_atlantic_culture	religion = lutheran }
+	define_pop = {	type = burghers	size = 0.075	culture = us_mid_atlantic_culture	religion = lutheran }
+	define_pop = {	type = laborers	size = 0.580	culture = us_mid_atlantic_culture	religion = lutheran }
+	define_pop = {	type = soldiers	size = 0.060	culture = us_mid_atlantic_culture	religion = lutheran }
+	define_pop = {	type = peasants	size = 0.250	culture = us_mid_atlantic_culture	religion = lutheran }
+}
+fo_vault_120 = {	# Vault 120: 1000 dwellers
+	define_pop = {	type = nobles	size = 0.025	culture = us_new_england_culture	religion = lutheran }
+	define_pop = {	type = clergy	size = 0.010	culture = us_new_england_culture	religion = lutheran }
+	define_pop = {	type = burghers	size = 0.075	culture = us_new_england_culture	religion = lutheran }
+	define_pop = {	type = laborers	size = 0.580	culture = us_new_england_culture	religion = lutheran }
+	define_pop = {	type = soldiers	size = 0.060	culture = us_new_england_culture	religion = lutheran }
+	define_pop = {	type = peasants	size = 0.250	culture = us_new_england_culture	religion = lutheran }
+}
+fo_vault_121 = {	# Vault 121: 1000 dwellers
+	define_pop = {	type = nobles	size = 0.025	culture = us_new_england_culture	religion = lutheran }
+	define_pop = {	type = clergy	size = 0.010	culture = us_new_england_culture	religion = lutheran }
+	define_pop = {	type = burghers	size = 0.075	culture = us_new_england_culture	religion = lutheran }
+	define_pop = {	type = laborers	size = 0.580	culture = us_new_england_culture	religion = lutheran }
+	define_pop = {	type = soldiers	size = 0.060	culture = us_new_england_culture	religion = lutheran }
+	define_pop = {	type = peasants	size = 0.250	culture = us_new_england_culture	religion = lutheran }
 }
 }

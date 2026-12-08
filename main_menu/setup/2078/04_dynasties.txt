@@ -2,7 +2,7 @@ dynasty_manager = {
 
 	calculator_dynasty = {
 		name = { name = calculator_dynasty }
-		home = mutsisooni_yohe
+		home = fo_vault_0
 		dynasty_name_type = location
 		male_names = {
 			name_calculator
@@ -15,7 +15,7 @@ dynasty_manager = {
 	# VAULT 76
 	barbeau_dynasty = {	#no name in-game, actors name used
 		name = { name = barbeau_dynasty }
-		home = onimgohow
+		home = fo_vault_76
 		dynasty_name_type = location
 		male_names = {
 			name_calculator

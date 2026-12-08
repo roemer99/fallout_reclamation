@@ -6346,13 +6346,13 @@ america = {
 		east_coast_region = {
 			massachusetts_area = {
 				massachusetts_province = {
-					shawmut naumkeag assabet quinsigamond weshacum
+					shawmut fo_vault_88 fo_vault_81 naumkeag fo_vault_75 assabet fo_vault_117 fo_vault_111 fo_vault_95 quinsigamond weshacum
 				}
 				nauset_province = {
-					patuxet assonet nauset nantucket
+					patuxet fo_vault_120 fo_vault_114 assonet nauset nantucket
 				}
 				agawam_province = {
-					agawam pocumtuck mahaiwe pontoosuck
+					agawam fo_vault_10 pocumtuck mahaiwe fo_vault_121 pontoosuck
 				}
 			}
 			southern_new_england_area = {
@@ -6360,7 +6360,7 @@ america = {
 					seekonk woonsocket pawcatuck
 				}
 				connecticut_province = {
-					saukiog siccanemos willimantic nehantuck
+					saukiog fo_vault_113 siccanemos willimantic nehantuck
 				}
 				quinnipiac_province = {
 					quinnipiac rippowam scatacook
@@ -6368,7 +6368,7 @@ america = {
 			}
 			vermont_area = {
 				winooski_province = {
-					winooski gwenaska koes nitamibontegw
+					winooski fo_vault_105 gwenaska koes nitamibontegw
 				}
 				pocumtuc_province = {
 					walloomsac pecunktuk wantastiquet
@@ -6399,7 +6399,7 @@ america = {
 					kineo caratunk kennebango moosehead_lake nanrantsouak mittaywanquam
 				}
 				penobscot_province = { not_eligible_for_dynamic_country_name = yes
-					penobscot majabigwaduce piscataquis passagassawkeag pemetic millinocket katahdin
+					penobscot majabigwaduce fo_vault_118 piscataquis passagassawkeag pemetic millinocket katahdin
 				}
 				aroostook_province = {
 					aroostook meduxnekeag allagash
@@ -6413,13 +6413,13 @@ america = {
 					manhattan tappan nochpeem
 				}
 				montauk_province = {
-					montauk unquachog massapequa
+					montauk unquachog massapequa fo_vault_67
 				}
 				muhheakantuck_province = {
 					poughkeepsie ponkhockie minisink kitchawanc
 				}
 				mahicannituck_province = {
-					mahicannituck horicon esquatak lenape
+					mahicannituck fo_vault_71 horicon esquatak lenape
 				}
 			}
 			haudenosaunee_area = {
@@ -6455,7 +6455,7 @@ america = {
 					raritan hackensack navisink piscopeek
 				}
 				kechemeche_province = {
-					tetamekanch kechemeche cohansey amintonck
+					tetamekanch kechemeche fo_vault_103 cohansey amintonck
 				}
 				assupink_province = {
 					assunpink muscotnetcong hopatcong
@@ -6464,10 +6464,10 @@ america = {
 
 			pennsylvania_area = {
 				shackamaxon_province = {
-					shackamaxon wawassan wyomissing
+					shackamaxon fo_vault_45 wawassan wyomissing
 				}
 				paxtang_province = {
-					paxtang connatachequa conewago
+					paxtang fo_vault_119 connatachequa conewago
 					cumberland_mountains_9
 				}
 				lehigh_province = {
@@ -6495,7 +6495,7 @@ america = {
 					allegheny loyalhanna youghiogheny quemahoning conemaugh
 				}
 				erie_province = {
-					erie saucunk shenango tionesta kittaning punxsutawney
+					erie saucunk fo_vault_68 shenango tionesta kittaning punxsutawney
 				}
 			}
 
@@ -6504,10 +6504,10 @@ america = {
 					wicomico chicamacomico matapeake
 				}
 				patapsco_province = {
-					patapsco wicontiss nentego patuxent
+					patapsco wicontiss nentego patuxent fo_vault_100
 				}
 				potomac_province = {
-					anacostia monocacy potapoco catoctin
+					anacostia fo_vault_92 monocacy fo_vault_108 potapoco fo_vault_106 catoctin
 				}
 				wapocomo_province = {
 					antietam cacapon opequon wapocomo 
@@ -6516,16 +6516,16 @@ america = {
 
 			virginia_area = {
 				tsenacommacah_province = { not_eligible_for_dynamic_country_name = yes
-					werowocomoco patawomeck wicocomico nanzatico rappahannock
+					werowocomoco fo_vault_77 patawomeck fo_vault_112 fo_vault_53 wicocomico nanzatico rappahannock
 				}
 				chesapeake_province = {
 					kiskiack accomac nansemond chesapeake weyanock
 				}
 				powhatan_province = {
-					powhatan appamatuck cheroenhaka waqua pamunkey
+					powhatan appamatuck cheroenhaka waqua pamunkey fo_vault_28
 				}
 				doeg_province = { not_eligible_for_dynamic_country_name = yes
-					doeg manassas tegninateo
+					doeg fo_vault_101 fo_vault_87 manassas tegninateo
 				}
 				monacan_province = { not_eligible_for_dynamic_country_name = yes
 					rassawek mowhemencho appomattox monahassanugh massinacak monasukapanough
@@ -6535,7 +6535,7 @@ america = {
 				}
 				tutelo_province = { not_eligible_for_dynamic_country_name = yes
 					mahock chiswell
-					tutelo torope mondongachate 
+					tutelo torope fo_vault_96 mondongachate 
 					cumberland_mountains_6
 				}
 				shenandoah_province = {
@@ -6553,14 +6553,14 @@ america = {
 			west_virginia_area = {
 				wappacoma_province = {
 					wappacoma ashby conococheague
-					patna_us calicuas
+					patna_us calicuas fo_vault_94
 					cumberland_mountains_7
 				}
 				kanawha_province = {
-					moneton mohetan kanawha ouasioto pocatalico chinquetana weotowe tsalagi anigiduwagi
+					moneton mohetan fo_vault_63 kanawha ouasioto pocatalico chinquetana weotowe tsalagi fo_vault_65 anigiduwagi
 				}
 				monongahela_province = {
-					wihlink monongahela onimgohow calicua 
+					wihlink monongahela fo_vault_79 onimgohow fo_vault_51 calicua fo_vault_76 
 				}
 			}
 			north_carolina_area = {
@@ -6576,7 +6576,7 @@ america = {
 					chicora dawhee woccon cohari sapponah necoes
 				}
 				gowtano_province = {
-					gowtano nooherooka kehaukee cherohenaka_nc pamticough
+					gowtano fo_vault_73 nooherooka kehaukee cherohenaka_nc pamticough
 				}
 				waxhaw_province = {
 					adshusheer eno sissipahaw uwharrie waxhaw
@@ -6585,7 +6585,7 @@ america = {
 					saura alamance yadkin keyauwee
 				}
 				joara_province = { not_eligible_for_dynamic_country_name = yes
-					joara iswa guaquili eswawpuddenah
+					joara iswa fo_vault_72 guaquili eswawpuddenah
 				}
 				kituwa_province = {
 					kituwa nikwasi guaxule
@@ -6599,10 +6599,10 @@ america = {
 					waccamaw winyah winnee peedee pocotaligo
 				}
 				santee_province = {
-					etiwan wando kiawah coosaw combahee wimbee santee
+					etiwan wando kiawah coosaw combahee wimbee fo_vault_40 santee
 				}
 				cofitachequi_province = { not_eligible_for_dynamic_country_name = yes
-					cofitachequi hymahi talimeco ilasi
+					cofitachequi hymahi fo_vault_104 talimeco ilasi
 				}
 				catawba_province = {
 					catawba enoree pacolate amoyescheck
@@ -6641,7 +6641,7 @@ america = {
 					tybee ossabaw sapelo canoochee
 				}
 				coweta_province = { not_eligible_for_dynamic_country_name = yes
-					coweta kealedji pakanahuili tussahaw
+					coweta kealedji pakanahuili fo_vault_42 tussahaw
 				}
 				tuckabutche_province = {
 					tuckabutche tescuntee chatahoochee
@@ -6670,10 +6670,10 @@ america = {
 					potano vicela uqueten
 				}
 				tampa_province = {
-					tocaste guazoco mocozo ozita
+					tocaste guazoco fo_vault_110 mocozo ozita
 				}
 				apalachee_province = { not_eligible_for_dynamic_country_name = yes
-					apalachee anhayca azile uzachile
+					apalachee anhayca fo_vault_109 azile uzachile
 				}
 				pensacola_province = {
 					pensacola watappo choctawhatchee chatot
@@ -6681,7 +6681,7 @@ america = {
 			}
 			tennessee_area = {
 				pelisipi_province = {
-					pelisipi shawnee xualae maniatique
+					pelisipi fo_vault_56 shawnee xualae maniatique
 					cumberland_mountains
 					cumberland_mountains_4
 				}
@@ -6694,7 +6694,7 @@ america = {
 					cohutta_mountains
 				}
 				aniyutsi_province = {
-					daguwanalahi aniyutsi shawanoe spithota
+					daguwanalahi aniyutsi shawanoe spithota fo_vault_86
 				}
 				chucalissa_province = {
 					chucalissa hatchie obion chewalla
@@ -6730,13 +6730,13 @@ america = {
 					muskingum captina conotton
 				}
 				scioto_province = {
-					olentangy chianouske scioto ethapetha hocking kokosing
+					olentangy fo_vault_78 chianouske scioto ethapetha hocking kokosing
 				}
 				sandusky_province = {
 					sandusky maumee qusquasrundee shapoquate
 				}
 				mineami_province = {
-					assereniet mameiwasipi mineami pickawillany
+					assereniet fo_vault_80 mameiwasipi mineami pickawillany
 				}
 			}
 			indiana_area = {
@@ -6770,7 +6770,7 @@ america = {
 					muskegon onekama mastigon
 				}
 				kalamazoo_province = {
-					wabenasibi owashtanong kalamazoo sakiwasipi wapikisko
+					wabenasibi fo_vault_99 owashtanong kalamazoo sakiwasipi wapikisko
 				}
 				mackinac_province = {
 					mackinac tahquamenon manistique
@@ -6781,16 +6781,16 @@ america = {
 			}
 			illinois_area = {
 				checagou_province = {
-					checagou tiatiki pisticoui
+					checagou fo_vault_55 tiatiki pisticoui
 				}
 				kishwaukee_province = {
 					kishwaukee ahsenisiipi pecatonica peewareewa
 				}
 				peoria_province = {
-					peoria theakeiki waupecan sangamon matsigame
+					peoria theakeiki waupecan fo_vault_1 sangamon matsigame
 				}
 				cahokia_province = { not_eligible_for_dynamic_country_name = yes
-					cahokia kaskaskia kaskankaham amonokoa macoupin
+					cahokia kaskaskia kaskankaham fo_vault_30 amonokoa macoupin
 				}
 				mitchigamea_province = {
 					ochechiton pawwikamsipi mitchigamea
@@ -6810,7 +6810,7 @@ america = {
 					meskousing aupuhkirakanewe whaypaw kakaling
 				}
 				mendota_province = {
-					mendota pecatonica_wi kiwigapawa
+					mendota fo_vault_89 pecatonica_wi kiwigapawa
 				}
 				chequamegon_province = {
 					gaamiskwaabikaang chequamegon kayeskikan mishkwagokag kinnickinnic
@@ -6830,7 +6830,7 @@ america = {
 					mabila taliepacana zabusta apafalaya
 				}
 				pakana_province = {
-					pakana wakokai uchee omusee
+					pakana wakokai fo_vault_90 uchee omusee
 				}
 				mobile_province = {
 					mobile consha tombigbee escatawppa tohome
@@ -6859,7 +6859,7 @@ america = {
 					yazoo tiou taposa quigualtam koroa
 				}
 				natchez_province = { not_eligible_for_dynamic_country_name = yes
-					natchez chittaloosa houma
+					natchez chittaloosa fo_vault_102 houma
 				}
 			}
 			east_coast_sea_zones_area = {
@@ -6892,7 +6892,7 @@ america = {
 		great_plains_region = {
 			louisiana_area = {
 				bulbancha_province = {
-					bulbancha bogue_chitto tangipahoa itihumma
+					bulbancha fo_vault_69 bogue_chitto tangipahoa itihumma fo_vault_59
 					lake_pontchartrain allemands_lake maurepas_lake
 				}
 				chawasha_province = {
@@ -6913,14 +6913,14 @@ america = {
 				coligua_province = { not_eligible_for_dynamic_country_name = yes coligua calpista palisema }
 				ouachita_province = { nanatsoho naguatex catalte aguacay amaye chaguate ouachita_mts }
 				tanico_province = { not_eligible_for_dynamic_country_name = yes tanico quipana tula_ark }
-				utiangue_province = { utiangue tutilcoya anoixi }
+				utiangue_province = { utiangue fo_vault_97 tutilcoya anoixi }
 				cayas_province = { cayas satsukhdin wahzhazhe unica }
 			}
 			missouri_area = {
-				tamaroa_province = { tamaroa wyaconda oahaha emasulia chariton }
+				tamaroa_province = { tamaroa wyaconda oahaha emasulia fo_vault_62 chariton }
 				meramec_province = { meramec pahatsi tanwakanwakaghe utsehta nikhdhintanwan intapushe ni_okaska }
 				towosaghy_province = { towosaghy chepoussa cholohollay st_francois_mts }
-				nodaway_province = { nodaway nudarcha wimihsoorita }
+				nodaway_province = { nodaway nudarcha fo_vault_57 wimihsoorita }
 			}
 			iowa_area = {
  				hokah_province = { hokah wapkawazioju owatonna hahawakpa lahontan }
@@ -6928,27 +6928,27 @@ america = {
 				mahkato_province = { mahkato watonwan shetek chanshayapi tipsinah kandiyohi }
 				kiyuska_province = { tchan_sansan kiyuska pabaska }
 				chagu_province = { chagu oyate_shisha wakmua_oin }
-				igmu_province = { igmu kampeska mnihaha }
-				okobojo_province = { okobojo pocasse unkpatina }
+				igmu_province = { igmu kampeska mnihaha fo_vault_46 }
+				okobojo_province = { okobojo fo_vault_48 pocasse unkpatina }
 				manatara_province = { manatara maanaagi_iixodagish ruhptare }
 				moingwena_province = { moingwena coiracoentanon wapsipinicon }
 				ocheyedan_province = { ocheyedan penaca moskwawakwa }
-				iowa_province = { iowa kiosaquay inyanshashawatpa pahotcha }
-				nishnabotna_province = { nishnabotna monona tchankasndata }
+				iowa_province = { iowa kiosaquay fo_vault_98 inyanshashawatpa pahotcha }
+				nishnabotna_province = { nishnabotna fo_vault_36 monona tchankasndata }
 			}
 			superior_area = {
-				mathoskabde_province = { mathoskabde ginebig misi_zaaga_igan minnewawa mille_lacs_lake }
-				nemadji_province = { nemadji wissakode makoua kitchigumi }
+				mathoskabde_province = { mathoskabde fo_vault_60 ginebig misi_zaaga_igan minnewawa mille_lacs_lake }
+				nemadji_province = { nemadji fo_vault_61 wissakode makoua kitchigumi }
 				koochiching_province = { koochiching miskwaagamiiwi mesabi neemannee kawishiwi red_lake vermillion_lake }
 			}
 			badlands_area = {
 				marapa_province = { marapa cerwecerna shichah }
 				kaya_paha_province = { kaya_paha sicangu waziblo }
 				wetarhoo_province = { wetarhoo hinyankaga badlands_sd_n }
-				shanha_province = { shanha mistaiyohe he_sapa awaxaawi_ishiibisha }
-				histayaho_province = { histahayo neesihushaanu skahuukaawiat iyawakagapi matootonha nd_badlands }
+				shanha_province = { shanha mistaiyohe he_sapa fo_vault_47 awaxaawi_ishiibisha }
+				histayaho_province = { histahayo fo_vault_93 neesihushaanu skahuukaawiat iyawakagapi matootonha nd_badlands }
 				chakadee_wakpa_province = { chakadee_wakpa wahasah badlands_mt waahukaahaanu wit_anowi_yohe moehe_yoe }
-				ihkowom_iyo_he_province = { ihkowom_iyo_he ksai_yohe mitsiadazi skaapirox buaxaxxaashe aahkawirahkata aashbiliihkupe iichiilikaaashaashe little_belt_mountains }
+				ihkowom_iyo_he_province = { ihkowom_iyo_he ksai_yohe mitsiadazi skaapirox buaxaxxaashe aahkawirahkata aashbiliihkupe iichiilikaaashaashe fo_vault_66 little_belt_mountains }
 				itkanaahtuusu_province = { itkanaahtuusu e_ometaeso heviksnipahis mo_ohta_vo_honaaeva notameohmeshehse }
 				iisaxpuatahcheeaashe_province = { iisaxpuatahcheeaashe aashbikkaashee ishpiialawaache bighorn_mountains }
 			}
@@ -6957,31 +6957,31 @@ america = {
 				suktogeja_o_ipa_province = { suktogeja_o_ipa patgasa_wakpa baliisshe_aashe minisose }
 				ski_iyo_he_province = { ski_iyo_he hoskitaga kinuhsisuht wase_wakpa caba_wakpa badlands_mt_2 }
 				e_omita_i_province = {e_omita_i xuahceesh_annappiio huupalikooche aluutashe baashalapache }
-				aashise_province = { aashise binmatshua cuthuhogwa great_belt_mountains }
+				aashise_province = { aashise binmatshua fo_vault_64 cuthuhogwa great_belt_mountains }
 				kinaksisahtai_province = { kinaksisahtai kyaiyesisahtai onnikisisaahtaayi mahpahpahazhhah nataeosueti rockies_mt }
 				poyiitahtai_province = { poyiitahtai wakpa_juk_ana etzikom }
 				kwaskwuti_province = { kwaskwuti cahe canhewincasta }
 			}
 			central_plains_area = {
-				shuntaneshnanga_province = { shuntaneshnanga kansas monecato kirarutah nepahalla }
+				shuntaneshnanga_province = { shuntaneshnanga kansas fo_vault_43 monecato fo_vault_58 kirarutah nepahalla }
 				neosho_province = { neosho manhukdhintanwan nanzewaspe wasetihoge }
 				etzanoa_province = { etzanoa quivira harahey ninescah ayadaldapa ne_shuta }
 				aahkawiraahkata = { ne_miskua kaw aahkawiraahkata panenetah kaiurskuta }
-				headdhetanwan_province = { headdhetanwan wakhakukdhin pasukhdin }
+				headdhetanwan_province = { headdhetanwan wakhakukdhin pasukhdin fo_vault_83 }
 				tulsa_province = { tulsa tawehash chikaskia }
 				wewoka_province = { guichita wewoka washita ouachita_ok kiamichi }
-				hawaastatkiicu_province = { hawaastatkiicu nigitai kicpahat gulvau oktahutchee nixgu }
+				hawaastatkiicu_province = { hawaastatkiicu nigitai kicpahat gulvau oktahutchee fo_vault_82 nixgu }
 				niobrara_province = { niobrara aowa waha_tunga kits_ixta }
 				kickatari_province = { kickatari mnitanka minatare }
-				omaha_province = { omaha nemaha nebraska ni_haunchi_to }
+				omaha_province = { omaha nemaha fo_vault_41 nebraska ni_haunchi_to }
 				kanpeska_province = { kanpeska kus_lecha kickatus ickari_kitsu nutanke pitahauerat }
 			}
 			high_plains_area = {
 				hehvaitaneo_province = { hehvaitaneo laramie_range meneeohe medicine_bow }
-				wotapio_province = { wotapio so_taeo_o oevemanaho ohktouna hisse_yoyi_yoe hisiometaneo paiyo_he }
-				niineniiniicie_province = { niineniiniicie neenowuxoote_i ce_eiinox nih_iitkotousi_l }
+				wotapio_province = { wotapio so_taeo_o fo_vault_107 oevemanaho ohktouna hisse_yoyi_yoe hisiometaneo paiyo_he }
+				niineniiniicie_province = { niineniiniicie fo_vault_29 neenowuxoote_i ce_eiinox nih_iitkotousi_l }
 				phankeska_wakpa_province = { phankeska_wakpa ononio_he wasin_wakpa veoneohe mano_iyo_he }
-				heeyoteeyo_province = { mutsisooni_yohe heeyoteyoo ponoeohe }
+				heeyoteeyo_province = { mutsisooni_yohe heeyoteyoo fo_vault_0 ponoeohe }
 				wishkahuunu_province = { wishkahuunu mahohevahoe beesowuunenno minii_yohe }
 				wiskapella_province = { wiskapella chitolah nanwacinahaana }
 			}
@@ -6999,7 +6999,7 @@ america = {
 				pembina_province = { shunda pembina_ab ya_kti_ki apetowun }
 			}
 			red_river_area = {
-				onabeesh_province = { onabeesh tootinaowaziibeeng kinosota lake_dauphin lake_manitoba }
+				onabeesh_province = { onabeesh tootinaowaziibeeng fo_vault_115 kinosota lake_dauphin lake_manitoba }
 				sihabi_province = { kihi sihabi sipiweske waskada }
 				winnipeg_province = { winnipeg mnisaton mihkwakamiwi_sipiy pikwedina_sagaomam maskwa }
 				osukyuze_province = { osukyuze hepa canuba_wakpa }
@@ -7414,7 +7414,7 @@ america = {
 					yenecamu guaycura monqui cadegomo mti_pa
 				}
 				cochimi_province = {
-					guadalupe_island cochimi nakipa koleeu akwaala kumeyaay
+					guadalupe_island cochimi nakipa koleeu fo_vault_116 akwaala kumeyaay fo_vault_26
 					salton_lake salada_lagoon
 				}
 			}
@@ -7487,7 +7487,7 @@ america = {
 					chichitames cauitaome yeme
 				}
 				suma_province = {
-					east_hanos west_hanos manso hue_hue_ri_gi_ta tehua suma
+					east_hanos west_hanos manso fo_vault_16 hue_hue_ri_gi_ta tehua suma
 					namiquipa xicahua
 				}
 				xumani_province = {
@@ -7499,7 +7499,7 @@ america = {
 				cacaxtles_province = {
 					tugumlepen estok_gna cachopostales cacaxtles
 					koke_metchesko_laha cabias
-					 tsel_tatli_dsha tinapihuaya
+					 tsel_tatli_dsha tinapihuaya fo_vault_18
 				}
 				karankawa_province = {
 					piguique
@@ -7513,14 +7513,14 @@ america = {
 					melenudo waco nokoni
 				}
 				kitaish_province = { not_eligible_for_dynamic_country_name = yes
-					tanimuu kitsai taovaya tawakoni aays yscani
+					tanimuu kitsai taovaya tawakoni fo_vault_27 aays yscani
 				}
 				tchokana_province = {
-					tses_tsembai tenawa tchokana penatuka kwaaru
+					tses_tsembai fo_vault_39 tenawa tchokana penatuka kwaaru
 					paruhuya
 				}
 				payeye_province = {
-					atajal tchesha aranama saxop_wan_pupako chayopin yanaguana
+					atajal tchesha aranama saxop_wan_pupako chayopin yanaguana fo_vault_14
 				}
 				tsoto_province = {
 					nasoni lacane nisohone nadakuh nabiti
@@ -7532,14 +7532,14 @@ america = {
 					haynay nacachau nabaydacu nakono
 				}
 				bidai_province = {
-					deadose bidai patiri ishak
+					deadose bidai patiri fo_vault_9 ishak
 				}
 				akokisa_province = {
-					han orcoquisac caux toyal pachina
+					han orcoquisac fo_vault_5 caux toyal fo_vault_2 pachina
 					sabine_lake
 				}
 				tokonohono_province = {
-					palaquechare mayeye yojuane cantona toho
+					palaquechare mayeye yojuane cantona toho fo_vault_7
 				}
 				tickanwatic_province = {
 					ajehuac_yana sana_tx tza_wan_pupako tickanwatic
@@ -7552,11 +7552,11 @@ america = {
 					dinetah nde_nda_i
 				}
 				orayvi_province = {
-					tsezhin_deezahi kin_ligaai ni_alniigi tselgaii tse_bitai
+					tsezhin_deezahi kin_ligaai ni_alniigi tselgaii tse_bitai fo_vault_91
 					chinili orayvi walpi shungopavi
 				}
 				hwalbay_province = {
-					kwatsaan halchidoma aha_macav hwalbay havasubaaja
+					kwatsaan halchidoma aha_macav hwalbay havasubaaja fo_vault_49
 					tu_dotlizh_ndee grand_canyon
 				}
 				akimel_oodham_province = { not_eligible_for_dynamic_country_name = yes
@@ -7565,7 +7565,7 @@ america = {
 					dzil_ligai_mountains
 				}
 				guwevkabaya_province = {
-					guwevkabaya dolkabaya liinabaha nadah_dogalnine yavpe
+					guwevkabaya dolkabaya fo_vault_50 liinabaha nadah_dogalnine yavpe
 					wipukba dzil_taadn dilzhee
 				}
 			}
@@ -7833,7 +7833,7 @@ america = {
 		west_coast_region = {
 			california_area = {
 				chumash_province = {
-					payomkawichum kukamonga yaanga ventureno ineseno pimuu_nga channel_islands chumash_ranges
+					payomkawichum kukamonga yaanga fo_vault_33 fo_vault_32 fo_vault_31 ventureno ineseno pimuu_nga channel_islands chumash_ranges
 				}
 				aacistak_province = {
 					tepotahal mutsun awaswas chochenyo
@@ -7842,16 +7842,16 @@ america = {
 					tawalimni chawchila yashikumne noptinte gashowu
 				}
 				southern_yokut_province = {
-					tachi pitkachi koyeti yawdanshi tulumni hometwoli sierra_nevada_s tulare_lake
+					tachi pitkachi koyeti fo_vault_17 fo_vault_12 yawdanshi tulumni hometwoli sierra_nevada_s tulare_lake
 				}
 				pomo_province = {
-					mewuk onasatis kashaya kulanapan ukomno_om tlokyhan poseidon_oil_rig
+					mewuk onasatis kashaya kulanapan ukomno_om fo_vault_23 tlokyhan poseidon_oil_rig
 				}
 				miwok_province = {
-					koloma nochu_ci tuolomne mokelumne kasumne sierra_nevada_c
+					koloma nochu_ci fo_vault_44 tuolomne fo_vault_15 mokelumne kasumne fo_vault_13 sierra_nevada_c
 				}
 				nomlaki_province = {
-					suisin korusi yo_loy hill_nomlaki river_nomlaki nomlaki_range
+					suisin fo_vault_20 korusi yo_loy hill_nomlaki river_nomlaki nomlaki_range
 				}
 				sacramento_province = {
 					koyoongkawi mechoopda maidu yupu nisenan #sierra_nevada_n
@@ -7875,7 +7875,7 @@ america = {
 					achomawi tollin mbosaksawaas ewksikni modokni
 				}
 				mojave_province = {
-					iviatim kitanemuk taaqtam vanyume kawaiisu
+					iviatim fo_vault_25 kitanemuk fo_vault_4 taaqtam vanyume kawaiisu
 				}
 			}
 			great_basin_area = {
@@ -7883,17 +7883,17 @@ america = {
 					tubatulabam timbisha kuzedika fish_lake inyo_mountains tumpisa
 				}
 				chemewevi_province = {
-					havasu ivanpah pah_rimpi moapa sebit amargosa nuwuvi_desert
+					havasu ivanpah pah_rimpi moapa fo_vault_21 fo_vault_19 fo_vault_11 fo_vault_3 sebit fo_vault_34 fo_vault_22 amargosa fo_vault_24 nuwuvi_desert
 				}
 				east_nuwuvi_province = {
 					parrusit uinkaret kaibab quitchupah kaiparowit nuwuvi_wasteland
 				}
 				kusiutta_province = {
-					koosharem pierruiat tooele unkagarit pio_gwut seuhubeogoi pagayuat
+					koosharem pierruiat tooele unkagarit pio_gwut fo_vault_70 seuhubeogoi pagayuat
 					salt_lake
 				}
 				nye_province = {
-					kawich akamba tsaiduka kutsipiuti newe_wasteland
+					kawich akamba fo_vault_8 tsaiduka kutsipiuti newe_wasteland
 				}
 				humboldt_province = {
 					makuhadokado sawawaktodo kupadokado winnemucca humbokado atsa_kudok_wa
@@ -7902,7 +7902,7 @@ america = {
 					tipatikka tsogwiyuyugi kuyatikka mahaguatikka watatikka tosa_konoki
 				}
 				waashiw_province = {
-					tanalelti powalu toedokado tovusidokado waitikka reno toyabe
+					tanalelti fo_vault_74 powalu toedokado tovusidokado waitikka reno toyabe
 				}
 				ticutta_province = {
 					agai_ticutta koop_ticutta cui_yui_ticutta kamu_ticutta panina_ticutta
@@ -7911,7 +7911,7 @@ america = {
 					tsitsiadi gidi_tika malheur wadadokado tagotoka moadokado
 				}
 				idaho_province = {
-					yakwahnim_paa panati tipanuk king_hill yahandeka toponisw
+					yakwahnim_paa panati tipanuk king_hill yahandeka fo_vault_52 toponisw
 				}
 				northeast_numu_province = {
 					seneca arock juntura nyssa payette yam_pah_pa
@@ -7920,7 +7920,7 @@ america = {
 					buenaventura morgan yoov_we_teuh so_so_goiw randolph boa_ogoi yuttahih bear_river_w bear_river_e
 				}
 				snake_river_province = {
-					hazelton richfield pohoko_ikkatee wapi dembimbosaage jefferson
+					hazelton richfield pohoko_ikkatee wapi dembimbosaage jefferson fo_vault_54
 				}
 				bannock_province = {
 					lemhi pohogwe koa_aga_itoka shohopanaiti yambadika waradika bannock_range
@@ -7946,7 +7946,7 @@ america = {
 					moanunts winimuc to_aheedliinii wasatch uncompaghre
 				}
 				central_nuchiu_province = {
-					nuchiu tavaputs uintah taveewach pahdteeahnooch yapudttka c_nuchiu_range
+					nuchiu tavaputs uintah fo_vault_38 taveewach pahdteeahnooch yapudttka c_nuchiu_range
 				}
 				northern_nuchiu_province = {
 					ouray moffat routt dagett savery basawunena
@@ -7963,10 +7963,10 @@ america = {
 					quuiich yaquina umpqua kalapuya south_molala
 				}
 				molalla_province = {
-					 giiwas meli_lema tukspush south_cascade central_cascade
+					 giiwas meli_lema fo_vault_85 tukspush south_cascade central_cascade
 				}
 				chinook_province = { not_eligible_for_dynamic_country_name = yes
-					tillamook atfalati chinook multnomah watlala
+					tillamook atfalati chinook multnomah watlala fo_vault_84
 				}
 				olympic_province = {
 					stlpulmsh chehalis chala_at sklallam twana makah
@@ -7975,7 +7975,7 @@ america = {
 					tayxlama takspaslama waluulapam umatilla liksiyu
 				}
 				yakama_province = {
-					wishram klikitat mamachatpam pa_kiut_lema wanapum north_cascade
+					wishram klikitat fo_vault_6 mamachatpam pa_kiut_lema wanapum north_cascade
 				}
 				northwest_numu_province = {
 					silver_lake chewaucan kidutokado tinainu crook grant towarnehiooks
@@ -7990,7 +7990,7 @@ america = {
 					saleesh niarada bad_rock epixyu hungry_horse selish_range_n
 				}
 				kalispel_province = {
-					kaniksu skitswish benewah kalispel qlispe sletewsi
+					kaniksu fo_vault_37 skitswish benewah kalispel qlispe sletewsi
 				}
 				south_ktunaxa_province = {
 					aqanqmi yaqan_nukiy akinkumasnuqit aq_am akisq_nuk kananmituk sw_ktunaxa_ranges se_ktunaxa_ranges ce_ktunaxa_ranges
@@ -7999,7 +7999,7 @@ america = {
 					akinka_nup aqyam_nup ainu_nik ktunwakanmituk aknuq_uk yakyu_ki ne_ktunaxa_ranges nc_ktunaxa_ranges cw_ktunaxa_ranges #nw_ktunaxa_ranges
 				}
 				cascadia_province = {
-					puyallup kittikas duwamish snohomish skagit nisqually
+					puyallup kittikas duwamish fo_vault_35 snohomish skagit nisqually
 				}
 				halkomelem_province = { not_eligible_for_dynamic_country_name = yes
 					nooksack lhaq_temish sto_lo sts_ailes whonnock katzie
