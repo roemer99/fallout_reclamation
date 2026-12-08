@@ -62,8 +62,34 @@ fo_power_grid_monthly_effect = {
 	set_variable = { name = fo_pw_n_connected value = fo_pw_country_n_connected }
 }
 
-# Location: one of fo_power_full / fo_power_partial / fo_power_low by var:fo_pw_cov
+# Location: production bonus (only if the power law lets production draw power) + household bonus
+# (only if households are connected, coverage >= 50 %)
 fo_power_location_modifier_effect = {
+	if = {
+		limit = { owner ?= { fo_pw_industry_on = yes } }
+		fo_power_location_production_modifier_effect = yes
+	}
+	else = {
+		fo_power_location_clear_modifiers_effect = yes
+	}
+	if = {
+		limit = {
+			owner ?= { fo_pw_homes_on = yes }
+			var:fo_pw_cov >= 0.5
+		}
+		if = {
+			limit = { NOT = { has_location_modifier = fo_power_homes } }
+			add_location_modifier = { modifier = fo_power_homes }
+		}
+	}
+	else_if = {
+		limit = { has_location_modifier = fo_power_homes }
+		remove_location_modifier = fo_power_homes
+	}
+}
+
+# Location: one of fo_power_full / fo_power_partial / fo_power_low by var:fo_pw_cov
+fo_power_location_production_modifier_effect = {
 	if = {
 		limit = { var:fo_pw_cov >= 0.9 }
 		if = {

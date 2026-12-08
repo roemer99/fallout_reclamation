@@ -30,8 +30,23 @@ fo_pw_country_has_grid = {
 	var:fo_pw_gen_total > 0
 }
 
-# Country: national grid covers at least half of its demand -> electrified production methods selectable
+# Country: national grid covers at least half of its demand AND the power law lets production draw power
+# -> electrified production methods selectable
 fo_pw_country_powered = {
+	fo_pw_industry_on = yes
 	has_variable = fo_pw_cov
 	var:fo_pw_cov >= 0.5
+}
+
+# Country: power distribution law (in_game/common/laws/fallout_power_laws.txt). No policy = universal.
+fo_pw_homes_on = {
+	NOT = { has_policy = fo_power_policy_industry }
+	NOT = { has_policy = fo_power_policy_none }
+}
+fo_pw_industry_on = {
+	NOT = { has_policy = fo_power_policy_households }
+	NOT = { has_policy = fo_power_policy_none }
+}
+fo_pw_grid_off = {
+	has_policy = fo_power_policy_none
 }

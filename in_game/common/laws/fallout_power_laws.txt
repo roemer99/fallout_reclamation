@@ -1,0 +1,60 @@
+﻿# FALLOUT RECLAMATION - Power distribution law (2026-12-08, user: "per law den Stromverbrauch umstellen").
+# Who is connected to the power grid. Read by the triggers fo_pw_homes_on / fo_pw_industry_on / fo_pw_grid_off
+# (in_game/common/scripted_triggers/fallout_power_triggers.txt) -> demand (script_values/fallout_power_values.txt),
+# location modifiers (scripted_effects/fallout_power_effects.txt) and the electric production methods.
+# No policy chosen = like universal electrification. Design: _docs/power_grid.md
+
+fo_power_distribution_law = {
+	law_category = socioeconomic
+
+	potential = {
+		OR = {
+			has_variable = fo_pw_gen_total
+			any_owned_location = { fo_pw_has_power_building = yes }
+		}
+	}
+
+	# Households + production: full demand; homes give pop growth + less unrest, the country a bit of stability
+	fo_power_policy_universal = {
+		country_modifier = {
+			stability_cost_efficiency = 0.1
+		}
+		estate_preferences = {
+			peasants_estate
+			burghers_estate
+		}
+		years = 1
+	}
+
+	# Only production buildings: low demand, full production bonus, no household bonus
+	fo_power_policy_industry = {
+		country_modifier = {
+		}
+		estate_preferences = {
+			burghers_estate
+			nobles_estate
+		}
+		years = 1
+	}
+
+	# Only households and public buildings: no power for production (no electric methods, no production bonus)
+	fo_power_policy_households = {
+		country_modifier = {
+		}
+		estate_preferences = {
+			peasants_estate
+			clergy_estate
+		}
+		years = 1
+	}
+
+	# No public grid: nothing is delivered, nothing is needed
+	fo_power_policy_none = {
+		country_modifier = {
+		}
+		estate_preferences = {
+			nobles_estate
+		}
+		years = 1
+	}
+}

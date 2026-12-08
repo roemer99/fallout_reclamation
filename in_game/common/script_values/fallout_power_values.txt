@@ -40,29 +40,49 @@ fo_pw_location_generation = {
 # 0.5 GWh per 1000 people + 5 GWh per building level + 15 GWh more per level of a PRODUCTION building
 # (= consumes input goods; user 2026-12-08: "Production should need energy demand too"). The engine has no
 # trigger for the ACTIVE production method, so production always needs power (not only fo_elec_ methods).
-# A charging station level takes 100 GWh in total.
+# A charging station level takes 100 GWh.
+# Power law (fallout_power_laws.txt, triggers fo_pw_homes_on / fo_pw_industry_on / fo_pw_grid_off on the owner):
+#   universal  = households (people + non-production buildings) + production
+#   industry   = production only        households = households only        none = 0
 fo_pw_location_demand = {
-	value = population
-	multiply = 0.5
-	add = {
-		value = total_building_levels
-		multiply = 5
+	value = 0
+	if = {
+		limit = { owner ?= { fo_pw_homes_on = yes } }
+		add = {
+			value = population
+			multiply = 0.5
+		}
+		add = {
+			value = total_building_levels
+			subtract = fo_pw_location_industry_levels
+			multiply = 5
+		}
 	}
-	add = {
-		value = fo_pw_location_industry_levels
-		multiply = 15
+	if = {
+		limit = { owner ?= { fo_pw_industry_on = yes } }
+		add = {
+			value = fo_pw_location_industry_levels
+			multiply = 20
+		}
 	}
-	add = {
-		value = "location_building_level(building_type:fo_fusion_core_charger)"
-		multiply = 95
+	if = {
+		limit = { owner ?= { fo_pw_grid_off = no } }
+		add = {
+			value = "location_building_level(building_type:fo_fusion_core_charger)"
+			multiply = 100
+		}
 	}
 }
 
-# Levels of production buildings (buildings with input goods) in the location
+# Levels of production buildings in the location: buildings with input goods, without the power buildings
+# themselves (infrastructure: power line, plants, fusion generator/charger - their tools upkeep is an input too)
 fo_pw_location_industry_levels = {
 	value = 0
 	every_buildings_in_location = {
-		limit = { building_goods_input > 0 }
+		limit = {
+			building_goods_input > 0
+			NOT = { building_category = infrastructure_category }
+		}
 		add = building_level
 	}
 }

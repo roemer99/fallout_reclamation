@@ -17,6 +17,15 @@ fo_power_partial = {
 	local_production_efficiency = 0.1
 }
 
+# households on the grid (power law universal / households first), coverage >= 50 %
+fo_power_homes = {
+	game_data = {
+		category = location
+	}
+	local_population_growth = 0.002
+	local_unrest = -0.1
+}
+
 # above 0 but under 50 %
 fo_power_low = {
 	game_data = {
