@@ -6516,7 +6516,7 @@ america = {
 
 			virginia_area = {
 				tsenacommacah_province = { not_eligible_for_dynamic_country_name = yes
-					werowocomoco fo_vault_77 patawomeck fo_vault_112 fo_vault_53 wicocomico nanzatico rappahannock
+					werowocomoco fo_vault_77 patawomeck fo_vault_112 wicocomico nanzatico rappahannock
 				}
 				chesapeake_province = {
 					kiskiack accomac nansemond chesapeake weyanock
@@ -6525,7 +6525,7 @@ america = {
 					powhatan appamatuck cheroenhaka waqua pamunkey fo_vault_28
 				}
 				doeg_province = { not_eligible_for_dynamic_country_name = yes
-					doeg fo_vault_101 fo_vault_87 manassas tegninateo
+					doeg fo_vault_101 fo_vault_87 manassas fo_vault_53 tegninateo
 				}
 				monacan_province = { not_eligible_for_dynamic_country_name = yes
 					rassawek mowhemencho appomattox monahassanugh massinacak monasukapanough
@@ -6681,12 +6681,12 @@ america = {
 			}
 			tennessee_area = {
 				pelisipi_province = {
-					pelisipi fo_vault_56 shawnee xualae maniatique
+					pelisipi shawnee xualae maniatique
 					cumberland_mountains
 					cumberland_mountains_4
 				}
 				hogohega_province = {
-					amoyeli_gunahita canasoga chiaha coste  hogohega great_smokies
+					amoyeli_gunahita canasoga chiaha coste fo_vault_56  hogohega great_smokies
 				}
 				tanasi_province = {
 					chalahume satapo tellico hiwasee chatanugi chestowee

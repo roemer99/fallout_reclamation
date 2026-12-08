@@ -28630,10 +28630,10 @@ fo_vault_49 = { topography = plateau vegetation = sparse climate = cold_arid rel
 fo_vault_50 = { topography = hills vegetation = sparse climate = arid religion = yuman_religion culture = us_southwestern_culture raw_material = wild_game}
 fo_vault_51 = { topography = hills vegetation = forest climate = subtropical religion = mississippian_ceremonial culture = us_northern_appalachian_culture raw_material = coal}
 fo_vault_52 = { topography = plateau vegetation = woods climate = cold_arid religion = paiute_shamanism culture = us_great_basin_culture raw_material = maize}
-fo_vault_53 = { topography = flatland vegetation = forest climate = subtropical religion = midewiwin_religion culture = us_mid_atlantic_south_culture raw_material = stone}
+fo_vault_53 = { topography = flatland vegetation = forest climate = subtropical religion = midewiwin_religion culture = us_mid_atlantic_culture raw_material = stone}
 fo_vault_54 = { topography = plateau vegetation = sparse climate = cold_arid religion = paiute_shamanism culture = us_rocky_mountain_culture raw_material = wild_game}
 fo_vault_55 = { topography = flatland vegetation = grasslands climate = continental religion = mississippian_ceremonial culture = us_great_lakes_culture raw_material = sand}
-fo_vault_56 = { topography = hills vegetation = forest climate = subtropical religion = mississippian_ceremonial culture = us_southern_appalachian_culture raw_material = fruit}
+fo_vault_56 = { topography = flatland vegetation = woods climate = subtropical religion = mississippian_ceremonial culture = us_southern_appalachian_culture raw_material = pearls}
 fo_vault_57 = { topography = flatland vegetation = woods climate = continental religion = great_plains_shamanism culture = us_lower_midwest_culture raw_material = fiber_crops}
 fo_vault_58 = { topography = flatland vegetation = sparse climate = continental religion = great_plains_shamanism culture = us_southern_plains_culture raw_material = wild_game}
 fo_vault_59 = { topography = flatland vegetation = forest climate = subtropical religion = mississippian_ceremonial culture = us_cajun_culture raw_material = lumber}
