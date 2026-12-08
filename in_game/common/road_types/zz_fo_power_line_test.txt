@@ -1,0 +1,19 @@
+# FALLOUT RECLAMATION - TEST ONLY (2026-12-08, power grid): can a second road type lie on a location pair
+# that already has a road? Nobody can build it (enabled = never); it is only placed via console:
+#   effect location:sebit = { add_road_to = { target = location:moapa type = fo_power_line_test } }
+# (sebit = moapa already has the Interstate gravel_road from 09_roads.txt).
+# Result check: map shows two splines (gravel road + railroad look) or only one; error.log.
+# Delete this file after the test (see _docs/power_grid.md).
+fo_power_line_test = {
+	level = 5
+	enabled = { always = no }
+	movement_cost = 0
+	market_access = 0
+	pop_movement = 0
+	build_time_per_unit_distance = 15
+	price_per_unit_distance = build_gravel_road
+	construction_demand = build_gravel_road_demand
+	maintenance_demand = maintain_gravel_road_demand
+	color = map_railroad
+	spline_style_id = 3
+}
