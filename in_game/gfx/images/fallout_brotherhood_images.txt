@@ -3,8 +3,8 @@
 
 # Throne room (character window background) of every Brotherhood of Steel faction:
 # BoS command deck (banners, holo table, power armor stations). Priority 200 beats the vanilla
-# north_american_gfx entry (throne_room_iroquois.dds, priority 20), which the mod redrew as the
-# Vault Overseer office.
+# north_american_gfx entry (throne_room_iroquois.dds, priority 20), which the mod uses for the
+# generic wasteland throne.
 # BoS tags: BHS (Lost Hills). New BoS chapters -> add their tag to the OR below.
 # Source: _work/faction_backgrounds/brotherhood/ (user picture 2026-12-08, 1080x440 DXT5).
 brotherhood_throne_room = {

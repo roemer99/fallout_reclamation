@@ -3,8 +3,8 @@
 
 # Throne room (character window background) of Mr. House and every NVG court character:
 # the Lucky 38 control room. Priority 200 beats the vanilla north_american_gfx entry
-# (throne_room_iroquois.dds, priority 20) - that file is redrawn by the mod as the Vault
-# Overseer office, so without this entry Mr. House sat in a Vault.
+# (throne_room_iroquois.dds, priority 20) - the mod uses that file for the generic
+# wasteland throne; before 2026-12-08 it was the Vault office.
 # Only NVG uses this picture - no Vault (is_vault_country) ever gets it.
 # Source: _work/portrait_mr_house/background/ (user picture 2026-12-08, 1080x440 DXT5).
 new_vegas_throne_room = {

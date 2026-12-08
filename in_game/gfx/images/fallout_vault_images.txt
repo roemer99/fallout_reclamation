@@ -27,10 +27,10 @@ vav_backgrounds_exterior = {
 vaults_throne_room = {
 	tag = "throne_room"
 
-	# The Vault throne room (Overseer's office). Same picture as throne_room_iroquois.dds
-	# (the file was redrawn for the mod), now assigned to the Vaults directly.
+	# The Vault throne room (Overseer's office), own file throne_room_vault.dds (2026-12-08).
+	# throne_room_iroquois.dds is now the wasteland throne for every other North American court.
 	illustration_image = {
-		texture_file = "gfx/interface/illustrations/government/throne_rooms/throne_room_iroquois.dds"
+		texture_file = "gfx/interface/illustrations/government/throne_rooms/throne_room_vault.dds"
 		priority = 25
 		scope = character
 		trigger = {
