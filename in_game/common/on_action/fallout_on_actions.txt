@@ -16,6 +16,7 @@ monthly_country_pulse = {
 	on_actions = {
 		fallout_vault_monthly_pulse
 		fallout_country_monthly_pulse
+		fo_power_monthly_pulse
 	}
 }
 
@@ -189,5 +190,19 @@ fallout_radiation_monthly_pulse = {
 fallout_house_life_support_pulse = {
 	effect = {
 		fallout_house_life_support_effect = yes
+	}
+}
+
+# root = country. Power grid: national pool, connections, location power (2026-12-08, _docs/power_grid.md).
+# Runs for countries with a power building, and keeps running once started so modifiers get cleared.
+fo_power_monthly_pulse = {
+	trigger = {
+		OR = {
+			has_variable = fo_pw_gen_total
+			any_owned_location = { fo_pw_has_power_building = yes }
+		}
+	}
+	effect = {
+		fo_power_grid_monthly_effect = yes
 	}
 }

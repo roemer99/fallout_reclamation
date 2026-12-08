@@ -1,0 +1,24 @@
+﻿# FALLOUT RECLAMATION - Power grid triggers (2026-12-08). Design: _docs/power_grid.md
+
+# Location (inside the owner's monthly pass, root = owner country): not yet connected, has a power line,
+# and touches a connected location of the same owner -> joins the grid this pass.
+fo_pw_can_connect = {
+	NOT = { has_variable = fo_pw_conn }
+	has_building_with_at_least_one_level = fo_power_grid
+	any_neighbor_location = {
+		owner ?= root
+		has_variable = fo_pw_conn
+	}
+}
+
+# Location: anything that makes or moves power
+fo_pw_has_power_building = {
+	OR = {
+		has_building_with_at_least_one_level = fo_power_grid
+		has_building_with_at_least_one_level = fo_nuclear_power_plant
+		has_building_with_at_least_one_level = hoover_dam
+		has_building_with_at_least_one_level = vault_power_plant
+		has_building_with_at_least_one_level = fo_fusion_generator
+		has_building_with_at_least_one_level = fo_fusion_core_charger
+	}
+}

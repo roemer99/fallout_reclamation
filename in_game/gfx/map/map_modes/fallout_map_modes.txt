@@ -117,3 +117,133 @@ fallout_radiation = {
 	refresh_colors_on_selection_change = no
 	color_refresh_counters = { Month }
 }
+
+# =============================================================================
+# FALLOUT RECLAMATION - Power grid map mode (2026-12-08, _docs/power_grid.md)
+# =============================================================================
+# Location variables from fo_power_grid_monthly_effect:
+#   connected to the national grid -> red (0 %) - amber (50 %) - green (100 %) by power coverage
+#   not connected but own generation (local power only) -> blue
+#   no power at all -> dark grey;  never calculated (country without power buildings) -> null colour
+# Icon: main_menu/gfx/interface/icons/map_modes/fallout_power_grid.dds
+
+fallout_power_grid = {
+	map_color = {
+		if = {
+			limit = { has_variable = fo_pw_dem }
+			if = {
+				limit = { has_variable = fo_pw_conn }
+				if = {
+					limit = { var:fo_pw_cov >= 0.5 }
+					lerp = {
+						min_color = rgb { 225 170 40 }
+						max_color = rgb { 60 175 70 }
+						factor = {
+							value = var:fo_pw_cov
+							subtract = 0.5
+							multiply = 2
+							max = 1
+						}
+					}
+				}
+				else = {
+					lerp = {
+						min_color = rgb { 170 40 30 }
+						max_color = rgb { 225 170 40 }
+						factor = {
+							value = var:fo_pw_cov
+							multiply = 2
+							max = 1
+						}
+					}
+				}
+			}
+			else_if = {
+				limit = { var:fo_pw_sup > 0 }
+				value = rgb { 60 140 200 }
+			}
+			else = {
+				value = rgb { 70 66 60 }
+			}
+		}
+		else = {
+			value = define:NMapColors|MAP_COLOR_NULL
+		}
+	}
+
+	legend_key = {
+		desc = "LEGEND_KEY_FO_POWER_FULL"
+		color = rgb { 60 175 70 }
+	}
+	legend_key = {
+		desc = "LEGEND_KEY_FO_POWER_HALF"
+		color = rgb { 225 170 40 }
+	}
+	legend_key = {
+		desc = "LEGEND_KEY_FO_POWER_SHORT"
+		color = rgb { 170 40 30 }
+	}
+	legend_key = {
+		desc = "LEGEND_KEY_FO_POWER_LOCAL"
+		color = rgb { 60 140 200 }
+	}
+	legend_key = {
+		desc = "LEGEND_KEY_FO_POWER_NONE"
+		color = rgb { 70 66 60 }
+	}
+
+	small_map_names = location
+	medium_map_names = country
+	large_map_names = country
+
+	small_tooltip_context = location
+	medium_tooltip_context = location
+	large_tooltip_context = location
+
+	fill_in_impassable = no
+	flatmap_behaviour = Always
+	force_brown_in_flatmap = only_in_rg_colorblind_mode
+	use_fow = no
+
+	category = economy
+	index = 2
+
+	map_markers = {
+		market_marker = no
+		fort_marker = no
+		toll_marker = no
+	}
+
+	gradient_parameters = {
+		zoom_step = 2
+
+		gradient_alpha_inside = 1
+		gradient_alpha_outside = 1
+		gradient_width = 0.875
+		gradient_color_mult = 0.9
+		edge_width = 0
+		edge_sharpness = 0
+		edge_alpha = 0
+		edge_color_mult = 0
+		before_lighting_blend = 0.5
+		after_lighting_blend = 0.5
+	}
+
+	flatmap_gradient_parameters = {
+		zoom_step = 12
+
+		gradient_alpha_inside = 0.75
+		gradient_alpha_outside = 1
+		gradient_width = 0.25
+		gradient_color_mult = 0.9
+		edge_width = 0.03
+		edge_sharpness = 0
+		edge_alpha = 1
+		edge_color_mult = 0.7
+		before_lighting_blend = 0.5
+		after_lighting_blend = 0.5
+	}
+
+	refresh_colors_on_selection_change = no
+	color_refresh_counters = { Month }
+}

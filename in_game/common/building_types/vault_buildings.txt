@@ -137,20 +137,20 @@ vault_power_plant = {
 	# Tools for maintenance: real goods from the Vault market (per month).
 	unique_production_methods = {
 		fusion_core_requirements = {
+			icon_type = building_type
+			icon = vault_power_plant
 			tools = 0.0125
-			produced = energy
-			output = 1
 			
-			category = guild_input
+			# 2026-12-08: power is a national pool now (20 GWh per level, fallout_power_values.txt)
+			category = building_maintenance
 		}
 		coal_requirements = {
+			icon_type = building_type
+			icon = vault_power_plant
 			coal = 0.15
 			tools = 0.0125
 			
-			produced = energy
-			output = 1
-			
-			category = guild_input
+			category = building_maintenance
 		}
 	}
 

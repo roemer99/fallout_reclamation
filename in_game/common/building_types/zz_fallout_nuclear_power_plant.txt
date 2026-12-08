@@ -3,7 +3,7 @@
 # in_game/common/advances/zz_fallout_nuclear_advances.txt).
 # Pre-war plants stand at game start in the real 1950s sites + the Fallout plants (town_setup fo_nuclear_plant,
 # main_menu/setup/2078/07_cities_and_buildings.txt; site list _work/map_nuclear_plant/sites.py).
-# Produces ENERGY (not tradeable, transport_cost 1000) from tools only - no fuel good exists in the mod.
+# Power: 700 GWh per reactor and month into the power pool (fallout_power_values.txt); tools as upkeep.
 # Map model: in_game/gfx/map/city_data/fallout_nuclear_power_plant.txt (shown while the building stands).
 fo_nuclear_power_plant = {
 	is_foreign = no
@@ -22,11 +22,12 @@ fo_nuclear_power_plant = {
 
 	unique_production_methods = {
 		fo_fission_reactor = {
+			icon_type = building_type
+			icon = fo_nuclear_power_plant
 			tools = 0.02
-			produced = energy
-			output = 3
 
-			category = guild_input
+			# 2026-12-08: power is a national pool now (700 GWh per reactor, fallout_power_values.txt)
+			category = building_maintenance
 		}
 	}
 

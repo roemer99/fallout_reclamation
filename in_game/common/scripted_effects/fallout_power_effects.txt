@@ -1,0 +1,130 @@
+﻿# FALLOUT RECLAMATION - Power grid, monthly pass per country (2026-12-08). Design: _docs/power_grid.md
+# Called from fo_power_monthly_pulse (in_game/common/on_action/fallout_on_actions.txt), root = country.
+# Values: in_game/common/script_values/fallout_power_values.txt
+
+fo_power_grid_monthly_effect = {
+	# 1. local generation + demand, forget last month's connection
+	every_owned_location = {
+		set_variable = { name = fo_pw_gen value = fo_pw_location_generation }
+		set_variable = { name = fo_pw_dem value = fo_pw_location_demand }
+		if = {
+			limit = { has_variable = fo_pw_conn }
+			remove_variable = fo_pw_conn
+		}
+	}
+
+	# 2. connection: flood fill from the capital over power lines of the same owner
+	if = {
+		limit = { exists = capital }
+		capital = { set_variable = { name = fo_pw_conn value = 1 } }
+		while = {
+			limit = { any_owned_location = { fo_pw_can_connect = yes } }
+			every_owned_location = {
+				limit = { fo_pw_can_connect = yes }
+				set_variable = { name = fo_pw_conn value = 1 }
+			}
+		}
+	}
+
+	# 3. national pool
+	set_variable = { name = fo_pw_gen_total value = fo_pw_country_connected_generation }
+	set_variable = { name = fo_pw_dem_total value = fo_pw_country_connected_demand }
+	set_variable = { name = fo_pw_cov value = fo_pw_country_coverage }
+
+	# 4. per location: supplied power, coverage, modifier, charging stations
+	every_owned_location = {
+		set_variable = { name = fo_pw_sup value = fo_pw_location_supply }
+		set_variable = { name = fo_pw_cov value = fo_pw_location_coverage }
+		fo_power_location_modifier_effect = yes
+		if = {
+			limit = {
+				has_building_with_at_least_one_level = fo_fusion_core_charger
+				var:fo_pw_cov > 0
+			}
+			save_scope_as = fo_pw_loc
+			market = {
+				add_goods_supply = { goods = goods:fusion_core amount = scope:fo_pw_loc.fo_pw_location_charger_output }
+			}
+		}
+	}
+
+	# 5. national statistics for the display
+	set_variable = { name = fo_pw_isolated_gen value = fo_pw_country_isolated_generation }
+	set_variable = { name = fo_pw_isolated_dem value = fo_pw_country_isolated_demand }
+	set_variable = { name = fo_pw_gen_all_nuclear value = fo_pw_country_gen_nuclear }
+	set_variable = { name = fo_pw_gen_all_hydro value = fo_pw_country_gen_hydro }
+	set_variable = { name = fo_pw_gen_all_fusion value = fo_pw_country_gen_fusion }
+	set_variable = { name = fo_pw_gen_all_vault value = fo_pw_country_gen_vault }
+	set_variable = { name = fo_pw_sup_all value = fo_pw_country_supply_total }
+	set_variable = { name = fo_pw_dem_all value = fo_pw_country_demand_all }
+	set_variable = { name = fo_pw_n_powered value = fo_pw_country_n_powered }
+	set_variable = { name = fo_pw_n_unpowered value = fo_pw_country_n_unpowered }
+	set_variable = { name = fo_pw_n_connected value = fo_pw_country_n_connected }
+}
+
+# Location: one of fo_power_full / fo_power_partial / fo_power_low by var:fo_pw_cov
+fo_power_location_modifier_effect = {
+	if = {
+		limit = { var:fo_pw_cov >= 0.9 }
+		if = {
+			limit = { NOT = { has_location_modifier = fo_power_full } }
+			add_location_modifier = { modifier = fo_power_full }
+		}
+		if = {
+			limit = { has_location_modifier = fo_power_partial }
+			remove_location_modifier = fo_power_partial
+		}
+		if = {
+			limit = { has_location_modifier = fo_power_low }
+			remove_location_modifier = fo_power_low
+		}
+	}
+	else_if = {
+		limit = { var:fo_pw_cov >= 0.5 }
+		if = {
+			limit = { NOT = { has_location_modifier = fo_power_partial } }
+			add_location_modifier = { modifier = fo_power_partial }
+		}
+		if = {
+			limit = { has_location_modifier = fo_power_full }
+			remove_location_modifier = fo_power_full
+		}
+		if = {
+			limit = { has_location_modifier = fo_power_low }
+			remove_location_modifier = fo_power_low
+		}
+	}
+	else_if = {
+		limit = { var:fo_pw_cov > 0 }
+		if = {
+			limit = { NOT = { has_location_modifier = fo_power_low } }
+			add_location_modifier = { modifier = fo_power_low }
+		}
+		if = {
+			limit = { has_location_modifier = fo_power_full }
+			remove_location_modifier = fo_power_full
+		}
+		if = {
+			limit = { has_location_modifier = fo_power_partial }
+			remove_location_modifier = fo_power_partial
+		}
+	}
+	else = {
+		fo_power_location_clear_modifiers_effect = yes
+	}
+}
+
+fo_power_location_clear_modifiers_effect = {
+	if = {
+		limit = { has_location_modifier = fo_power_full }
+		remove_location_modifier = fo_power_full
+	}
+	if = {
+		limit = { has_location_modifier = fo_power_partial }
+		remove_location_modifier = fo_power_partial
+	}
+	if = {
+		limit = { has_location_modifier = fo_power_low }
+		remove_location_modifier = fo_power_low
+	}
+}

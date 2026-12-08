@@ -1,0 +1,200 @@
+﻿# FALLOUT RECLAMATION - Power grid values (2026-12-08). Units: GWh per month. Design: _docs/power_grid.md
+# Location variables (set monthly by fo_power_grid_monthly_effect):
+#   fo_pw_gen  local generation        fo_pw_dem  local demand       fo_pw_conn  1 = connected to the national grid
+#   fo_pw_sup  power the location gets fo_pw_cov  sup / dem (0-1)    fo_pw_gen_<type> generation per type
+# Country variables: fo_pw_gen_total / fo_pw_dem_total (connected locations only), fo_pw_cov (0-1),
+#   fo_pw_gen_all_<type> (all owned locations), fo_pw_n_* location counts, fo_pw_isolated_gen / _dem.
+
+# ---------------------------------------------------------------- location: generation per type
+fo_pw_loc_gen_nuclear = {
+	value = "location_building_level(building_type:fo_nuclear_power_plant)"
+	multiply = 700
+}
+fo_pw_loc_gen_hydro = {
+	value = "location_building_level(building_type:hoover_dam)"
+	multiply = 70
+}
+fo_pw_loc_gen_vault = {
+	value = "location_building_level(building_type:vault_power_plant)"
+	multiply = 20
+}
+# Fusion generators only run while the local market has fusion cores
+fo_pw_loc_gen_fusion = {
+	value = 0
+	if = {
+		limit = {
+			market = { goods_supply_in_market = { goods = goods:fusion_core value > 0 } }
+		}
+		value = "location_building_level(building_type:fo_fusion_generator)"
+		multiply = 200
+	}
+}
+fo_pw_location_generation = {
+	value = fo_pw_loc_gen_nuclear
+	add = fo_pw_loc_gen_hydro
+	add = fo_pw_loc_gen_vault
+	add = fo_pw_loc_gen_fusion
+}
+
+# ---------------------------------------------------------------- location: demand
+# 0.5 GWh per 1000 people + 5 GWh per building level; a charging station level takes 100 GWh in total.
+fo_pw_location_demand = {
+	value = population
+	multiply = 0.5
+	add = {
+		value = total_building_levels
+		multiply = 5
+	}
+	add = {
+		value = "location_building_level(building_type:fo_fusion_core_charger)"
+		multiply = 95
+	}
+}
+
+# Power line tier of the location (0-3), for the tooltip
+fo_pw_grid_level = {
+	value = "location_building_level(building_type:fo_power_grid)"
+}
+
+# ---------------------------------------------------------------- location: line capacity (pool import limit)
+fo_pw_location_capacity = {
+	value = 0
+	if = {
+		limit = { location_building_level = { building_type = building_type:fo_power_grid value >= 3 } }
+		value = 2000
+	}
+	else_if = {
+		limit = { location_building_level = { building_type = building_type:fo_power_grid value >= 2 } }
+		value = 250
+	}
+	else_if = {
+		limit = { location_building_level = { building_type = building_type:fo_power_grid value >= 1 } }
+		value = 50
+	}
+	# The capital is the hub of the national grid
+	if = {
+		limit = { is_capital = yes }
+		value = 100000
+	}
+}
+
+# ---------------------------------------------------------------- location: supply + coverage (after the country pass)
+# Connected: its share of the pool (demand x national coverage), at most own generation + line capacity.
+# Not connected: only its own generation.
+fo_pw_location_supply = {
+	value = 0
+	if = {
+		limit = { has_variable = fo_pw_conn }
+		value = var:fo_pw_dem
+		multiply = owner.var:fo_pw_cov
+		max = {
+			value = var:fo_pw_gen
+			add = fo_pw_location_capacity
+		}
+	}
+	else = {
+		value = var:fo_pw_gen
+		max = var:fo_pw_dem
+	}
+}
+fo_pw_location_coverage = {
+	value = 0
+	if = {
+		limit = { var:fo_pw_dem > 0 }
+		value = var:fo_pw_sup
+		divide = var:fo_pw_dem
+		max = 1
+	}
+}
+
+# ---------------------------------------------------------------- country sums
+fo_pw_country_connected_generation = {
+	value = 0
+	every_owned_location = {
+		limit = { has_variable = fo_pw_conn }
+		add = var:fo_pw_gen
+	}
+}
+fo_pw_country_connected_demand = {
+	value = 0
+	every_owned_location = {
+		limit = { has_variable = fo_pw_conn }
+		add = var:fo_pw_dem
+	}
+}
+fo_pw_country_coverage = {
+	value = 0
+	if = {
+		limit = { var:fo_pw_dem_total > 0 }
+		value = var:fo_pw_gen_total
+		divide = var:fo_pw_dem_total
+		max = 1
+	}
+}
+fo_pw_country_isolated_generation = {
+	value = 0
+	every_owned_location = {
+		limit = { NOT = { has_variable = fo_pw_conn } }
+		add = var:fo_pw_gen
+	}
+}
+fo_pw_country_isolated_demand = {
+	value = 0
+	every_owned_location = {
+		limit = { NOT = { has_variable = fo_pw_conn } }
+		add = var:fo_pw_dem
+	}
+}
+fo_pw_country_gen_nuclear = {
+	value = 0
+	every_owned_location = { add = fo_pw_loc_gen_nuclear }
+}
+fo_pw_country_gen_hydro = {
+	value = 0
+	every_owned_location = { add = fo_pw_loc_gen_hydro }
+}
+fo_pw_country_gen_fusion = {
+	value = 0
+	every_owned_location = { add = fo_pw_loc_gen_fusion }
+}
+fo_pw_country_gen_vault = {
+	value = 0
+	every_owned_location = { add = fo_pw_loc_gen_vault }
+}
+fo_pw_country_supply_total = {
+	value = 0
+	every_owned_location = { add = var:fo_pw_sup }
+}
+fo_pw_country_demand_all = {
+	value = 0
+	every_owned_location = { add = var:fo_pw_dem }
+}
+# Locations with any power (> 0 GWh supplied) / without power
+fo_pw_country_n_powered = {
+	value = 0
+	every_owned_location = {
+		limit = { var:fo_pw_sup > 0 }
+		add = 1
+	}
+}
+fo_pw_country_n_unpowered = {
+	value = 0
+	every_owned_location = {
+		limit = { var:fo_pw_sup <= 0 }
+		add = 1
+	}
+}
+fo_pw_country_n_connected = {
+	value = 0
+	every_owned_location = {
+		limit = { has_variable = fo_pw_conn }
+		add = 1
+	}
+}
+
+# Fusion cores filled per month by the charging stations of the location (scope: location)
+fo_pw_location_charger_output = {
+	value = "location_building_level(building_type:fo_fusion_core_charger)"
+	multiply = 0.5
+	multiply = var:fo_pw_cov
+}

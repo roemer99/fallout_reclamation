@@ -1,0 +1,26 @@
+﻿# FALLOUT RECLAMATION - Power grid location modifiers (2026-12-08). Set monthly by fo_power_grid_monthly_effect
+# from the power coverage of the location (supplied / needed GWh). Design: _docs/power_grid.md
+
+# 90 % or more of the needed power
+fo_power_full = {
+	game_data = {
+		category = location
+	}
+	local_production_efficiency = 0.25
+}
+
+# 50 - 90 %
+fo_power_partial = {
+	game_data = {
+		category = location
+	}
+	local_production_efficiency = 0.1
+}
+
+# above 0 but under 50 %
+fo_power_low = {
+	game_data = {
+		category = location
+	}
+	local_production_efficiency = 0.03
+}

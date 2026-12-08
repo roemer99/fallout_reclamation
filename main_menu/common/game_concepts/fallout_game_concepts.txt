@@ -28,3 +28,9 @@ caravan_game = {
 vault_management = {
 	texture = "government_types/vault_government"
 }
+
+# Power grid (2026-12-08, _docs/power_grid.md)
+fo_power_grid_concept = {
+	alias = { power_grid power }
+	texture = "map_modes/fallout_power_grid"
+}

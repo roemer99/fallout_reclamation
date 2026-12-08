@@ -1,0 +1,107 @@
+﻿# FALLOUT RECLAMATION - Power grid (2026-12-08, user request; design + numbers in _docs/power_grid.md).
+# Power is NOT a good: it is a national pool kept in variables by fo_power_grid_monthly_effect
+# (in_game/common/scripted_effects/fallout_power_effects.txt). Buildings here only cost maintenance goods;
+# their GWh come from script values (in_game/common/script_values/fallout_power_values.txt).
+
+# Power line in the location. Connects the location to the national grid when a chain of connected
+# neighbour locations of the same owner reaches the capital. The level is the line tier and sets how much
+# pooled power the location can draw per month:
+#   1 = wooden poles (50 GWh), 2 = concrete poles (250 GWh), 3 = high-voltage lattice towers (2000 GWh).
+fo_power_grid = {
+	is_foreign = no
+	pop_type = laborers
+	max_levels = 3
+	employment_size = 0.005
+
+	category = infrastructure_category
+
+	town = yes
+	city = yes
+	rural_settlement = yes
+
+	build_time = generic_town_build_time
+
+	unique_production_methods = {
+		fo_power_line_maintenance = {
+			icon_type = building_type
+			icon = fo_power_grid
+			tools = 0.005
+			lumber = 0.005
+
+			category = building_maintenance
+		}
+	}
+
+	construction_demand = town_building_construction
+
+	modifier = {
+	}
+}
+
+# Fusion generator: burns fusion cores (real, tradeable market good) for a lot of power.
+# Works anywhere - in a location without grid connection it is the local power source.
+fo_fusion_generator = {
+	is_foreign = no
+	pop_type = laborers
+	max_levels = 5
+	employment_size = 0.01
+
+	category = infrastructure_category
+
+	town = yes
+	city = yes
+	rural_settlement = yes
+
+	expensive = yes
+	build_time = generic_town_build_time
+
+	unique_production_methods = {
+		fo_fusion_generator_fuel = {
+			icon_type = building_type
+			icon = fo_fusion_generator
+			fusion_core = 0.05
+			tools = 0.01
+
+			category = building_maintenance
+		}
+	}
+
+	construction_demand = town_building_construction
+
+	modifier = {
+	}
+}
+
+# Fusion core charging station: takes grid power (100 GWh per level and month, counted as demand) and
+# fills fusion cores into the local market (0.5 per level and month x power coverage of the location).
+# The only way to move power between markets / countries.
+fo_fusion_core_charger = {
+	is_foreign = no
+	pop_type = laborers
+	max_levels = 3
+	employment_size = 0.01
+
+	category = infrastructure_category
+
+	town = yes
+	city = yes
+	rural_settlement = no
+
+	expensive = yes
+	build_time = generic_town_build_time
+
+	unique_production_methods = {
+		fo_fusion_core_charger_upkeep = {
+			icon_type = building_type
+			icon = fo_fusion_core_charger
+			tools = 0.02
+
+			category = building_maintenance
+		}
+	}
+
+	construction_demand = town_building_construction
+
+	modifier = {
+	}
+}
