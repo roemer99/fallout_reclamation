@@ -33,7 +33,7 @@ fishing_village = {
 		arctic_fishing_village_maintenance
 		coastal_boatyard
 		rural_pottery_maker
-	}
+  fo_elec_fishing_village_maintenance fo_elec_arctic_fishing_village_maintenance fo_elec_coastal_boatyard fo_elec_rural_pottery_maker }
 
 	construction_demand = village_construction
 
@@ -104,6 +104,22 @@ farming_village = {
 	
 			category = building_maintenance
 		}
+		fo_elec_farming_village_maintenance = {
+			icon_type = building_type
+			icon = farming_village
+			tools = 0.0267
+			clay = 1.0896
+			
+			output = 0.75
+			
+			produced = livestock
+			
+			debug_max_profit = rural_profit_margin
+	
+			category = building_maintenance
+			potential = { fo_pw_country_has_grid = yes }
+			allow = { fo_pw_country_powered = yes }
+		}
 	}
 
 	construction_demand = village_construction
@@ -152,7 +168,7 @@ forest_village = {
 		hunting_lodges
 		rural_weaponmaker
 		rural_blacksmith
-	}
+  fo_elec_forest_tannery fo_elec_hunting_lodges fo_elec_rural_weaponmaker fo_elec_rural_blacksmith }
 
 	construction_demand = village_construction
 
@@ -195,7 +211,7 @@ market_village = {
 		rural_weaponmaker
 		rural_jewelry_carver
 		rural_pottery_maker
-	}
+  fo_elec_rural_blacksmith fo_elec_rural_millet_brewery fo_elec_rural_weaponmaker fo_elec_rural_jewelry_carver fo_elec_rural_pottery_maker }
 
 	modifier = {
 		local_merchant_capacity = 0.10

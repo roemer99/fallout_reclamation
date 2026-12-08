@@ -98,6 +98,18 @@ horse_breeders = {
 			debug_max_profit = rural_profit_margin
 			category = building_maintenance
 		}
+		fo_elec_horse_breeders_maintenance = {
+			icon_type = building_type
+			icon = horse_breeders
+			produced = horses
+			output = 1.5
+			wheat = 1.563
+			horses = 0.313
+			debug_max_profit = rural_profit_margin
+			category = building_maintenance
+			potential = { fo_pw_country_has_grid = yes }
+			allow = { fo_pw_country_powered = yes }
+		}
 	}
 
 	build_time = rural_build_time
@@ -150,6 +162,21 @@ stone_quarry = {
 			debug_max_profit = rural_profit_margin
 			category = building_maintenance
 		}
+		fo_elec_stone_quarry_maintenance = {
+			icon_type = goods
+			icon = stone
+			tools = 0.107
+			lumber = 0.127
+			leather = 0.107
+
+			produced = stone
+			output = 1.5
+
+			debug_max_profit = rural_profit_margin
+			category = building_maintenance
+			potential = { fo_pw_country_has_grid = yes }
+			allow = { fo_pw_country_powered = yes }
+		}
 
 		crude_quarry_maintenance = {
 			icon_type = building_type
@@ -161,6 +188,19 @@ stone_quarry = {
 
 			debug_max_profit = rural_profit_margin
 			category = building_maintenance
+		}
+		fo_elec_crude_quarry_maintenance = {
+			icon_type = building_type
+			icon = stone_quarry
+			lumber = 0.278
+
+			produced = stone
+			output = 0.75
+
+			debug_max_profit = rural_profit_margin
+			category = building_maintenance
+			potential = { fo_pw_country_has_grid = yes }
+			allow = { fo_pw_country_powered = yes }
 		}
 	}
 
@@ -215,6 +255,19 @@ lumber_mill = {
 			debug_max_profit = rural_profit_margin
 			category = building_maintenance
 		}
+		fo_elec_lumber_mill_maintenance = {
+			icon_type = building_type
+			icon = lumber_mill
+			produced = lumber
+			output = 1.5
+
+			tools = 0.417
+
+			debug_max_profit = rural_profit_margin
+			category = building_maintenance
+			potential = { fo_pw_country_has_grid = yes }
+			allow = { fo_pw_country_powered = yes }
+		}
 	}
 
 	construction_demand = basic_construction_needs
@@ -262,6 +315,21 @@ fiber_crops_farm = {
 
 			debug_max_profit = rural_profit_margin
 		}
+		fo_elec_fiber_crops_farm_maintenance = {
+			icon_type = building_type
+			icon = fiber_crops_farm
+			livestock = 0.494
+			lumber = 0.198
+			tools = 0.099
+			category = building_maintenance
+
+			produced = fiber_crops
+			output = 1.2
+
+			debug_max_profit = rural_profit_margin
+			potential = { fo_pw_country_has_grid = yes }
+			allow = { fo_pw_country_powered = yes }
+		}
 	}
 
 	construction_demand = farm_constructions
@@ -307,6 +375,20 @@ sand_pit = {
 
 			debug_max_profit = rural_profit_margin
 		}
+		fo_elec_sand_pit_maintenance = {
+			icon_type = building_type
+			icon = sand_pit
+			tools = 0.058
+			lumber = 0.161
+			category = building_maintenance
+
+			produced = sand
+			output = 1.5
+
+			debug_max_profit = rural_profit_margin
+			potential = { fo_pw_country_has_grid = yes }
+			allow = { fo_pw_country_powered = yes }
+		}
 	}
 
 	construction_demand = basic_construction_needs
@@ -351,6 +433,17 @@ bog_iron_smelter = {
 			coal = 0.375
 			debug_max_profit = rural_profit_margin
 			category = building_maintenance
+		}
+		fo_elec_bog_iron_maintenance = {
+			icon_type = building_type
+			icon = bog_iron_smelter
+			produced = iron
+			output = 0.45
+			coal = 0.375
+			debug_max_profit = rural_profit_margin
+			category = building_maintenance
+			potential = { fo_pw_country_has_grid = yes }
+			allow = { fo_pw_country_powered = yes }
 		}
 	}
 	
@@ -398,6 +491,17 @@ clay_pit = {
 			category = building_maintenance
 			debug_max_profit = rural_profit_margin
 		}
+		fo_elec_clay_pit_maintenance = {
+			icon_type = building_type
+			icon = clay_pit
+			produced = clay
+			output = 1.5
+			lumber = 0.2778
+			category = building_maintenance
+			debug_max_profit = rural_profit_margin
+			potential = { fo_pw_country_has_grid = yes }
+			allow = { fo_pw_country_powered = yes }
+		}
 	}
 	
 	build_time = rural_build_time
@@ -442,6 +546,18 @@ salt_collector = {
 			clay = 2.0
 			debug_max_profit = rural_profit_margin
 			category = building_maintenance
+		}
+		fo_elec_salt_collector_maintenance = {
+			icon_type = building_type
+			icon = salt_collector
+			produced = salt
+			output = 0.45
+
+			clay = 2.0
+			debug_max_profit = rural_profit_margin
+			category = building_maintenance
+			potential = { fo_pw_country_has_grid = yes }
+			allow = { fo_pw_country_powered = yes }
 		}
 	}
 
@@ -493,6 +609,18 @@ fruit_orchard = {
 			debug_max_profit = rural_profit_margin
 			category = building_maintenance
 		}
+		fo_elec_fruit_orchard_maintenance = {
+			icon_type = building_type
+			icon = fruit_orchard
+			produced = fruit
+			output = 0.45
+
+			lumber = 0.167
+			debug_max_profit = rural_profit_margin
+			category = building_maintenance
+			potential = { fo_pw_country_has_grid = yes }
+			allow = { fo_pw_country_powered = yes }
+		}
 	}
 
 	build_time = rural_build_time
@@ -532,6 +660,19 @@ charcoal_maker = {
 		
 			lumber = 0.8889
 			category = guild_input
+		}
+		fo_elec_char_coal_maintenance = {
+			icon_type = building_type
+			icon = charcoal_maker
+			produced = coal
+			output = 1.2
+
+			debug_max_profit = rural_profit_margin
+		
+			lumber = 0.8889
+			category = guild_input
+			potential = { fo_pw_country_has_grid = yes }
+			allow = { fo_pw_country_powered = yes }
 		}
 
 	}
@@ -574,6 +715,19 @@ improved_charcoal_maker = {
 		
 			lumber = 1.3333
 			category = guild_input
+		}
+		fo_elec_improved_char_coal_maintenance = {
+			icon_type = building_type
+			icon = improved_charcoal_maker
+			produced = coal
+			output = 1.8
+
+			debug_max_profit = rural_profit_margin
+		
+			lumber = 1.3333
+			category = guild_input
+			potential = { fo_pw_country_has_grid = yes }
+			allow = { fo_pw_country_powered = yes }
 		}
 
 	}
@@ -632,6 +786,20 @@ elephant_hunting_grounds = {
 			elephants = 0.417
 			debug_max_profit = rural_profit_margin
 			category = guild_input
+		}
+		fo_elec_elephant_hunting_grounds_maintenance = {
+			icon_type = building_type
+			icon = elephant_hunting_grounds
+			produced = ivory
+			output = 1.5
+
+			tools = 0.208
+			weaponry = 0.208
+			elephants = 0.417
+			debug_max_profit = rural_profit_margin
+			category = guild_input
+			potential = { fo_pw_country_has_grid = yes }
+			allow = { fo_pw_country_powered = yes }
 		}
 
 	}
@@ -838,6 +1006,19 @@ sheep_farms = {
 			tools = 0.099
 			debug_max_profit = rural_profit_margin
 			category = building_maintenance
+		}
+		fo_elec_sheep_farm_maintenance = {
+			icon_type = building_type
+			icon = sheep_farms
+			produced = wool
+			output = 0.75
+
+			lumber = 0.496
+			tools = 0.099
+			debug_max_profit = rural_profit_margin
+			category = building_maintenance
+			potential = { fo_pw_country_has_grid = yes }
+			allow = { fo_pw_country_powered = yes }
 		}
 	}
 

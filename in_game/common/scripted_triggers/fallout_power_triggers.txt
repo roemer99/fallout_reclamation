@@ -22,3 +22,16 @@ fo_pw_has_power_building = {
 		has_building_with_at_least_one_level = fo_fusion_core_charger
 	}
 }
+
+# Country: has a working power grid (any power fed into the national pool) -> electrified production methods visible
+# (fo_elec_* from _work/power_grid/make_electrified_pms.py)
+fo_pw_country_has_grid = {
+	has_variable = fo_pw_gen_total
+	var:fo_pw_gen_total > 0
+}
+
+# Country: national grid covers at least half of its demand -> electrified production methods selectable
+fo_pw_country_powered = {
+	has_variable = fo_pw_cov
+	var:fo_pw_cov >= 0.5
+}
