@@ -1084,6 +1084,122 @@ Types HUD_TopbarTypes
 							}
 						}
 
+						### FALLOUT POWER GRID (2026-12-08, _work/fallout_ui_skin/topbar_power.py)
+						stat_player = {
+							name = "stat_fo_power"
+							using = layoutpolicy_expanding
+							visible = "[Country.MakeScope.GetVariable('fo_pw_cov').IsSet]"
+
+							blockoverride "decreasing_value_gradient_visible" {
+								visible = "[LessThan_CFixedPoint(Country.MakeScope.GetVariable('fo_pw_cov').GetValue, '(CFixedPoint)0.5')]"
+							}
+
+							blockoverride "context_value_gradient_visible" {
+								visible = no
+							}
+
+							blockoverride "stat_button" {
+								action_tooltip = {
+									click_type = left
+									click_mode = single
+									title = "MAPMODE_SELECT"
+									on_action = "[GetMapMode('fallout_power_grid').SetMapMode]"
+								}
+
+								tooltipwidget = {
+									SimpleContextualStringPairTooltipType = {
+										blockoverride "title_icon" {
+											icon = {
+												using = tooltip_title_icon_size
+												texture = "gfx/interface/icons/map_modes/fallout_power_grid.dds"
+											}
+										}
+										blockoverride "concept_link" {
+											text = "[fo_power_grid_concept|e]"
+										}
+										lowpriotextcontext = "FO_POWER_NATIONAL_TT"
+									}
+								}
+							}
+
+							vbox = {
+								using = layoutpolicy_expanding
+								margin = { 4 0 }
+								margin_bottom = 2
+								spacing = -2
+
+								expand = {}
+
+								hbox = {
+									layoutpolicy_horizontal = expanding
+									spacing = 2
+
+									widget = {
+										size = { 24 24 }
+										icon = {
+											parentanchor = center
+											size = { 75% 75% }
+											texture = "gfx/interface/icons/map_modes/fallout_power_grid.dds"
+										}
+									}
+
+									hbox = {
+										using = layoutpolicy_expanding
+										spacing = 2
+
+										text_single = {
+											maximumsize = { -1 18 }
+											autoresize = yes
+											align = left|nobaseline
+											using = Font_Size_Small
+											text = "[Country.MakeScope.GetVariable('fo_pw_cov').GetValue|0%]"
+										}
+
+										text_single = {
+											maximumsize = { -1 18 }
+											autoresize = yes
+											align = left|nobaseline
+											using = Font_Size_Very_Small
+											text = "FO_POWER_TOPBAR_GWH"
+										}
+
+										expand = {}
+									}
+								}
+
+								hbox = {
+									layoutpolicy_horizontal = expanding
+									margin = { 2 2 }
+
+									progressbar_framed = {
+										visible = "[Not(LessThan_CFixedPoint(Country.MakeScope.GetVariable('fo_pw_cov').GetValue, '(CFixedPoint)0.5'))]"
+										using = progress_bar_green_alt
+										noprogresstexture = "gfx/interface/progressbars/progress_gray_bg.dds"
+										block "progress_setup" {}
+									}
+
+									progressbar_framed = {
+										visible = "[LessThan_CFixedPoint(Country.MakeScope.GetVariable('fo_pw_cov').GetValue, '(CFixedPoint)0.5')]"
+										using = progress_bar_red_alt
+										noprogresstexture = "gfx/interface/progressbars/progress_gray_bg.dds"
+										block "progress_setup" {}
+									}
+
+									blockoverride "progress_setup" {
+										layoutpolicy_horizontal = expanding
+										size = { -1 4 }
+
+										min = 0
+										max = 1
+										value = "[FixedPointToFloat(Country.MakeScope.GetVariable('fo_pw_cov').GetValue)]"
+										direction = horizontal
+									}
+								}
+
+								expand = {}
+							}
+						}
+
 						### STAT PLAYER - POLITICAL INFLUENCE
 						stat_player = {
 							name = "stat_political_influence"

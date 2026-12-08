@@ -34,3 +34,12 @@ fo_power_grid_concept = {
 	alias = { power_grid power }
 	texture = "map_modes/fallout_power_grid"
 }
+fo_pw_generation = {
+	texture = "map_modes/fallout_power_grid"
+}
+fo_pw_demand = {
+	texture = "map_modes/fallout_power_grid"
+}
+fo_pw_locations = {
+	texture = "map_modes/fallout_power_grid"
+}
