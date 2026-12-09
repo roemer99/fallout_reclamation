@@ -1,0 +1,9 @@
+﻿# FALLOUT RECLAMATION - Nuclear strikes (2026-12-08, _docs/nuclear_strikes.md)
+
+# Country scope: owns at least one silo location with a warhead left
+fo_nuke_has_warheads = {
+	any_owned_location = {
+		has_variable = fo_warheads
+		var:fo_warheads >= 1
+	}
+}

@@ -43,3 +43,8 @@ fo_pw_demand = {
 fo_pw_locations = {
 	texture = "map_modes/fallout_power_grid"
 }
+# Nuclear strikes (2026-12-08, _docs/nuclear_strikes.md)
+fo_nuclear_strike_concept = {
+	alias = { nuclear_strike nuke warhead missile_silo }
+	texture = "fallout/fo_nuclear_strike"
+}

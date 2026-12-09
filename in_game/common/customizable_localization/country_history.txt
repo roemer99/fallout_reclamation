@@ -125,6 +125,20 @@
 	text = { localization_key = country_history_VEQ trigger = { tag = VEQ } } # Vault 120
 	text = { localization_key = country_history_VER trigger = { tag = VER } } # Vault 121
 	text = { localization_key = country_history_ENC trigger = { tag = ENC } } # Enclave
+	# >>> COMMONWEALTHS
+	text = { localization_key = country_history_NWC trigger = { tag = NWC } } # Northwest Commonwealth
+	text = { localization_key = country_history_NOC trigger = { tag = NOC } } # Northern Commonwealth
+	text = { localization_key = country_history_MWC trigger = { tag = MWC } } # Midwest Commonwealth
+	text = { localization_key = country_history_PLC trigger = { tag = PLC } } # Plains Commonwealth
+	text = { localization_key = country_history_FSC trigger = { tag = FSC } } # Four States Commonwealth
+	text = { localization_key = country_history_SWC trigger = { tag = SWC } } # Southwest Commonwealth
+	text = { localization_key = country_history_TXC trigger = { tag = TXC } } # Texas Commonwealth
+	text = { localization_key = country_history_GCW trigger = { tag = GCW } } # Gulf Commonwealth
+	text = { localization_key = country_history_SEC trigger = { tag = SEC } } # Southeast Commonwealth
+	text = { localization_key = country_history_CLB trigger = { tag = CLB } } # Commonwealth of Columbia
+	text = { localization_key = country_history_EAC trigger = { tag = EAC } } # Eastern Commonwealth
+	text = { localization_key = country_history_NEC trigger = { tag = NEC } } # New England Commonwealth
+	# <<< COMMONWEALTHS
 	text = { localization_key = country_history_CEG trigger = { tag = CEG } } # Charleston Emergency Government
 	text = { localization_key = country_history_BHS trigger = { tag = BHS } } # Brotherhood of Steel
 	text = { localization_key = country_history_FST trigger = { tag = FST } } # Free States

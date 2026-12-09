@@ -1636,13 +1636,103 @@ countries = {
 			own_control_core = {
 				mohetan
 				kanawha
+				aaboukingon
+				adena
+				anigiduwagi
+				aniyutsi
+				ashby
+				ashtabula
+				assereniet
+				bland
+				bledsoe
+				cacapon
+				calicua
+				calicuas
+				canasoga
+				captina
+				chalahume
+				charquis
+				chatanugi
+				chattarawa
+				chenoka
+				chestowee
+				chewalla
+				chiaha
+				chianouske
+				chinquetana
+				choate
+				chucalissa
+				chuwalee
+				conotton
+				coste
+				cussate
+				cuttaway
+				cuttawba
+				cuyahoga
+				daguwanalahi
+				eskalapia
+				eskippakaithiki
+				ethapetha
+				hatchie
+				hiwasee
+				hocking
+				hogohega
+				kaskinampo
+				kentucky
+				kociihsasiipi
+				kokosing
+				kuttawa
+				lewekeomi
+				mahoning_oh
+				mameiwasipi
+				maniatique
+				maumee
+				mineami
+				moneton
+				monongahela
+				muskingum
+				nepepimmesipi
+				obion
+				oheyandewa
+				olentangy
+				onimgohow
+				ouasioto
+				pelisipi
+				pennyrile
+				pickawillany
+				pocatalico
+				qusquasrundee
+				sandusky
+				satapo
+				scioto
+				sequatchie
+				shapoquate
+				shawanoe
+				shawnee
+				spithota
+				tazewell
+				tellico
+				tombigby
+				tsalagi
+				tsoyaha
+				tullahoma
+				tuscarawas
+				tywhapita
+				wapinippi
+				wapocomo
+				wappacoma
+				warioto
+				weotowe
+				wihlink
+				xualae
+				yuchi
 			}
 			capital = mohetan
 			starting_technology_level = 2
 			discovered_regions = {
 				east_coast_region
 			}
-			country_rank = rank_duchy
+			country_rank = rank_kingdom
 
 			government = {
 				type = republic
@@ -1709,26 +1799,6 @@ countries = {
 			}
 		}
 
-		FND = {	# Fiends - PLACEHOLDER enemy south of New Vegas (2026-12-07). At war with NVG from game start
-			own_control_core = {	# (fallout_on_game_start declares the war and spawns their army)
-				halchidoma		# Blythe
-				kwatsaan		# Brawley
-			}
-			capital = halchidoma
-			starting_technology_level = 2
-			discovered_areas = {
-				shiewhibak_area
-				great_basin_area
-			}
-			country_rank = rank_county
-
-			government = {
-				type = tribe
-				heir_selection = tribal_oldest_male
-				ruler = random
-			}
-		}
-
 		CMW = {	# Commonwealth
 			own_control_core = {
 				shawmut
@@ -1747,6 +1817,1622 @@ countries = {
 			}
 		}
 
+		# >>> COMMONWEALTHS (2026-12-09)
+		NWC = {	# Northwest Commonwealth (Thirteen Commonwealths)
+			own_control_core = {
+				duwamish
+				aa_kw
+				agaidika
+				aguyaq
+				agw_aneq
+				akokpaq
+				akuugun
+				alinchak
+				allakaket
+				alpo_wa
+				alpowna
+				amalik
+				amiq
+				anakovik
+				anderson
+				aniakchak
+				aqanqmi
+				arock
+				asahkaiowaipu
+				atfalati
+				atnatuu
+				baleknagiq
+				beaver
+				benewah
+				birches
+				caniqaq
+				cantwell
+				ce_vaq
+				chala_at
+				chehalis
+				chelan
+				chena
+				chewaucan
+				chignik
+				chinook
+				chitina
+				chuathbaluk
+				crook
+				daxunhyuu
+				deloy_chet
+				deloy_ges
+				deltana
+				dembimbosaage
+				denali
+				dgheyaytnu
+				digenegh
+				egegik
+				enselxcin
+				etnemitane
+				ewksikni
+				fremont
+				gakona
+				galyax
+				gidi_tika
+				giiwas
+				goodpaster
+				grant
+				grant_creek
+				grayling
+				gunaaxoo
+				hazelton
+				hinsepu
+				hinyaa
+				igiugig
+				igushiq
+				iiq
+				iliamna
+				imangaq
+				iyeesnime
+				jefferson
+				jilkaat
+				juntura
+				k_enakatnu
+				kachemak
+				kaghasuq
+				kahiltna
+				kalapuya
+				kali
+				kalispel
+				kalskaq
+				kaltag
+				kamiahpu
+				kamodika
+				kangi_asinaq
+				kaniksu
+				kantishna
+				kasukuak
+				keex
+				kenai
+				kidutokado
+				kigluaik
+				king_hill
+				kitagnaq
+				kittikas
+				kivualinagmut
+				klikitat
+				klutina
+				ko_kwel
+				koa_aga_itoka
+				koliaganeq
+				kongashuk
+				koyukuk
+				kuugaaluk
+				kuuyuk
+				kwigilingoq
+				laaxaayik
+				lamatama
+				leadore
+				lemhi
+				lhaq_temish
+				liksiyu
+				makah
+				malemiut
+				malheur
+				mamachatpam
+				mamterat
+				mamterilleq
+				manley
+				marayaarmiut
+				matanuska
+				mbosaksawaas
+				mekoryuq
+				meli_lema
+				mendetna
+				minto
+				moadokado
+				multnomah
+				n_pooh_le
+				naahmigus
+				nachirvik
+				nanwalek
+				nenana
+				niigugis
+				nisqually
+				niugtaq
+				nkee_us
+				nooksack
+				northway
+				nuciiq
+				nunapichuq
+				nuuriileng
+				nuurvik
+				nyssa
+				osoyoos
+				pa_kiut_lema
+				pa_lus_sa
+				panati
+				paxson
+				payette
+				pohogwe
+				pohoko_ikkatee
+				puyallup
+				qagaan
+				qagiigun
+				qarr_unaq
+				qawalangin
+				qaxun
+				qerrulliiq
+				qikiqtagruk
+				qipcarpak
+				qlispe
+				quinhagaq
+				quuiich
+				rampart
+				richfield
+				ruby
+				s_awdaan
+				saanya
+				salcha
+				saleesh
+				sasignan
+				savoonga
+				scqescilni
+				seneca
+				shee_t_ika
+				shohopanaiti
+				shtax_heen
+				silver_lake
+				sinjik
+				sivuqaq
+				sixtymile
+				skagit
+				skitswish
+				sklallam
+				slana
+				sletewsi
+				snohomish
+				snt_t_ulix
+				so_so_goiw
+				south_molala
+				st_matthew
+				stata_ketux
+				stlpulmsh
+				su_naq
+				susitna
+				swikshak
+				t_aaku
+				taant_a
+				taatiilaaq
+				tagotoka
+				tak_elam
+				takspaslama
+				tanacross
+				tanana
+				tapqaq
+				tayxlama
+				tetlin
+				tillamook
+				tinainu
+				tipanuk
+				togiaq
+				toponisw
+				tovisq_ol
+				towarnehiooks
+				tsitsiadi
+				tukspush
+				tukudika
+				tununaq
+				tututni
+				twana
+				tyonek
+				uataaq
+				ugashik
+				uivvak
+				umatilla
+				umpqua
+				unalakleet
+				ungaliq
+				unimax
+				wadadokado
+				wallowa
+				waluulapam
+				wanapum
+				wapi
+				waradika
+				watlala
+				wenatchi
+				wishram
+				xunaa
+				xutsnoowu
+				yaakwdaat
+				yahandeka
+				yakataga
+				yakwahnim_paa
+				yam_pah_pa
+				yambadika
+				yaquina
+				yulalona
+			}
+			capital = duwamish
+			starting_technology_level = 2
+			discovered_regions = {
+				alaska_region
+				west_coast_region
+			}
+			country_rank = rank_kingdom
+
+			government = {
+				type = republic
+				heir_selection = oligarchic_elective
+				ruler = random
+			}
+		}
+
+		NOC = {	# Northern Commonwealth (Thirteen Commonwealths)
+			own_control_core = {
+				oyate_shisha
+				aahkawirahkata
+				aashbikkaashee
+				aashbiliihkupe
+				aashise
+				adixoodagoorahareesh
+				aluutashe
+				amahami
+				ashalaho
+				awatixa
+				awaxaawi_ishiibisha
+				baashalapache
+				bad_rock
+				baliisshe_aashe
+				basawunena
+				beaverhead
+				binmatshua
+				bitterroot
+				bridger
+				buaxaxxaashe
+				caba_wakpa
+				ce_eiinox
+				cerwecerna
+				chagu
+				chakadee_wakpa
+				cuthuhogwa
+				deer_lodge
+				doyahinee
+				e_ometaeso
+				e_omita_i
+				elkhorn
+				epixyu
+				flaming_gorge
+				gazzllatin
+				granite
+				grass_creek
+				guchuntikka
+				he_sapa
+				hehvaitaneo
+				heviksnipahis
+				hinono_ei
+				hinyankaga
+				hisiometaneo
+				hisse_yoyi_yoe
+				histahayo
+				hoskitaga
+				hot_springs
+				hungry_horse
+				huupalikooche
+				igmu
+				ihkowom_iyo_he
+				iichiilikaaashaashe
+				iisaxpuatahcheeaashe
+				ishpiialawaache
+				itkanaahtuusu
+				iyawakagapi
+				kampeska
+				kaya_paha
+				kinaksisahtai
+				kinuhsisuht
+				kiyuska
+				koostaaka
+				ksai_yohe
+				kuccuntikka
+				kyaiyesisahtai
+				maanaagi_iixodagish
+				mahpahpahazhhah
+				maitomoni_ohe
+				manatara
+				marapa
+				matootonha
+				medicine_bow
+				mekinock
+				meneeohe
+				metigoshe
+				milk_creek
+				minisose
+				minnewaukan
+				mirixubaash
+				missoula
+				mistaiyohe
+				mitse_adazi
+				mitsiadazi
+				mnihaha
+				mo_ohta_vo_honaaeva
+				moehe_yoe
+				moneta
+				nataeosueti
+				neesihushaanu
+				niarada
+				nih_iitkotousi_l
+				notameohmeshehse
+				oevemanaho
+				ohktouna
+				okobojo
+				onnikisisaahtaayi
+				pabaska
+				paiyo_he
+				patgasa_wakpa
+				pembina
+				penointikara
+				pocasse
+				point_of_rocks
+				pushroot
+				randolph
+				red_rock
+				rock_springs
+				ruby_valley
+				ruhptare
+				saakak_hukaahaanu
+				savery
+				shanha
+				shichah
+				sicangu
+				sinclair
+				skaapirox
+				skahuukaawiat
+				ski_iyo_he
+				so_taeo_o
+				split_rock
+				suktogeja_o_ipa
+				sweetwater
+				tchan_sansan
+				teewinot
+				tewaukon
+				tondzaosha
+				turah
+				unkpatina
+				waahukaahaanu
+				wahasah
+				wakmua_oin
+				wamsutter
+				wase_wakpa
+				washakie
+				waziblo
+				wetarhoo
+				wit_anowi_yohe
+				wotapio
+				xuahceesh_annappiio
+				yoov_we_teuh
+			}
+			capital = oyate_shisha
+			starting_technology_level = 2
+			discovered_regions = {
+				great_plains_region
+				west_coast_region
+			}
+			country_rank = rank_kingdom
+
+			government = {
+				type = republic
+				heir_selection = oligarchic_elective
+				ruler = random
+			}
+		}
+
+		MWC = {	# Midwest Commonwealth (Thirteen Commonwealths)
+			own_control_core = {
+				checagou
+				aankwaahsakwa
+				agouasaque
+				ahsenisiipi
+				ajawewesitagun
+				ambraw
+				amonokoa
+				asiniike
+				aupuhkirakanewe
+				bemidji
+				boojwiikwedong
+				cahokia
+				chanshayapi
+				cheboygan
+				chequamegon
+				chicagon
+				enookwasaneenah
+				gaamiskwaabikaang
+				gawakomitigweia
+				gichthanne
+				ginebig
+				giwitatigweiasibi
+				hahatououadeba
+				hahawakpa
+				hokah
+				ishpeming
+				kagiwigwan
+				kakaling
+				kalamazoo
+				kandiyohi
+				kankakee
+				kaskankaham
+				kaskaskia
+				kawishiwi
+				kayeskikan
+				kenosha
+				keweenaw
+				kimodakiwi
+				kineepikwameekwa
+				kinnickinnic
+				kishwaukee
+				kitchigumi
+				kiwigapawa
+				koochiching
+				koshkonong
+				lahontan
+				mackinac
+				macoupin
+				mahkato
+				makoua
+				manistee
+				manistique
+				manitowoc
+				manomin
+				mastigon
+				mathoskabde
+				matsigame
+				mendota
+				menominee
+				mesabi
+				meskousing
+				micewehudehik
+				millioke
+				minnetonka
+				minnewawa
+				mishkwagokag
+				misi_zaaga_igan
+				miskwaagamiiwi
+				mississinewa
+				mitchigamea
+				muhwaosipi
+				muskegon
+				mustinka
+				neemannee
+				nemadji
+				ochechiton
+				oconto
+				odaawaa
+				okaw
+				onekama
+				ontonagon
+				osaakiiwaki
+				osanamon
+				owashtanong
+				owatonna
+				pakamik
+				patoka
+				pawwikamsipi
+				pecatonica
+				pecatonica_wi
+				peewareewa
+				peoria
+				peshtigo
+				pikwedina
+				pisticoui
+				pokegama
+				quiaghtena
+				saganing
+				saginaw
+				sakiwasipi
+				sangamon
+				sappah
+				shebeon
+				sheboygan
+				shetek
+				shiawasee
+				shingwako
+				tahquamenon
+				theakeiki
+				tiatiki
+				tippecanoe
+				tipsinah
+				tittabawassee
+				waawiiyaataanong
+				wabash
+				wabenasibi
+				wabezi
+				wapahani
+				wapikisko
+				wapkawazioju
+				watonwan
+				waumandee
+				waupecan
+				wequetong
+				whaypaw
+				winnibigoshish
+				wissakode
+			}
+			capital = checagou
+			starting_technology_level = 2
+			discovered_regions = {
+				east_coast_region
+				great_plains_region
+			}
+			country_rank = rank_kingdom
+
+			government = {
+				type = republic
+				heir_selection = oligarchic_elective
+				ruler = random
+			}
+		}
+
+		PLC = {	# Plains Commonwealth (Thirteen Commonwealths)
+			own_control_core = {
+				tamaroa
+				aahkawiraahkata
+				aowa
+				ayadaldapa
+				beesowuunenno
+				chariton
+				chepoussa
+				chikaskia
+				chinali
+				chitolah
+				cholohollay
+				coiracoentanon
+				emasulia
+				etzanoa
+				guichita
+				gulvau
+				harahey
+				hawaastatkiicu
+				headdhetanwan
+				honih_hiyo_he
+				ickari_kitsu
+				intapushe
+				inyanshashawatpa
+				iowa
+				iriirakiicuhat
+				kaiurskuta
+				kanpeska
+				kansas
+				kaw
+				kiamichi
+				kickatari
+				kickatus
+				kicpahat
+				kiosaquay
+				kirarutah
+				kits_ixta
+				kus_lecha
+				mahohevahoe
+				manhukdhintanwan
+				meramec
+				minatare
+				minii_yohe
+				mnitanka
+				moingwena
+				monecato
+				monona
+				moskwawakwa
+				nanatsoho
+				nanwacinahaana
+				nanzewaspe
+				ne_miskua
+				ne_shuta
+				nebraska
+				nemaha
+				neosho
+				nepahalla
+				ni_haunchi_to
+				ni_okaska
+				nigitai
+				nikhdhintanwan
+				ninescah
+				niobrara
+				nishnabotna
+				nixgu
+				nodaway
+				nudarcha
+				nutanke
+				oahaha
+				ocheyedan
+				oktahutchee
+				omaha
+				pahatsi
+				pahotcha
+				panenetah
+				pasukhdin
+				penaca
+				pitahauerat
+				quivira
+				shuntaneshnanga
+				st_francois_mts
+				tanwakanwakaghe
+				tawehash
+				tchankasndata
+				towosaghy
+				tulsa
+				utsehta
+				waha_tunga
+				wakhakukdhin
+				wapsipinicon
+				wasetihoge
+				washita
+				wewoka
+				wimihsoorita
+				wishkahuunu
+				wiskapella
+				wyaconda
+			}
+			capital = tamaroa
+			starting_technology_level = 2
+			discovered_regions = {
+				aridoamerica_region
+				great_plains_region
+			}
+			country_rank = rank_kingdom
+
+			government = {
+				type = republic
+				heir_selection = oligarchic_elective
+				ruler = random
+			}
+		}
+
+		FSC = {	# Four States Commonwealth (Thirteen Commonwealths)
+			own_control_core = {
+				niineniiniicie
+				aaku
+				akimel_oodham
+				apispaha
+				atarque
+				bidanku
+				boa_ogoi
+				buenaventura
+				chinili
+				chlaande
+				cumumba
+				dagett
+				dilzhee
+				dinetah
+				dolkabaya
+				dzil_nchaa_sian
+				dzil_taadn
+				guhlkahende
+				guwevkabaya
+				halona_idiwana
+				havasubaaja
+				heeyoteyoo
+				hotoanaohe
+				hoyu_ao_he
+				hwalbay
+				ialophaybo
+				jocome
+				kahpota
+				kaibab
+				kaiparowit
+				kin_ligaai
+				kiowa
+				kohatk
+				koosharem
+				liinabaha
+				mano_iyo_he
+				moanunts
+				moffat
+				moghwachi
+				morgan
+				mutsisooni_yohe
+				na_isha
+				nadah_dogalnine
+				natages
+				natahende
+				nde_nda_i
+				neenowuxoote_i
+				ni_alniigi
+				nitahende
+				nuchiu
+				ohkweeo_owingeh
+				ononio_he
+				orayvi
+				ouray
+				pahdteeahnooch
+				pahva_nits
+				parrusit
+				phankeska_wakpa
+				pierruiat
+				piipaash
+				pio_gwut
+				ponoeohe
+				quitchupah
+				routt
+				sahpeech
+				seuhubeogoi
+				shiewhibak
+				shungopavi
+				sobaipuri
+				tavaputs
+				taveewach
+				taviwac
+				tcha_shka_ozhaye
+				teypana
+				than_u_ge
+				tih_go_tel
+				tinde
+				to_aheedliinii
+				tooele
+				toompahnahwach
+				totokwan
+				tse_binestie
+				tse_bitai
+				tselgaii
+				tsezhin_deezahi
+				tsiya
+				tsoka_ne_nde
+				tu_dotlizh_ndee
+				tucumcari
+				tuf_shur_tia
+				uinkaret
+				uintah
+				uncompaghre
+				unkagarit
+				veoneohe
+				wahin_wakpa
+				walpi
+				wasatch
+				wasin_wakpa
+				winimuc
+				wipukba
+				yapudttka
+				yavpe
+				yoowetum
+			}
+			capital = niineniiniicie
+			starting_technology_level = 2
+			discovered_regions = {
+				aridoamerica_region
+				great_plains_region
+				west_coast_region
+			}
+			country_rank = rank_kingdom
+
+			government = {
+				type = republic
+				heir_selection = oligarchic_elective
+				ruler = random
+			}
+		}
+
+		SWC = {	# Southwest Commonwealth (Thirteen Commonwealths)
+			own_control_core = {
+				yaanga
+				achomawi
+				agai_ticutta
+				aha_macav
+				akamba
+				amargosa
+				amblu_kai
+				atsugewi
+				chawchila
+				chidkhu
+				chochenyo
+				cui_yui_ticutta
+				fish_lake
+				gashowu
+				halchidoma
+				havasu
+				hill_nomlaki
+				hilo
+				hoilkut
+				hometwoli
+				humbokado
+				ineseno
+				ivanpah
+				iviatim
+				jaroujiji
+				ka_u
+				kamu_ticutta
+				karuk
+				kashaya
+				kasumne
+				kaua_i
+				kawaiisu
+				kawich
+				kitanemuk
+				kohala
+				koloma
+				kona
+				konkow
+				koop_ticutta
+				korusi
+				koyeti
+				koyoongkawi
+				kukamonga
+				kupadokado
+				kutsipiuti
+				kuyatikka
+				kuzedika
+				kwatsaan
+				lahaina
+				mahaguatikka
+				maidu
+				makuhadokado
+				mattole
+				maui
+				mechoopda
+				mewuk
+				moapa
+				modokni
+				mokelumne
+				moloka_i
+				mountain_maidu
+				mutsun
+				natinixwe
+				nisenan
+				nochu_ci
+				nongatl
+				noptinte
+				o_ahu
+				okwanuchu
+				onasatis
+				oohl
+				pah_rimpi
+				panina_ticutta
+				payomkawichum
+				pimuu_nga
+				pitkachi
+				powalu
+				river_nomlaki
+				sawawaktodo
+				sinkyone
+				siskiyou
+				suisin
+				taaqtam
+				tanalelti
+				tawalimni
+				tepotahal
+				timbisha
+				tipatikka
+				tlokyhan
+				toedokado
+				tollin
+				tovusidokado
+				tsaiduka
+				tsnungwe
+				tsogwiyuyugi
+				tubatulabam
+				tulumni
+				tumpisa
+				tuolomne
+				ukomno_om
+				vanyume
+				ventureno
+				waika
+				wailaki
+				waitikka
+				watatikka
+				winnemucca
+				wintu
+				yahi
+				yana
+				yashikumne
+				yawdanshi
+				yo_loy
+				yupu
+			}
+			capital = yaanga
+			starting_technology_level = 2
+			discovered_regions = {
+				aridoamerica_region
+				polynesia_region
+				west_coast_region
+			}
+			country_rank = rank_kingdom
+
+			government = {
+				type = republic
+				heir_selection = oligarchic_elective
+				ruler = random
+			}
+		}
+
+		TXC = {	# Texas Commonwealth (Thirteen Commonwealths)
+			own_control_core = {
+				kitsai
+				aays
+				aguacay
+				ajehuac_yana
+				amaye
+				anilco
+				anoixi
+				aranama
+				atajal
+				ayays
+				ayish
+				bidai
+				bobole
+				cabias
+				cacaxtles
+				cachopostales
+				calpista
+				cantona
+				capoque
+				casqui
+				catalte
+				caux
+				cayas
+				chaguate
+				chayopin
+				coligua
+				copane
+				deadose
+				dzithinahnde
+				estok_gna
+				guachoyo
+				han
+				haynay
+				hupenuu
+				kanahatino
+				karankawa
+				koke_metchesko_laha
+				kol_kuka
+				kuhtsutuuka
+				kwaaru
+				kwahada
+				lacane
+				mah_hom
+				manso
+				mariame
+				mashgalende
+				mayeye
+				melenudo
+				nabaydacu
+				nabiti
+				nacachau
+				nacao
+				nacogdoches
+				naconiche
+				nadakuh
+				naguatex
+				nakono
+				nasoni
+				ndawe_qoha
+				nisohone
+				nokoni
+				oohkoi_yohe
+				orcoquisac
+				pacaha
+				palaquechare
+				palisema
+				paruhuya
+				patarabueye
+				patiri
+				penatuka
+				piguique
+				pinanaca
+				quigate
+				quipana
+				sana_tx
+				satsukhdin
+				saxop_wan_pupako
+				sha_ia_nde
+				tahuunde
+				tanico
+				tanimuu
+				taovaya
+				tawakoni
+				tchesha
+				tchokana
+				tenawa
+				teyas
+				tickanwatic
+				tinapihuaya
+				toho
+				tonkawa
+				toyal
+				tseichi
+				tsel_tatli_dsha
+				tses_tsembai
+				tsesh_ke_shende
+				tu_sis_nde
+				tugumlepen
+				tula_ark
+				tutilcoya
+				tutilpinco
+				tza_wan_pupako
+				unica
+				utiangue
+				waco
+				wahzhazhe
+				xumani
+				yanaguana
+				yojuane
+				yscani
+			}
+			capital = kitsai
+			starting_technology_level = 2
+			discovered_regions = {
+				aridoamerica_region
+				great_plains_region
+			}
+			country_rank = rank_kingdom
+
+			government = {
+				type = republic
+				heir_selection = oligarchic_elective
+				ruler = random
+			}
+		}
+
+		GCW = {	# Gulf Commonwealth (Thirteen Commonwealths)
+			own_control_core = {
+				bulbancha
+				abihka
+				acuera
+				ais
+				anhayca
+				apafalaya
+				apalachee
+				apotaka_hacha
+				atahachi
+				atchafalaya
+				azile
+				biloxi
+				bogue_chitto
+				buddahatchie
+				caftacha
+				calcasieu
+				callamaco
+				caloosahatchee
+				capino
+				casiste
+				catahoula
+				caxa
+				chatata
+				chatot
+				chawasha
+				chicksawhe
+				chittaloosa
+				choctawhatchee
+				chootawatchee
+				ciwat
+				conecuh
+				consha
+				cootcla
+				doustioni
+				eianamogola
+				eiowane
+				escatawppa
+				guacata
+				guarungube
+				guazoco
+				ho_bay
+				hogehege
+				houma
+				humati
+				hytop
+				ishak
+				ishtaboli
+				itaraholata
+				itihumma
+				jororo
+				kisatchie
+				koasati
+				koroa
+				mabila
+				malapaz
+				mayaca
+				mayaimi
+				mobile
+				mocozo
+				mosco
+				napituca
+				napochi
+				natchez
+				ohatchee
+				okeechobee
+				okeloussa
+				omusee
+				ongoulastoga
+				opelousa
+				otse
+				ouachita
+				ozita
+				pachina
+				pakana
+				pascagoula
+				patsaliga
+				pensacola
+				piachi
+				potano
+				quigualtam
+				quizquiz
+				sacchuma
+				surruque
+				taliepacana
+				talisi
+				tangipahoa
+				taposa
+				tchoukafala
+				tensas
+				tequemapo
+				tequesta
+				timucua
+				tiou
+				tocaste
+				tohome
+				tombigbee
+				tsikip
+				tuasi
+				tunica
+				uchee
+				uqueten
+				uriparacoxi
+				uriutina
+				utina
+				uzachile
+				vicela
+				wakokai
+				watappo
+				ya_ttaish
+				yaneka
+				yazoo
+				zabusta
+			}
+			capital = bulbancha
+			starting_technology_level = 2
+			discovered_regions = {
+				aridoamerica_region
+				east_coast_region
+				great_plains_region
+			}
+			country_rank = rank_kingdom
+
+			government = {
+				type = republic
+				heir_selection = oligarchic_elective
+				ruler = random
+			}
+		}
+
+		SEC = {	# Southeast Commonwealth (Thirteen Commonwealths)
+			own_control_core = {
+				pakanahuili
+				adshusheer
+				alamance
+				alapaha
+				alapahoochee
+				altamaha
+				amoyescheck
+				apica
+				canoochee
+				capachequi
+				catawba
+				chatahoochee
+				cherohenaka_nc
+				chicora
+				chowanoke
+				cofaqui
+				cofitachequi
+				cohari
+				combahee
+				congaree
+				coosa
+				coosaw
+				corani
+				coree
+				coweta
+				croatan
+				dawhee
+				eno
+				enoree
+				estatoe
+				eswawpuddenah
+				etiwan
+				etoho
+				eufaula
+				generostee
+				gowtano
+				guaquili
+				guaxule
+				hatteras
+				hitchauta
+				hitchiti
+				hymahi
+				icafui
+				ichisi
+				ilasi
+				iswa
+				itaba
+				italwa
+				joara
+				kasihta
+				kealedji
+				kehaukee
+				keowee
+				keyauwee
+				kiawah
+				kiokee
+				kituwa
+				kosalu
+				mikasuki
+				mocama
+				nacoochee
+				necoes
+				neuse
+				nikwasi
+				nooherooka
+				ocmulgee
+				oconee
+				ocute
+				ogeechee
+				ohoopee
+				oolenoy
+				ossabaw
+				pacolate
+				pallachacola
+				pamlico
+				pamticough
+				peedee
+				pocosin
+				pocotaligo
+				quanasee
+				roanoke
+				saluda
+				santee
+				sapelo
+				sapponah
+				saura
+				sawokli
+				selkehatchie
+				sissipahaw
+				tacatacaru
+				tahkeeosteh
+				talimachusi
+				talimeco
+				tamathli
+				tescuntee
+				toa
+				tuckabutche
+				tugaloo
+				tussahaw
+				tybee
+				ulibahali
+				utsutigway
+				uwharrie
+				waccamaw
+				wahachee
+				wando
+				waxhaw
+				wiccacon
+				wimbee
+				winnee
+				winyah
+				woccon
+				yadkin
+			}
+			capital = pakanahuili
+			starting_technology_level = 2
+			discovered_regions = {
+				east_coast_region
+			}
+			country_rank = rank_kingdom
+
+			government = {
+				type = republic
+				heir_selection = oligarchic_elective
+				ruler = random
+			}
+		}
+
+		CLB = {	# Commonwealth of Columbia (Thirteen Commonwealths)
+			own_control_core = {
+				doeg
+				accomac
+				amoyeli_gunahita
+				anacostia
+				appamatuck
+				appomattox
+				assawoman
+				cheroenhaka
+				chesapeake
+				chicamacomico
+				chiswell
+				conococheague
+				kallamuckee
+				kiskiack
+				mahock
+				manassas
+				massanutten
+				massinacak
+				matapeake
+				meherrin
+				monahassanugh
+				monasukapanough
+				mondongachate
+				monocacy
+				mosopeleacipi
+				mowhemencho
+				nansemond
+				nanzatico
+				nentego
+				nessoneick
+				occaneechi
+				onandagoa
+				pamunkey
+				patapsco
+				patawomeck
+				patna_us
+				patuxent
+				pintahae
+				potapoco
+				powhatan
+				rappahannock
+				rassawek
+				saponi
+				schinhandowi
+				shenandoah
+				tappahanna
+				tegninateo
+				torope
+				tutelo
+				waqua
+				watauga
+				wattogee
+				werowocomoco
+				weyanock
+				wicocomico
+				wicomico
+				wicontiss
+			}
+			capital = doeg
+			starting_technology_level = 2
+			discovered_regions = {
+				east_coast_region
+			}
+			country_rank = rank_kingdom
+
+			government = {
+				type = republic
+				heir_selection = oligarchic_elective
+				ruler = random
+			}
+		}
+
+		EAC = {	# Eastern Commonwealth (Thirteen Commonwealths)
+			own_control_core = {
+				manhattan
+				adirondacks
+				ahkwesasne_ny
+				ahna_wate
+				ahouenro
+				allegheny
+				amintonck
+				andastoerrhonon
+				assorodus
+				assunpink
+				atrakwaye
+				attaock
+				canadaigua
+				canajoharie
+				cattaraugus
+				cocalico
+				cohansey
+				conemaugh
+				conewago
+				connatachequa
+				erie
+				esquatak
+				gahato
+				geneseo
+				hackensack
+				hopatcong
+				horicon
+				irondequoit
+				itekiatonhniarikon
+				juniata
+				kanentaweron
+				kaniatarahontsi
+				kanyengehaga
+				kawenote
+				kechemeche
+				kitchawanc
+				kittaning
+				lackawanna
+				lackawaxen
+				lehigh
+				lenape
+				loyalhanna
+				loyalsock
+				lycoming
+				mahicannituck
+				mahoning
+				massapequa
+				massawomeck
+				mattawana
+				minguannan
+				minisink
+				montauk
+				muscotnetcong
+				navisink
+				niiohehsane
+				nikahionhwakowa
+				nochpeem
+				oneniote
+				onenioteke
+				oneonta
+				oneyotdehaga
+				onojutta
+				oronia
+				oskennonton
+				oswegatchie
+				oswego
+				otsiningo
+				paunacussing
+				paxtang
+				piscopeek
+				ponkhockie
+				poughkeepsie
+				punxsutawney
+				quemahoning
+				raritan
+				saratoga
+				saucunk
+				scahentowanen
+				schenectady
+				shackamaxon
+				shamokin
+				shenango
+				skaniatares
+				susquehannock
+				tangasootack
+				tappan
+				teiehonwahkhkwatha
+				teionontatatie
+				tesinigh
+				tetamekanch
+				thahnawate
+				ticonderoga
+				tionesta
+				tiotoren
+				tohickon
+				tsiietsenhtha
+				tsikahiotsisto
+				tsonentsiio
+				tuckahoe
+				unquachog
+				wallenpaupack
+				wappasening
+				wawassan
+				wyomissing
+				youghiogheny
+			}
+			capital = manhattan
+			starting_technology_level = 2
+			discovered_regions = {
+				east_coast_region
+			}
+			country_rank = rank_kingdom
+
+			government = {
+				type = republic
+				heir_selection = oligarchic_elective
+				ruler = random
+			}
+		}
+
+		NEC = {	# New England Commonwealth (Thirteen Commonwealths)
+			own_control_core = {
+				assabet
+				agawam
+				allagash
+				ammonoosuc
+				ammoscongon
+				amoskeag
+				anasagunticook
+				androscoggin
+				aroostook
+				assonet
+				caratunk
+				casco
+				coos
+				cowasuck
+				gwenaska
+				katahdin
+				kennebango
+				kennebec
+				kennebunk
+				kineo
+				koes
+				maatawamkeag
+				machias
+				mahaiwe
+				majabigwaduce
+				meduxnekeag
+				messalonskee
+				millinocket
+				mittaywanquam
+				monadnock
+				nanrantsouak
+				nantucket
+				nashua
+				naumkeag
+				nauset
+				nehantuck
+				nicatous
+				nitamibontegw
+				norridgewock
+				ompompanusooc
+				ossipee
+				ottauquechee
+				passagassawkeag
+				passamaquoddy
+				passumpsic
+				patuxet
+				pawcatuck
+				pecunktuk
+				pemetic
+				pemigewasset
+				pennacook
+				penobscot
+				pequawket
+				piscataquis
+				pocumtuck
+				pontoosuck
+				quinnipiac
+				quinsigamond
+				rippowam
+				sagadahoc
+				saukiog
+				scatacook
+				seekonk
+				siccanemos
+				squamscott
+				sunapee
+				umbagog
+				walloomsac
+				wantastiquet
+				weshacum
+				willimantic
+				winooski
+				woonsocket
+			}
+			capital = assabet
+			starting_technology_level = 2
+			discovered_regions = {
+				east_coast_region
+			}
+			country_rank = rank_kingdom
+
+			government = {
+				type = republic
+				heir_selection = oligarchic_elective
+				ruler = random
+			}
+		}
+
+		# <<< COMMONWEALTHS
 		###############
 		#### CHINA ####
 		###############

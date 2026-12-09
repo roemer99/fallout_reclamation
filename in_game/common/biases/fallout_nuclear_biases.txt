@@ -1,0 +1,67 @@
+﻿# FALLOUT RECLAMATION - Opinion and antagonism after nuclear strikes (2026-12-08, _docs/nuclear_strikes.md)
+# Same fields as vanilla common/biases (value, yearly_decay, min/max for stacking like opinion_dummy).
+# Applied by fallout_nuclear_strike_diplomacy_effect (scripted_effects/fallout_nuclear_strike_effects.txt).
+
+# --- Opinion ---
+# The country that was hit (stacks per strike)
+opinion_fo_nuked_us = {
+	value = -150
+	min = -1000
+	max = 0
+	yearly_decay = 2
+}
+# Allies of the country that was hit
+opinion_fo_nuked_our_ally = {
+	value = -60
+	min = -300
+	max = 0
+	yearly_decay = 3
+}
+# Every other country in the world
+opinion_fo_used_atomic_weapons = {
+	value = -25
+	min = -200
+	max = 0
+	yearly_decay = 2
+}
+# Extra for a strike at peace (with the automatic war declaration)
+opinion_fo_nuclear_first_strike = {
+	value = -40
+	min = -200
+	max = 0
+	yearly_decay = 2
+}
+
+# Event fo_nuclear.2 (neighbours of the victim)
+opinion_fo_condemned_nuclear_strike = {
+	value = -40
+	min = -200
+	max = 0
+	yearly_decay = 2
+}
+opinion_fo_appeased_nuclear_power = {
+	value = 40
+	min = 0
+	max = 200
+	yearly_decay = 2
+}
+
+# --- Antagonism ---
+antagonism_fo_nuclear_condemned = {
+	value = 30
+	yearly_decay = 2
+}
+# drop_antagonism_bomb at the target location (all countries around it)
+antagonism_fo_nuclear_strike = {
+	value = 40
+	yearly_decay = 2
+}
+antagonism_fo_nuclear_first_strike = {
+	value = 40
+	yearly_decay = 2
+}
+# The victim itself
+antagonism_fo_nuked_us = {
+	value = 100
+	yearly_decay = 2
+}

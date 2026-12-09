@@ -17,7 +17,6 @@ colors = {
   map_FST = rgb { 74 128 92 }
   map_NVG = rgb { 196 150 40 }
   map_CMW = rgb { 122 36 54 }
-  map_FND = rgb { 112 44 30 }	# Fiends placeholder (2026-12-07)
 
 
 
@@ -112,5 +111,19 @@ colors = {
   map_ca_boreal_north = rgb { 52 102 53 }	# Boreal Northerner
   map_ca_far_north = rgb { 255 153 46 }	# Far Northerner
 	# <<< CA_REGIONAL
+  # >>> COMMONWEALTHS (2026-12-09)
+  map_NWC = rgb { 214 176 124 }
+  map_NOC = rgb { 104 168 206 }
+  map_MWC = rgb { 206 132 150 }
+  map_PLC = rgb { 214 198 110 }
+  map_FSC = rgb { 150 182 150 }
+  map_SWC = rgb { 150 150 196 }
+  map_TXC = rgb { 118 118 118 }
+  map_GCW = rgb { 128 24 24 }
+  map_SEC = rgb { 150 40 196 }
+  map_CLB = rgb { 222 196 92 }
+  map_EAC = rgb { 226 222 206 }
+  map_NEC = rgb { 160 160 160 }
+  # <<< COMMONWEALTHS
 }
 

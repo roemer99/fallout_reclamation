@@ -25,4 +25,18 @@ colors = {
 	house_red = rgb { 150 25 30 }
 	house_gold = rgb { 212 175 55 }
 	old_glory_blue = rgb { 10 49 97 }		# US flag / state flag field blue (#0A3161) - CEG flag 2026-12-04
+	# >>> COMMONWEALTHS (2026-12-09)
+	cw_nwc = rgb { 214 176 124 }
+	cw_noc = rgb { 104 168 206 }
+	cw_mwc = rgb { 206 132 150 }
+	cw_plc = rgb { 214 198 110 }
+	cw_fsc = rgb { 150 182 150 }
+	cw_swc = rgb { 150 150 196 }
+	cw_txc = rgb { 118 118 118 }
+	cw_gcw = rgb { 128 24 24 }
+	cw_sec = rgb { 150 40 196 }
+	cw_clb = rgb { 222 196 92 }
+	cw_eac = rgb { 226 222 206 }
+	cw_nec = rgb { 160 160 160 }
+	# <<< COMMONWEALTHS
 } 

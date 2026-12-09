@@ -5506,6 +5506,66 @@ lateralview = {
 									}
 								}
 
+								# FALLOUT NUCLEAR STRIKE (2026-12-08, _docs/nuclear_strikes.md): launch a warhead at this location.
+								# Pattern = vanilla set_province_capital button (generic action, confirm dialog, target = location).
+								# Shown only on foreign-owned locations while the player has a warhead (action potential).
+								widget = {
+									datacontext = "[LocationView.GetLocation]"
+									visible = "[And(Location.HasOwner, Not(Location.GetOwner.IsPlayer))]"
+									size = { 28 28 }
+
+									header_action_button_left_uber = {
+										size = { 28 28 }
+										visible = "[PdxGuiWidget.IsUberButtonVisible]"
+										enabled = "[PdxGuiWidget.IsUberButtonEnabled]"
+										blockoverride "button_icon_stretch_sprite" {}
+										blockoverride "header_button_frame_inner" { visible = no }
+										blockoverride "header_button_icon_size" { size = { 28 28 } }
+										blockoverride "header_button_text_layout" {}
+										blockoverride "icon_texture" {
+											texture = "gfx/interface/icons/fallout/fo_nuclear_strike.dds"
+										}
+										blockoverride "icon_overlay" {}
+
+										scripted_action_tooltip = {
+											click_type = left
+											click_mode = confirm
+											action_name = "fo_nuclear_strike"
+											actor = "[LocationView.GetPlayer]"
+											parameter = {
+												parameter_name = "target"
+												parameter_value = "[LocationView.GetLocation]"
+											}
+										}
+
+										tooltipwidget = {
+											ContextualTooltipType = {
+												blockoverride "title_icon" {
+													icon = {
+														using = tooltip_title_icon_size
+														texture = "gfx/interface/icons/fallout/fo_nuclear_strike.dds"
+													}
+												}
+												blockoverride "title_text" {
+													text = "fo_nuclear_strike"
+												}
+												blockoverride "concept_link" {
+													text = "[fo_nuclear_strike_concept|e]"
+												}
+												blockoverride "tooltip_content" {
+													TooltipTextBlock = {
+														blockoverride "text" { text = "FO_NUKE_BUTTON_DESC" }
+													}
+													TooltipTextBlock = {
+														visible = "[Not(StringIsEmpty(UIAction.GetEffects))]"
+														blockoverride "text" { text = "[UIAction.GetEffects]" }
+													}
+												}
+											}
+										}
+									}
+								}
+
 								# SPECIFIC BASE MODIFIER
 								widget = {
 									size = { 30 30 }

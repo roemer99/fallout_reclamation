@@ -1,0 +1,314 @@
+﻿# =============================================================================
+# FALLOUT RECLAMATION - Nuclear strikes (2026-12-08, _docs/nuclear_strikes.md)
+# =============================================================================
+# User decisions 2026-12-08:
+#   - fire ANY time at any foreign location; at peace the strike declares war (first strike, bigger penalties)
+#   - warheads = one-time arsenal of the pre-war silos (location variable fo_warheads, no rebuild)
+#   - target gets RADIATION (existing radiation system, fresh values) + blast damage
+#   - diplomacy: antagonism bomb on everyone around, victim + its allies huge opinion malus, everyone a smaller one,
+#     own stability drops
+# Entry point: generic action fo_nuclear_strike (common/generic_actions/fallout_nuclear_strike.txt),
+# button in the location panel (in_game/gui/location_window.gui, block FALLOUT NUCLEAR STRIKE).
+# =============================================================================
+
+# -----------------------------------------------------------------------------
+# Location scope: builds a pre-war silo here with $WARHEADS$ warheads.
+# Same construct_building as the pre-war nuclear plants (vanilla flavor_AZT syntax).
+# -----------------------------------------------------------------------------
+fallout_nuclear_place_silo_effect = {
+	set_variable = fo_silo_site
+	construct_building = {
+		building_type = building_type:fo_missile_silo
+		instant = yes
+	}
+	set_variable = { name = fo_warheads value = $WARHEADS$ }
+}
+
+# -----------------------------------------------------------------------------
+# Generic action effect. scope:actor = country that fires, scope:target = target location.
+# -----------------------------------------------------------------------------
+fallout_nuclear_strike_effect = {
+	scope:target = { save_scope_as = fo_nuke_target }
+	if = {
+		limit = { scope:fo_nuke_target = { exists = owner } }
+		scope:fo_nuke_target.owner = { save_scope_as = fo_nuke_victim }
+	}
+
+	# 1. Launch: take one warhead from the silo with the most warheads, launch effect at the silo
+	scope:actor = {
+		ordered_owned_location = {
+			limit = {
+				has_variable = fo_warheads
+				var:fo_warheads >= 1
+			}
+			order_by = var:fo_warheads
+			save_scope_as = fo_nuke_launch_site
+			change_variable = { name = fo_warheads add = -1 }
+			add_vfx = {
+				name = "fo_nuke_launch"
+				duration = 0
+			}
+			# 2026-12-08: the hatch is closed until the first launch blows it open -> swap the building so the map
+			# shows the blown-open hatch (fo_missile_silo_open). Vanilla destroy_building string syntax (pirate_haven).
+			if = {
+				limit = { has_building_with_at_least_one_level = fo_missile_silo }
+				set_variable = fo_silo_launched
+				destroy_building = "building(building_type:fo_missile_silo|owner)"
+				construct_building = {
+					building_type = building_type:fo_missile_silo_open
+					instant = yes
+				}
+			}
+		}
+	}
+
+	# 2. First strike at peace = war (cb_war_from_event, vanilla hardcoded event CB)
+	if = {
+		limit = {
+			exists = scope:fo_nuke_victim
+			NOT = { scope:actor = { is_at_war_with = scope:fo_nuke_victim } }
+		}
+		save_scope_value_as = { name = fo_nuke_first_strike value = yes }
+		scope:actor = {
+			declare_war_with_cb = {
+				target = scope:fo_nuke_victim
+				type = casus_belli:cb_war_from_event
+			}
+		}
+	}
+
+	# 3. Detonation at the target
+	scope:fo_nuke_target = { fallout_nuclear_detonation_effect = yes }
+
+	# 4. Diplomacy + home front
+	fallout_nuclear_strike_diplomacy_effect = yes
+
+	# 5. Events (in_game/events/fo_nuclear_strike.txt): victim fo_nuclear.1, its neighbours fo_nuclear.2
+	scope:actor = { save_scope_as = fo_nuke_attacker }
+	if = {
+		limit = { exists = scope:fo_nuke_victim }
+		scope:fo_nuke_victim = {
+			trigger_event_non_silently = fo_nuclear.1
+			every_neighbor_country = {
+				limit = { NOT = { this = scope:fo_nuke_attacker } }
+				trigger_event_non_silently = fo_nuclear.2
+			}
+		}
+	}
+
+	debug_log = "FALLOUT DEBUG: nuclear strike executed"
+}
+
+# -----------------------------------------------------------------------------
+# Location scope: the blast. Ground zero = this location; the rest of its province gets lighter damage.
+# -----------------------------------------------------------------------------
+fallout_nuclear_detonation_effect = {
+	# Mushroom cloud on the map (gfx/map/map_objects/fallout_nuke_vfx.txt)
+	add_vfx = {
+		name = "fo_nuke_explosion"
+		duration = 0
+	}
+
+	# Blast: 60 % of the people at ground zero die, 15 % in the rest of the province
+	every_pop = {
+		add_pop_size = {
+			value = pop_size
+			multiply = -0.6
+		}
+	}
+	province_definition = {
+		every_location_in_province_definition = {
+			limit = { NOT = { this = scope:fo_nuke_target } }
+			every_pop = {
+				add_pop_size = {
+					value = pop_size
+					multiply = -0.15
+				}
+			}
+		}
+	}
+
+	# Armies at ground zero lose 90 % of their strength (damage_unit_percent: percentage of current strength,
+	# value format UNTESTED - 0.9 assumed)
+	every_unit_in_location = {
+		damage_unit_percent = 0.9
+	}
+
+	# Every building at ground zero is flattened (destroy_building skips indestructible ones).
+	# A silo here loses its remaining warheads with it.
+	every_buildings_in_location = {
+		add_to_temporary_list = fo_nuke_buildings
+	}
+	every_in_list = {
+		list = fo_nuke_buildings
+		save_temporary_scope_as = fo_nuke_building
+		location = { destroy_building = scope:fo_nuke_building }
+	}
+	if = {
+		limit = { has_variable = fo_warheads }
+		remove_variable = fo_warheads
+	}
+
+	change_prosperity = -1
+	add_location_modifier = {
+		modifier = fo_nuclear_ruins
+		years = 30
+	}
+
+	# Fresh fallout (radiation system, scripted_effects/fallout_radiation_effects.txt)
+	fallout_nuclear_fresh_strike_effect = yes
+
+	# Radiation sickness at ground zero and in the first ring
+	every_in_global_list = {
+		variable = fallout_radiated_locations
+		limit = { has_variable = fo_nuke_sick }
+		if = {
+			limit = {
+				var:fo_nuke_sick > 0
+				population > 0
+			}
+			spawn_disease = {
+				disease = disease:radiation_sickness
+				value = var:fo_nuke_sick
+			}
+		}
+		remove_variable = fo_nuke_sick
+	}
+}
+
+# -----------------------------------------------------------------------------
+# Location scope: a NEW strike on the province of this location, right at the moment of the explosion.
+# Unlike fallout_nuclear_strike_effect (state 70 days after the Great War), the short-lived activity
+# (I-131) is still fully there and it also works on provinces that were already hit before:
+# the temporary ring marker fallout_rad_strike_ring is removed again at the end.
+# Ground zero: SHORT 80 + MEDIUM 35 + LONG 60 = 175 (falls to ~107 after one month).
+# -----------------------------------------------------------------------------
+fallout_nuclear_fresh_strike_effect = {
+	save_scope_as = fallout_strike_origin
+
+	province_definition = {
+		every_location_in_province_definition = {
+			set_variable = { name = fallout_rad_strike_ring value = 0 }
+			set_variable = { name = fo_nuke_sick value = 1 }
+			if = {
+				limit = { NOT = { has_variable = fallout_rad_ring } }
+				set_variable = { name = fallout_rad_ring value = 0 }
+			}
+			set_variable = fallout_rad_source
+			fallout_radiation_add_effect = { SHORT = 80 MEDIUM = 35 LONG = 60 }
+		}
+	}
+
+	fallout_nuclear_fresh_ring_effect = { FROM = 0 TO = 1 SHORT = 40 MEDIUM = 17.5 LONG = 30 FALLOFF = 0.5 SICK = 0.6 }
+	fallout_nuclear_fresh_ring_effect = { FROM = 1 TO = 2 SHORT = 20 MEDIUM = 8.75 LONG = 15 FALLOFF = 0.25 SICK = 0.3 }
+	fallout_nuclear_fresh_ring_effect = { FROM = 2 TO = 3 SHORT = 10 MEDIUM = 4.375 LONG = 7.5 FALLOFF = 0.125 SICK = 0 }
+	fallout_nuclear_fresh_ring_effect = { FROM = 3 TO = 4 SHORT = 5 MEDIUM = 2.1875 LONG = 3.75 FALLOFF = 0.0625 SICK = 0 }
+
+	every_in_global_list = {
+		variable = fallout_radiated_locations
+		limit = { has_variable = fallout_rad_strike_ring }
+		remove_variable = fallout_rad_strike_ring
+	}
+
+	# Hotspot modifier right away (not only at the next monthly pulse)
+	fallout_radiation_apply_hotspots_effect = yes
+}
+
+# Used inside fallout_nuclear_fresh_strike_effect
+fallout_nuclear_fresh_ring_effect = {
+	every_in_global_list = {
+		variable = fallout_radiated_locations
+		limit = {
+			has_variable = fallout_rad_strike_ring
+			var:fallout_rad_strike_ring = $FROM$
+		}
+		every_neighbor_location = {
+			limit = {
+				is_land = yes
+				NOT = { has_variable = fallout_rad_strike_ring }
+			}
+			set_variable = { name = fallout_rad_strike_ring value = $TO$ }
+			set_variable = { name = fo_nuke_sick value = $SICK$ }
+			# Dust transport (monthly effect) keeps the first ground zero that reached this location
+			if = {
+				limit = { NOT = { has_variable = fallout_rad_origin } }
+				set_variable = { name = fallout_rad_ring value = $TO$ }
+				set_variable = { name = fallout_rad_falloff value = $FALLOFF$ }
+				set_variable = { name = fallout_rad_origin value = scope:fallout_strike_origin }
+			}
+			fallout_radiation_add_effect = { SHORT = $SHORT$ MEDIUM = $MEDIUM$ LONG = $LONG$ }
+		}
+	}
+}
+
+# -----------------------------------------------------------------------------
+# Diplomacy (user: "Welt + Opfer stark"). Opinion / antagonism types: common/biases/fallout_nuclear_biases.txt
+# -----------------------------------------------------------------------------
+fallout_nuclear_strike_diplomacy_effect = {
+	# Everyone around the target becomes antagonistic (engine weighs it by distance and relations)
+	scope:actor = {
+		drop_antagonism_bomb = {
+			target = scope:fo_nuke_target
+			modifier = antagonism_fo_nuclear_strike
+		}
+		if = {
+			limit = { exists = scope:fo_nuke_first_strike }
+			drop_antagonism_bomb = {
+				target = scope:fo_nuke_target
+				modifier = antagonism_fo_nuclear_first_strike
+			}
+		}
+	}
+
+	if = {
+		limit = { exists = scope:fo_nuke_victim }
+		# Victim: never forgets
+		scope:fo_nuke_victim = {
+			add_opinion = {
+				target = scope:actor
+				modifier = opinion_fo_nuked_us
+			}
+			add_antagonism = {
+				target = scope:actor
+				modifier = antagonism_fo_nuked_us
+			}
+			# Victim's allies
+			every_related_country = {
+				type = alliance
+				limit = { NOT = { this = scope:actor } }
+				add_opinion = {
+					target = scope:actor
+					modifier = opinion_fo_nuked_our_ally
+				}
+			}
+		}
+	}
+
+	# The whole world
+	every_country = {
+		limit = {
+			NOT = { this = scope:actor }
+			exists = capital
+		}
+		add_opinion = {
+			target = scope:actor
+			modifier = opinion_fo_used_atomic_weapons
+		}
+		if = {
+			limit = { exists = scope:fo_nuke_first_strike }
+			add_opinion = {
+				target = scope:actor
+				modifier = opinion_fo_nuclear_first_strike
+			}
+		}
+	}
+
+	# Home front
+	scope:actor = {
+		add_stability = stability_extreme_penalty
+		if = {
+			limit = { exists = scope:fo_nuke_first_strike }
+			add_stability = stability_severe_penalty
+		}
+	}
+}

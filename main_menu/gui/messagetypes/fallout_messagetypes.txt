@@ -1,0 +1,33 @@
+﻿# FALLOUT RECLAMATION - message types (2026-12-08). Same fields as vanilla main_menu/gui/messagetypes/00_messagetypes.txt.
+# Generic action messages: PERFORM_/WE_PERFORM_/OTHER_PERFORMS_<action>_ACTION (readme in common/generic_actions).
+# Nuclear strike (_docs/nuclear_strikes.md): the victim and its neighbours get events fo_nuclear.1 / .2 instead.
+
+PERFORM_fo_nuclear_strike_ACTION={
+log=yes
+onmap=no
+popup=no
+idle=no
+option=yes
+pausepopup=no
+message_category = diplomacy
+}
+
+WE_PERFORM_fo_nuclear_strike_ACTION={
+log=yes
+onmap=no
+popup=yes
+idle=no
+option=yes
+pausepopup=no
+message_category = diplomacy
+}
+
+OTHER_PERFORMS_fo_nuclear_strike_ACTION={
+log=yes
+onmap=no
+popup=yes
+idle=no
+option=yes
+pausepopup=no
+message_category = diplomacy
+}

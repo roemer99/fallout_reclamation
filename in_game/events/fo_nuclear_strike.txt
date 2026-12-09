@@ -1,0 +1,106 @@
+﻿namespace = fo_nuclear
+
+# FALLOUT RECLAMATION - Nuclear strike events (2026-12-08, user: "inkl. Event für benachbarte Länder";
+# _docs/nuclear_strikes.md). Fired by fallout_nuclear_strike_effect (scripted_effects/fallout_nuclear_strike_effects.txt).
+# Saved scopes from the strike: scope:fo_nuke_attacker (country that fired), scope:fo_nuke_target (location hit),
+# scope:fo_nuke_victim (owner of the location).
+# Modifiers: main_menu/common/static_modifiers/Fallout_nuclear_strike_modifiers.txt, opinions: common/biases/fallout_nuclear_biases.txt
+
+# The country that was hit
+fo_nuclear.1 = {
+	type = country_event
+	title = fo_nuclear.1.title
+	desc = fo_nuclear.1.desc
+	outcome = negative
+	hide_portraits = yes
+
+	# Rally the nation: revenge
+	option = {
+		name = fo_nuclear.1.a
+		add_country_modifier = {
+			modifier = fo_nuclear_vengeance
+			years = 10
+		}
+		add_stability = stability_severe_penalty
+	}
+
+	# Evacuate and care for the survivors
+	option = {
+		name = fo_nuclear.1.b
+		add_country_modifier = {
+			modifier = fo_nuclear_evacuation
+			years = 10
+		}
+	}
+}
+
+# Countries next to the victim: the fire was at their border
+fo_nuclear.2 = {
+	type = country_event
+	title = fo_nuclear.2.title
+	desc = fo_nuclear.2.desc
+	outcome = negative
+	hide_portraits = yes
+
+	# Condemn the attacker
+	option = {
+		name = fo_nuclear.2.a
+		add_opinion = {
+			target = scope:fo_nuke_attacker
+			modifier = opinion_fo_condemned_nuclear_strike
+		}
+		add_antagonism = {
+			target = scope:fo_nuke_attacker
+			modifier = antagonism_fo_nuclear_condemned
+		}
+	}
+
+	# Dig shelters and fortify
+	option = {
+		name = fo_nuclear.2.b
+		add_country_modifier = {
+			modifier = fo_nuclear_shelters
+			years = 10
+		}
+	}
+
+	# Bow to the atomic power
+	option = {
+		name = fo_nuclear.2.c
+		add_opinion = {
+			target = scope:fo_nuke_attacker
+			modifier = opinion_fo_appeased_nuclear_power
+		}
+		add_stability = stability_severe_penalty
+	}
+}
+
+# DEBUG (2026-12-08): console "event fo_nuclear.90" - plays ONLY the map VFX at your capital, no damage, no diplomacy.
+fo_nuclear.90 = {
+	type = country_event
+	title = fo_nuclear.90.title
+	desc = fo_nuclear.90.desc
+	hide_portraits = yes
+
+	option = {
+		name = fo_nuclear.90.a
+		capital = {
+			add_vfx = {
+				name = "fo_nuke_explosion"
+				duration = 0
+			}
+		}
+	}
+	option = {
+		name = fo_nuclear.90.b
+		capital = {
+			add_vfx = {
+				name = "fo_nuke_launch"
+				duration = 0
+			}
+		}
+	}
+	option = {
+		name = fo_nuclear.90.c
+	}
+}

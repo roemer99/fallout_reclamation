@@ -1,0 +1,10 @@
+﻿# FALLOUT RECLAMATION - Nuclear strikes (2026-12-08, _docs/nuclear_strikes.md)
+
+# Country scope: warheads left in all owned silos (shown in the strike button tooltip)
+fo_nuke_warheads_available = {
+	value = 0
+	every_owned_location = {
+		limit = { has_variable = fo_warheads }
+		add = var:fo_warheads
+	}
+}

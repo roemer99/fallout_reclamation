@@ -1,0 +1,49 @@
+﻿# FALLOUT RECLAMATION - Nuclear strike on a location (2026-12-08, _docs/nuclear_strikes.md)
+# Button: in_game/gui/location_window.gui, block FALLOUT NUCLEAR STRIKE (same pattern as vanilla set_province_capital:
+# scripted_action_tooltip, click_mode = confirm, parameter target = the shown location).
+# scope:actor = country that fires, scope:target = target location.
+# Effects: scripted_effects/fallout_nuclear_strike_effects.txt
+fo_nuclear_strike = {
+	type = owncountry
+
+	ai_tick = never			# AI does not use nukes yet (open point)
+	show_in_gui_list = no
+
+	potential = {
+		scope:actor = {
+			fo_nuke_has_warheads = yes
+		}
+	}
+
+	allow = {
+		custom_tooltip = {
+			text = fo_nuke_target_foreign_tt
+			exists = scope:target
+			scope:target = {
+				exists = owner
+				NOT = { owner = scope:actor }
+			}
+		}
+		custom_tooltip = {
+			text = fo_nuke_has_warheads_tt
+			scope:actor = { fo_nuke_has_warheads = yes }
+		}
+	}
+
+	effect = {
+		custom_tooltip = fo_nuke_effect_blast_tt
+		custom_tooltip = fo_nuke_effect_radiation_tt
+		custom_tooltip = fo_nuke_effect_diplomacy_tt
+		if = {
+			limit = {
+				exists = scope:target
+				scope:target = { exists = owner }
+				NOT = { scope:actor = { is_at_war_with = scope:target.owner } }
+			}
+			custom_tooltip = fo_nuke_effect_first_strike_tt
+		}
+		hidden_effect = {
+			fallout_nuclear_strike_effect = yes
+		}
+	}
+}

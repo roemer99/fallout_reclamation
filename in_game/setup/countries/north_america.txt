@@ -1190,10 +1190,101 @@ CMW = {	# COMMONWEALTH
 	religion_definition = lutheran
 }
 
-FND = {	# FIENDS - PLACEHOLDER enemy of New Vegas (2026-12-07, user: hostile nation south of New Vegas, at war)
-	color = map_FND
-	color2 = rgb { 40 20 16 }
+# >>> COMMONWEALTHS (2026-12-09, _work/commonwealths/add_commonwealths.py)
+NWC = {	# NORTHWEST COMMONWEALTH
+	color = map_NWC
+	color2 = rgb { 239 221 111 }
 
-	culture_definition = us_southwestern_culture
+	culture_definition = us_cascadian_culture
 	religion_definition = lutheran
 }
+
+NOC = {	# NORTHERN COMMONWEALTH
+	color = map_NOC
+	color2 = rgb { 239 221 111 }
+
+	culture_definition = us_northern_plains_culture
+	religion_definition = lutheran
+}
+
+MWC = {	# MIDWEST COMMONWEALTH
+	color = map_MWC
+	color2 = rgb { 239 221 111 }
+
+	culture_definition = us_great_lakes_culture
+	religion_definition = lutheran
+}
+
+PLC = {	# PLAINS COMMONWEALTH
+	color = map_PLC
+	color2 = rgb { 239 221 111 }
+
+	culture_definition = us_lower_midwest_culture
+	religion_definition = lutheran
+}
+
+FSC = {	# FOUR STATES COMMONWEALTH
+	color = map_FSC
+	color2 = rgb { 239 221 111 }
+
+	culture_definition = us_rocky_mountain_culture
+	religion_definition = lutheran
+}
+
+SWC = {	# SOUTHWEST COMMONWEALTH
+	color = map_SWC
+	color2 = rgb { 239 221 111 }
+
+	culture_definition = us_socal_culture
+	religion_definition = lutheran
+}
+
+TXC = {	# TEXAS COMMONWEALTH
+	color = map_TXC
+	color2 = rgb { 239 221 111 }
+
+	culture_definition = us_southern_plains_culture
+	religion_definition = lutheran
+}
+
+GCW = {	# GULF COMMONWEALTH
+	color = map_GCW
+	color2 = rgb { 239 221 111 }
+
+	culture_definition = us_cajun_culture
+	religion_definition = lutheran
+}
+
+SEC = {	# SOUTHEAST COMMONWEALTH
+	color = map_SEC
+	color2 = rgb { 239 221 111 }
+
+	culture_definition = us_deep_south_culture
+	religion_definition = lutheran
+}
+
+CLB = {	# COMMONWEALTH OF COLUMBIA
+	color = map_CLB
+	color2 = rgb { 239 221 111 }
+
+	culture_definition = us_mid_atlantic_culture
+	religion_definition = lutheran
+}
+
+EAC = {	# EASTERN COMMONWEALTH
+	color = map_EAC
+	color2 = rgb { 239 221 111 }
+
+	culture_definition = us_nyc_metro_culture
+	religion_definition = lutheran
+}
+
+NEC = {	# NEW ENGLAND COMMONWEALTH
+	color = map_NEC
+	color2 = rgb { 239 221 111 }
+
+	culture_definition = us_new_england_culture
+	religion_definition = lutheran
+}
+
+# <<< COMMONWEALTHS

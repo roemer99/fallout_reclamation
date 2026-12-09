@@ -1,0 +1,79 @@
+﻿# FALLOUT RECLAMATION - Nuclear missile silo (2026-12-08, user: provinces can be nuked; _docs/nuclear_strikes.md)
+# Only the pre-war silos exist (user decision: ONE-TIME ARSENAL, no rebuild). Nobody can build a new one:
+# location_potential needs the variable fo_silo_site, which only fallout_nuclear_start_silos_effect sets
+# (scripted_effects/fallout_nuclear_strike_effects.txt, called from fallout_on_game_start) right before it builds the silo.
+# The warheads are the location variable fo_warheads (they belong to whoever owns the location -> capture a silo,
+# get its warheads). A strike on a silo location destroys the silo and its warheads.
+# Map model: in_game/gfx/map/city_data/fallout_missile_silo.txt (shown while the building stands).
+fo_missile_silo = {
+	is_special = yes
+	is_foreign = no
+	pop_type = soldiers
+	max_levels = 1
+	employment_size = 0.01
+
+	category = infrastructure_category
+
+	town = yes
+	city = yes
+	rural_settlement = yes
+
+	location_potential = {
+		has_variable = fo_silo_site
+	}
+
+	expensive = yes
+	build_time = generic_town_build_time
+
+	unique_production_methods = {
+		fo_silo_upkeep = {
+			icon_type = building_type
+			icon = fo_missile_silo
+			tools = 0.01
+			category = building_maintenance
+		}
+	}
+
+	construction_demand = town_building_construction
+
+	modifier = {
+	}
+}
+
+# 2026-12-08 (user: "Luke soll normal geschlossen sein und erst bei Start aufgehen" / "Luke wird ja aufgesprengt"):
+# after the FIRST launch fallout_nuclear_strike_effect swaps fo_missile_silo for this building -> the map shows the
+# blown-open hatch (city_data fallout_missile_silo_open.txt). The remaining warheads stay in the variable fo_warheads.
+fo_missile_silo_open = {
+	is_special = yes
+	is_foreign = no
+	pop_type = soldiers
+	max_levels = 1
+	employment_size = 0.01
+
+	category = infrastructure_category
+
+	town = yes
+	city = yes
+	rural_settlement = yes
+
+	location_potential = {
+		has_variable = fo_silo_launched
+	}
+
+	expensive = yes
+	build_time = generic_town_build_time
+
+	unique_production_methods = {
+		fo_silo_open_upkeep = {
+			icon_type = building_type
+			icon = fo_missile_silo
+			tools = 0.01
+			category = building_maintenance
+		}
+	}
+
+	construction_demand = town_building_construction
+
+	modifier = {
+	}
+}

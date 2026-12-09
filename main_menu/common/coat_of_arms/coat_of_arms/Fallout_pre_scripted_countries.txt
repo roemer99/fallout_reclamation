@@ -3169,17 +3169,6 @@ NVG = {	# New Vegas
 	}
 }
 
-FND = {	# Fiends - PLACEHOLDER flag (2026-12-07)
-	pattern = "pattern_solid.dds"
-	color1 = "house_black"
-
-	colored_emblem = {
-		texture = "ce_fo_house_red.dds"
-		color1 = "house_red"
-		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 } }
-	}
-}
-
 CMW = {	# Commonwealth
 	pattern = "pattern_solid.dds"
 	color1 = "minutemen_blue"
@@ -3191,3 +3180,113 @@ CMW = {	# Commonwealth
 	}
 }
 
+# >>> COMMONWEALTHS (2026-12-09) flags = full-size textured emblems from _work/commonwealths/flags/make_flags.py
+NWC = {	# Northwest Commonwealth
+	pattern = "pattern_solid.dds"
+	color1 = "cw_nwc"
+	textured_emblem = {
+		texture = "te_fo_cw_nwc.dds"
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 } }
+	}
+}
+
+NOC = {	# Northern Commonwealth
+	pattern = "pattern_solid.dds"
+	color1 = "cw_noc"
+	textured_emblem = {
+		texture = "te_fo_cw_noc.dds"
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 } }
+	}
+}
+
+MWC = {	# Midwest Commonwealth
+	pattern = "pattern_solid.dds"
+	color1 = "cw_mwc"
+	textured_emblem = {
+		texture = "te_fo_cw_mwc.dds"
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 } }
+	}
+}
+
+PLC = {	# Plains Commonwealth
+	pattern = "pattern_solid.dds"
+	color1 = "cw_plc"
+	textured_emblem = {
+		texture = "te_fo_cw_plc.dds"
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 } }
+	}
+}
+
+FSC = {	# Four States Commonwealth
+	pattern = "pattern_solid.dds"
+	color1 = "cw_fsc"
+	textured_emblem = {
+		texture = "te_fo_cw_fsc.dds"
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 } }
+	}
+}
+
+SWC = {	# Southwest Commonwealth
+	pattern = "pattern_solid.dds"
+	color1 = "cw_swc"
+	textured_emblem = {
+		texture = "te_fo_cw_swc.dds"
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 } }
+	}
+}
+
+TXC = {	# Texas Commonwealth
+	pattern = "pattern_solid.dds"
+	color1 = "cw_txc"
+	textured_emblem = {
+		texture = "te_fo_cw_txc.dds"
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 } }
+	}
+}
+
+GCW = {	# Gulf Commonwealth
+	pattern = "pattern_solid.dds"
+	color1 = "cw_gcw"
+	textured_emblem = {
+		texture = "te_fo_cw_gcw.dds"
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 } }
+	}
+}
+
+SEC = {	# Southeast Commonwealth
+	pattern = "pattern_solid.dds"
+	color1 = "cw_sec"
+	textured_emblem = {
+		texture = "te_fo_cw_sec.dds"
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 } }
+	}
+}
+
+CLB = {	# Commonwealth of Columbia
+	pattern = "pattern_solid.dds"
+	color1 = "cw_clb"
+	textured_emblem = {
+		texture = "te_fo_cw_clb.dds"
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 } }
+	}
+}
+
+EAC = {	# Eastern Commonwealth
+	pattern = "pattern_solid.dds"
+	color1 = "cw_eac"
+	textured_emblem = {
+		texture = "te_fo_cw_eac.dds"
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 } }
+	}
+}
+
+NEC = {	# New England Commonwealth
+	pattern = "pattern_solid.dds"
+	color1 = "cw_nec"
+	textured_emblem = {
+		texture = "te_fo_cw_nec.dds"
+		instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 } }
+	}
+}
+
+# <<< COMMONWEALTHS
