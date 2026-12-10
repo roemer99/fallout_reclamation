@@ -1,0 +1,81 @@
+﻿# 1950s suit (men), 4 colour variants on one mesh. Built in _work/fifties_suit/.
+
+pdxmesh = {
+	name = "male_clothes_fo_fifties_suit_grey_mesh"
+	file = "male_clothes_fo_fifties_suit.mesh"
+
+	meshsettings = {
+		name = "male_clothes_fo_fifties_suitShape"
+		index = 0
+		texture_diffuse = "male_clothes_fo_fifties_suit_grey_diffuse.dds"
+		texture_normal = "male_clothes_fo_fifties_suit_normal.dds"
+		texture_specular = "male_clothes_fo_fifties_suit_properties.dds"
+		shader = "portrait_attachment"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+	}
+}
+
+entity = {
+	name = "male_clothes_fo_fifties_suit_grey_entity"
+	pdxmesh = "male_clothes_fo_fifties_suit_grey_mesh"
+}
+
+pdxmesh = {
+	name = "male_clothes_fo_fifties_suit_brown_mesh"
+	file = "male_clothes_fo_fifties_suit.mesh"
+
+	meshsettings = {
+		name = "male_clothes_fo_fifties_suitShape"
+		index = 0
+		texture_diffuse = "male_clothes_fo_fifties_suit_brown_diffuse.dds"
+		texture_normal = "male_clothes_fo_fifties_suit_normal.dds"
+		texture_specular = "male_clothes_fo_fifties_suit_properties.dds"
+		shader = "portrait_attachment"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+	}
+}
+
+entity = {
+	name = "male_clothes_fo_fifties_suit_brown_entity"
+	pdxmesh = "male_clothes_fo_fifties_suit_brown_mesh"
+}
+
+pdxmesh = {
+	name = "male_clothes_fo_fifties_suit_navy_mesh"
+	file = "male_clothes_fo_fifties_suit.mesh"
+
+	meshsettings = {
+		name = "male_clothes_fo_fifties_suitShape"
+		index = 0
+		texture_diffuse = "male_clothes_fo_fifties_suit_navy_diffuse.dds"
+		texture_normal = "male_clothes_fo_fifties_suit_normal.dds"
+		texture_specular = "male_clothes_fo_fifties_suit_properties.dds"
+		shader = "portrait_attachment"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+	}
+}
+
+entity = {
+	name = "male_clothes_fo_fifties_suit_navy_entity"
+	pdxmesh = "male_clothes_fo_fifties_suit_navy_mesh"
+}
+
+pdxmesh = {
+	name = "male_clothes_fo_fifties_suit_charcoal_mesh"
+	file = "male_clothes_fo_fifties_suit.mesh"
+
+	meshsettings = {
+		name = "male_clothes_fo_fifties_suitShape"
+		index = 0
+		texture_diffuse = "male_clothes_fo_fifties_suit_charcoal_diffuse.dds"
+		texture_normal = "male_clothes_fo_fifties_suit_normal.dds"
+		texture_specular = "male_clothes_fo_fifties_suit_properties.dds"
+		shader = "portrait_attachment"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+	}
+}
+
+entity = {
+	name = "male_clothes_fo_fifties_suit_charcoal_entity"
+	pdxmesh = "male_clothes_fo_fifties_suit_charcoal_mesh"
+}

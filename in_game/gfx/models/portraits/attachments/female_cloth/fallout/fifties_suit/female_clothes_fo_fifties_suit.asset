@@ -1,0 +1,81 @@
+﻿# 1950s suit (ladies skirt-suit jacket), 4 colour variants on one mesh. Built in _work/fifties_suit/.
+
+pdxmesh = {
+	name = "female_clothes_fo_fifties_suit_grey_mesh"
+	file = "female_clothes_fo_fifties_suit.mesh"
+
+	meshsettings = {
+		name = "female_clothes_fo_fifties_suitShape"
+		index = 0
+		texture_diffuse = "female_clothes_fo_fifties_suit_grey_diffuse.dds"
+		texture_normal = "female_clothes_fo_fifties_suit_normal.dds"
+		texture_specular = "female_clothes_fo_fifties_suit_properties.dds"
+		shader = "portrait_attachment"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+	}
+}
+
+entity = {
+	name = "female_clothes_fo_fifties_suit_grey_entity"
+	pdxmesh = "female_clothes_fo_fifties_suit_grey_mesh"
+}
+
+pdxmesh = {
+	name = "female_clothes_fo_fifties_suit_brown_mesh"
+	file = "female_clothes_fo_fifties_suit.mesh"
+
+	meshsettings = {
+		name = "female_clothes_fo_fifties_suitShape"
+		index = 0
+		texture_diffuse = "female_clothes_fo_fifties_suit_brown_diffuse.dds"
+		texture_normal = "female_clothes_fo_fifties_suit_normal.dds"
+		texture_specular = "female_clothes_fo_fifties_suit_properties.dds"
+		shader = "portrait_attachment"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+	}
+}
+
+entity = {
+	name = "female_clothes_fo_fifties_suit_brown_entity"
+	pdxmesh = "female_clothes_fo_fifties_suit_brown_mesh"
+}
+
+pdxmesh = {
+	name = "female_clothes_fo_fifties_suit_navy_mesh"
+	file = "female_clothes_fo_fifties_suit.mesh"
+
+	meshsettings = {
+		name = "female_clothes_fo_fifties_suitShape"
+		index = 0
+		texture_diffuse = "female_clothes_fo_fifties_suit_navy_diffuse.dds"
+		texture_normal = "female_clothes_fo_fifties_suit_normal.dds"
+		texture_specular = "female_clothes_fo_fifties_suit_properties.dds"
+		shader = "portrait_attachment"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+	}
+}
+
+entity = {
+	name = "female_clothes_fo_fifties_suit_navy_entity"
+	pdxmesh = "female_clothes_fo_fifties_suit_navy_mesh"
+}
+
+pdxmesh = {
+	name = "female_clothes_fo_fifties_suit_charcoal_mesh"
+	file = "female_clothes_fo_fifties_suit.mesh"
+
+	meshsettings = {
+		name = "female_clothes_fo_fifties_suitShape"
+		index = 0
+		texture_diffuse = "female_clothes_fo_fifties_suit_charcoal_diffuse.dds"
+		texture_normal = "female_clothes_fo_fifties_suit_normal.dds"
+		texture_specular = "female_clothes_fo_fifties_suit_properties.dds"
+		shader = "portrait_attachment"
+		shader_file = "gfx/FX/jomini/portrait.shader"
+	}
+}
+
+entity = {
+	name = "female_clothes_fo_fifties_suit_charcoal_entity"
+	pdxmesh = "female_clothes_fo_fifties_suit_charcoal_mesh"
+}

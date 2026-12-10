@@ -1,0 +1,35 @@
+﻿accessory_genes = {
+
+	INJECT_OR_CREATE:clothes = {
+
+		# 1950s suit (men: single-breasted sack suit, shirt + tie; women: fitted skirt-suit jacket with peplum + blouse).
+		# Worn by everyone NOT employed by a Vault country (portrait_modifiers/zz_fallout_clothes.txt). Built in _work/fifties_suit/.
+		# 4 colour variants each, picked at random. Children keep vanilla clothes (as with the jumpsuit).
+		fo_fifties_suit = {
+			index = 903
+			male = {
+				1 = male_clothes_fo_fifties_suit_grey
+				1 = male_clothes_fo_fifties_suit_brown
+				1 = male_clothes_fo_fifties_suit_navy
+				1 = male_clothes_fo_fifties_suit_charcoal
+			}
+			female = {
+				1 = female_clothes_fo_fifties_suit_grey
+				1 = female_clothes_fo_fifties_suit_brown
+				1 = female_clothes_fo_fifties_suit_navy
+				1 = female_clothes_fo_fifties_suit_charcoal
+			}
+			boy = {
+				1 = ger_child_cloth_set_a
+			}
+			girl = {
+				1 = child_cloth
+			}
+			adolescent_boy = boy
+			adolescent_girl = girl
+			infant = {
+				1 = infant_cloth_swaddle_basic
+			}
+		}
+	}
+}

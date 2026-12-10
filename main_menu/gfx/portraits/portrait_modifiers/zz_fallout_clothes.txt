@@ -1,5 +1,7 @@
-﻿# Every character of every country wears the generic Vault jumpsuit.
-# Priority 1000 beats vanilla/DLC clothes, historical characters (99) and traits (100).
+﻿# Clothes for every character of every country:
+#  - employed by a Vault country (scripted trigger is_vault_country) -> generic Vault jumpsuit
+#  - everybody else -> 1950s suit (template fo_fifties_suit, in_game/common/genes/zz_fallout_genes_fifties_suit.txt)
+# Priority 1000 beats vanilla/DLC clothes, historical characters (99) and traits (100). Mr. House (1100) stays the Securitron.
 fallout_clothes = {
 	usage = game
 	selection_behavior = weighted_random
@@ -15,7 +17,31 @@ fallout_clothes = {
 			}
 		}
 		weight = {
+			base = 0
+			modifier = {
+				add = 1000
+				exists = this
+				employer ?= { is_vault_country = yes }
+			}
+		}
+	}
+
+	fifties_suit = {
+		dna_modifiers = {
+			accessory = {
+				mode = add
+				gene = clothes
+				template = fo_fifties_suit
+				range = { 0 1 } # random colour variant
+			}
+		}
+		weight = {
 			base = 1000
+			modifier = {
+				factor = 0
+				exists = this
+				employer ?= { is_vault_country = yes }
+			}
 		}
 	}
 }

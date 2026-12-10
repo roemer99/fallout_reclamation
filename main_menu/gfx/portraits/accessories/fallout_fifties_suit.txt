@@ -1,0 +1,33 @@
+﻿# 1950s suit for everyone outside the Vaults (portrait_modifiers/zz_fallout_clothes.txt). 4 colour variants per sex.
+male_clothes_fo_fifties_suit_grey = {
+	set_tags = "shrink_belly,shrink_chest,shrink_arms"
+	entity = { required_tags = ""           shared_pose_entity = torso       entity = male_clothes_fo_fifties_suit_grey_entity }
+}
+male_clothes_fo_fifties_suit_brown = {
+	set_tags = "shrink_belly,shrink_chest,shrink_arms"
+	entity = { required_tags = ""           shared_pose_entity = torso       entity = male_clothes_fo_fifties_suit_brown_entity }
+}
+male_clothes_fo_fifties_suit_navy = {
+	set_tags = "shrink_belly,shrink_chest,shrink_arms"
+	entity = { required_tags = ""           shared_pose_entity = torso       entity = male_clothes_fo_fifties_suit_navy_entity }
+}
+male_clothes_fo_fifties_suit_charcoal = {
+	set_tags = "shrink_belly,shrink_chest,shrink_arms"
+	entity = { required_tags = ""           shared_pose_entity = torso       entity = male_clothes_fo_fifties_suit_charcoal_entity }
+}
+female_clothes_fo_fifties_suit_grey = {
+	set_tags = "shrink_belly,shrink_chest,shrink_arms,shrink_breast"
+	entity = { required_tags = ""           shared_pose_entity = torso       entity = female_clothes_fo_fifties_suit_grey_entity }
+}
+female_clothes_fo_fifties_suit_brown = {
+	set_tags = "shrink_belly,shrink_chest,shrink_arms,shrink_breast"
+	entity = { required_tags = ""           shared_pose_entity = torso       entity = female_clothes_fo_fifties_suit_brown_entity }
+}
+female_clothes_fo_fifties_suit_navy = {
+	set_tags = "shrink_belly,shrink_chest,shrink_arms,shrink_breast"
+	entity = { required_tags = ""           shared_pose_entity = torso       entity = female_clothes_fo_fifties_suit_navy_entity }
+}
+female_clothes_fo_fifties_suit_charcoal = {
+	set_tags = "shrink_belly,shrink_chest,shrink_arms,shrink_breast"
+	entity = { required_tags = ""           shared_pose_entity = torso       entity = female_clothes_fo_fifties_suit_charcoal_entity }
+}
