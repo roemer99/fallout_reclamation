@@ -1,4 +1,4 @@
-layer loading_screen
+﻿layer loading_screen
 {
 	priority = 20
 }
@@ -126,8 +126,223 @@ template version_label {
 	}
 }
 
+############################################################################################
+# FALLOUT RECLAMATION v2/v3 - loading screen panels (v3 2026-12-12: loading bar frame = our GUI, see fo_ls_progress_panel) (doc: _docs/loading_screen.md)
+# v1 (1:1 skin textures) was rejected. Plates/screens are cut from _work/loading_screen/reference.png, text removed,
+# metal retinted to metal_tile; pipes/cables/collars/bulb modelled after the mockup (make_ls_v2.py + ls_pipes.py).
+# Sizes: reference 1334 px = 1920 screen px (x1.44), textures 2 tex px per screen px.
+# Text clearance (user: no text under frame bars) - all numbers in screen px, inner screen rect from the texture:
+#   quote  (93 % of the mockup size, so it keeps the mockup's gap to the version box)
+#          screen 100..1100 x 21..155 -> text box 114..1086 x 34..141 (>= 13 px to the bezel)
+#   bar    v3, see type fo_ls_progress_panel
+#   version  9-slice border 30, screen bezel ends ~19 -> text margins 32 x / 24 y, LED in its own corner
+############################################################################################
+template fo_ls_version_label {
+	name = "version_label"
+	textcontext = "[GetCompleteVersionInfoString]"
+	ontextcontextchanged = "[SetStringPairListAndTrimFromTextContext(PdxGuiWidget.AccessSelf)]"
+
+	widget = {
+		set_parent_size_to_minimum = yes
+		hbox = {
+			name = "fo_ls_version_box"
+			set_parent_size_to_minimum = yes
+			minimumsize = { 268 134 }
+			margin = { 32 24 }
+			margin_right = 52
+			spacing = 16
+			background = {
+				texture = "gfx/interface/fallout/loading/ls_version.dds"
+				spriteType = corneredstretched
+				spriteborder = { 30 30 }
+				texture_density = 2
+			}
+
+			vbox = {
+				datamodel = "[StringPairList.GetRows]"
+				item = {
+					textbox = {
+						using = text_single_template
+						autoresize = yes
+						font = FalloutTerminalFont
+						fontsize = 16
+						default_format = "#fo_term_text_dim"
+						align = left|nobaseline
+						minimumsize = { -1 22 }
+						maximumsize = { -1 22 }
+						text = "[StringViewPair.GetLeft.GetStringView]"
+					}
+				}
+			}
+			vbox = {
+				datamodel = "[StringPairList.GetRows]"
+				item = {
+					textbox = {
+						using = text_single_template
+						autoresize = yes
+						font = FalloutTerminalFont
+						fontsize = 16
+						default_format = "#fo_term_text"
+						align = right|nobaseline
+						minimumsize = { -1 22 }
+						maximumsize = { -1 22 }
+						text = "[StringViewPair.GetRight.GetStringView]"
+					}
+				}
+			}
+
+			fo_ls_crt = { ignore_layout = yes size = { 100% 100% } margin = { 19 19 } }
+		}
+		# green status LED of the mockup (bottom right corner, outside the text margins)
+		icon = {
+			size = { 28 28 }
+			parentanchor = bottom|right
+			position = { -12 -12 }
+			texture = "gfx/interface/fallout/loading/ls_led.dds"
+			alwaystransparent = yes
+		}
+	}
+}
+
 types LoadingScreenTypes
 {
+	# CRT effects OVER the terminal text (user rule): flicker, scanlines, rolling bar (same textures/animation
+	# as the top bar date screen, hud_topbar.gui v10.1; the glass shading is already in the panel textures)
+	type fo_ls_crt = hbox {
+		alwaystransparent = yes
+		widget = {
+			layoutpolicy_horizontal = expanding
+			layoutpolicy_vertical = expanding
+			scissor = yes
+			alwaystransparent = yes
+			icon = {
+				size = { 100% 100% }
+				texture = "gfx/interface/fallout/skin/date_flash.dds"
+				alwaystransparent = yes
+				alpha = 0.02
+				state = { name = fo_ls_f1	trigger_on_create = yes	alpha = 0.02	duration = 2.1	next = fo_ls_f2 }
+				state = { name = fo_ls_f2	alpha = 0.08	duration = 0.05	next = fo_ls_f3 }
+				state = { name = fo_ls_f3	alpha = 0.03	duration = 0.07	next = fo_ls_f4 }
+				state = { name = fo_ls_f4	alpha = 0.06	duration = 0.04	next = fo_ls_f5 }
+				state = { name = fo_ls_f5	alpha = 0.02	duration = 3.3	next = fo_ls_f6 }
+				state = { name = fo_ls_f6	alpha = 0.05	duration = 0.06	next = fo_ls_f1 }
+			}
+			icon = {
+				size = { 100% 100% }
+				texture = "gfx/interface/fallout/skin/date_scan.dds"
+				spriteType = corneredtiled
+				spriteborder = { 0 0 }
+				texture_density = 2
+				alwaystransparent = yes
+			}
+			icon = {
+				size = { 100% 24 }
+				position = { 0 -24 }
+				texture = "gfx/interface/fallout/skin/date_rollbar.dds"
+				alwaystransparent = yes
+				state = { name = fo_ls_roll_start	trigger_on_create = yes	position = { 0 -24 }	duration = 0.01	next = fo_ls_roll_down }
+				state = { name = fo_ls_roll_down	position = { 0 180 }	duration = 3.6	next = fo_ls_roll_wait }
+				state = { name = fo_ls_roll_wait	position = { 0 180 }	duration = 2.5	next = fo_ls_roll_start }
+			}
+		}
+	}
+
+	# Loading bar panel - v3 2026-12-12. User: frame EXACTLY like our GUI (metal plate with screws), no mockup frame,
+	# text centred. ls_bar.dds = metal_tile + panel_frame + date_screen baked by _work/loading_screen/make_ls_bar_v3.py.
+	# Screen 16..1204 x 16..92, glass 23..1197 x 21..87. Bar 31..733 x 28..81 (27 mockup segments of 26 px).
+	# Status text + percent centred (expand left/right) in 745..1185 x 21..87, NEXT TO the bar (never over it).
+	type fo_ls_progress_panel = widget {
+		name = "fo_ls_progress_panel"
+		size = { 1220 108 }
+		position = { 0 -24 }
+		parentanchor = bottom|hcenter
+		widgetanchor = bottom|hcenter
+		alwaystransparent = yes
+
+		icon = {
+			size = { 100% 100% }
+			texture = "gfx/interface/fallout/loading/ls_bar.dds"
+			alwaystransparent = yes
+		}
+
+		progressbar = {
+			position = { 31 28 }
+			size = { 702 53 }
+			min = 0
+			max = 1
+			noprogresstexture = "gfx/interface/fallout/loading/ls_empty.dds"
+			progresstexture = "gfx/interface/fallout/loading/ls_segment.dds"
+			spriteType = corneredtiled
+			spriteborder = { 0 0 }
+			texture_density = 2
+			value = "[GetLoadingScreenProgress]"
+		}
+
+		hbox = {
+			position = { 745 21 }
+			size = { 440 66 }
+			spacing = 10
+
+			expand = {}
+			textbox = {
+				using = text_single_template
+				autoresize = yes
+				max_width = 330
+				elide = right
+				font = FalloutTerminalFont
+				fontsize = 24
+				default_format = "#fo_term_text"
+				align = center|nobaseline
+				text = "[GetLoadingScreenStatusText]"
+			}
+			# separate box: a wrong percent format can never hide the status text
+			textbox = {
+				using = text_single_template
+				autoresize = yes
+				font = FalloutTerminalFont
+				fontsize = 24
+				default_format = "#fo_term_text"
+				align = center|nobaseline
+				text = "[GetLoadingScreenProgress|%0]"
+			}
+			expand = {}
+		}
+
+		fo_ls_crt = { position = { 23 21 } size = { 1174 66 } }
+	}
+
+	# Quote (load tip) panel - v2, from the user's mockup (accepted). Used by loading_screen.gui AND custom_loading_screen.gui.
+	# Green terminal text, wraps and shrinks (fontsize_min) inside the fixed screen.
+	type fo_ls_tip_panel = widget {
+		name = "fo_ls_tip_panel"
+		size = { 1203 183 }
+		parentanchor = top|hcenter
+		widgetanchor = top|hcenter
+		alwaystransparent = yes
+
+		icon = {
+			size = { 100% 100% }
+			texture = "gfx/interface/fallout/loading/ls_quote.dds"
+			alwaystransparent = yes
+		}
+
+		textbox = {
+			position = { 114 34 }
+			size = { 972 107 }
+			autoresize = no
+			multiline = yes
+			elide = right
+			font = FalloutTerminalFont
+			fontsize = 21
+			fontsize_min = 13
+			default_format = "#fo_term_text"
+			align = center|nobaseline
+			text = "[GetLoadingScreenLoadTip]"
+		}
+
+		fo_ls_crt = { position = { 100 21 } size = { 1000 134 } }
+	}
+
 	type LoadingScreen = widget {
 		size = { 100% 100% }
 
@@ -213,13 +428,14 @@ types LoadingScreenTypes
 				spriteborder = { 50 50 }
 			}
 
-			icon = {
-				size = { 100% 100% }
-				texture = "gfx/interface/component_decoration/loading_screen_illustration_frame.dds"
-				texture_density = 2
-				spriteType = corneredstretched
-				spriteBorder = {60 60}
-			}
+			# FALLOUT RECLAMATION: vanilla gold ornament frame around the picture removed (picture fully visible)
+			# icon = {
+			# 	size = { 100% 100% }
+			# 	texture = "gfx/interface/component_decoration/loading_screen_illustration_frame.dds"
+			# 	texture_density = 2
+			# 	spriteType = corneredstretched
+			# 	spriteBorder = {60 60}
+			# }
 		}
 
 		############################ temporary until we have a proper loading screen
@@ -235,8 +451,13 @@ types LoadingScreenTypes
 			direction = vertical
 			button = {
 				parentanchor = vcenter
-				texture = "gfx/interface/colors/mid_blue.dds"
-				default_format = "#color_white"
+				# FALLOUT RECLAMATION: terminal screen button (was mid_blue + white text)
+				texture = "gfx/interface/fallout/skin/date_screen.dds"
+				texture_density = 2
+				spriteType = corneredstretched
+				spriteborder = { 12 12 }
+				font = FalloutTerminalFont
+				default_format = "#fo_term_text"
 				size = { 250 40 }
 
 				text = "CANCEL_JOIN_BTN"
@@ -246,509 +467,515 @@ types LoadingScreenTypes
 			}
 		}
 
-		widget = {
-			size = { 80% 35 }
-			position = { 0 -50 }
+		fo_ls_progress_panel = {}	# FALLOUT RECLAMATION: type in the types block above
 
-			parentanchor = bottom|hcenter
+		# widget = {
+		# size = { 80% 35 }
+		# position = { 0 -50 }
 
-			icon = {
-				size = { 100% 100% }
-				texture = "gfx/interface/component_tiles/square_tile.dds"
-				spriteType = Corneredstretched
-				spriteborder = { 12 0 }
+		# parentanchor = bottom|hcenter
 
-				modify_texture = {
-					texture = "gfx/interface/colors/wood_brown.dds"
-					blend_mode = multiply
-				}
-				modify_texture = {
-					texture = "gfx/interface/component_overlay/wood_texture.dds"
-					texture_density = 2
-					spriteType = Corneredtiled
-					spriteborder = { 0 0 }
-					blend_mode = overlay
-					alpha = 0.9
-				}
-			}
+		# icon = {
+		# size = { 100% 100% }
+		# texture = "gfx/interface/component_tiles/square_tile.dds"
+		# spriteType = Corneredstretched
+		# spriteborder = { 12 0 }
 
-			icon = {
-				ignore_layout = yes
-				size = { 13 100% }
-				texture = "gfx/interface/component_decoration/loading_progress_corners.dds"
-				texture_density = 2
-				spriteType = Corneredstretched
-				spriteborder = { 0 29 }
+		# modify_texture = {
+		# texture = "gfx/interface/colors/wood_brown.dds"
+		# blend_mode = multiply
+		# }
+		# modify_texture = {
+		# texture = "gfx/interface/component_overlay/wood_texture.dds"
+		# texture_density = 2
+		# spriteType = Corneredtiled
+		# spriteborder = { 0 0 }
+		# blend_mode = overlay
+		# alpha = 0.9
+		# }
+		# }
 
-				modify_texture = {
-					texture = "gfx/interface/colors/new_gold.dds"
-					blend_mode = multiply
-				}
+		# icon = {
+		# ignore_layout = yes
+		# size = { 13 100% }
+		# texture = "gfx/interface/component_decoration/loading_progress_corners.dds"
+		# texture_density = 2
+		# spriteType = Corneredstretched
+		# spriteborder = { 0 29 }
+
+		# modify_texture = {
+		# texture = "gfx/interface/colors/new_gold.dds"
+		# blend_mode = multiply
+		# }
 				
-				modify_texture = {
-					texture = "gfx/interface/component_overlay/overlay_stone.dds"
-					texture_density = 2
-					spriteType = Corneredtiled
-					spriteborder = { 0 0 }
-					blend_mode = overlay
-					alpha = 0.5
-				}
-				modify_texture = {
-					texture = "gfx/interface/component_overlay/overlay_window.dds"
-					texture_density = 2
-					spriteType = stretched
-					blend_mode = overlay
-					alpha = 0.5
-				}
-			}
-			icon = {
-				ignore_layout = yes
-				size = { 13 100% }
-				texture = "gfx/interface/component_decoration/loading_progress_corners.dds"
-				texture_density = 2
-				spriteType = Corneredstretched
-				spriteborder = { 0 29 }
-				mirror = horizontal
-				parentanchor = right
+		# modify_texture = {
+		# texture = "gfx/interface/component_overlay/overlay_stone.dds"
+		# texture_density = 2
+		# spriteType = Corneredtiled
+		# spriteborder = { 0 0 }
+		# blend_mode = overlay
+		# alpha = 0.5
+		# }
+		# modify_texture = {
+		# texture = "gfx/interface/component_overlay/overlay_window.dds"
+		# texture_density = 2
+		# spriteType = stretched
+		# blend_mode = overlay
+		# alpha = 0.5
+		# }
+		# }
+		# icon = {
+		# ignore_layout = yes
+		# size = { 13 100% }
+		# texture = "gfx/interface/component_decoration/loading_progress_corners.dds"
+		# texture_density = 2
+		# spriteType = Corneredstretched
+		# spriteborder = { 0 29 }
+		# mirror = horizontal
+		# parentanchor = right
 
-				modify_texture = {
-					texture = "gfx/interface/colors/new_gold.dds"
-					blend_mode = multiply
-				}
+		# modify_texture = {
+		# texture = "gfx/interface/colors/new_gold.dds"
+		# blend_mode = multiply
+		# }
 				
-				modify_texture = {
-					texture = "gfx/interface/component_overlay/overlay_stone.dds"
-					texture_density = 2
-					spriteType = Corneredtiled
-					spriteborder = { 0 0 }
-					blend_mode = overlay
-					alpha = 0.5
-				}
-				modify_texture = {
-					texture = "gfx/interface/component_overlay/overlay_window.dds"
-					texture_density = 2
-					spriteType = stretched
-					blend_mode = overlay
-					alpha = 0.5
-				}
-			}
+		# modify_texture = {
+		# texture = "gfx/interface/component_overlay/overlay_stone.dds"
+		# texture_density = 2
+		# spriteType = Corneredtiled
+		# spriteborder = { 0 0 }
+		# blend_mode = overlay
+		# alpha = 0.5
+		# }
+		# modify_texture = {
+		# texture = "gfx/interface/component_overlay/overlay_window.dds"
+		# texture_density = 2
+		# spriteType = stretched
+		# blend_mode = overlay
+		# alpha = 0.5
+		# }
+		# }
 
-			icon = {
-				ignore_layout = yes
-				size = { 100% 100% }
-				texture = "gfx/interface/component_tiles/square_outline_alt.dds"
-				texture_density = 2
-				spriteType = Corneredstretched
-				spriteborder = { 20 20 }
+		# icon = {
+		# ignore_layout = yes
+		# size = { 100% 100% }
+		# texture = "gfx/interface/component_tiles/square_outline_alt.dds"
+		# texture_density = 2
+		# spriteType = Corneredstretched
+		# spriteborder = { 20 20 }
 
-				modify_texture = {
-					texture = "gfx/interface/colors/new_gold.dds"
-					blend_mode = multiply
-				}
-				modify_texture = {
-					texture = "gfx/interface/component_overlay/overlay_stone.dds"
-					texture_density = 2
-					spriteType = Corneredtiled
-					spriteborder = { 0 0 }
-					blend_mode = overlay
-					alpha = 0.5
-				}
-				modify_texture = {
-					texture = "gfx/interface/component_overlay/overlay_window.dds"
-					texture_density = 2
-					spriteType = stretched
-					blend_mode = overlay
-					alpha = 0.5
-				}
-			}
+		# modify_texture = {
+		# texture = "gfx/interface/colors/new_gold.dds"
+		# blend_mode = multiply
+		# }
+		# modify_texture = {
+		# texture = "gfx/interface/component_overlay/overlay_stone.dds"
+		# texture_density = 2
+		# spriteType = Corneredtiled
+		# spriteborder = { 0 0 }
+		# blend_mode = overlay
+		# alpha = 0.5
+		# }
+		# modify_texture = {
+		# texture = "gfx/interface/component_overlay/overlay_window.dds"
+		# texture_density = 2
+		# spriteType = stretched
+		# blend_mode = overlay
+		# alpha = 0.5
+		# }
+		# }
 			
 
-			hbox = {
-				margin = { 8 6 }
+		# hbox = {
+		# margin = { 8 6 }
 
-				widget = {
-					layoutpolicy_horizontal = expanding
-					layoutpolicy_vertical = expanding
+		# widget = {
+		# layoutpolicy_horizontal = expanding
+		# layoutpolicy_vertical = expanding
 
-					progressbar = {
-						size = { 100% 100% }
+		# progressbar = {
+		# size = { 100% 100% }
 
-						min = 0
-						max = 1
+		# min = 0
+		# max = 1
 
-						noprogresstexture = "gfx/interface/progressbars/progressbar_empty_small.dds"
-						progresstexture = "gfx/interface/progressbars/progressbar_gold_diamond.dds"
-						texture_density = 2
+		# noprogresstexture = "gfx/interface/progressbars/progressbar_empty_small.dds"
+		# progresstexture = "gfx/interface/progressbars/progressbar_gold_diamond.dds"
+		# texture_density = 2
 
-						spriteType = Corneredstretched
-						spriteborder = { 12 0 }
+		# spriteType = Corneredstretched
+		# spriteborder = { 12 0 }
 
-						# block "progress_value" {
-							value = "[GetLoadingScreenProgress]"
-						# }
-					}
+		# # block "progress_value" {
+		# value = "[GetLoadingScreenProgress]"
+		# # }
+		# }
 
 					
-					icon = {
-						ignore_layout = yes
-						size = { 100% 100% }
-						texture = "gfx/interface/progressbars/progressbar_frame.dds"
-						texture_density = 2
-						spriteType = Corneredstretched
-						spriteborder = { 20 0 }
+		# icon = {
+		# ignore_layout = yes
+		# size = { 100% 100% }
+		# texture = "gfx/interface/progressbars/progressbar_frame.dds"
+		# texture_density = 2
+		# spriteType = Corneredstretched
+		# spriteborder = { 20 0 }
 		
-						modify_texture = {
-							texture = "gfx/interface/colors/new_gold.dds"
-							blend_mode = multiply
-						}
-						modify_texture = {
-							texture = "gfx/interface/component_overlay/overlay_stone.dds"
-							texture_density = 2
-							spriteType = Corneredtiled
-							spriteborder = { 0 0 }
-							blend_mode = overlay
-							alpha = 0.5
-						}
-						modify_texture = {
-							texture = "gfx/interface/component_overlay/overlay_window.dds"
-							texture_density = 2
-							spriteType = stretched
-							blend_mode = overlay
-							alpha = 0.5
-						}
-					}
-				}
-			}
+		# modify_texture = {
+		# texture = "gfx/interface/colors/new_gold.dds"
+		# blend_mode = multiply
+		# }
+		# modify_texture = {
+		# texture = "gfx/interface/component_overlay/overlay_stone.dds"
+		# texture_density = 2
+		# spriteType = Corneredtiled
+		# spriteborder = { 0 0 }
+		# blend_mode = overlay
+		# alpha = 0.5
+		# }
+		# modify_texture = {
+		# texture = "gfx/interface/component_overlay/overlay_window.dds"
+		# texture_density = 2
+		# spriteType = stretched
+		# blend_mode = overlay
+		# alpha = 0.5
+		# }
+		# }
+		# }
+		# }
 
-			textbox = {
-				size = { 100% 95% }
-				autoresize = no
+		# textbox = {
+		# size = { 100% 95% }
+		# autoresize = no
 
-				parentanchor = center
-				align = center|nobaseline
+		# parentanchor = center
+		# align = center|nobaseline
 
-				using = text_single_template
-				font = HeadersFont
-				fontsize = 19
-				text = "[GetLoadingScreenStatusText]"
-			}
+		# using = text_single_template
+		# font = HeadersFont
+		# fontsize = 19
+		# text = "[GetLoadingScreenStatusText]"
+		# }
 
-			widget = {
-				position = { 0 0 }
-				size = { 41 41 }
-				parentanchor = right|vcenter
-				widgetanchor = left|vcenter
+		# widget = {
+		# position = { 0 0 }
+		# size = { 41 41 }
+		# parentanchor = right|vcenter
+		# widgetanchor = left|vcenter
 
-				icon = {
-					ignore_layout = yes
-					size = { 100% 100% }
-					texture = "gfx/interface/buttons/bg_button_big.dds"
-					texture_density = 2
+		# icon = {
+		# ignore_layout = yes
+		# size = { 100% 100% }
+		# texture = "gfx/interface/buttons/bg_button_big.dds"
+		# texture_density = 2
 	
-					modify_texture = {
-						texture = "gfx/interface/colors/dark_blue.dds"
-						blend_mode = multiply
-					}
-					modify_texture = {
-						texture = "gfx/interface/component_overlay/overlay_window.dds"
-						texture_density = 2
-						spriteType = stretched
-						blend_mode = overlay
-						alpha = 0.5
-					}
-				}
+		# modify_texture = {
+		# texture = "gfx/interface/colors/dark_blue.dds"
+		# blend_mode = multiply
+		# }
+		# modify_texture = {
+		# texture = "gfx/interface/component_overlay/overlay_window.dds"
+		# texture_density = 2
+		# spriteType = stretched
+		# blend_mode = overlay
+		# alpha = 0.5
+		# }
+		# }
 
-				progressbar = {
-					size = {93% 93%}
-					parentanchor = center
-					using = loading_progress_texture
-				}
+		# progressbar = {
+		# size = {93% 93%}
+		# parentanchor = center
+		# using = loading_progress_texture
+		# }
 
-				icon = {
-					ignore_layout = yes
-					size = { 100% 100% }
-					texture = "gfx/interface/component_decoration/circle_fancy_frame.dds"
-					texture_density = 2
+		# icon = {
+		# ignore_layout = yes
+		# size = { 100% 100% }
+		# texture = "gfx/interface/component_decoration/circle_fancy_frame.dds"
+		# texture_density = 2
 	
-					modify_texture = {
-						texture = "gfx/interface/colors/new_gold.dds"
-						blend_mode = multiply
-					}
-					modify_texture = {
-						texture = "gfx/interface/component_overlay/overlay_stone.dds"
-						texture_density = 2
-						spriteType = Corneredtiled
-						spriteborder = { 0 0 }
-						blend_mode = overlay
-						alpha = 0.5
-					}
-					modify_texture = {
-						texture = "gfx/interface/component_overlay/overlay_window.dds"
-						texture_density = 2
-						spriteType = stretched
-						blend_mode = overlay
-						alpha = 0.5
-					}
-				}
-			}
+		# modify_texture = {
+		# texture = "gfx/interface/colors/new_gold.dds"
+		# blend_mode = multiply
+		# }
+		# modify_texture = {
+		# texture = "gfx/interface/component_overlay/overlay_stone.dds"
+		# texture_density = 2
+		# spriteType = Corneredtiled
+		# spriteborder = { 0 0 }
+		# blend_mode = overlay
+		# alpha = 0.5
+		# }
+		# modify_texture = {
+		# texture = "gfx/interface/component_overlay/overlay_window.dds"
+		# texture_density = 2
+		# spriteType = stretched
+		# blend_mode = overlay
+		# alpha = 0.5
+		# }
+		# }
+		# }
 
-			icon = {
-				ignore_layout = yes
-				size = { 12 42 }
-				position = {8 -4}
-				texture = "gfx/interface/component_decoration/circle_corner_flavor.dds"
-				texture_density = 2
-				spriteType = Corneredstretched
-				spriteborder = { 0 29 }
-				parentanchor = right
+		# icon = {
+		# ignore_layout = yes
+		# size = { 12 42 }
+		# position = {8 -4}
+		# texture = "gfx/interface/component_decoration/circle_corner_flavor.dds"
+		# texture_density = 2
+		# spriteType = Corneredstretched
+		# spriteborder = { 0 29 }
+		# parentanchor = right
 
-				modify_texture = {
-					texture = "gfx/interface/colors/new_gold.dds"
-					blend_mode = multiply
-				}
+		# modify_texture = {
+		# texture = "gfx/interface/colors/new_gold.dds"
+		# blend_mode = multiply
+		# }
 				
-				modify_texture = {
-					texture = "gfx/interface/component_overlay/overlay_stone.dds"
-					texture_density = 2
-					spriteType = Corneredtiled
-					spriteborder = { 0 0 }
-					blend_mode = overlay
-					alpha = 0.5
-				}
-				modify_texture = {
-					texture = "gfx/interface/component_overlay/overlay_window.dds"
-					texture_density = 2
-					spriteType = stretched
-					blend_mode = overlay
-					alpha = 0.5
-				}
-			}
-		}
+		# modify_texture = {
+		# texture = "gfx/interface/component_overlay/overlay_stone.dds"
+		# texture_density = 2
+		# spriteType = Corneredtiled
+		# spriteborder = { 0 0 }
+		# blend_mode = overlay
+		# alpha = 0.5
+		# }
+		# modify_texture = {
+		# texture = "gfx/interface/component_overlay/overlay_window.dds"
+		# texture_density = 2
+		# spriteType = stretched
+		# blend_mode = overlay
+		# alpha = 0.5
+		# }
+		# }
+		# }
 
-		container = {
+		fo_ls_tip_panel = {}	# FALLOUT RECLAMATION: type in the types block above
 
-			position = { 0 -120 }
-			parentanchor = bottom|hcenter
-			widgetanchor = bottom|hcenter
+		# container = {
 
-			icon = {
-				using = loading_screen_simple_background
-			}
+		# position = { 0 -120 }
+		# parentanchor = bottom|hcenter
+		# widgetanchor = bottom|hcenter
 
-			textbox = {
+		# icon = {
+		# using = loading_screen_simple_background
+		# }
 
-				margin = {25 15}
-				max_width = 900
-				autoresize = yes
+		# textbox = {
 
-				using = text_single_template
-				align = center|nobaseline
-				multiline = yes
+		# margin = {25 15}
+		# max_width = 900
+		# autoresize = yes
 
-				# block "load_tip_text" {
-					text = "[GetLoadingScreenLoadTip]"
-				# }
-			}
+		# using = text_single_template
+		# align = center|nobaseline
+		# multiline = yes
 
-			widget =  {
-				ignore_layout = yes
-				layoutpolicy_vertical = expanding
-				size = {20 70}
-				position = {-18 -16}
+		# # block "load_tip_text" {
+		# text = "[GetLoadingScreenLoadTip]"
+		# # }
+		# }
 
-				state = {
-					name = _show
-					position_x = -16
-					duration = 0.25
-					using = Animation_Curve_Default
-					next = move_first
-				}
-				state = {
-					name = move_first
-					position_x = -19
-					duration = 0.12
-					using = Animation_Curve_Default
-				}
-				state = {
-					name = _hide
-					position_x = -18
-					duration = 0.25
-					using = Animation_Curve_Default
-				}
+		# widget =  {
+		# ignore_layout = yes
+		# layoutpolicy_vertical = expanding
+		# size = {20 70}
+		# position = {-18 -16}
 
-				vbox = {
-					icon = {
-						size = {18 13}
-						texture = "gfx/interface/cards/wood_roll.dds"
-						texture_density = 2
-						alpha = 1
-						mirror = vertical
+		# state = {
+		# name = _show
+		# position_x = -16
+		# duration = 0.25
+		# using = Animation_Curve_Default
+		# next = move_first
+		# }
+		# state = {
+		# name = move_first
+		# position_x = -19
+		# duration = 0.12
+		# using = Animation_Curve_Default
+		# }
+		# state = {
+		# name = _hide
+		# position_x = -18
+		# duration = 0.25
+		# using = Animation_Curve_Default
+		# }
+
+		# vbox = {
+		# icon = {
+		# size = {18 13}
+		# texture = "gfx/interface/cards/wood_roll.dds"
+		# texture_density = 2
+		# alpha = 1
+		# mirror = vertical
 						
-						# modify_texture = {
-						# 	texture = "gfx/interface/colors/wood_brown.dds"
-						# 	blend_mode = multiply
-						# }
-						# modify_texture = {
-						# 	texture = "gfx/interface/component_overlay/wood_texture.dds"
-						# 	texture_density = 2
-						# 	spriteType = Corneredtiled
-						# 	spriteborder = { 0 0 }
-						# 	blend_mode = overlay
-						# 	alpha = 0.9
-						# }
-					}
-					icon = {
-						size = {20 75}
-						texture = "gfx/interface/cards/card_roll_side.dds"
-						texture_density = 2
-						alpha = 1
+		# # modify_texture = {
+		# # 	texture = "gfx/interface/colors/wood_brown.dds"
+		# # 	blend_mode = multiply
+		# # }
+		# # modify_texture = {
+		# # 	texture = "gfx/interface/component_overlay/wood_texture.dds"
+		# # 	texture_density = 2
+		# # 	spriteType = Corneredtiled
+		# # 	spriteborder = { 0 0 }
+		# # 	blend_mode = overlay
+		# # 	alpha = 0.9
+		# # }
+		# }
+		# icon = {
+		# size = {20 75}
+		# texture = "gfx/interface/cards/card_roll_side.dds"
+		# texture_density = 2
+		# alpha = 1
 	
-						modify_texture = {
-							texture = "gfx/interface/colors/paper.dds"
-							blend_mode = multiply
-						}
-						modify_texture = {
-							texture = "gfx/interface/component_overlay/paper_texture_03.dds"
-							texture_density = 2
-							spriteType = Corneredtiled
-							spriteborder = { 0 0 }
-							blend_mode = overlay
-							alpha = 0.6
-						}
-						modify_texture = {
-							texture = "gfx/interface/component_masks/patterns/cloth_texture.dds"
-							texture_density = 2
-							spriteType = Corneredtiled
-							spriteborder = { 0 0 }
-							blend_mode = overlay
-							alpha = 0.1
-						}
-					}
-					icon = {
-						size = {18 13}
-						texture = "gfx/interface/cards/wood_roll.dds"
-						texture_density = 2
-						alpha = 1
+		# modify_texture = {
+		# texture = "gfx/interface/colors/paper.dds"
+		# blend_mode = multiply
+		# }
+		# modify_texture = {
+		# texture = "gfx/interface/component_overlay/paper_texture_03.dds"
+		# texture_density = 2
+		# spriteType = Corneredtiled
+		# spriteborder = { 0 0 }
+		# blend_mode = overlay
+		# alpha = 0.6
+		# }
+		# modify_texture = {
+		# texture = "gfx/interface/component_masks/patterns/cloth_texture.dds"
+		# texture_density = 2
+		# spriteType = Corneredtiled
+		# spriteborder = { 0 0 }
+		# blend_mode = overlay
+		# alpha = 0.1
+		# }
+		# }
+		# icon = {
+		# size = {18 13}
+		# texture = "gfx/interface/cards/wood_roll.dds"
+		# texture_density = 2
+		# alpha = 1
 						
-						# modify_texture = {
-						# 	texture = "gfx/interface/colors/wood_brown.dds"
-						# 	blend_mode = multiply
-						# }
-						# modify_texture = {
-						# 	texture = "gfx/interface/component_overlay/wood_texture.dds"
-						# 	texture_density = 2
-						# 	spriteType = Corneredtiled
-						# 	spriteborder = { 0 0 }
-						# 	blend_mode = overlay
-						# 	alpha = 0.9
-						# }
-					}
-				}
-			}
+		# # modify_texture = {
+		# # 	texture = "gfx/interface/colors/wood_brown.dds"
+		# # 	blend_mode = multiply
+		# # }
+		# # modify_texture = {
+		# # 	texture = "gfx/interface/component_overlay/wood_texture.dds"
+		# # 	texture_density = 2
+		# # 	spriteType = Corneredtiled
+		# # 	spriteborder = { 0 0 }
+		# # 	blend_mode = overlay
+		# # 	alpha = 0.9
+		# # }
+		# }
+		# }
+		# }
 
-			widget =  {
-				ignore_layout = yes
-				layoutpolicy_vertical = expanding
-				size = {20 70}
-				position = {18 -16}
-				parentanchor = right
+		# widget =  {
+		# ignore_layout = yes
+		# layoutpolicy_vertical = expanding
+		# size = {20 70}
+		# position = {18 -16}
+		# parentanchor = right
 
-				state = {
-					name = _show
-					position_x = 16
-					duration = 0.25
-					using = Animation_Curve_Default
-					next = move_first
-				}
-				state = {
-					name = move_first
-					position_x = 19
-					duration = 0.12
-					using = Animation_Curve_Default
-				}
-				state = {
-					name = _hide
-					position_x = 18
-					duration = 0.25
-					using = Animation_Curve_Default
-				}
+		# state = {
+		# name = _show
+		# position_x = 16
+		# duration = 0.25
+		# using = Animation_Curve_Default
+		# next = move_first
+		# }
+		# state = {
+		# name = move_first
+		# position_x = 19
+		# duration = 0.12
+		# using = Animation_Curve_Default
+		# }
+		# state = {
+		# name = _hide
+		# position_x = 18
+		# duration = 0.25
+		# using = Animation_Curve_Default
+		# }
 
-				vbox = {
-					icon = {
-						size = {18 13}
-						texture = "gfx/interface/cards/wood_roll.dds"
-						texture_density = 2
-						alpha = 1
-						mirror = vertical
+		# vbox = {
+		# icon = {
+		# size = {18 13}
+		# texture = "gfx/interface/cards/wood_roll.dds"
+		# texture_density = 2
+		# alpha = 1
+		# mirror = vertical
 						
-						# modify_texture = {
-						# 	texture = "gfx/interface/colors/wood_brown.dds"
-						# 	blend_mode = multiply
-						# }
-						# modify_texture = {
-						# 	texture = "gfx/interface/component_overlay/wood_texture.dds"
-						# 	texture_density = 2
-						# 	spriteType = Corneredtiled
-						# 	spriteborder = { 0 0 }
-						# 	blend_mode = overlay
-						# 	alpha = 0.9
-						# }
-					}
-					icon = {
-						size = {20 75}
-						texture = "gfx/interface/cards/card_roll_side.dds"
-						texture_density = 2
-						alpha = 1
+		# # modify_texture = {
+		# # 	texture = "gfx/interface/colors/wood_brown.dds"
+		# # 	blend_mode = multiply
+		# # }
+		# # modify_texture = {
+		# # 	texture = "gfx/interface/component_overlay/wood_texture.dds"
+		# # 	texture_density = 2
+		# # 	spriteType = Corneredtiled
+		# # 	spriteborder = { 0 0 }
+		# # 	blend_mode = overlay
+		# # 	alpha = 0.9
+		# # }
+		# }
+		# icon = {
+		# size = {20 75}
+		# texture = "gfx/interface/cards/card_roll_side.dds"
+		# texture_density = 2
+		# alpha = 1
 	
-						modify_texture = {
-							texture = "gfx/interface/colors/paper.dds"
-							blend_mode = multiply
-						}
-						modify_texture = {
-							texture = "gfx/interface/component_overlay/paper_texture_03.dds"
-							texture_density = 2
-							spriteType = Corneredtiled
-							spriteborder = { 0 0 }
-							blend_mode = overlay
-							alpha = 0.6
-						}
-						modify_texture = {
-							texture = "gfx/interface/component_masks/patterns/cloth_texture.dds"
-							texture_density = 2
-							spriteType = Corneredtiled
-							spriteborder = { 0 0 }
-							blend_mode = overlay
-							alpha = 0.1
-						}
-					}
-					icon = {
-						size = {18 13}
-						texture = "gfx/interface/cards/wood_roll.dds"
-						texture_density = 2
-						alpha = 1
+		# modify_texture = {
+		# texture = "gfx/interface/colors/paper.dds"
+		# blend_mode = multiply
+		# }
+		# modify_texture = {
+		# texture = "gfx/interface/component_overlay/paper_texture_03.dds"
+		# texture_density = 2
+		# spriteType = Corneredtiled
+		# spriteborder = { 0 0 }
+		# blend_mode = overlay
+		# alpha = 0.6
+		# }
+		# modify_texture = {
+		# texture = "gfx/interface/component_masks/patterns/cloth_texture.dds"
+		# texture_density = 2
+		# spriteType = Corneredtiled
+		# spriteborder = { 0 0 }
+		# blend_mode = overlay
+		# alpha = 0.1
+		# }
+		# }
+		# icon = {
+		# size = {18 13}
+		# texture = "gfx/interface/cards/wood_roll.dds"
+		# texture_density = 2
+		# alpha = 1
 						
-						# modify_texture = {
-						# 	texture = "gfx/interface/colors/wood_brown.dds"
-						# 	blend_mode = multiply
-						# }
-						# modify_texture = {
-						# 	texture = "gfx/interface/component_overlay/wood_texture.dds"
-						# 	texture_density = 2
-						# 	spriteType = Corneredtiled
-						# 	spriteborder = { 0 0 }
-						# 	blend_mode = overlay
-						# 	alpha = 0.9
-						# }
-					}
-				}
-			}
-		}
+		# # modify_texture = {
+		# # 	texture = "gfx/interface/colors/wood_brown.dds"
+		# # 	blend_mode = multiply
+		# # }
+		# # modify_texture = {
+		# # 	texture = "gfx/interface/component_overlay/wood_texture.dds"
+		# # 	texture_density = 2
+		# # 	spriteType = Corneredtiled
+		# # 	spriteborder = { 0 0 }
+		# # 	blend_mode = overlay
+		# # 	alpha = 0.9
+		# # }
+		# }
+		# }
+		# }
+		# }
 
+		# FALLOUT RECLAMATION v2: version box of the user's mockup (own template; vanilla version_label is still
+		# used by the main menu). Was: using = version_label
 		widget = {
 			parentanchor = top|right
 			widgetanchor = top|right
 			position = { -20 20 }
-			using = version_label
+			using = fo_ls_version_label
 		}
 	}
 }

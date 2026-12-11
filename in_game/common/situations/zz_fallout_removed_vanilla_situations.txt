@@ -4,12 +4,13 @@
 # ("Failed to fetch key for link 'situation'", "is_situation_active ... Type: none/any").
 # With these keys the links resolve again; the stand-ins can never start, are invisible and end at once if a
 # vanilla effect activates one (activate_situation in flavor_tim.txt).
+# 2026-12-11: no can_end (error.log "specifies both can_end and outcome - mutually exclusive"); the outcome with
+# trigger always = yes ends them.
 # Do NOT give them content - the real Fallout situations are fo_raider_years.txt and vault_management.txt.
 
 black_death = {
 	monthly_spawn_chance = { value = 0 }
 	can_start = { always = no }
-	can_end = { always = yes }
 	outcome = {
 		name = "fo_situation_removed"
 		trigger = { always = yes }
@@ -20,7 +21,6 @@ black_death = {
 colonial_revolution = {
 	monthly_spawn_chance = { value = 0 }
 	can_start = { always = no }
-	can_end = { always = yes }
 	outcome = {
 		name = "fo_situation_removed"
 		trigger = { always = yes }
@@ -31,7 +31,6 @@ colonial_revolution = {
 columbian_exchange = {
 	monthly_spawn_chance = { value = 0 }
 	can_start = { always = no }
-	can_end = { always = yes }
 	outcome = {
 		name = "fo_situation_removed"
 		trigger = { always = yes }
@@ -42,7 +41,6 @@ columbian_exchange = {
 council_of_trent = {
 	monthly_spawn_chance = { value = 0 }
 	can_start = { always = no }
-	can_end = { always = yes }
 	outcome = {
 		name = "fo_situation_removed"
 		trigger = { always = yes }
@@ -53,7 +51,6 @@ council_of_trent = {
 fall_of_delhi = {
 	monthly_spawn_chance = { value = 0 }
 	can_start = { always = no }
-	can_end = { always = yes }
 	outcome = {
 		name = "fo_situation_removed"
 		trigger = { always = yes }
@@ -64,7 +61,6 @@ fall_of_delhi = {
 golden_age_of_piracy = {
 	monthly_spawn_chance = { value = 0 }
 	can_start = { always = no }
-	can_end = { always = yes }
 	outcome = {
 		name = "fo_situation_removed"
 		trigger = { always = yes }
@@ -75,7 +71,6 @@ golden_age_of_piracy = {
 great_pestilence = {
 	monthly_spawn_chance = { value = 0 }
 	can_start = { always = no }
-	can_end = { always = yes }
 	outcome = {
 		name = "fo_situation_removed"
 		trigger = { always = yes }
@@ -86,7 +81,6 @@ great_pestilence = {
 guelphs_and_ghibellines = {
 	monthly_spawn_chance = { value = 0 }
 	can_start = { always = no }
-	can_end = { always = yes }
 	outcome = {
 		name = "fo_situation_removed"
 		trigger = { always = yes }
@@ -97,7 +91,6 @@ guelphs_and_ghibellines = {
 hundred_years_war = {
 	monthly_spawn_chance = { value = 0 }
 	can_start = { always = no }
-	can_end = { always = yes }
 	outcome = {
 		name = "fo_situation_removed"
 		trigger = { always = yes }
@@ -108,7 +101,6 @@ hundred_years_war = {
 hussite_wars = {
 	monthly_spawn_chance = { value = 0 }
 	can_start = { always = no }
-	can_end = { always = yes }
 	outcome = {
 		name = "fo_situation_removed"
 		trigger = { always = yes }
@@ -119,7 +111,6 @@ hussite_wars = {
 italian_wars = {
 	monthly_spawn_chance = { value = 0 }
 	can_start = { always = no }
-	can_end = { always = yes }
 	outcome = {
 		name = "fo_situation_removed"
 		trigger = { always = yes }
@@ -130,7 +121,6 @@ italian_wars = {
 little_ice_age = {
 	monthly_spawn_chance = { value = 0 }
 	can_start = { always = no }
-	can_end = { always = yes }
 	outcome = {
 		name = "fo_situation_removed"
 		trigger = { always = yes }
@@ -141,7 +131,6 @@ little_ice_age = {
 nanbokuchou = {
 	monthly_spawn_chance = { value = 0 }
 	can_start = { always = no }
-	can_end = { always = yes }
 	outcome = {
 		name = "fo_situation_removed"
 		trigger = { always = yes }
@@ -152,7 +141,6 @@ nanbokuchou = {
 red_turban_rebellions = {
 	monthly_spawn_chance = { value = 0 }
 	can_start = { always = no }
-	can_end = { always = yes }
 	outcome = {
 		name = "fo_situation_removed"
 		trigger = { always = yes }
@@ -163,7 +151,6 @@ red_turban_rebellions = {
 reformation = {
 	monthly_spawn_chance = { value = 0 }
 	can_start = { always = no }
-	can_end = { always = yes }
 	outcome = {
 		name = "fo_situation_removed"
 		trigger = { always = yes }
@@ -174,7 +161,6 @@ reformation = {
 rise_of_the_ottomans = {
 	monthly_spawn_chance = { value = 0 }
 	can_start = { always = no }
-	can_end = { always = yes }
 	outcome = {
 		name = "fo_situation_removed"
 		trigger = { always = yes }
@@ -185,7 +171,6 @@ rise_of_the_ottomans = {
 rise_of_timur = {
 	monthly_spawn_chance = { value = 0 }
 	can_start = { always = no }
-	can_end = { always = yes }
 	outcome = {
 		name = "fo_situation_removed"
 		trigger = { always = yes }
@@ -196,7 +181,6 @@ rise_of_timur = {
 sengoku = {
 	monthly_spawn_chance = { value = 0 }
 	can_start = { always = no }
-	can_end = { always = yes }
 	outcome = {
 		name = "fo_situation_removed"
 		trigger = { always = yes }
@@ -207,7 +191,6 @@ sengoku = {
 the_revolution = {
 	monthly_spawn_chance = { value = 0 }
 	can_start = { always = no }
-	can_end = { always = yes }
 	outcome = {
 		name = "fo_situation_removed"
 		trigger = { always = yes }
@@ -218,7 +201,6 @@ the_revolution = {
 treaty_of_tordesillas = {
 	monthly_spawn_chance = { value = 0 }
 	can_start = { always = no }
-	can_end = { always = yes }
 	outcome = {
 		name = "fo_situation_removed"
 		trigger = { always = yes }
@@ -229,7 +211,6 @@ treaty_of_tordesillas = {
 war_of_religions = {
 	monthly_spawn_chance = { value = 0 }
 	can_start = { always = no }
-	can_end = { always = yes }
 	outcome = {
 		name = "fo_situation_removed"
 		trigger = { always = yes }
@@ -240,7 +221,6 @@ war_of_religions = {
 western_schism = {
 	monthly_spawn_chance = { value = 0 }
 	can_start = { always = no }
-	can_end = { always = yes }
 	outcome = {
 		name = "fo_situation_removed"
 		trigger = { always = yes }
@@ -248,3 +228,24 @@ western_schism = {
 	visible = { always = no }
 }
 
+# 2026-12-11: DLC situation (D009), error.log "Failed to find 'battle_for_the_strait' ... link 'situation'"
+battle_for_the_strait = {
+	monthly_spawn_chance = { value = 0 }
+	can_start = { always = no }
+	outcome = {
+		name = "fo_situation_removed"
+		trigger = { always = yes }
+	}
+	visible = { always = no }
+}
+
+# 2026-12-11: DLC situation (D009), error.log "Failed to find 'golden_century' ... link 'situation'"
+golden_century = {
+	monthly_spawn_chance = { value = 0 }
+	can_start = { always = no }
+	outcome = {
+		name = "fo_situation_removed"
+		trigger = { always = yes }
+	}
+	visible = { always = no }
+}

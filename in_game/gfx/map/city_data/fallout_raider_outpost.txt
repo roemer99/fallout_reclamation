@@ -1,7 +1,7 @@
-# FALLOUT RECLAMATION - Raider outpost (v10 2026-12-11): the forward camp of a gang outside its home province
-# (building raider_outpost, in_game/common/building_types/zz_fallout_raiders.txt). Hand-written, NOT generated:
-# reuses the stage-1 camp (hideout only) schematic fo_raider_camp_1_schematic. Outposts never stand in a gang's
-# home province, so this never meets the 5 camp models in one location.
+﻿# FALLOUT RECLAMATION - Raider outpost, forward camp of a gang outside its home province
+# Hand written, building raider_outpost in in_game/common/building_types/zz_fallout_raiders.txt
+# Reuses the stage 1 camp schematic fo_raider_camp_1_schematic
+# v11 2026-12-11 header simplified - error.log read words of the old comment as tokens
 
 mesh_list =
 {

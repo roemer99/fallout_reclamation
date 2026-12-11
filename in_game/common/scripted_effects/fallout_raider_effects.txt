@@ -12,22 +12,21 @@
 
 # Global, monthly (on_action weather_monthly_pulse -> fallout_raider_spawn_pulse)
 fo_raider_spawn_pulse_effect = {
-	# v9: count the spawn pools first (situation map tooltip shows the chance per location from these numbers)
-	if = {
-		limit = { is_situation_active = situation:fo_raider_years }
-		fo_raider_update_spawn_pools_effect = yes
+	# v11 (user 2026-12-11 "raider sind subjects geworden, das darf nicht sein"): a gang is never anybody's subject.
+	# cancel_subject right after the creation did not hold in game -> every month every gang that is a subject is cut loose.
+	every_country = {
+		limit = { fo_raider_is_subject = yes }
+		save_scope_as = fo_freed_raider
+		overlord = { cancel_subject = scope:fo_freed_raider }
+		fo_raider_reapply_flag_effect = yes	# user 2026-12-11: every gang needs its raider flag
 	}
+	# v9: count the spawn pools first (situation map tooltip shows the chance per location from these numbers)
+	fo_raider_update_spawn_pools_effect = yes
+	# v11 (user 2026-12-11 "raider haben irgendwann aufgehoert zu spawnen, soll aber nicht aufhoeren"): no end date,
+	# no situation gate and no cap of gangs any more - gangs keep appearing as long as there is free US land
+	# (not in or next to another gang's home province, not in a vault).
 	if = {
-		limit = {
-			# v8 (user 2026-12-11): raiders spawn only during the situation "The Raider Years" (25 years)
-			is_situation_active = situation:fo_raider_years
-			NOT = {
-				any_country = {
-					count >= 160	# max. active (unsettled) gangs at once (v7: 80 -> 160, spawns doubled)
-					fo_is_unsettled_raider = yes
-				}
-			}
-		}
+		limit = { always = yes }
 		# anywhere with low control
 		random = {
 			chance = 50	# % per month -> about 6 new gangs a year (v7 doubled, was 25)
@@ -99,15 +98,10 @@ fo_raider_ai_act_effect = {
 			limit = { fo_raider_raid_underway = no }
 			fo_raider_keep_army_home_effect = yes
 		}
+		# v11 (user 2026-12-11 "es soll keine Nationen geben, nur leeres Land"): gangs never settle - no
+		# fo_raider_settle_effect any more, the gold goes into buildings, outposts and regiments.
 		if = {
-			limit = {
-				at_war = no
-				fo_raider_raid_underway = no
-				gold >= fo_raider_settle_cost
-			}
-			fo_raider_settle_effect = yes
-		}
-		else = {
+			limit = { always = yes }
 			fo_raider_ai_build_effect = yes
 			if = {
 				limit = { fo_raider_raid_underway = no }
@@ -483,7 +477,10 @@ fo_raider_raid_resolve_effect = {
 fo_raider_destroy_gang_effect = {
 	scope:fo_raider = {
 		every_army = { destroy_unit = yes }
-		var:fo_raider_home ?= { remove_variable = fo_raider_home_site }
+		var:fo_raider_home ?= {
+			remove_variable = fo_raider_home_site
+			remove_variable = fo_raider_spawn_site	# v11: the place may get a new gang later (spawns never end)
+		}
 	}
 	destroy_building_country = scope:fo_raider
 }
@@ -617,23 +614,14 @@ fo_raider_storm_camp_effect = {
 	}
 }
 
-# Picks a place with little control (mostly North America, the heart of the wasteland) and creates a gang there.
+# Picks a place with little control and creates a gang there. v11: ONLY in the USA (fo_raider_in_usa inside
+# fo_raider_spawn_location_ok; the 20 % "anywhere in the world" branch is gone).
 fo_raider_spawn_effect = {
 	clear_saved_scope = fo_raider_location
-	random_list = {
-		80 = {
-			continent:america = {
-				random_location_in_continent = {
-					limit = { fo_raider_spawn_location_ok = yes }
-					save_scope_as = fo_raider_location
-				}
-			}
-		}
-		20 = {
-			random_location_in_the_world = {
-				limit = { fo_raider_spawn_location_ok = yes }
-				save_scope_as = fo_raider_location
-			}
+	continent:america = {
+		random_location_in_continent = {
+			limit = { fo_raider_spawn_location_ok = yes }
+			save_scope_as = fo_raider_location
 		}
 	}
 	if = {
@@ -645,23 +633,13 @@ fo_raider_spawn_effect = {
 	}
 }
 
-# v3: a gang on UNOWNED land (North America 85 %, rest of the world 15 %)
+# v3: a gang on UNOWNED land. v11: ONLY in the USA (was America 85 % / world 15 %)
 fo_raider_unowned_spawn_effect = {
 	clear_saved_scope = fo_raider_location
-	random_list = {
-		85 = {
-			continent:america = {
-				random_location_in_continent = {
-					limit = { fo_raider_unowned_spawn_location_ok = yes }
-					save_scope_as = fo_raider_location
-				}
-			}
-		}
-		15 = {
-			random_location_in_the_world = {
-				limit = { fo_raider_unowned_spawn_location_ok = yes }
-				save_scope_as = fo_raider_location
-			}
+	continent:america = {
+		random_location_in_continent = {
+			limit = { fo_raider_unowned_spawn_location_ok = yes }
+			save_scope_as = fo_raider_location
 		}
 	}
 	if = {
@@ -698,44 +676,20 @@ fo_raider_gang_setup_effect = {
 # A gang appears in the capital (owned land: no overlord needed, NO abandon - abandon_location deletes buildings) and
 # settles at once for free: fo_raider_settle_effect takes the capital (it has the gang's hideout) -> the Commonwealth
 # owns nothing any more and is dissolved.
+# v11 (user 2026-12-11 "es soll keine Nationen geben, nur leeres Land"): the gang does NOT settle in the capital any
+# more. The capital is abandoned (empty land), a gang camp appears there like anywhere else
+# (fo_raider_create_gang_effect: abandon first, then the gang with a temporary overlord, then the hideout).
 fo_raider_capital_falls_effect = {
 	save_scope_as = fo_fallen_cw
-	clear_saved_scope = fo_raider
 	capital = { save_scope_as = fo_raider_location }
-	scope:fo_raider_location = {
-		set_variable = fo_raider_spawn_site
-		create_building_country_in_location = {
-			name = {
-				name = fo_raider_default_name
-			}
-			save_scope_as = fo_raider
-
-			hidden_effect = {
-				change_government_type = government_type:tribe
-				change_heir_selection = heir_selection:tribal_oldest_male
-			}
-		}
-	}
+	fo_raider_create_gang_effect = yes
+	# (no second abandon_location here: it would delete the new hideout - abandon_location removes foreign buildings)
 	if = {
-		limit = { exists = scope:fo_raider }
-		scope:fo_raider = { fo_raider_gang_setup_effect = yes }
-		scope:fo_raider_location = {
-			change_building_level_in_location = {
-				building = building_type:raider_hideout
-				value = 1
-				owner = scope:fo_raider
-			}
-		}
-		scope:fo_raider = {
-			add_gold = fo_raider_settle_cost	# the capital's treasury pays for it
-			fo_raider_settle_effect = yes
-		}
-		force_recalc_country_active_status = scope:fo_fallen_cw
-		debug_log = "FALLOUT DEBUG: Commonwealth capital fell to raiders - Commonwealth dissolved"
+		limit = { scope:fo_raider_location = { owner ?= scope:fo_fallen_cw } }
+		debug_log = "FALLOUT DEBUG: Commonwealth capital could not be abandoned - check abandon_location on a capital"
 	}
-	else = {
-		debug_log = "FALLOUT DEBUG: Commonwealth capital fell but no gang could be created"
-	}
+	force_recalc_country_active_status = scope:fo_fallen_cw
+	debug_log = "FALLOUT DEBUG: Commonwealth capital fell to raiders - capital is empty land, Commonwealth dissolved"
 }
 
 # Needs scope:fo_raider_location
@@ -819,8 +773,15 @@ fo_raider_create_gang_effect = {
 	}
 	if = {
 		limit = { exists = scope:fo_raider }
-		# release the gang from its temporary overlord at once
+		# release the gang from its temporary overlord at once (v11: whoever the overlord is; the monthly pulse
+		# repeats this for every gang that is still a subject)
 		scope:fo_raider_sponsor = { cancel_subject = scope:fo_raider }
+		scope:fo_raider = {
+			if = {
+				limit = { fo_raider_is_subject = yes }
+				overlord = { cancel_subject = scope:fo_raider }
+			}
+		}
 		scope:fo_raider = { fo_raider_gang_setup_effect = yes }
 		# 3. hideout on the (now unowned) location
 		scope:fo_raider_location = {
@@ -840,8 +801,12 @@ fo_raider_create_gang_effect = {
 		else = {
 			debug_log = "FALLOUT DEBUG: raider gang spawned (hideout placed)"
 			# 4. the former owner is told and may send the militia to take the location back (fo_raiders.1)
+			# (v11: not a Commonwealth whose fallen capital was its last land - it is gone)
 			if = {
-				limit = { exists = scope:fo_raider_victim }
+				limit = {
+					exists = scope:fo_raider_victim
+					scope:fo_raider_victim = { num_locations > 0 }
+				}
 				scope:fo_raider_victim = { trigger_event_non_silently = fo_raiders.1 }
 			}
 		}

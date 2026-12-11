@@ -1,0 +1,21 @@
+﻿# Loaded first (00_) so every caller file already knows it.
+# 2026-12-11 (user): "mach bestehende provinzen mit der us army owned, alle sollen bestehen bei spielbeginn".
+# Unowned plant / silo site -> owned by the US Army (USA), so the building (needs an owner) always exists.
+# Same steps as vanilla expedition_effects.txt on unowned land.
+fo_give_site_to_us_army_effect = {
+	if = {
+		limit = {
+			has_owner = no
+			is_ownable = yes
+			exists = c:USA
+		}
+		change_location_owner = c:USA
+		add_core = c:USA
+		change_integration_level = core
+		change_location_controller = c:USA
+	}
+	else_if = {
+		limit = { is_ownable = no }
+		debug_log = "FALLOUT DEBUG: plant/silo site is not ownable"
+	}
+}

@@ -1,4 +1,4 @@
-# FALLOUT RECLAMATION - Raider gangs, triggers (2026-12-11, _docs/raiders.md)
+﻿# FALLOUT RECLAMATION - Raider gangs, triggers (2026-12-11, _docs/raiders.md)
 
 # root = country: a raider gang (building-based or already settled)
 fo_is_raider = {
@@ -47,11 +47,39 @@ fo_is_commonwealth = {
 	}
 }
 
+# v11 (user 2026-12-11: raiders ONLY in the USA, "scripted trigger mit den Kulturen"): root = location in America whose
+# culture is one of the mod's US regional cultures (groups us_northeast / us_midwest / us_south / us_frontier /
+# us_pacific + South Florida; Puerto Rico not). Continent check because overseas lands (China ...) also carry
+# us_mid_atlantic_culture. A location without people has no dominant culture -> no match.
+fo_raider_in_usa = {
+	continent = continent:america
+	# location link is dominant_culture (vanilla culture_triggers.txt); "culture" is no location link
+	# (error.log 2026-12-11: 11722x "Wrong scope for trigger 'culture': got location")
+	dominant_culture ?= {
+		OR = {
+			has_culture_group = culture_group:us_northeast_group
+			has_culture_group = culture_group:us_midwest_group
+			has_culture_group = culture_group:us_south_group
+			has_culture_group = culture_group:us_frontier_group
+			has_culture_group = culture_group:us_pacific_group
+			this = culture:southern_florida_culture
+		}
+	}
+}
+
+# v11 root = country: a raider gang that became somebody's subject (temporary overlord on unowned land, or later
+# diplomacy) - user 2026-12-11: "raider sind subjects geworden, das darf nicht sein"
+fo_raider_is_subject = {
+	has_variable = fo_raider
+	is_subject = yes
+}
+
 # root = location: a place where a new gang may appear.
 # ENGINE (debug log 2026-12-11): create_building_country_in_location needs a location OWNER (or overlord) -
 # unowned land makes no country. So only owned land: low control anywhere, or any Commonwealth land.
 # Never a capital, never a Vault, never a province that already has a gang.
 fo_raider_spawn_location_ok = {
+	fo_raider_in_usa = yes	# v11: only in the USA
 	is_ownable = yes
 	population > 0
 	has_owner = yes
@@ -80,6 +108,7 @@ fo_raider_spawn_location_ok = {
 # v3 (user 2026-12-11: "provinzen ohne owner doch so etwas geben"): UNOWNED land. The gang is created with a
 # temporary overlord (create_building_country_in_location needs owner OR overlord), released right after.
 fo_raider_unowned_spawn_location_ok = {
+	fo_raider_in_usa = yes	# v11: only in the USA
 	is_ownable = yes
 	has_owner = no
 	NOT = { fo_is_vault_location = yes }

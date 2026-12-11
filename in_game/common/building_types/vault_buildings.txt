@@ -440,7 +440,8 @@ vault_armory = {
 	category = military_category
 	forbidden_for_estates = yes
 
-	employment_size = 0.04
+	employment_size = 0.16	# 2026-12-11 was 0.04: error.log "too high efficiency for manpower" (max local_manpower = 0.0125 x employment);
+	# manpower 0.002 kept, so the armory employs more soldiers instead
 	
 	town = yes
 	city = yes

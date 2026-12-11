@@ -25,7 +25,7 @@
 
 # -----------------------------------------------------------------------------
 # Where the bombs fell. Called once from fallout_on_game_start.
-# Add more strikes here: location:<any location in the province> = { fallout_nuclear_strike_effect = yes }
+# Add more strikes here: location:<any location in the province> = { fallout_great_war_strike_effect = yes }
 # -----------------------------------------------------------------------------
 fallout_setup_nuclear_strikes_effect = {
 	# Background radiation everywhere (see script_values/fallout_radiation_values.txt)
@@ -34,7 +34,7 @@ fallout_setup_nuclear_strikes_effect = {
 		value = 3	# keep in sync with fallout_rad_background_start
 	}
 
-	location:anacostia = { fallout_nuclear_strike_effect = yes }	# Washington D.C. (potomac_province)
+	location:anacostia = { fallout_great_war_strike_effect = yes }	# Washington D.C. (potomac_province)
 
 	# Hotspot modifier on ground zero
 	fallout_radiation_apply_hotspots_effect = yes
@@ -123,7 +123,10 @@ fallout_radiation_update_total_effect = {
 # Values are the state at game start (2078.1.1, 70 days after the bombs of 2077.10.23),
 # so most of the short-lived activity is already gone.
 # -----------------------------------------------------------------------------
-fallout_nuclear_strike_effect = {
+# 2026-12-11 renamed from fallout_nuclear_strike_effect: the name clashed with the strike-button effect
+# (fallout_nuclear_strike_effects.txt); the engine kept that one, so the game start ran the button effect
+# without scope:actor/target -> ~5700 error.log lines and no Great War radiation in Washington.
+fallout_great_war_strike_effect = {
 	save_scope_as = fallout_strike_origin
 
 	# Ring 0: the whole province
@@ -151,7 +154,7 @@ fallout_nuclear_strike_effect = {
 	}
 }
 
-# Global scope (used inside fallout_nuclear_strike_effect)
+# Global scope (used inside fallout_great_war_strike_effect)
 fallout_radiation_expand_ring_effect = {
 	every_in_global_list = {
 		variable = fallout_radiated_locations

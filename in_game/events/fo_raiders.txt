@@ -1,4 +1,4 @@
-namespace = fo_raiders
+﻿namespace = fo_raiders
 
 # FALLOUT RECLAMATION - Raider gang events (2026-12-11, _docs/raiders.md)
 # Fired by scripted_effects/fallout_raider_effects.txt. Saved scopes:

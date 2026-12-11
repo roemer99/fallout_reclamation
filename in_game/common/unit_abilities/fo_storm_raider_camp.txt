@@ -1,4 +1,4 @@
-# FALLOUT RECLAMATION - v10 2026-12-11 (user: "Armeen anderer Laender sollen, wenn diese auf einer Provinz mit einem
+﻿# FALLOUT RECLAMATION - v10 2026-12-11 (user: "Armeen anderer Laender sollen, wenn diese auf einer Provinz mit einem
 # Lager stehen, dieses angreifen und zerstoeren koennen"). Template: vanilla unit_abilities/raid_clan_holdings.txt.
 # Button on every army that stands in a province with a raider camp (hideout or outpost of a gang that has not
 # settled). The fight is scripted (no war with the gang needed): scripted_effects/fallout_raider_effects.txt

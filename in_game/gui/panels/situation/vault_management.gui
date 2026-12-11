@@ -328,7 +328,7 @@ situation_panel = {
 								text = "VAULT_MGMT_ENERGY_TITLE"
 							}
 							vault_mgmt_bar_row = {
-								blockoverride "bar_icon" { texture = "gfx/interface/icons/trade_goods/icon_goods_energy.dds" }
+								blockoverride "bar_icon" { texture = "gfx/interface/fallout/icons/icon_energy.dds" }
 								blockoverride "bar_value" { value = "[FixedPointToFloat(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('fallout_vault_energy_coverage'))]" }
 								blockoverride "bar_text" { text = "VAULT_MGMT_ENERGY_PCT" }
 							}

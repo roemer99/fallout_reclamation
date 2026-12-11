@@ -5,9 +5,10 @@ pdxmesh = {
 	meshsettings = {
 		name = "beard_fo_house_gableShape"
 		index = 0
-		texture_diffuse = "beard_base_hair_diffuse.dds"
-		texture_normal = "beard_base_hair_normal.dds"
-		texture_specular = "beard_base_hair_properties.dds"
+		# 2026-12-11 textures renamed (error.log: duplicate texture names with vanilla north_german beards)
+		texture_diffuse = "beard_fo_house_gable_diffuse.dds"
+		texture_normal = "beard_fo_house_gable_normal.dds"
+		texture_specular = "beard_fo_house_gable_properties.dds"
 		texture = { file = "sheep_0102_properties.dds" index = 3 }   # same as vanilla beards
 		shader = "portrait_hair_alpha"
 		shader_file = "gfx/FX/jomini/portrait.shader"

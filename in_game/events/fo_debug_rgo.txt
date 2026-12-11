@@ -8,6 +8,7 @@
 
 fo_debug_rgo.1 = {
 	type = country_event
+	outcome = neutral	# 2026-12-11 error.log "missing an outcome"
 	title = fo_debug_rgo.1.title
 	desc = fo_debug_rgo.1.desc
 	hide_portraits = yes
@@ -21,6 +22,7 @@ fo_debug_rgo.1 = {
 
 fo_debug_rgo.2 = {
 	type = country_event
+	outcome = neutral	# 2026-12-11 error.log "missing an outcome"
 	title = fo_debug_rgo.2.title
 	desc = fo_debug_rgo.2.desc
 	hide_portraits = yes
@@ -36,6 +38,7 @@ fo_debug_rgo.2 = {
 
 fo_debug_rgo.3 = {
 	type = country_event
+	outcome = neutral	# 2026-12-11 error.log "missing an outcome"
 	title = fo_debug_rgo.3.title
 	desc = fo_debug_rgo.3.desc
 	hide_portraits = yes

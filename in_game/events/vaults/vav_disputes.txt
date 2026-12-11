@@ -15,6 +15,7 @@
 
 vav_disputes.1 = {
 	type = country_event
+	outcome = neutral	# 2026-12-11 error.log "missing an outcome"
 	title = vav_disputes.1.title
 	desc = vav_disputes.1.desc
 	hide_portraits = yes
@@ -53,6 +54,7 @@ vav_disputes.1 = {
 
 vav_disputes.2 = {
 	type = country_event
+	outcome = neutral	# 2026-12-11 error.log "missing an outcome"
 	title = vav_disputes.2.title
 	desc = vav_disputes.2.desc
 	hide_portraits = yes
@@ -91,6 +93,7 @@ vav_disputes.2 = {
 
 vav_disputes.3 = {
 	type = country_event
+	outcome = neutral	# 2026-12-11 error.log "missing an outcome"
 	title = vav_disputes.3.title
 	desc = vav_disputes.3.desc
 	hide_portraits = yes
@@ -129,6 +132,7 @@ vav_disputes.3 = {
 
 vav_disputes.4 = {
 	type = country_event
+	outcome = neutral	# 2026-12-11 error.log "missing an outcome"
 	title = vav_disputes.4.title
 	desc = vav_disputes.4.desc
 	hide_portraits = yes
@@ -168,6 +172,7 @@ vav_disputes.4 = {
 # Dispute won: the Overseer prevails
 vav_disputes.10 = {
 	type = country_event
+	outcome = neutral	# 2026-12-11 error.log "missing an outcome"
 	title = vav_disputes.10.title
 	desc = vav_disputes.10.desc
 	hide_portraits = yes
@@ -188,6 +193,7 @@ vav_disputes.10 = {
 # Dispute lost: the Overseer's authority suffers
 vav_disputes.11 = {
 	type = country_event
+	outcome = neutral	# 2026-12-11 error.log "missing an outcome"
 	title = vav_disputes.11.title
 	desc = vav_disputes.11.desc
 	hide_portraits = yes
@@ -208,6 +214,7 @@ vav_disputes.11 = {
 # Law dispute lost: the new law has been revoked (fallout_vav_revert_law_effect)
 vav_disputes.12 = {
 	type = country_event
+	outcome = neutral	# 2026-12-11 error.log "missing an outcome"
 	title = vav_disputes.12.title
 	desc = vav_disputes.12.desc
 	hide_portraits = yes

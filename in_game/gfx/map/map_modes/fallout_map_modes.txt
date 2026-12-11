@@ -62,6 +62,9 @@ fallout_radiation = {
 		color = rgb { 150 10 10 }
 	}
 
+	tooltip_key = {
+	}	# 2026-12-11 error.log "custom colours but the tooltip_key script is not specified" (vanilla: empty block)
+
 	small_map_names = location
 	medium_map_names = country
 	large_map_names = country
@@ -191,6 +194,9 @@ fallout_power_grid = {
 		desc = "LEGEND_KEY_FO_POWER_NONE"
 		color = rgb { 70 66 60 }
 	}
+
+	tooltip_key = {
+	}	# 2026-12-11 error.log "custom colours but the tooltip_key script is not specified" (vanilla: empty block)
 
 	small_map_names = location
 	medium_map_names = country

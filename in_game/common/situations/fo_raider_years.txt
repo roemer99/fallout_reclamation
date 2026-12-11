@@ -1,4 +1,4 @@
-# =============================================================================
+﻿# =============================================================================
 # FALLOUT RECLAMATION - The Raider Years (situation), 2026-12-11, _docs/raiders.md
 # =============================================================================
 # User 2026-12-11: every Commonwealth gets a situation that lasts 25 years and tells what happens; raiders spawn

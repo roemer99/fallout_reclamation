@@ -1,6 +1,6 @@
 ﻿# FALLOUT RECLAMATION - Raider gangs (2026-12-11, _docs/raiders.md)
 
-# Gold a gang has to pay to settle and found its country (decision fo_raider_settle_decision).
+# Gold a gang had to pay to settle (v11: settling removed - kept only for old references).
 # Income: hideout +1/month, armory +0.5, ambush post +1, stockade +1, raids 15-35 (x1.5 ambush post, x1.25 stockade)
 # every 6 months, start gold 30-60 -> v2 2026-12-11: 100 (was 250) so a gang settles after ~1 year (Commonwealths fall in ~3-5 years).
 fo_raider_settle_cost = {
@@ -48,46 +48,32 @@ fo_raider_spawn_chance_cw = {
 	}
 }
 
-# Low control anywhere: 50 % a month, 80 % of the picks in America, 20 % anywhere in the world
+# Low control: 50 % a month, one location of all eligible ones (v11: only US land -> one pool, fo_rsp_am)
 fo_raider_spawn_chance_low_control = {
 	value = 0
 	if = {
 		limit = {
 			fo_raider_spawn_location_ok = yes
-			has_global_variable = fo_rsp_world
+			has_global_variable = fo_rsp_am
 		}
 		add = {
-			value = 0.1
-			divide = { value = global_var:fo_rsp_world min = 1 }
-		}
-		if = {
-			limit = { continent = continent:america }
-			add = {
-				value = 0.4
-				divide = { value = global_var:fo_rsp_am min = 1 }
-			}
+			value = 0.5
+			divide = { value = global_var:fo_rsp_am min = 1 }
 		}
 	}
 }
 
-# Unowned land: one gang every month, 85 % of the picks in America, 15 % anywhere in the world
+# Unowned land: one gang every month (v11: only US land -> one pool, fo_rsu_am)
 fo_raider_spawn_chance_unowned = {
 	value = 0
 	if = {
 		limit = {
 			fo_raider_unowned_spawn_location_ok = yes
-			has_global_variable = fo_rsu_world
+			has_global_variable = fo_rsu_am
 		}
 		add = {
-			value = 0.15
-			divide = { value = global_var:fo_rsu_world min = 1 }
-		}
-		if = {
-			limit = { continent = continent:america }
-			add = {
-				value = 0.85
-				divide = { value = global_var:fo_rsu_am min = 1 }
-			}
+			value = 1
+			divide = { value = global_var:fo_rsu_am min = 1 }
 		}
 	}
 }

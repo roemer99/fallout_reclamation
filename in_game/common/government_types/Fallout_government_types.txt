@@ -12,7 +12,7 @@
 # =============================================================================
 
 vault_government = {
-	map_color = gov_monarchy
+	map_color = rgb { 68 122 185 }	# 2026-12-11 vault blue (was gov_monarchy: same colour error)
 
 	government_power = legitimacy
 

@@ -10,3 +10,16 @@
  game_concept_caravan_game_desc: "The card game of the Mojave, played at the tables of [vault_21|e] with the rules of New Vegas. Both players build three caravans from a hand of five cards. A caravan is sold with 21 to 26 points, and each caravan must keep its direction (rising or falling). Face cards (Jack, Queen, King, Joker) can be played on any caravan - your own or the opponent's. The first to sell all three caravans ends the game, and whoever wins two of three rows takes the pot.\n\nEvery deck back is a trophy - beat its owner to add it to your Card Collection."
  game_concept_vault_management: "Vault Management"
  game_concept_vault_management_desc: "The panel in which the Overseer watches the Vault's water, energy, food, maintenance goods and [legitimacy|e]. Some Vaults - like [vault_21|e] - have their own section there."
+
+ # 2026-12-11 error.log "Game concept X: Missing localization key": every alias needs its own text
+ game_concept_vault21: "Vault 21"
+ game_concept_fortune: "Fortune"
+ game_concept_dispute: "dispute"
+ game_concept_disputes: "disputes"
+ game_concept_caravan: "Caravan"
+ game_concept_power_grid: "power grid"
+ game_concept_power: "power"
+ game_concept_nuclear_strike: "nuclear strike"
+ game_concept_nuke: "nuke"
+ game_concept_warhead: "warhead"
+ game_concept_missile_silo: "missile silo"

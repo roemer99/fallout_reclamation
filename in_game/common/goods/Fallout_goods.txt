@@ -8,7 +8,7 @@
 # Fusion cores ARE tradeable (normal transport cost) - the portable way to move power between markets.
 fusion_core  = {
 	category = produced
-	color = goods_furniture
+	color = rgb { 132 192 192 }	# goods_furniture nudged (unique colour)
 	default_market_price = 10
 	
 	transport_cost = 0.5
@@ -33,7 +33,7 @@ fusion_core  = {
 # (assigned chips: country variable vault_water_chips).
 water_chip  = {
 	category = produced
-	color = goods_furniture
+	color = rgb { 128 192 192 }	# goods_furniture nudged (unique colour)
 	default_market_price = 10
 	
 	transport_cost = 0.5

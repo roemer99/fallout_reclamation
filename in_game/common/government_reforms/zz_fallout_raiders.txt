@@ -1,6 +1,6 @@
-# FALLOUT RECLAMATION - Raider gangs (2026-12-11, _docs/raiders.md)
+﻿# FALLOUT RECLAMATION - Raider gangs (2026-12-11, _docs/raiders.md)
 # Given by the spawn effect (create_building_country_in_location reforms = { fo_raider_gang }) and swapped for
-# fo_raider_warlord when the gang settles (fo_raider_settle_effect). Nobody else can pick them.
+# fo_raider_warlord when the gang settled (v11: settling removed, fo_raider_warlord unused). Nobody else can pick them.
 
 # A wandering gang living from its hideouts
 fo_raider_gang = {
@@ -14,7 +14,8 @@ fo_raider_gang = {
 	country_modifier = {
 		land_morale_modifier = 0.1
 		global_manpower_modifier = 0.25
-		a_fo_raiders_maintenance_cost_modifier = -1	# v10: the gang army costs no gold (engine-generated per unit type, like NVG robots; unverified)
+		army_heavy_infantry_maintenance_cost_modifier = -1	# v11: the gang army (a_fo_raiders copies heavy infantry) costs no gold.
+		# Was a_fo_raiders_maintenance_cost_modifier -> error.log "Unknown modifier type" (no per-unit-type modifiers in EU5).
 	}
 	years = 1
 }

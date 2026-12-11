@@ -1,4 +1,4 @@
-# FALLOUT RECLAMATION - Raider gangs (building-based countries), 2026-12-11, _docs/raiders.md
+﻿# FALLOUT RECLAMATION - Raider gangs (building-based countries), 2026-12-11, _docs/raiders.md
 # A raider gang is a BUILDING-BASED country (country_type = building, like vanilla clans / banks / Tortuga pirates):
 # it owns no land, only these foreign buildings inside ONE province (its home province, country variable
 # fo_raider_province, set when the gang spawns: scripted_effects/fallout_raider_effects.txt).
@@ -7,14 +7,17 @@
 #   ambush_post      needs the hideout
 #   raider_stockade  last building, needs scrap_armory + ambush_post
 # Template: vanilla pirate_buildings.txt / yamashiro (foreign buildings with gold/manpower to the building owner).
-# Building owner in allow = scope:actor. Icons: main_menu/gfx/interface/icons/buildings/<key>.dds (copies of vanilla icons).
+# Building owner in allow = scope:actor.
+# v11 2026-12-11: manpower_to_building_owner removed (error.log "too high efficiency for manpower", max 0.0125 x
+# employment); the gang army is created by script and needs no manpower. Icons: main_menu/gfx/interface/icons/buildings/<key>.dds (copies of vanilla icons).
 
 raider_hideout = {
 	audio_tier = 1
 	is_special = yes
 	is_foreign = yes
-	stronger_power_projection = no
+	stronger_power_projection = yes	# 2026-12-11 TEST (user): error.log "is foreign but lacks ..."; backup _work/_backups/raider_relation_test_2026-12-11 (was no)
 	need_good_relation = no
+	want_foreign_pop_created = no	# v11 error.log: "want_foreign_pop_created = yes but no pop_size_created"
 	pop_type = soldiers
 	max_levels = 1
 
@@ -49,7 +52,6 @@ raider_hideout = {
 	modifier = {
 		local_max_control = -0.5
 		local_monthly_control = -0.01
-		manpower_to_building_owner = 0.003
 		gold_to_building_owner = 1
 	}
 }
@@ -57,8 +59,9 @@ raider_hideout = {
 scrap_armory = {
 	audio_tier = 1
 	is_foreign = yes
-	stronger_power_projection = no
+	stronger_power_projection = yes	# 2026-12-11 TEST (user): error.log "is foreign but lacks ..."; backup _work/_backups/raider_relation_test_2026-12-11 (was no)
 	need_good_relation = no
+	want_foreign_pop_created = no	# v11 error.log: "want_foreign_pop_created = yes but no pop_size_created"
 	pop_type = soldiers
 	max_levels = 1
 
@@ -96,7 +99,6 @@ scrap_armory = {
 
 	modifier = {
 		local_max_control = -0.1
-		manpower_to_building_owner = 0.005
 		gold_to_building_owner = 0.5
 	}
 }
@@ -104,8 +106,9 @@ scrap_armory = {
 ambush_post = {
 	audio_tier = 1
 	is_foreign = yes
-	stronger_power_projection = no
+	stronger_power_projection = yes	# 2026-12-11 TEST (user): error.log "is foreign but lacks ..."; backup _work/_backups/raider_relation_test_2026-12-11 (was no)
 	need_good_relation = no
+	want_foreign_pop_created = no	# v11 error.log: "want_foreign_pop_created = yes but no pop_size_created"
 	pop_type = soldiers
 	max_levels = 1
 
@@ -152,8 +155,9 @@ ambush_post = {
 raider_stockade = {
 	audio_tier = 2
 	is_foreign = yes
-	stronger_power_projection = no
+	stronger_power_projection = yes	# 2026-12-11 TEST (user): error.log "is foreign but lacks ..."; backup _work/_backups/raider_relation_test_2026-12-11 (was no)
 	need_good_relation = no
+	want_foreign_pop_created = no	# v11 error.log: "want_foreign_pop_created = yes but no pop_size_created"
 	pop_type = soldiers
 	max_levels = 1
 
@@ -196,7 +200,6 @@ raider_stockade = {
 		local_max_control = -0.2
 		local_defensive = 0.25
 		local_garrison_size = 0.1
-		manpower_to_building_owner = 0.005
 		gold_to_building_owner = 1
 	}
 }
@@ -207,8 +210,9 @@ raider_stockade = {
 raider_outpost = {
 	audio_tier = 1
 	is_foreign = yes
-	stronger_power_projection = no
+	stronger_power_projection = yes	# 2026-12-11 TEST (user): error.log "is foreign but lacks ..."; backup _work/_backups/raider_relation_test_2026-12-11 (was no)
 	need_good_relation = no
+	want_foreign_pop_created = no	# v11 error.log: "want_foreign_pop_created = yes but no pop_size_created"
 	pop_type = soldiers
 	max_levels = 1
 

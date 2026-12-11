@@ -196,31 +196,32 @@ fo_raider_random_identity_effect = {
 		}
 	}
 	random_list = {
-		1 = { change_country_flag = fo_raider_flag_0 }
-		1 = { change_country_flag = fo_raider_flag_1 }
-		1 = { change_country_flag = fo_raider_flag_2 }
-		1 = { change_country_flag = fo_raider_flag_3 }
-		1 = { change_country_flag = fo_raider_flag_4 }
-		1 = { change_country_flag = fo_raider_flag_5 }
-		1 = { change_country_flag = fo_raider_flag_6 }
-		1 = { change_country_flag = fo_raider_flag_7 }
-		1 = { change_country_flag = fo_raider_flag_8 }
-		1 = { change_country_flag = fo_raider_flag_9 }
-		1 = { change_country_flag = fo_raider_flag_10 }
-		1 = { change_country_flag = fo_raider_flag_11 }
-		1 = { change_country_flag = fo_raider_flag_12 }
-		1 = { change_country_flag = fo_raider_flag_13 }
-		1 = { change_country_flag = fo_raider_flag_14 }
-		1 = { change_country_flag = fo_raider_flag_15 }
-		1 = { change_country_flag = fo_raider_flag_16 }
-		1 = { change_country_flag = fo_raider_flag_17 }
-		1 = { change_country_flag = fo_raider_flag_18 }
-		1 = { change_country_flag = fo_raider_flag_19 }
-		1 = { change_country_flag = fo_raider_flag_20 }
-		1 = { change_country_flag = fo_raider_flag_21 }
-		1 = { change_country_flag = fo_raider_flag_22 }
-		1 = { change_country_flag = fo_raider_flag_23 }
+		1 = { set_variable = { name = fo_raider_flag value = 0 } }
+		1 = { set_variable = { name = fo_raider_flag value = 1 } }
+		1 = { set_variable = { name = fo_raider_flag value = 2 } }
+		1 = { set_variable = { name = fo_raider_flag value = 3 } }
+		1 = { set_variable = { name = fo_raider_flag value = 4 } }
+		1 = { set_variable = { name = fo_raider_flag value = 5 } }
+		1 = { set_variable = { name = fo_raider_flag value = 6 } }
+		1 = { set_variable = { name = fo_raider_flag value = 7 } }
+		1 = { set_variable = { name = fo_raider_flag value = 8 } }
+		1 = { set_variable = { name = fo_raider_flag value = 9 } }
+		1 = { set_variable = { name = fo_raider_flag value = 10 } }
+		1 = { set_variable = { name = fo_raider_flag value = 11 } }
+		1 = { set_variable = { name = fo_raider_flag value = 12 } }
+		1 = { set_variable = { name = fo_raider_flag value = 13 } }
+		1 = { set_variable = { name = fo_raider_flag value = 14 } }
+		1 = { set_variable = { name = fo_raider_flag value = 15 } }
+		1 = { set_variable = { name = fo_raider_flag value = 16 } }
+		1 = { set_variable = { name = fo_raider_flag value = 17 } }
+		1 = { set_variable = { name = fo_raider_flag value = 18 } }
+		1 = { set_variable = { name = fo_raider_flag value = 19 } }
+		1 = { set_variable = { name = fo_raider_flag value = 20 } }
+		1 = { set_variable = { name = fo_raider_flag value = 21 } }
+		1 = { set_variable = { name = fo_raider_flag value = 22 } }
+		1 = { set_variable = { name = fo_raider_flag value = 23 } }
 	}
+	fo_raider_reapply_flag_effect = yes
 	random_list = {
 		1 = { change_country_color = fo_raider_map_0 }
 		1 = { change_country_color = fo_raider_map_1 }
@@ -239,4 +240,33 @@ fo_raider_random_identity_effect = {
 		1 = { change_country_color = fo_raider_map_14 }
 		1 = { change_country_color = fo_raider_map_15 }
 	}
+}
+
+# root = raider country with variable fo_raider_flag (index 0-23): sets its raider flag (again)
+fo_raider_reapply_flag_effect = {
+	if = { limit = { var:fo_raider_flag ?= 0 } change_country_flag = fo_raider_flag_0 }
+	else_if = { limit = { var:fo_raider_flag ?= 1 } change_country_flag = fo_raider_flag_1 }
+	else_if = { limit = { var:fo_raider_flag ?= 2 } change_country_flag = fo_raider_flag_2 }
+	else_if = { limit = { var:fo_raider_flag ?= 3 } change_country_flag = fo_raider_flag_3 }
+	else_if = { limit = { var:fo_raider_flag ?= 4 } change_country_flag = fo_raider_flag_4 }
+	else_if = { limit = { var:fo_raider_flag ?= 5 } change_country_flag = fo_raider_flag_5 }
+	else_if = { limit = { var:fo_raider_flag ?= 6 } change_country_flag = fo_raider_flag_6 }
+	else_if = { limit = { var:fo_raider_flag ?= 7 } change_country_flag = fo_raider_flag_7 }
+	else_if = { limit = { var:fo_raider_flag ?= 8 } change_country_flag = fo_raider_flag_8 }
+	else_if = { limit = { var:fo_raider_flag ?= 9 } change_country_flag = fo_raider_flag_9 }
+	else_if = { limit = { var:fo_raider_flag ?= 10 } change_country_flag = fo_raider_flag_10 }
+	else_if = { limit = { var:fo_raider_flag ?= 11 } change_country_flag = fo_raider_flag_11 }
+	else_if = { limit = { var:fo_raider_flag ?= 12 } change_country_flag = fo_raider_flag_12 }
+	else_if = { limit = { var:fo_raider_flag ?= 13 } change_country_flag = fo_raider_flag_13 }
+	else_if = { limit = { var:fo_raider_flag ?= 14 } change_country_flag = fo_raider_flag_14 }
+	else_if = { limit = { var:fo_raider_flag ?= 15 } change_country_flag = fo_raider_flag_15 }
+	else_if = { limit = { var:fo_raider_flag ?= 16 } change_country_flag = fo_raider_flag_16 }
+	else_if = { limit = { var:fo_raider_flag ?= 17 } change_country_flag = fo_raider_flag_17 }
+	else_if = { limit = { var:fo_raider_flag ?= 18 } change_country_flag = fo_raider_flag_18 }
+	else_if = { limit = { var:fo_raider_flag ?= 19 } change_country_flag = fo_raider_flag_19 }
+	else_if = { limit = { var:fo_raider_flag ?= 20 } change_country_flag = fo_raider_flag_20 }
+	else_if = { limit = { var:fo_raider_flag ?= 21 } change_country_flag = fo_raider_flag_21 }
+	else_if = { limit = { var:fo_raider_flag ?= 22 } change_country_flag = fo_raider_flag_22 }
+	else_if = { limit = { var:fo_raider_flag ?= 23 } change_country_flag = fo_raider_flag_23 }
+	else = { change_country_flag = fo_raider_flag_0 }
 }

@@ -15,13 +15,13 @@ fallout_mr_house = {
 				mode = replace
 				gene = hair_styles
 				template = no_hair				# 2026-12-07 Securitron: head hidden in the screen housing, hair would poke out
-				accessory = empty
+				range = { 0 1 }	# 2026-12-11: was accessory = empty -> error.log "Can't find accessory 'empty'" (vanilla 01_beards.txt syntax)
 			}
 			accessory = {
 				mode = add			# vanilla 01_beards.txt uses add with no_beard
 				gene = beards
 				template = no_beard				# 2026-12-07 Securitron: no beard poking out of the housing
-				accessory = empty
+				range = { 0 1 }	# 2026-12-11: was accessory = empty -> error.log "Can't find accessory 'empty'" (vanilla 01_beards.txt syntax)
 			}
 		}
 		weight = {

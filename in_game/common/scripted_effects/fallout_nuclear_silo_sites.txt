@@ -55,7 +55,14 @@ fallout_nuclear_start_silos_effect = {
 	# Vandenberg AFB (real) - monterey_coast
 	if = {
 		limit = { exists = location:monterey_coast }
-		location:monterey_coast = { fallout_nuclear_place_silo_effect = { WARHEADS = 1 } }
+		location:monterey_coast = {
+			# 2026-12-12: monterey_coast is a sea zone (not ownable, debug.log "site is not ownable") -> the silo goes
+			# to an ownable land neighbour
+			random_neighbor_location = {
+				limit = { is_ownable = yes }
+				fallout_nuclear_place_silo_effect = { WARHEADS = 1 }
+			}
+		}
 	}
 	# Malmstrom AFB (Minuteman) (real) - buaxaxxaashe
 	if = {
@@ -95,7 +102,14 @@ fallout_nuclear_start_silos_effect = {
 	# RCAF La Macaza (BOMARC) (real) - tremblant_massif
 	if = {
 		limit = { exists = location:tremblant_massif }
-		location:tremblant_massif = { fallout_nuclear_place_silo_effect = { WARHEADS = 1 } }
+		location:tremblant_massif = {
+			# 2026-12-12: tremblant_massif is a impassable mountains (not ownable, debug.log "site is not ownable") -> the silo goes
+			# to an ownable land neighbour
+			random_neighbor_location = {
+				limit = { is_ownable = yes }
+				fallout_nuclear_place_silo_effect = { WARHEADS = 1 }
+			}
+		}
 	}
 	# RCAF North Bay (BOMARC) (real) - nosbonsing
 	if = {

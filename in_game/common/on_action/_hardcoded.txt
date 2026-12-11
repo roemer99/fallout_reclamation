@@ -132,7 +132,8 @@ on_civil_war_lost = {
 			}
 			scope:winner = {
 				remove_variable = chosen_parliamentarist_country_variable
-				trigger_event_non_silently = english_civil_war.252 
+				# FALLOUT 2026-12-11: english_civil_war events removed (error.log "not found")
+				# trigger_event_non_silently = english_civil_war.252
 			}
 		}
 		# FALLOUT: revolution_disaster follow-up removed (disasters are replaced)
@@ -730,7 +731,8 @@ on_cabinet_assigned = {
 						}
 					}
 
-					add_complacency = complacency_weak_penalty
+					# FALLOUT 2026-12-11: error.log "Unknown effect add_complacency"
+					# add_complacency = complacency_weak_penalty
 				}
 			}
 		}
@@ -805,7 +807,8 @@ on_royal_marriage = {
 
 #root = country
 on_embrace_revolution = {
-	events = { the_revolution.9 }
+	# FALLOUT 2026-12-11: the_revolution events removed (error.log "Invalid event id")
+	# events = { }	# FALLOUT removed events: the_revolution.9
 	effect = {
 		add_to_revolutionary_list = yes
 		if = {
@@ -848,7 +851,8 @@ on_lose_revolution = {
 
 #root = country
 on_become_revolution_target = {
-	events = { the_revolution.10 }
+	# FALLOUT 2026-12-11: the_revolution events removed (error.log "Invalid event id")
+	# events = { }	# FALLOUT removed events: the_revolution.10
 }
 
 

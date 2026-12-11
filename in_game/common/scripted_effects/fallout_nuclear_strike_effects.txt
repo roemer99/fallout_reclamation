@@ -16,15 +16,27 @@
 # Same construct_building as the pre-war nuclear plants (vanilla flavor_AZT syntax).
 # -----------------------------------------------------------------------------
 fallout_nuclear_place_silo_effect = {
-	set_variable = fo_silo_site
-	# 2026-12-11: construct_building only STARTS a construction (user saw them being built at game start);
-	# change_building_level_in_location places the finished building at once (proven by the raider hideout)
-	change_building_level_in_location = {
-		building = building_type:fo_missile_silo
-		value = 1
-		owner = owner
+	fo_give_site_to_us_army_effect = yes	# 2026-12-11 (user): every silo must exist at game start
+	# 2026-12-11 error.log: unowned or not ownable site -> "Field: owner ... Type: none" / "Location cannot be owned".
+	# A building needs an owner, so a silo (and its warheads) only exists on owned land.
+	if = {
+		limit = {
+			is_ownable = yes
+			has_owner = yes
+		}
+		set_variable = fo_silo_site
+		# 2026-12-11: construct_building only STARTS a construction (user saw them being built at game start);
+		# change_building_level_in_location places the finished building at once (proven by the raider hideout)
+		change_building_level_in_location = {
+			building = building_type:fo_missile_silo
+			value = 1
+			owner = owner
+		}
+		set_variable = { name = fo_warheads value = $WARHEADS$ }
 	}
-	set_variable = { name = fo_warheads value = $WARHEADS$ }
+	else = {
+		debug_log = "FALLOUT DEBUG: missile silo site skipped (unowned or not ownable)"
+	}
 }
 
 # -----------------------------------------------------------------------------
@@ -40,13 +52,22 @@ fallout_nuclear_strike_effect = {
 	# 1. Launch: take one warhead from the silo with the most warheads, launch effect at the silo
 	scope:actor = {
 		ordered_owned_location = {
-			limit = {
-				has_variable = fo_warheads
-				var:fo_warheads >= 1
+			# 2026-12-11 error.log (2784x): var:fo_warheads is read on EVERY owned location even behind has_variable ->
+			# the variable only exists while warheads are left (removed at 0), order_by reads it only where it exists
+			limit = { has_variable = fo_warheads }
+			order_by = {
+				value = 0
+				if = {
+					limit = { has_variable = fo_warheads }
+					add = var:fo_warheads
+				}
 			}
-			order_by = var:fo_warheads
 			save_scope_as = fo_nuke_launch_site
 			change_variable = { name = fo_warheads add = -1 }
+			if = {
+				limit = { var:fo_warheads < 1 }
+				remove_variable = fo_warheads
+			}
 			add_vfx = {
 				name = "fo_nuke_launch"
 				duration = 0

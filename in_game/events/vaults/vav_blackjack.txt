@@ -15,6 +15,7 @@
 # Player's turn
 vav_blackjack.1 = {
 	type = country_event
+	outcome = neutral	# 2026-12-11 error.log "missing an outcome"
 	title = vav_blackjack.1.title
 	desc = vav_blackjack.1.desc
 	hide_portraits = yes
@@ -69,6 +70,7 @@ vav_blackjack.1 = {
 # Win
 vav_blackjack.2 = {
 	type = country_event
+	outcome = neutral	# 2026-12-11 error.log "missing an outcome"
 	title = vav_blackjack.2.title
 	desc = vav_blackjack.2.desc
 	hide_portraits = yes
@@ -95,6 +97,7 @@ vav_blackjack.2 = {
 # Lose (bust or lower than the dealer)
 vav_blackjack.3 = {
 	type = country_event
+	outcome = neutral	# 2026-12-11 error.log "missing an outcome"
 	title = vav_blackjack.3.title
 	desc = vav_blackjack.3.desc
 	hide_portraits = yes
@@ -121,6 +124,7 @@ vav_blackjack.3 = {
 # Push (draw)
 vav_blackjack.4 = {
 	type = country_event
+	outcome = neutral	# 2026-12-11 error.log "missing an outcome"
 	title = vav_blackjack.4.title
 	desc = vav_blackjack.4.desc
 	hide_portraits = yes
@@ -143,6 +147,7 @@ vav_blackjack.4 = {
 # Natural blackjack (21 with the first two cards)
 vav_blackjack.5 = {
 	type = country_event
+	outcome = neutral	# 2026-12-11 error.log "missing an outcome"
 	title = vav_blackjack.5.title
 	desc = vav_blackjack.5.desc
 	hide_portraits = yes

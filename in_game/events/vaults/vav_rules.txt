@@ -10,6 +10,7 @@
 
 vav_rules.1 = {
 	type = country_event
+	outcome = neutral	# 2026-12-11 error.log "missing an outcome"
 	title = vav_rules.1.title
 	desc = vav_rules.1.desc
 	hide_portraits = yes
@@ -29,6 +30,7 @@ vav_rules.1 = {
 
 vav_rules.2 = {
 	type = country_event
+	outcome = neutral	# 2026-12-11 error.log "missing an outcome"
 	title = vav_rules.2.title
 	desc = vav_rules.2.desc
 	hide_portraits = yes
@@ -48,6 +50,7 @@ vav_rules.2 = {
 
 vav_rules.3 = {
 	type = country_event
+	outcome = neutral	# 2026-12-11 error.log "missing an outcome"
 	title = vav_rules.3.title
 	desc = vav_rules.3.desc
 	hide_portraits = yes

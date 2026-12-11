@@ -23,17 +23,80 @@
 template = {	
 
 	template_usa_50_stars = { # USA - 50 stars
+		# 2026-12-11 error.log "Unexpected token: sub": a coat_of_arms TEMPLATE cannot hold sub = { parent = ... }.
+		# Inlined instead: stripes = vanilla sub_USA_stripes (ce_bars_06), canton = ce_canton + the 50 stars of
+		# vanilla sub_USA_canton_50 squeezed into the canton (x*0.5, y*0.54, star scale 0.14 -> 0.07 x 0.0756).
 		pattern = "pattern_solid.dds"
-		color1 = hsv360 	{	320	50	35	} 
+		color1 = hsv360 	{	320	50	35	}
 		color2 = "white"
-					
-		sub = { 
-			parent = "sub_USA_stripes" 
-			#instance = { scale = { 0.5 1 } }
-		} 
-		sub = { 
-			parent = "sub_USA_canton_50" 
-			instance = { scale = { 0.5 0.54 } }
-		} 		
+		color3 = "blue"
+
+		colored_emblem = {
+			texture = "ce_bars_06.dds"
+			color1 = color2
+			color2 = color2
+			instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 } }
+		}
+		colored_emblem = {
+			texture = "ce_canton.dds"
+			color1 = color3
+			color2 = color3
+			instance = { position = { 0.5 0.5 } scale = { 1.0 1.0 } }
+		}
+		colored_emblem = {
+			texture = "ce_star_05.dds"
+			color1 = color2
+			color2 = color2
+			instance = { scale = { 0.07 0.0756 } position = { 0.0417 0.0540 } }
+			instance = { scale = { 0.07 0.0756 } position = { 0.1250 0.0540 } }
+			instance = { scale = { 0.07 0.0756 } position = { 0.2083 0.0540 } }
+			instance = { scale = { 0.07 0.0756 } position = { 0.2917 0.0540 } }
+			instance = { scale = { 0.07 0.0756 } position = { 0.3750 0.0540 } }
+			instance = { scale = { 0.07 0.0756 } position = { 0.4583 0.0540 } }
+			instance = { scale = { 0.07 0.0756 } position = { 0.0833 0.1080 } }
+			instance = { scale = { 0.07 0.0756 } position = { 0.1667 0.1080 } }
+			instance = { scale = { 0.07 0.0756 } position = { 0.2500 0.1080 } }
+			instance = { scale = { 0.07 0.0756 } position = { 0.3333 0.1080 } }
+			instance = { scale = { 0.07 0.0756 } position = { 0.4167 0.1080 } }
+			instance = { scale = { 0.07 0.0756 } position = { 0.0417 0.1620 } }
+			instance = { scale = { 0.07 0.0756 } position = { 0.1250 0.1620 } }
+			instance = { scale = { 0.07 0.0756 } position = { 0.2083 0.1620 } }
+			instance = { scale = { 0.07 0.0756 } position = { 0.2917 0.1620 } }
+			instance = { scale = { 0.07 0.0756 } position = { 0.3750 0.1620 } }
+			instance = { scale = { 0.07 0.0756 } position = { 0.4583 0.1620 } }
+			instance = { scale = { 0.07 0.0756 } position = { 0.0833 0.2160 } }
+			instance = { scale = { 0.07 0.0756 } position = { 0.1667 0.2160 } }
+			instance = { scale = { 0.07 0.0756 } position = { 0.2500 0.2160 } }
+			instance = { scale = { 0.07 0.0756 } position = { 0.3333 0.2160 } }
+			instance = { scale = { 0.07 0.0756 } position = { 0.4167 0.2160 } }
+			instance = { scale = { 0.07 0.0756 } position = { 0.0417 0.2700 } }
+			instance = { scale = { 0.07 0.0756 } position = { 0.1250 0.2700 } }
+			instance = { scale = { 0.07 0.0756 } position = { 0.2083 0.2700 } }
+			instance = { scale = { 0.07 0.0756 } position = { 0.2917 0.2700 } }
+			instance = { scale = { 0.07 0.0756 } position = { 0.3750 0.2700 } }
+			instance = { scale = { 0.07 0.0756 } position = { 0.4583 0.2700 } }
+			instance = { scale = { 0.07 0.0756 } position = { 0.0833 0.3240 } }
+			instance = { scale = { 0.07 0.0756 } position = { 0.1667 0.3240 } }
+			instance = { scale = { 0.07 0.0756 } position = { 0.2500 0.3240 } }
+			instance = { scale = { 0.07 0.0756 } position = { 0.3333 0.3240 } }
+			instance = { scale = { 0.07 0.0756 } position = { 0.4167 0.3240 } }
+			instance = { scale = { 0.07 0.0756 } position = { 0.0417 0.3780 } }
+			instance = { scale = { 0.07 0.0756 } position = { 0.1250 0.3780 } }
+			instance = { scale = { 0.07 0.0756 } position = { 0.2083 0.3780 } }
+			instance = { scale = { 0.07 0.0756 } position = { 0.2917 0.3780 } }
+			instance = { scale = { 0.07 0.0756 } position = { 0.3750 0.3780 } }
+			instance = { scale = { 0.07 0.0756 } position = { 0.4583 0.3780 } }
+			instance = { scale = { 0.07 0.0756 } position = { 0.0833 0.4320 } }
+			instance = { scale = { 0.07 0.0756 } position = { 0.1667 0.4320 } }
+			instance = { scale = { 0.07 0.0756 } position = { 0.2500 0.4320 } }
+			instance = { scale = { 0.07 0.0756 } position = { 0.3333 0.4320 } }
+			instance = { scale = { 0.07 0.0756 } position = { 0.4167 0.4320 } }
+			instance = { scale = { 0.07 0.0756 } position = { 0.0417 0.4860 } }
+			instance = { scale = { 0.07 0.0756 } position = { 0.1250 0.4860 } }
+			instance = { scale = { 0.07 0.0756 } position = { 0.2083 0.4860 } }
+			instance = { scale = { 0.07 0.0756 } position = { 0.2917 0.4860 } }
+			instance = { scale = { 0.07 0.0756 } position = { 0.3750 0.4860 } }
+			instance = { scale = { 0.07 0.0756 } position = { 0.4583 0.4860 } }
+		}
 	}
 }

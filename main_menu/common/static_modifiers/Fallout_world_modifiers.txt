@@ -32,6 +32,8 @@ fallout_robot_no_upkeep = {
 	game_data = {
 		category = country
 	}
-	a_nvg_securitron_maintenance_cost_modifier = -1
-	a_nvg_robot_regiment_maintenance_cost_modifier = -1
+	# 2026-12-11 error.log: a_nvg_*_maintenance_cost_modifier "Unknown modifier type" - EU5 has NO per-unit-type
+	# modifiers (docs/modifiers.log: only army_<category>_...). Both robot types copy heavy infantry -> category
+	# modifier. Side effect: other NVG heavy infantry is free too.
+	army_heavy_infantry_maintenance_cost_modifier = -1
 }

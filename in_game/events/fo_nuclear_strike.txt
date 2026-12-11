@@ -78,6 +78,7 @@ fo_nuclear.2 = {
 # DEBUG (2026-12-08): console "event fo_nuclear.90" - plays ONLY the map VFX at your capital, no damage, no diplomacy.
 fo_nuclear.90 = {
 	type = country_event
+	outcome = neutral	# 2026-12-11 error.log "missing an outcome"
 	title = fo_nuclear.90.title
 	desc = fo_nuclear.90.desc
 	hide_portraits = yes

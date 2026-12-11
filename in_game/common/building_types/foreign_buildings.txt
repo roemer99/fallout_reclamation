@@ -438,7 +438,7 @@ viceroyalty = {
 	employment_size = large_noble_employment
 
 	rural_settlement = no
-	town = no
+	town = yes
 	city = yes
 	megalopolis = yes
 

@@ -1,7 +1,7 @@
-# FALLOUT RECLAMATION - Raider gangs (2026-12-11, _docs/raiders.md)
+﻿# FALLOUT RECLAMATION - Raider gangs (2026-12-11, _docs/raiders.md)
 # Effects: scripted_effects/fallout_raider_effects.txt. Texts: localization/english/Fallout_raiders_l_english.yml
 
-# Raid a neighbouring province for loot - always possible for a gang (also after settling), every 6 months
+# Raid a neighbouring province for loot - always possible for a gang, every 6 months
 fo_raider_raid_decision = {
 	decision_category = country_specific_decisions
 
@@ -50,7 +50,7 @@ fo_raider_raid_decision = {
 
 	option = {
 		name = fo_raider_raid_decision.a
-		ai_chance = { base = 100 }
+		ai_chance = { value = 100 }	# decisions take value (error.log 2026-12-11: "Unexpected token: base")
 		effect = {
 			if = {
 				limit = { fo_is_unsettled_raider = yes }
@@ -69,41 +69,8 @@ fo_raider_raid_decision = {
 	}
 }
 
-# Settle down: pay the cost, become a normal country and take the home province
-fo_raider_settle_decision = {
-	decision_category = country_specific_decisions
-
-	potential = {
-		fo_is_unsettled_raider = yes
-	}
-
-	allow = {
-		at_war = no
-		custom_tooltip = {
-			text = fo_raider_settle_gold_tt
-			gold >= fo_raider_settle_cost
-		}
-	}
-
-	ai_will_do = {
-		value = 100
-	}
-
-	illustration_tags = {
-		10 = exterior
-	}
-
-	option = {
-		name = fo_raider_settle_decision.a
-		ai_chance = { base = 100 }
-		effect = {
-			custom_tooltip = fo_raider_settle_effect_tt
-			hidden_effect = {
-				fo_raider_settle_effect = yes
-			}
-		}
-	}
-}
+# v11 (user 2026-12-11 "es soll keine Nationen geben, nur leeres Land"): the decision "Settle Down" is gone -
+# gangs stay camps for good (fo_raider_settle_effect is no longer called anywhere).
 
 # Situation "The Raider Years": a Commonwealth with high control and no raider camp left ends it for itself
 fo_raider_years_secure_decision = {
@@ -129,7 +96,7 @@ fo_raider_years_secure_decision = {
 
 	option = {
 		name = fo_raider_years_secure_decision.a
-		ai_chance = { base = 100 }
+		ai_chance = { value = 100 }	# decisions take value (error.log 2026-12-11: "Unexpected token: base")
 		effect = {
 			custom_tooltip = fo_raider_years_secure_effect_tt
 			hidden_effect = {

@@ -15,6 +15,7 @@
 # Place your bet
 vav_roulette.1 = {
 	type = country_event
+	outcome = neutral	# 2026-12-11 error.log "missing an outcome"
 	title = vav_roulette.1.title
 	desc = vav_roulette.1.desc
 	hide_portraits = yes
@@ -58,6 +59,7 @@ vav_roulette.1 = {
 # Win
 vav_roulette.2 = {
 	type = country_event
+	outcome = neutral	# 2026-12-11 error.log "missing an outcome"
 	title = vav_roulette.2.title
 	desc = vav_roulette.2.desc
 	hide_portraits = yes
@@ -80,6 +82,7 @@ vav_roulette.2 = {
 # Lose
 vav_roulette.3 = {
 	type = country_event
+	outcome = neutral	# 2026-12-11 error.log "missing an outcome"
 	title = vav_roulette.3.title
 	desc = vav_roulette.3.desc
 	hide_portraits = yes
@@ -102,6 +105,7 @@ vav_roulette.3 = {
 # Zero hit
 vav_roulette.4 = {
 	type = country_event
+	outcome = neutral	# 2026-12-11 error.log "missing an outcome"
 	title = vav_roulette.4.title
 	desc = vav_roulette.4.desc
 	hide_portraits = yes
@@ -124,6 +128,7 @@ vav_roulette.4 = {
 # Win, black
 vav_roulette.5 = {
 	type = country_event
+	outcome = neutral	# 2026-12-11 error.log "missing an outcome"
 	title = vav_roulette.2.title
 	desc = vav_roulette.5.desc
 	hide_portraits = yes
@@ -146,6 +151,7 @@ vav_roulette.5 = {
 # Lose, black
 vav_roulette.6 = {
 	type = country_event
+	outcome = neutral	# 2026-12-11 error.log "missing an outcome"
 	title = vav_roulette.3.title
 	desc = vav_roulette.6.desc
 	hide_portraits = yes
@@ -168,6 +174,7 @@ vav_roulette.6 = {
 # Lose, green (zero)
 vav_roulette.7 = {
 	type = country_event
+	outcome = neutral	# 2026-12-11 error.log "missing an outcome"
 	title = vav_roulette.3.title
 	desc = vav_roulette.7.desc
 	hide_portraits = yes

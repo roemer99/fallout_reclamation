@@ -661,7 +661,7 @@ types FalloutVaultHub
 					hbox = {
 						spacing = 8
 						fo_hub_resource_tile = {
-							blockoverride "tile_icon" { texture = "gfx/interface/icons/trade_goods/icon_goods_energy.dds" }
+							blockoverride "tile_icon" { texture = "gfx/interface/fallout/icons/icon_energy.dds" }
 							blockoverride "tile_title" { text = "FO_HUB_RES_ENERGY" }
 							blockoverride "tile_value" { text = "FO_HUB_RES_ENERGY_VALUE" }
 							blockoverride "tile_bar" { progresstexture = "gfx/interface/fallout/vault_hub/hub_bar_green.dds" value = "[FixedPointToFloat(GuiScope.SetRoot(GetPlayer.MakeScope).ScriptValue('fallout_vault_energy_display'))]" }

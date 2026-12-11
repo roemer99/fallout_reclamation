@@ -20,3 +20,9 @@ national_radiation_sickness_growth_modifier = {
 local_radiation_sickness_growth_modifier = {
 	positive = "gfx/interface/icons/disease/radiation_sickness.dds"
 }
+
+# Vault food storage (vault_storage building) - 2026-12-11 error.log "Missing Icon for Modifier : local_vault_food_storage";
+# vanilla food capacity icon
+local_vault_food_storage = {
+	positive = "gfx/interface/icons/modifier_types/global_food_capacity.dds"
+}

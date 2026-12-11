@@ -53,6 +53,7 @@ flavor_vaults.1 = {
 # first time the Vault's population grows above its starting population.
 flavor_vaults.2 = {
 	type = country_event
+	outcome = neutral	# 2026-12-11 error.log "missing an outcome"
 	title = flavor_vaults.2.title
 	desc = flavor_vaults.2.desc
 	hide_portraits = yes
@@ -88,6 +89,7 @@ flavor_vaults.2 = {
 # energy AND food are all empty at the same time.
 flavor_vaults.3 = {
 	type = country_event
+	outcome = neutral	# 2026-12-11 error.log "missing an outcome"
 	title = flavor_vaults.3.title
 	desc = flavor_vaults.3.desc
 	hide_portraits = yes

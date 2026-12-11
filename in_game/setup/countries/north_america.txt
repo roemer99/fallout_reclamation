@@ -9,7 +9,7 @@ VAA = {
 }
 
 VAP = {
-	color = map_VAA
+	color = rgb { 69 122 185 }	# map_VAA nudged (unique colour)
 	color2 = rgb { 239 221 111 }
 
 	culture_definition = us_great_basin_culture
@@ -18,7 +18,7 @@ VAP = {
 }
 
 VEH = {
-	color = map_VAA
+	color = rgb { 70 122 185 }	# map_VAA nudged (unique colour)
 	color2 = rgb { 239 221 111 }
 
 	culture_definition = us_new_england_culture
@@ -27,7 +27,7 @@ VEH = {
 }
 
 VBH = {
-	color = map_VAA
+	color = rgb { 71 122 185 }	# map_VAA nudged (unique colour)
 	color2 = rgb { 239 221 111 }
 
 	culture_definition = us_socal_culture
@@ -37,7 +37,7 @@ VBH = {
 
 # V76
 VCY = {
-	color = map_VAA
+	color = rgb { 72 122 185 }	# map_VAA nudged (unique colour)
 	color2 = rgb { 239 221 111 }
 
 	culture_definition = us_northern_appalachian_culture
@@ -47,7 +47,7 @@ VCY = {
 
 # VAULT 11
 VAL = {
-	color = map_VAA
+	color = rgb { 68 123 185 }	# map_VAA nudged (unique colour)
 	color2 = rgb { 239 221 111 }
 
 	culture_definition = us_southwestern_culture
@@ -57,7 +57,7 @@ VAL = {
 
 # V101
 VDX = {
-	color = map_VAA
+	color = rgb { 69 123 185 }	# map_VAA nudged (unique colour)
 	color2 = rgb { 239 221 111 }
 
 	culture_definition = us_mid_atlantic_culture
@@ -66,7 +66,7 @@ VDX = {
 }
 
 VEO = {	# VAULT 118
-	color = map_VAA
+	color = rgb { 70 123 185 }	# map_VAA nudged (unique colour)
 	color2 = rgb { 239 221 111 }
 
 	culture_definition = us_new_england_culture
@@ -75,7 +75,7 @@ VEO = {	# VAULT 118
 }
 
 VBD = {	# VAULT 29
-	color = map_VAA
+	color = rgb { 71 123 185 }	# map_VAA nudged (unique colour)
 	color2 = rgb { 239 221 111 }
 
 	culture_definition = us_rocky_mountain_culture
@@ -84,7 +84,7 @@ VBD = {	# VAULT 29
 }
 
 VCS = {	# VAULT 70
-	color = map_VAA
+	color = rgb { 72 123 185 }	# map_VAA nudged (unique colour)
 	color2 = rgb { 239 221 111 }
 
 	culture_definition = us_great_basin_culture
@@ -93,7 +93,7 @@ VCS = {	# VAULT 70
 }
 
 VAG = {	# VAULT 6
-	color = map_VAA
+	color = rgb { 68 124 185 }	# map_VAA nudged (unique colour)
 	color2 = rgb { 239 221 111 }
 
 	culture_definition = us_cascadian_culture
@@ -102,7 +102,7 @@ VAG = {	# VAULT 6
 }
 
 VAI = {	# VAULT 8
-	color = map_VAA
+	color = rgb { 69 124 185 }	# map_VAA nudged (unique colour)
 	color2 = rgb { 239 221 111 }
 
 	culture_definition = us_norcal_culture
@@ -111,7 +111,7 @@ VAI = {	# VAULT 8
 }
 
 VAN = {	# VAULT 13
-	color = map_VAA
+	color = rgb { 70 124 185 }	# map_VAA nudged (unique colour)
 	color2 = rgb { 239 221 111 }
 
 	culture_definition = us_southwestern_culture
@@ -120,7 +120,7 @@ VAN = {	# VAULT 13
 }
 
 VAV = {	# VAULT 21
-	color = map_VAA
+	color = rgb { 71 124 185 }	# map_VAA nudged (unique colour)
 	color2 = rgb { 239 221 111 }
 
 	culture_definition = us_southwestern_culture
@@ -129,7 +129,7 @@ VAV = {	# VAULT 21
 }
 
 VDR = {	# VAULT 95
-	color = map_VAA
+	color = rgb { 72 124 185 }	# map_VAA nudged (unique colour)
 	color2 = rgb { 239 221 111 }
 
 	culture_definition = us_new_england_culture
@@ -138,7 +138,7 @@ VDR = {	# VAULT 95
 }
 
 VEK = {	# VAULT 114
-	color = map_VAA
+	color = rgb { 68 125 185 }	# map_VAA nudged (unique colour)
 	color2 = rgb { 239 221 111 }
 
 	culture_definition = us_new_england_culture
@@ -147,7 +147,7 @@ VEK = {	# VAULT 114
 }
 
 VDD = {	# VAULT 81
-	color = map_VAA
+	color = rgb { 69 125 185 }	# map_VAA nudged (unique colour)
 	color2 = rgb { 239 221 111 }
 
 	culture_definition = us_new_england_culture
@@ -157,7 +157,7 @@ VDD = {	# VAULT 81
 
 
 VAB = {	# VAULT 1
-	color = map_VAA
+	color = rgb { 70 125 185 }	# map_VAA nudged (unique colour)
 	color2 = rgb { 239 221 111 }
 
 	culture_definition = us_lower_midwest_culture
@@ -166,7 +166,7 @@ VAB = {	# VAULT 1
 }
 
 VAD = {	# VAULT 3
-	color = map_VAA
+	color = rgb { 71 125 185 }	# map_VAA nudged (unique colour)
 	color2 = rgb { 239 221 111 }
 
 	culture_definition = us_southwestern_culture
@@ -175,7 +175,7 @@ VAD = {	# VAULT 3
 }
 
 VAE = {	# VAULT 4
-	color = map_VAA
+	color = rgb { 72 125 185 }	# map_VAA nudged (unique colour)
 	color2 = rgb { 239 221 111 }
 
 	culture_definition = us_socal_culture
@@ -184,7 +184,7 @@ VAE = {	# VAULT 4
 }
 
 VAM = {	# VAULT 12
-	color = map_VAA
+	color = rgb { 68 126 185 }	# map_VAA nudged (unique colour)
 	color2 = rgb { 239 221 111 }
 
 	culture_definition = us_central_valley_culture
@@ -193,7 +193,7 @@ VAM = {	# VAULT 12
 }
 
 VAR = {	# VAULT 17
-	color = map_VAA
+	color = rgb { 69 126 185 }	# map_VAA nudged (unique colour)
 	color2 = rgb { 239 221 111 }
 
 	culture_definition = us_central_valley_culture
@@ -202,7 +202,7 @@ VAR = {	# VAULT 17
 }
 
 VAT = {	# VAULT 19
-	color = map_VAA
+	color = rgb { 70 126 185 }	# map_VAA nudged (unique colour)
 	color2 = rgb { 239 221 111 }
 
 	culture_definition = us_southwestern_culture
@@ -211,7 +211,7 @@ VAT = {	# VAULT 19
 }
 
 VAW = {	# VAULT 22
-	color = map_VAA
+	color = rgb { 71 126 185 }	# map_VAA nudged (unique colour)
 	color2 = rgb { 239 221 111 }
 
 	culture_definition = us_southwestern_culture
@@ -220,7 +220,7 @@ VAW = {	# VAULT 22
 }
 
 VAY = {	# VAULT 24
-	color = map_VAA
+	color = rgb { 72 126 185 }	# map_VAA nudged (unique colour)
 	color2 = rgb { 239 221 111 }
 
 	culture_definition = us_southwestern_culture
@@ -229,7 +229,7 @@ VAY = {	# VAULT 24
 }
 
 VBB = {	# VAULT 27
-	color = map_VAA
+	color = rgb { 68 122 186 }	# map_VAA nudged (unique colour)
 	color2 = rgb { 239 221 111 }
 
 	culture_definition = us_southern_plains_culture
@@ -238,7 +238,7 @@ VBB = {	# VAULT 27
 }
 
 VBF = {	# VAULT 31
-	color = map_VAA
+	color = rgb { 69 122 186 }	# map_VAA nudged (unique colour)
 	color2 = rgb { 239 221 111 }
 
 	culture_definition = us_socal_culture
@@ -247,7 +247,7 @@ VBF = {	# VAULT 31
 }
 
 VBG = {	# VAULT 32
-	color = map_VAA
+	color = rgb { 70 122 186 }	# map_VAA nudged (unique colour)
 	color2 = rgb { 239 221 111 }
 
 	culture_definition = us_socal_culture
@@ -256,7 +256,7 @@ VBG = {	# VAULT 32
 }
 
 VBI = {	# VAULT 34
-	color = map_VAA
+	color = rgb { 71 122 186 }	# map_VAA nudged (unique colour)
 	color2 = rgb { 239 221 111 }
 
 	culture_definition = us_southwestern_culture
@@ -265,7 +265,7 @@ VBI = {	# VAULT 34
 }
 
 VBK = {	# VAULT 36
-	color = map_VAA
+	color = rgb { 72 122 186 }	# map_VAA nudged (unique colour)
 	color2 = rgb { 239 221 111 }
 
 	culture_definition = us_lower_midwest_culture
@@ -274,7 +274,7 @@ VBK = {	# VAULT 36
 }
 
 VBN = {	# VAULT 39
-	color = map_VAA
+	color = rgb { 68 123 186 }	# map_VAA nudged (unique colour)
 	color2 = rgb { 239 221 111 }
 
 	culture_definition = us_texas_heartland_culture
@@ -283,7 +283,7 @@ VBN = {	# VAULT 39
 }
 
 VBQ = {	# VAULT 42
-	color = map_VAA
+	color = rgb { 69 123 186 }	# map_VAA nudged (unique colour)
 	color2 = rgb { 239 221 111 }
 
 	culture_definition = us_deep_south_culture
@@ -292,7 +292,7 @@ VBQ = {	# VAULT 42
 }
 
 VBR = {	# VAULT 43
-	color = map_VAA
+	color = rgb { 70 123 186 }	# map_VAA nudged (unique colour)
 	color2 = rgb { 239 221 111 }
 
 	culture_definition = us_lower_midwest_culture
@@ -301,7 +301,7 @@ VBR = {	# VAULT 43
 }
 
 VBZ = {	# VAULT 51
-	color = map_VAA
+	color = rgb { 71 123 186 }	# map_VAA nudged (unique colour)
 	color2 = rgb { 239 221 111 }
 
 	culture_definition = us_northern_appalachian_culture
@@ -310,7 +310,7 @@ VBZ = {	# VAULT 51
 }
 
 VCB = {	# VAULT 53
-	color = map_VAA
+	color = rgb { 72 123 186 }	# map_VAA nudged (unique colour)
 	color2 = rgb { 239 221 111 }
 
 	culture_definition = us_mid_atlantic_culture
@@ -319,7 +319,7 @@ VCB = {	# VAULT 53
 }
 
 VCD = {	# VAULT 55
-	color = map_VAA
+	color = rgb { 68 124 186 }	# map_VAA nudged (unique colour)
 	color2 = rgb { 239 221 111 }
 
 	culture_definition = us_great_lakes_culture
@@ -328,7 +328,7 @@ VCD = {	# VAULT 55
 }
 
 VCE = {	# VAULT 56
-	color = map_VAA
+	color = rgb { 69 124 186 }	# map_VAA nudged (unique colour)
 	color2 = rgb { 239 221 111 }
 
 	culture_definition = us_upper_south_culture
@@ -337,7 +337,7 @@ VCE = {	# VAULT 56
 }
 
 VCL = {	# VAULT 63
-	color = map_VAA
+	color = rgb { 70 124 186 }	# map_VAA nudged (unique colour)
 	color2 = rgb { 239 221 111 }
 
 	culture_definition = us_southern_appalachian_culture
@@ -346,7 +346,7 @@ VCL = {	# VAULT 63
 }
 
 VCQ = {	# VAULT 68
-	color = map_VAA
+	color = rgb { 71 124 186 }	# map_VAA nudged (unique colour)
 	color2 = rgb { 239 221 111 }
 
 	culture_definition = us_northern_appalachian_culture
@@ -355,7 +355,7 @@ VCQ = {	# VAULT 68
 }
 
 VCR = {	# VAULT 69
-	color = map_VAA
+	color = rgb { 72 124 186 }	# map_VAA nudged (unique colour)
 	color2 = rgb { 239 221 111 }
 
 	culture_definition = us_cajun_culture
@@ -364,7 +364,7 @@ VCR = {	# VAULT 69
 }
 
 VCX = {	# VAULT 75
-	color = map_VAA
+	color = rgb { 68 125 186 }	# map_VAA nudged (unique colour)
 	color2 = rgb { 239 221 111 }
 
 	culture_definition = us_new_england_culture
@@ -373,7 +373,7 @@ VCX = {	# VAULT 75
 }
 
 VCZ = {	# VAULT 77
-	color = map_VAA
+	color = rgb { 69 125 186 }	# map_VAA nudged (unique colour)
 	color2 = rgb { 239 221 111 }
 
 	culture_definition = us_upper_south_culture
@@ -382,7 +382,7 @@ VCZ = {	# VAULT 77
 }
 
 VDB = {	# VAULT 79
-	color = map_VAA
+	color = rgb { 70 125 186 }	# map_VAA nudged (unique colour)
 	color2 = rgb { 239 221 111 }
 
 	culture_definition = us_southern_appalachian_culture
@@ -391,7 +391,7 @@ VDB = {	# VAULT 79
 }
 
 VDJ = {	# VAULT 87
-	color = map_VAA
+	color = rgb { 71 125 186 }	# map_VAA nudged (unique colour)
 	color2 = rgb { 239 221 111 }
 
 	culture_definition = us_southern_appalachian_culture
@@ -400,7 +400,7 @@ VDJ = {	# VAULT 87
 }
 
 VDK = {	# VAULT 88
-	color = map_VAA
+	color = rgb { 72 125 186 }	# map_VAA nudged (unique colour)
 	color2 = rgb { 239 221 111 }
 
 	culture_definition = us_new_england_culture
@@ -409,7 +409,7 @@ VDK = {	# VAULT 88
 }
 
 VDO = {	# VAULT 92
-	color = map_VAA
+	color = rgb { 68 126 186 }	# map_VAA nudged (unique colour)
 	color2 = rgb { 239 221 111 }
 
 	culture_definition = us_mid_atlantic_culture
@@ -418,7 +418,7 @@ VDO = {	# VAULT 92
 }
 
 VDQ = {	# VAULT 94
-	color = map_VAA
+	color = rgb { 69 126 186 }	# map_VAA nudged (unique colour)
 	color2 = rgb { 239 221 111 }
 
 	culture_definition = us_northern_appalachian_culture
@@ -427,7 +427,7 @@ VDQ = {	# VAULT 94
 }
 
 VDS = {	# VAULT 96
-	color = map_VAA
+	color = rgb { 70 126 186 }	# map_VAA nudged (unique colour)
 	color2 = rgb { 239 221 111 }
 
 	culture_definition = us_southern_appalachian_culture
@@ -436,7 +436,7 @@ VDS = {	# VAULT 96
 }
 
 VEC = {	# VAULT 106
-	color = map_VAA
+	color = rgb { 71 126 186 }	# map_VAA nudged (unique colour)
 	color2 = rgb { 239 221 111 }
 
 	culture_definition = us_mid_atlantic_south_culture
@@ -445,7 +445,7 @@ VEC = {	# VAULT 106
 }
 
 VEE = {	# VAULT 108
-	color = map_VAA
+	color = rgb { 72 126 186 }	# map_VAA nudged (unique colour)
 	color2 = rgb { 239 221 111 }
 
 	culture_definition = us_mid_atlantic_culture
@@ -454,7 +454,7 @@ VEE = {	# VAULT 108
 }
 
 VEI = {	# VAULT 112
-	color = map_VAA
+	color = rgb { 68 122 187 }	# map_VAA nudged (unique colour)
 	color2 = rgb { 239 221 111 }
 
 	culture_definition = us_mid_atlantic_south_culture
@@ -464,7 +464,7 @@ VEI = {	# VAULT 112
 
 
 VAC = {	# VAULT 2
-	color = map_VAA
+	color = rgb { 69 122 187 }	# map_VAA nudged (unique colour)
 	color2 = rgb { 239 221 111 }
 
 	culture_definition = us_texas_heartland_culture
@@ -473,7 +473,7 @@ VAC = {	# VAULT 2
 }
 
 VAF = {	# VAULT 5
-	color = map_VAA
+	color = rgb { 70 122 187 }	# map_VAA nudged (unique colour)
 	color2 = rgb { 239 221 111 }
 
 	culture_definition = us_texas_heartland_culture
@@ -482,7 +482,7 @@ VAF = {	# VAULT 5
 }
 
 VAH = {	# VAULT 7
-	color = map_VAA
+	color = rgb { 71 122 187 }	# map_VAA nudged (unique colour)
 	color2 = rgb { 239 221 111 }
 
 	culture_definition = us_texas_heartland_culture
@@ -491,7 +491,7 @@ VAH = {	# VAULT 7
 }
 
 VAJ = {	# VAULT 9
-	color = map_VAA
+	color = rgb { 72 122 187 }	# map_VAA nudged (unique colour)
 	color2 = rgb { 239 221 111 }
 
 	culture_definition = us_texas_heartland_culture
@@ -500,7 +500,7 @@ VAJ = {	# VAULT 9
 }
 
 VAK = {	# VAULT 10
-	color = map_VAA
+	color = rgb { 68 123 187 }	# map_VAA nudged (unique colour)
 	color2 = rgb { 239 221 111 }
 
 	culture_definition = us_new_england_culture
@@ -509,7 +509,7 @@ VAK = {	# VAULT 10
 }
 
 VAO = {	# VAULT 14
-	color = map_VAA
+	color = rgb { 69 123 187 }	# map_VAA nudged (unique colour)
 	color2 = rgb { 239 221 111 }
 
 	culture_definition = us_texas_heartland_culture
@@ -518,7 +518,7 @@ VAO = {	# VAULT 14
 }
 
 VAQ = {	# VAULT 16
-	color = map_VAA
+	color = rgb { 70 123 187 }	# map_VAA nudged (unique colour)
 	color2 = rgb { 239 221 111 }
 
 	culture_definition = us_southwestern_culture
@@ -527,7 +527,7 @@ VAQ = {	# VAULT 16
 }
 
 VAS = {	# VAULT 18
-	color = map_VAA
+	color = rgb { 71 123 187 }	# map_VAA nudged (unique colour)
 	color2 = rgb { 239 221 111 }
 
 	culture_definition = us_rio_grande_culture
@@ -536,7 +536,7 @@ VAS = {	# VAULT 18
 }
 
 VAU = {	# VAULT 20
-	color = map_VAA
+	color = rgb { 72 123 187 }	# map_VAA nudged (unique colour)
 	color2 = rgb { 239 221 111 }
 
 	culture_definition = us_central_valley_culture
@@ -545,7 +545,7 @@ VAU = {	# VAULT 20
 }
 
 VAX = {	# VAULT 23
-	color = map_VAA
+	color = rgb { 68 124 187 }	# map_VAA nudged (unique colour)
 	color2 = rgb { 239 221 111 }
 
 	culture_definition = us_central_valley_culture
@@ -554,7 +554,7 @@ VAX = {	# VAULT 23
 }
 
 VAZ = {	# VAULT 25
-	color = map_VAA
+	color = rgb { 69 124 187 }	# map_VAA nudged (unique colour)
 	color2 = rgb { 239 221 111 }
 
 	culture_definition = mx_baja_california_culture
@@ -563,7 +563,7 @@ VAZ = {	# VAULT 25
 }
 
 VBA = {	# VAULT 26
-	color = map_VAA
+	color = rgb { 70 124 187 }	# map_VAA nudged (unique colour)
 	color2 = rgb { 239 221 111 }
 
 	culture_definition = us_socal_culture
@@ -572,7 +572,7 @@ VBA = {	# VAULT 26
 }
 
 VBC = {	# VAULT 28
-	color = map_VAA
+	color = rgb { 71 124 187 }	# map_VAA nudged (unique colour)
 	color2 = rgb { 239 221 111 }
 
 	culture_definition = us_mid_atlantic_south_culture
@@ -581,7 +581,7 @@ VBC = {	# VAULT 28
 }
 
 VBE = {	# VAULT 30
-	color = map_VAA
+	color = rgb { 72 124 187 }	# map_VAA nudged (unique colour)
 	color2 = rgb { 239 221 111 }
 
 	culture_definition = us_lower_midwest_culture
@@ -590,7 +590,7 @@ VBE = {	# VAULT 30
 }
 
 VBJ = {	# VAULT 35
-	color = map_VAA
+	color = rgb { 68 125 187 }	# map_VAA nudged (unique colour)
 	color2 = rgb { 239 221 111 }
 
 	culture_definition = us_cascadian_culture
@@ -599,7 +599,7 @@ VBJ = {	# VAULT 35
 }
 
 VBL = {	# VAULT 37
-	color = map_VAA
+	color = rgb { 69 125 187 }	# map_VAA nudged (unique colour)
 	color2 = rgb { 239 221 111 }
 
 	culture_definition = us_columbia_plateau_culture
@@ -608,7 +608,7 @@ VBL = {	# VAULT 37
 }
 
 VBM = {	# VAULT 38
-	color = map_VAA
+	color = rgb { 70 125 187 }	# map_VAA nudged (unique colour)
 	color2 = rgb { 239 221 111 }
 
 	culture_definition = us_rocky_mountain_culture
@@ -617,7 +617,7 @@ VBM = {	# VAULT 38
 }
 
 VBO = {	# VAULT 40
-	color = map_VAA
+	color = rgb { 71 125 187 }	# map_VAA nudged (unique colour)
 	color2 = rgb { 239 221 111 }
 
 	culture_definition = us_mid_atlantic_south_culture
@@ -626,7 +626,7 @@ VBO = {	# VAULT 40
 }
 
 VBP = {	# VAULT 41
-	color = map_VAA
+	color = rgb { 72 125 187 }	# map_VAA nudged (unique colour)
 	color2 = rgb { 239 221 111 }
 
 	culture_definition = us_southern_plains_culture
@@ -635,7 +635,7 @@ VBP = {	# VAULT 41
 }
 
 VBS = {	# VAULT 44
-	color = map_VAA
+	color = rgb { 68 126 187 }	# map_VAA nudged (unique colour)
 	color2 = rgb { 239 221 111 }
 
 	culture_definition = us_northern_appalachian_culture
@@ -644,7 +644,7 @@ VBS = {	# VAULT 44
 }
 
 VBT = {	# VAULT 45
-	color = map_VAA
+	color = rgb { 69 126 187 }	# map_VAA nudged (unique colour)
 	color2 = rgb { 239 221 111 }
 
 	culture_definition = us_mid_atlantic_culture
@@ -653,7 +653,7 @@ VBT = {	# VAULT 45
 }
 
 VBU = {	# VAULT 46
-	color = map_VAA
+	color = rgb { 70 126 187 }	# map_VAA nudged (unique colour)
 	color2 = rgb { 239 221 111 }
 
 	culture_definition = us_northern_plains_culture
@@ -662,7 +662,7 @@ VBU = {	# VAULT 46
 }
 
 VBV = {	# VAULT 47
-	color = map_VAA
+	color = rgb { 71 126 187 }	# map_VAA nudged (unique colour)
 	color2 = rgb { 239 221 111 }
 
 	culture_definition = us_northern_plains_culture
@@ -671,7 +671,7 @@ VBV = {	# VAULT 47
 }
 
 VBW = {	# VAULT 48
-	color = map_VAA
+	color = rgb { 72 126 187 }	# map_VAA nudged (unique colour)
 	color2 = rgb { 239 221 111 }
 
 	culture_definition = us_northern_plains_culture
@@ -680,7 +680,7 @@ VBW = {	# VAULT 48
 }
 
 VBX = {	# VAULT 49
-	color = map_VAA
+	color = rgb { 68 122 188 }	# map_VAA nudged (unique colour)
 	color2 = rgb { 239 221 111 }
 
 	culture_definition = us_southwestern_culture
@@ -689,7 +689,7 @@ VBX = {	# VAULT 49
 }
 
 VBY = {	# VAULT 50
-	color = map_VAA
+	color = rgb { 69 122 188 }	# map_VAA nudged (unique colour)
 	color2 = rgb { 239 221 111 }
 
 	culture_definition = us_southwestern_culture
@@ -698,7 +698,7 @@ VBY = {	# VAULT 50
 }
 
 VCA = {	# VAULT 52
-	color = map_VAA
+	color = rgb { 70 122 188 }	# map_VAA nudged (unique colour)
 	color2 = rgb { 239 221 111 }
 
 	culture_definition = us_great_basin_culture
@@ -707,7 +707,7 @@ VCA = {	# VAULT 52
 }
 
 VCC = {	# VAULT 54
-	color = map_VAA
+	color = rgb { 71 122 188 }	# map_VAA nudged (unique colour)
 	color2 = rgb { 239 221 111 }
 
 	culture_definition = us_great_basin_culture
@@ -716,7 +716,7 @@ VCC = {	# VAULT 54
 }
 
 VCF = {	# VAULT 57
-	color = map_VAA
+	color = rgb { 72 122 188 }	# map_VAA nudged (unique colour)
 	color2 = rgb { 239 221 111 }
 
 	culture_definition = us_lower_midwest_culture
@@ -725,7 +725,7 @@ VCF = {	# VAULT 57
 }
 
 VCG = {	# VAULT 58
-	color = map_VAA
+	color = rgb { 68 123 188 }	# map_VAA nudged (unique colour)
 	color2 = rgb { 239 221 111 }
 
 	culture_definition = us_southern_plains_culture
@@ -734,7 +734,7 @@ VCG = {	# VAULT 58
 }
 
 VCH = {	# VAULT 59
-	color = map_VAA
+	color = rgb { 69 123 188 }	# map_VAA nudged (unique colour)
 	color2 = rgb { 239 221 111 }
 
 	culture_definition = us_cajun_culture
@@ -743,7 +743,7 @@ VCH = {	# VAULT 59
 }
 
 VCI = {	# VAULT 60
-	color = map_VAA
+	color = rgb { 70 123 188 }	# map_VAA nudged (unique colour)
 	color2 = rgb { 239 221 111 }
 
 	culture_definition = us_upper_midwest_culture
@@ -752,7 +752,7 @@ VCI = {	# VAULT 60
 }
 
 VCJ = {	# VAULT 61
-	color = map_VAA
+	color = rgb { 71 123 188 }	# map_VAA nudged (unique colour)
 	color2 = rgb { 239 221 111 }
 
 	culture_definition = us_northwoods_culture
@@ -761,7 +761,7 @@ VCJ = {	# VAULT 61
 }
 
 VCK = {	# VAULT 62
-	color = map_VAA
+	color = rgb { 72 123 188 }	# map_VAA nudged (unique colour)
 	color2 = rgb { 239 221 111 }
 
 	culture_definition = us_lower_midwest_culture
@@ -770,7 +770,7 @@ VCK = {	# VAULT 62
 }
 
 VCM = {	# VAULT 64
-	color = map_VAA
+	color = rgb { 68 124 188 }	# map_VAA nudged (unique colour)
 	color2 = rgb { 239 221 111 }
 
 	culture_definition = us_rocky_mountain_culture
@@ -779,7 +779,7 @@ VCM = {	# VAULT 64
 }
 
 VCN = {	# VAULT 65
-	color = map_VAA
+	color = rgb { 69 124 188 }	# map_VAA nudged (unique colour)
 	color2 = rgb { 239 221 111 }
 
 	culture_definition = us_northern_appalachian_culture
@@ -788,7 +788,7 @@ VCN = {	# VAULT 65
 }
 
 VCO = {	# VAULT 66
-	color = map_VAA
+	color = rgb { 70 124 188 }	# map_VAA nudged (unique colour)
 	color2 = rgb { 239 221 111 }
 
 	culture_definition = us_rocky_mountain_culture
@@ -797,7 +797,7 @@ VCO = {	# VAULT 66
 }
 
 VCP = {	# VAULT 67
-	color = map_VAA
+	color = rgb { 71 124 188 }	# map_VAA nudged (unique colour)
 	color2 = rgb { 239 221 111 }
 
 	culture_definition = us_nyc_metro_culture
@@ -806,7 +806,7 @@ VCP = {	# VAULT 67
 }
 
 VCT = {	# VAULT 71
-	color = map_VAA
+	color = rgb { 72 124 188 }	# map_VAA nudged (unique colour)
 	color2 = rgb { 239 221 111 }
 
 	culture_definition = us_upstate_ny_culture
@@ -815,7 +815,7 @@ VCT = {	# VAULT 71
 }
 
 VCU = {	# VAULT 72
-	color = map_VAA
+	color = rgb { 68 125 188 }	# map_VAA nudged (unique colour)
 	color2 = rgb { 239 221 111 }
 
 	culture_definition = us_mid_atlantic_south_culture
@@ -824,7 +824,7 @@ VCU = {	# VAULT 72
 }
 
 VCV = {	# VAULT 73
-	color = map_VAA
+	color = rgb { 69 125 188 }	# map_VAA nudged (unique colour)
 	color2 = rgb { 239 221 111 }
 
 	culture_definition = us_mid_atlantic_south_culture
@@ -833,7 +833,7 @@ VCV = {	# VAULT 73
 }
 
 VCW = {	# VAULT 74
-	color = map_VAA
+	color = rgb { 70 125 188 }	# map_VAA nudged (unique colour)
 	color2 = rgb { 239 221 111 }
 
 	culture_definition = us_norcal_culture
@@ -842,7 +842,7 @@ VCW = {	# VAULT 74
 }
 
 VDA = {	# VAULT 78
-	color = map_VAA
+	color = rgb { 71 125 188 }	# map_VAA nudged (unique colour)
 	color2 = rgb { 239 221 111 }
 
 	culture_definition = us_ohio_valley_culture
@@ -851,7 +851,7 @@ VDA = {	# VAULT 78
 }
 
 VDC = {	# VAULT 80
-	color = map_VAA
+	color = rgb { 72 125 188 }	# map_VAA nudged (unique colour)
 	color2 = rgb { 239 221 111 }
 
 	culture_definition = us_ohio_valley_culture
@@ -860,7 +860,7 @@ VDC = {	# VAULT 80
 }
 
 VDE = {	# VAULT 82
-	color = map_VAA
+	color = rgb { 68 126 188 }	# map_VAA nudged (unique colour)
 	color2 = rgb { 239 221 111 }
 
 	culture_definition = us_southern_plains_culture
@@ -869,7 +869,7 @@ VDE = {	# VAULT 82
 }
 
 VDF = {	# VAULT 83
-	color = map_VAA
+	color = rgb { 69 126 188 }	# map_VAA nudged (unique colour)
 	color2 = rgb { 239 221 111 }
 
 	culture_definition = us_southern_plains_culture
@@ -878,7 +878,7 @@ VDF = {	# VAULT 83
 }
 
 VDG = {	# VAULT 84
-	color = map_VAA
+	color = rgb { 70 126 188 }	# map_VAA nudged (unique colour)
 	color2 = rgb { 239 221 111 }
 
 	culture_definition = us_cascadian_culture
@@ -887,7 +887,7 @@ VDG = {	# VAULT 84
 }
 
 VDH = {	# VAULT 85
-	color = map_VAA
+	color = rgb { 71 126 188 }	# map_VAA nudged (unique colour)
 	color2 = rgb { 239 221 111 }
 
 	culture_definition = us_cascadian_culture
@@ -896,7 +896,7 @@ VDH = {	# VAULT 85
 }
 
 VDI = {	# VAULT 86
-	color = map_VAA
+	color = rgb { 72 126 188 }	# map_VAA nudged (unique colour)
 	color2 = rgb { 239 221 111 }
 
 	culture_definition = us_deep_south_culture
@@ -905,7 +905,7 @@ VDI = {	# VAULT 86
 }
 
 VDL = {	# VAULT 89
-	color = map_VAA
+	color = rgb { 68 122 189 }	# map_VAA nudged (unique colour)
 	color2 = rgb { 239 221 111 }
 
 	culture_definition = us_upper_midwest_culture
@@ -914,7 +914,7 @@ VDL = {	# VAULT 89
 }
 
 VDM = {	# VAULT 90
-	color = map_VAA
+	color = rgb { 69 122 189 }	# map_VAA nudged (unique colour)
 	color2 = rgb { 239 221 111 }
 
 	culture_definition = us_deep_south_culture
@@ -923,7 +923,7 @@ VDM = {	# VAULT 90
 }
 
 VDN = {	# VAULT 91
-	color = map_VAA
+	color = rgb { 70 122 189 }	# map_VAA nudged (unique colour)
 	color2 = rgb { 239 221 111 }
 
 	culture_definition = us_southwestern_culture
@@ -932,7 +932,7 @@ VDN = {	# VAULT 91
 }
 
 VDP = {	# VAULT 93
-	color = map_VAA
+	color = rgb { 71 122 189 }	# map_VAA nudged (unique colour)
 	color2 = rgb { 239 221 111 }
 
 	culture_definition = us_northern_plains_culture
@@ -941,7 +941,7 @@ VDP = {	# VAULT 93
 }
 
 VDT = {	# VAULT 97
-	color = map_VAA
+	color = rgb { 72 122 189 }	# map_VAA nudged (unique colour)
 	color2 = rgb { 239 221 111 }
 
 	culture_definition = us_deep_south_culture
@@ -950,7 +950,7 @@ VDT = {	# VAULT 97
 }
 
 VDU = {	# VAULT 98
-	color = map_VAA
+	color = rgb { 68 123 189 }	# map_VAA nudged (unique colour)
 	color2 = rgb { 239 221 111 }
 
 	culture_definition = us_lower_midwest_culture
@@ -959,7 +959,7 @@ VDU = {	# VAULT 98
 }
 
 VDV = {	# VAULT 99
-	color = map_VAA
+	color = rgb { 69 123 189 }	# map_VAA nudged (unique colour)
 	color2 = rgb { 239 221 111 }
 
 	culture_definition = us_great_lakes_culture
@@ -968,7 +968,7 @@ VDV = {	# VAULT 99
 }
 
 VDW = {	# VAULT 100
-	color = map_VAA
+	color = rgb { 70 123 189 }	# map_VAA nudged (unique colour)
 	color2 = rgb { 239 221 111 }
 
 	culture_definition = us_chesapeake_culture
@@ -977,7 +977,7 @@ VDW = {	# VAULT 100
 }
 
 VDY = {	# VAULT 102
-	color = map_VAA
+	color = rgb { 71 123 189 }	# map_VAA nudged (unique colour)
 	color2 = rgb { 239 221 111 }
 
 	culture_definition = us_deep_south_culture
@@ -986,7 +986,7 @@ VDY = {	# VAULT 102
 }
 
 VDZ = {	# VAULT 103
-	color = map_VAA
+	color = rgb { 72 123 189 }	# map_VAA nudged (unique colour)
 	color2 = rgb { 239 221 111 }
 
 	culture_definition = us_mid_atlantic_culture
@@ -995,7 +995,7 @@ VDZ = {	# VAULT 103
 }
 
 VEA = {	# VAULT 104
-	color = map_VAA
+	color = rgb { 68 124 189 }	# map_VAA nudged (unique colour)
 	color2 = rgb { 239 221 111 }
 
 	culture_definition = us_mid_atlantic_south_culture
@@ -1004,7 +1004,7 @@ VEA = {	# VAULT 104
 }
 
 VEB = {	# VAULT 105
-	color = map_VAA
+	color = rgb { 69 124 189 }	# map_VAA nudged (unique colour)
 	color2 = rgb { 239 221 111 }
 
 	culture_definition = us_new_england_culture
@@ -1013,7 +1013,7 @@ VEB = {	# VAULT 105
 }
 
 VED = {	# VAULT 107
-	color = map_VAA
+	color = rgb { 70 124 189 }	# map_VAA nudged (unique colour)
 	color2 = rgb { 239 221 111 }
 
 	culture_definition = us_rocky_mountain_culture
@@ -1022,7 +1022,7 @@ VED = {	# VAULT 107
 }
 
 VEF = {	# VAULT 109
-	color = map_VAA
+	color = rgb { 71 124 189 }	# map_VAA nudged (unique colour)
 	color2 = rgb { 239 221 111 }
 
 	culture_definition = us_gulf_coast_culture
@@ -1031,7 +1031,7 @@ VEF = {	# VAULT 109
 }
 
 VEG = {	# VAULT 110
-	color = map_VAA
+	color = rgb { 72 124 189 }	# map_VAA nudged (unique colour)
 	color2 = rgb { 239 221 111 }
 
 	culture_definition = us_central_florida_culture
@@ -1040,7 +1040,7 @@ VEG = {	# VAULT 110
 }
 
 VEJ = {	# VAULT 113
-	color = map_VAA
+	color = rgb { 68 125 189 }	# map_VAA nudged (unique colour)
 	color2 = rgb { 239 221 111 }
 
 	culture_definition = us_new_england_culture
@@ -1049,7 +1049,7 @@ VEJ = {	# VAULT 113
 }
 
 VEL = {	# VAULT 115
-	color = map_VAA
+	color = rgb { 69 125 189 }	# map_VAA nudged (unique colour)
 	color2 = rgb { 239 221 111 }
 
 	culture_definition = ca_southern_ontario_culture
@@ -1058,7 +1058,7 @@ VEL = {	# VAULT 115
 }
 
 VEM = {	# VAULT 116
-	color = map_VAA
+	color = rgb { 70 125 189 }	# map_VAA nudged (unique colour)
 	color2 = rgb { 239 221 111 }
 
 	culture_definition = mx_baja_california_culture
@@ -1067,7 +1067,7 @@ VEM = {	# VAULT 116
 }
 
 VEN = {	# VAULT 117
-	color = map_VAA
+	color = rgb { 71 125 189 }	# map_VAA nudged (unique colour)
 	color2 = rgb { 239 221 111 }
 
 	culture_definition = us_new_england_culture
@@ -1076,7 +1076,7 @@ VEN = {	# VAULT 117
 }
 
 VEP = {	# VAULT 119
-	color = map_VAA
+	color = rgb { 72 125 189 }	# map_VAA nudged (unique colour)
 	color2 = rgb { 239 221 111 }
 
 	culture_definition = us_mid_atlantic_culture
@@ -1085,7 +1085,7 @@ VEP = {	# VAULT 119
 }
 
 VEQ = {	# VAULT 120
-	color = map_VAA
+	color = rgb { 68 126 189 }	# map_VAA nudged (unique colour)
 	color2 = rgb { 239 221 111 }
 
 	culture_definition = us_new_england_culture
@@ -1094,7 +1094,7 @@ VEQ = {	# VAULT 120
 }
 
 VER = {	# VAULT 121
-	color = map_VAA
+	color = rgb { 69 126 189 }	# map_VAA nudged (unique colour)
 	color2 = rgb { 239 221 111 }
 
 	culture_definition = us_new_england_culture
@@ -1124,7 +1124,7 @@ SHI = {	# SHI
 }
 
 ICH = {	# IMPERIAL CHINA
-	color = map_SHI
+	color = rgb { 240 28 37 }	# map_SHI nudged (unique colour)
 	color2 = rgb { 238 28 37 }
 
 	culture_definition = yan_culture
@@ -1133,7 +1133,7 @@ ICH = {	# IMPERIAL CHINA
 }
 
 CCP = {	# COMMUNIST CHINA
-	color = map_SHI
+	color = rgb { 236 28 37 }	# map_SHI nudged (unique colour)
 	color2 = rgb { 238 28 37 }
 
 	culture_definition = kejia_culture

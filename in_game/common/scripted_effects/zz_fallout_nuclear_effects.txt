@@ -7,10 +7,15 @@ fallout_nuclear_start_plant_effect = {
 	if = {
 		limit = { exists = location:shawmut }
 		location:shawmut = {
-			change_building_level_in_location = {	# 2026-12-11: was construct_building (only STARTS a construction)
-				building = building_type:fo_nuclear_power_plant
-				value = 1
-				owner = owner
+			fo_give_site_to_us_army_effect = yes	# 2026-12-11 (user): every plant must exist at game start
+			if = {
+				# 2026-12-11 error.log: owner = owner on unowned land -> "Field: owner ... Type: none"; a building needs an owner
+				limit = { has_owner = yes }
+				change_building_level_in_location = {	# 2026-12-11: was construct_building (only STARTS a construction)
+					building = building_type:fo_nuclear_power_plant
+					value = 1
+					owner = owner
+				}
 			}
 		}
 	}
@@ -18,10 +23,15 @@ fallout_nuclear_start_plant_effect = {
 	if = {
 		limit = { exists = location:pohoko_ikkatee }
 		location:pohoko_ikkatee = {
-			change_building_level_in_location = {	# 2026-12-11: was construct_building (only STARTS a construction)
-				building = building_type:fo_nuclear_power_plant
-				value = 1
-				owner = owner
+			fo_give_site_to_us_army_effect = yes	# 2026-12-11 (user): every plant must exist at game start
+			if = {
+				# 2026-12-11 error.log: owner = owner on unowned land -> "Field: owner ... Type: none"; a building needs an owner
+				limit = { has_owner = yes }
+				change_building_level_in_location = {	# 2026-12-11: was construct_building (only STARTS a construction)
+					building = building_type:fo_nuclear_power_plant
+					value = 1
+					owner = owner
+				}
 			}
 		}
 	}
@@ -29,10 +39,15 @@ fallout_nuclear_start_plant_effect = {
 	if = {
 		limit = { exists = location:chochenyo }
 		location:chochenyo = {
-			change_building_level_in_location = {	# 2026-12-11: was construct_building (only STARTS a construction)
-				building = building_type:fo_nuclear_power_plant
-				value = 1
-				owner = owner
+			fo_give_site_to_us_army_effect = yes	# 2026-12-11 (user): every plant must exist at game start
+			if = {
+				# 2026-12-11 error.log: owner = owner on unowned land -> "Field: owner ... Type: none"; a building needs an owner
+				limit = { has_owner = yes }
+				change_building_level_in_location = {	# 2026-12-11: was construct_building (only STARTS a construction)
+					building = building_type:fo_nuclear_power_plant
+					value = 1
+					owner = owner
+				}
 			}
 		}
 	}
@@ -40,10 +55,15 @@ fallout_nuclear_start_plant_effect = {
 	if = {
 		limit = { exists = location:waupecan }
 		location:waupecan = {
-			change_building_level_in_location = {	# 2026-12-11: was construct_building (only STARTS a construction)
-				building = building_type:fo_nuclear_power_plant
-				value = 1
-				owner = owner
+			fo_give_site_to_us_army_effect = yes	# 2026-12-11 (user): every plant must exist at game start
+			if = {
+				# 2026-12-11 error.log: owner = owner on unowned land -> "Field: owner ... Type: none"; a building needs an owner
+				limit = { has_owner = yes }
+				change_building_level_in_location = {	# 2026-12-11: was construct_building (only STARTS a construction)
+					building = building_type:fo_nuclear_power_plant
+					value = 1
+					owner = owner
+				}
 			}
 		}
 	}
@@ -51,10 +71,15 @@ fallout_nuclear_start_plant_effect = {
 	if = {
 		limit = { exists = location:pontoosuck }
 		location:pontoosuck = {
-			change_building_level_in_location = {	# 2026-12-11: was construct_building (only STARTS a construction)
-				building = building_type:fo_nuclear_power_plant
-				value = 1
-				owner = owner
+			fo_give_site_to_us_army_effect = yes	# 2026-12-11 (user): every plant must exist at game start
+			if = {
+				# 2026-12-11 error.log: owner = owner on unowned land -> "Field: owner ... Type: none"; a building needs an owner
+				limit = { has_owner = yes }
+				change_building_level_in_location = {	# 2026-12-11: was construct_building (only STARTS a construction)
+					building = building_type:fo_nuclear_power_plant
+					value = 1
+					owner = owner
+				}
 			}
 		}
 	}
@@ -62,10 +87,15 @@ fallout_nuclear_start_plant_effect = {
 	if = {
 		limit = { exists = location:nochpeem }
 		location:nochpeem = {
-			change_building_level_in_location = {	# 2026-12-11: was construct_building (only STARTS a construction)
-				building = building_type:fo_nuclear_power_plant
-				value = 1
-				owner = owner
+			fo_give_site_to_us_army_effect = yes	# 2026-12-11 (user): every plant must exist at game start
+			if = {
+				# 2026-12-11 error.log: owner = owner on unowned land -> "Field: owner ... Type: none"; a building needs an owner
+				limit = { has_owner = yes }
+				change_building_level_in_location = {	# 2026-12-11: was construct_building (only STARTS a construction)
+					building = building_type:fo_nuclear_power_plant
+					value = 1
+					owner = owner
+				}
 			}
 		}
 	}
@@ -73,10 +103,15 @@ fallout_nuclear_start_plant_effect = {
 	if = {
 		limit = { exists = location:giwitatigweiasibi }
 		location:giwitatigweiasibi = {
-			change_building_level_in_location = {	# 2026-12-11: was construct_building (only STARTS a construction)
-				building = building_type:fo_nuclear_power_plant
-				value = 1
-				owner = owner
+			fo_give_site_to_us_army_effect = yes	# 2026-12-11 (user): every plant must exist at game start
+			if = {
+				# 2026-12-11 error.log: owner = owner on unowned land -> "Field: owner ... Type: none"; a building needs an owner
+				limit = { has_owner = yes }
+				change_building_level_in_location = {	# 2026-12-11: was construct_building (only STARTS a construction)
+					building = building_type:fo_nuclear_power_plant
+					value = 1
+					owner = owner
+				}
 			}
 		}
 	}
@@ -84,10 +119,15 @@ fallout_nuclear_start_plant_effect = {
 	if = {
 		limit = { exists = location:nichabau }
 		location:nichabau = {
-			change_building_level_in_location = {	# 2026-12-11: was construct_building (only STARTS a construction)
-				building = building_type:fo_nuclear_power_plant
-				value = 1
-				owner = owner
+			fo_give_site_to_us_army_effect = yes	# 2026-12-11 (user): every plant must exist at game start
+			if = {
+				# 2026-12-11 error.log: owner = owner on unowned land -> "Field: owner ... Type: none"; a building needs an owner
+				limit = { has_owner = yes }
+				change_building_level_in_location = {	# 2026-12-11: was construct_building (only STARTS a construction)
+					building = building_type:fo_nuclear_power_plant
+					value = 1
+					owner = owner
+				}
 			}
 		}
 	}
@@ -95,10 +135,15 @@ fallout_nuclear_start_plant_effect = {
 	if = {
 		limit = { exists = location:humbokado }
 		location:humbokado = {
-			change_building_level_in_location = {	# 2026-12-11: was construct_building (only STARTS a construction)
-				building = building_type:fo_nuclear_power_plant
-				value = 1
-				owner = owner
+			fo_give_site_to_us_army_effect = yes	# 2026-12-11 (user): every plant must exist at game start
+			if = {
+				# 2026-12-11 error.log: owner = owner on unowned land -> "Field: owner ... Type: none"; a building needs an owner
+				limit = { has_owner = yes }
+				change_building_level_in_location = {	# 2026-12-11: was construct_building (only STARTS a construction)
+					building = building_type:fo_nuclear_power_plant
+					value = 1
+					owner = owner
+				}
 			}
 		}
 	}
@@ -106,12 +151,18 @@ fallout_nuclear_start_plant_effect = {
 	if = {
 		limit = { exists = location:moneton }
 		location:moneton = {
-			change_building_level_in_location = {	# 2026-12-11: was construct_building (only STARTS a construction)
-				building = building_type:fo_nuclear_power_plant
-				value = 1
-				owner = owner
+			fo_give_site_to_us_army_effect = yes	# 2026-12-11 (user): every plant must exist at game start
+			if = {
+				# 2026-12-11 error.log: owner = owner on unowned land -> "Field: owner ... Type: none"; a building needs an owner
+				limit = { has_owner = yes }
+				change_building_level_in_location = {	# 2026-12-11: was construct_building (only STARTS a construction)
+					building = building_type:fo_nuclear_power_plant
+					value = 1
+					owner = owner
+				}
 			}
 		}
 	}
 	debug_log = "FALLOUT DEBUG: pre-war nuclear plants placed"
 }
+

@@ -200,7 +200,7 @@ hanseatic_town_hall = {
 	expensive = yes
 	
 	location_potential = {
-		this = c:HSA.capital
+		c:HSA ?= { capital = prev }	# 2026-12-11 no Hansa in 2078 (was c:HSA ?= { capital = prev }	# 2026-12-11 no Hansa in 2078 (was this = c:HSA.capital))
 	}
 
 	country_potential = {
@@ -1689,7 +1689,7 @@ pomor_outpost = {
 	max_levels = rural_building_cap
 	
 	employment_size = tiny_rural_peasant_enhance_employment
-	category = consumer_goods_category
+	category = rgo_enhancement_category
 	
 	rural_settlement = yes
 	build_time = rural_build_time
@@ -6416,7 +6416,7 @@ hsa_burgtor = {
 				culture = {
 					any_culture_group = {
 						any_culture_in_culture_group = {
-							this = c:HSA.culture
+							c:HSA ?= { culture = prev }	# 2026-12-11 no Hansa in 2078 (was c:HSA ?= { culture = prev }	# 2026-12-11 no Hansa in 2078 (was this = c:HSA.culture))
 						}
 					}
 				}
@@ -6433,7 +6433,7 @@ hsa_burgtor = {
 					any_culture_group = {
 						NOT = {
 							any_culture_in_culture_group = {
-								this = c:HSA.culture
+								c:HSA ?= { culture = prev }	# 2026-12-11 no Hansa in 2078 (was c:HSA ?= { culture = prev }	# 2026-12-11 no Hansa in 2078 (was this = c:HSA.culture))
 							}
 						}
 					}

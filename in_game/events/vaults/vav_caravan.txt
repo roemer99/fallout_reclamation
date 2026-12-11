@@ -14,6 +14,7 @@
 # Your turn
 vav_caravan.1 = {
 	type = country_event
+	outcome = neutral	# 2026-12-11 error.log "missing an outcome"
 	title = vav_caravan.1.title
 	desc = vav_caravan.1.desc
 	hide_portraits = yes
@@ -52,6 +53,7 @@ vav_caravan.1 = {
 # Win
 vav_caravan.2 = {
 	type = country_event
+	outcome = neutral	# 2026-12-11 error.log "missing an outcome"
 	title = vav_caravan.2.title
 	desc = vav_caravan.2.desc
 	hide_portraits = yes
@@ -74,6 +76,7 @@ vav_caravan.2 = {
 # Lose
 vav_caravan.3 = {
 	type = country_event
+	outcome = neutral	# 2026-12-11 error.log "missing an outcome"
 	title = vav_caravan.3.title
 	desc = vav_caravan.3.desc
 	hide_portraits = yes
@@ -96,6 +99,7 @@ vav_caravan.3 = {
 # Draw
 vav_caravan.4 = {
 	type = country_event
+	outcome = neutral	# 2026-12-11 error.log "missing an outcome"
 	title = vav_caravan.4.title
 	desc = vav_caravan.4.desc
 	hide_portraits = yes

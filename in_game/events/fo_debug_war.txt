@@ -12,6 +12,7 @@
 
 fo_debug_war.1 = {
 	type = country_event
+	outcome = neutral	# 2026-12-11 error.log "missing an outcome"
 	title = fo_debug_war.1.title
 	desc = fo_debug_war.1.desc
 	hide_portraits = yes
