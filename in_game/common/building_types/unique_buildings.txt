@@ -1087,9 +1087,7 @@ seat_of_cardinal = {
 	}
 
 	can_destroy = {
-		situation:western_schism = {
-			situation_is_active = no
-		}
+		always = yes	# no Western Schism (situation removed)
 	}
 
 	on_built = {

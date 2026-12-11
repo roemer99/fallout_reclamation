@@ -26,12 +26,23 @@ weather_monthly_pulse = {
 	on_actions = {
 		fallout_radiation_monthly_pulse
 		fallout_house_life_support_pulse
+		fallout_raider_spawn_pulse
+	}
+}
+
+# Global, monthly: raider gangs appear at random in the first 25 years (2026-12-11, _docs/raiders.md,
+# scripted_effects/fallout_raider_effects.txt)
+fallout_raider_spawn_pulse = {
+	effect = {
+		fo_raider_spawn_pulse_effect = yes
 	}
 }
 
 # root = none (global), fires once when a new game starts
 fallout_on_game_start = {
 	effect = {
+		# never runs inside: silences the load-time variable check (_work/error_log/make_variable_anchor.py)
+		fo_variable_anchor_effect = yes
 		# Mr. House: life-support chamber = immortal
 		fallout_house_life_support_effect = yes
 		# Mr. House: his portrait is the Lucky 38 terminal -> GUI CRT flicker overlay (in_game/gui/shared/portraits.gui)
@@ -43,6 +54,8 @@ fallout_on_game_start = {
 		# Situation (common/situations/): Vault Management (only Vaults see it)
 		# Radiation is a disaster now (common/disasters/radiation_contamination.txt)
 		activate_situation = situation:vault_management
+		# The Raider Years (2026-12-11, _docs/raiders.md): 25 years, raiders spawn only while it runs
+		activate_situation = situation:fo_raider_years
 
 		# DEBUG (remove when the situations work): results appear in logs/debug.log as "FALLOUT DEBUG"
 		debug_log = "FALLOUT DEBUG: on_game_start ran, situations activated"

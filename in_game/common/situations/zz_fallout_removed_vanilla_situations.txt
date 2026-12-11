@@ -1,0 +1,250 @@
+﻿# FALLOUT RECLAMATION (2026-12-11): empty stand-ins for the vanilla situations.
+# replace_paths common/situations removed them, but hundreds of vanilla scripts (country interactions, casus belli,
+# alliances, AI expansion, peace treaties ...) still read situation:<key> -> ~5000 runtime errors in 13 s
+# ("Failed to fetch key for link 'situation'", "is_situation_active ... Type: none/any").
+# With these keys the links resolve again; the stand-ins can never start, are invisible and end at once if a
+# vanilla effect activates one (activate_situation in flavor_tim.txt).
+# Do NOT give them content - the real Fallout situations are fo_raider_years.txt and vault_management.txt.
+
+black_death = {
+	monthly_spawn_chance = { value = 0 }
+	can_start = { always = no }
+	can_end = { always = yes }
+	outcome = {
+		name = "fo_situation_removed"
+		trigger = { always = yes }
+	}
+	visible = { always = no }
+}
+
+colonial_revolution = {
+	monthly_spawn_chance = { value = 0 }
+	can_start = { always = no }
+	can_end = { always = yes }
+	outcome = {
+		name = "fo_situation_removed"
+		trigger = { always = yes }
+	}
+	visible = { always = no }
+}
+
+columbian_exchange = {
+	monthly_spawn_chance = { value = 0 }
+	can_start = { always = no }
+	can_end = { always = yes }
+	outcome = {
+		name = "fo_situation_removed"
+		trigger = { always = yes }
+	}
+	visible = { always = no }
+}
+
+council_of_trent = {
+	monthly_spawn_chance = { value = 0 }
+	can_start = { always = no }
+	can_end = { always = yes }
+	outcome = {
+		name = "fo_situation_removed"
+		trigger = { always = yes }
+	}
+	visible = { always = no }
+}
+
+fall_of_delhi = {
+	monthly_spawn_chance = { value = 0 }
+	can_start = { always = no }
+	can_end = { always = yes }
+	outcome = {
+		name = "fo_situation_removed"
+		trigger = { always = yes }
+	}
+	visible = { always = no }
+}
+
+golden_age_of_piracy = {
+	monthly_spawn_chance = { value = 0 }
+	can_start = { always = no }
+	can_end = { always = yes }
+	outcome = {
+		name = "fo_situation_removed"
+		trigger = { always = yes }
+	}
+	visible = { always = no }
+}
+
+great_pestilence = {
+	monthly_spawn_chance = { value = 0 }
+	can_start = { always = no }
+	can_end = { always = yes }
+	outcome = {
+		name = "fo_situation_removed"
+		trigger = { always = yes }
+	}
+	visible = { always = no }
+}
+
+guelphs_and_ghibellines = {
+	monthly_spawn_chance = { value = 0 }
+	can_start = { always = no }
+	can_end = { always = yes }
+	outcome = {
+		name = "fo_situation_removed"
+		trigger = { always = yes }
+	}
+	visible = { always = no }
+}
+
+hundred_years_war = {
+	monthly_spawn_chance = { value = 0 }
+	can_start = { always = no }
+	can_end = { always = yes }
+	outcome = {
+		name = "fo_situation_removed"
+		trigger = { always = yes }
+	}
+	visible = { always = no }
+}
+
+hussite_wars = {
+	monthly_spawn_chance = { value = 0 }
+	can_start = { always = no }
+	can_end = { always = yes }
+	outcome = {
+		name = "fo_situation_removed"
+		trigger = { always = yes }
+	}
+	visible = { always = no }
+}
+
+italian_wars = {
+	monthly_spawn_chance = { value = 0 }
+	can_start = { always = no }
+	can_end = { always = yes }
+	outcome = {
+		name = "fo_situation_removed"
+		trigger = { always = yes }
+	}
+	visible = { always = no }
+}
+
+little_ice_age = {
+	monthly_spawn_chance = { value = 0 }
+	can_start = { always = no }
+	can_end = { always = yes }
+	outcome = {
+		name = "fo_situation_removed"
+		trigger = { always = yes }
+	}
+	visible = { always = no }
+}
+
+nanbokuchou = {
+	monthly_spawn_chance = { value = 0 }
+	can_start = { always = no }
+	can_end = { always = yes }
+	outcome = {
+		name = "fo_situation_removed"
+		trigger = { always = yes }
+	}
+	visible = { always = no }
+}
+
+red_turban_rebellions = {
+	monthly_spawn_chance = { value = 0 }
+	can_start = { always = no }
+	can_end = { always = yes }
+	outcome = {
+		name = "fo_situation_removed"
+		trigger = { always = yes }
+	}
+	visible = { always = no }
+}
+
+reformation = {
+	monthly_spawn_chance = { value = 0 }
+	can_start = { always = no }
+	can_end = { always = yes }
+	outcome = {
+		name = "fo_situation_removed"
+		trigger = { always = yes }
+	}
+	visible = { always = no }
+}
+
+rise_of_the_ottomans = {
+	monthly_spawn_chance = { value = 0 }
+	can_start = { always = no }
+	can_end = { always = yes }
+	outcome = {
+		name = "fo_situation_removed"
+		trigger = { always = yes }
+	}
+	visible = { always = no }
+}
+
+rise_of_timur = {
+	monthly_spawn_chance = { value = 0 }
+	can_start = { always = no }
+	can_end = { always = yes }
+	outcome = {
+		name = "fo_situation_removed"
+		trigger = { always = yes }
+	}
+	visible = { always = no }
+}
+
+sengoku = {
+	monthly_spawn_chance = { value = 0 }
+	can_start = { always = no }
+	can_end = { always = yes }
+	outcome = {
+		name = "fo_situation_removed"
+		trigger = { always = yes }
+	}
+	visible = { always = no }
+}
+
+the_revolution = {
+	monthly_spawn_chance = { value = 0 }
+	can_start = { always = no }
+	can_end = { always = yes }
+	outcome = {
+		name = "fo_situation_removed"
+		trigger = { always = yes }
+	}
+	visible = { always = no }
+}
+
+treaty_of_tordesillas = {
+	monthly_spawn_chance = { value = 0 }
+	can_start = { always = no }
+	can_end = { always = yes }
+	outcome = {
+		name = "fo_situation_removed"
+		trigger = { always = yes }
+	}
+	visible = { always = no }
+}
+
+war_of_religions = {
+	monthly_spawn_chance = { value = 0 }
+	can_start = { always = no }
+	can_end = { always = yes }
+	outcome = {
+		name = "fo_situation_removed"
+		trigger = { always = yes }
+	}
+	visible = { always = no }
+}
+
+western_schism = {
+	monthly_spawn_chance = { value = 0 }
+	can_start = { always = no }
+	can_end = { always = yes }
+	outcome = {
+		name = "fo_situation_removed"
+		trigger = { always = yes }
+	}
+	visible = { always = no }
+}
+

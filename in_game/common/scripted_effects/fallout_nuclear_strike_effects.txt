@@ -17,9 +17,12 @@
 # -----------------------------------------------------------------------------
 fallout_nuclear_place_silo_effect = {
 	set_variable = fo_silo_site
-	construct_building = {
-		building_type = building_type:fo_missile_silo
-		instant = yes
+	# 2026-12-11: construct_building only STARTS a construction (user saw them being built at game start);
+	# change_building_level_in_location places the finished building at once (proven by the raider hideout)
+	change_building_level_in_location = {
+		building = building_type:fo_missile_silo
+		value = 1
+		owner = owner
 	}
 	set_variable = { name = fo_warheads value = $WARHEADS$ }
 }
@@ -54,9 +57,12 @@ fallout_nuclear_strike_effect = {
 				limit = { has_building_with_at_least_one_level = fo_missile_silo }
 				set_variable = fo_silo_launched
 				destroy_building = "building(building_type:fo_missile_silo|owner)"
-				construct_building = {
-					building_type = building_type:fo_missile_silo_open
-					instant = yes
+				# 2026-12-11: construct_building only STARTS a construction (user saw them being built at game start);
+				# change_building_level_in_location places the finished building at once (proven by the raider hideout)
+				change_building_level_in_location = {
+					building = building_type:fo_missile_silo_open
+					value = 1
+					owner = owner
 				}
 			}
 		}

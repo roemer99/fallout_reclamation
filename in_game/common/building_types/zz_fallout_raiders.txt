@@ -1,0 +1,252 @@
+# FALLOUT RECLAMATION - Raider gangs (building-based countries), 2026-12-11, _docs/raiders.md
+# A raider gang is a BUILDING-BASED country (country_type = building, like vanilla clans / banks / Tortuga pirates):
+# it owns no land, only these foreign buildings inside ONE province (its home province, country variable
+# fo_raider_province, set when the gang spawns: scripted_effects/fallout_raider_effects.txt).
+#   raider_hideout   start building, only placed by the spawn effect (never buildable)
+#   scrap_armory     needs the hideout
+#   ambush_post      needs the hideout
+#   raider_stockade  last building, needs scrap_armory + ambush_post
+# Template: vanilla pirate_buildings.txt / yamashiro (foreign buildings with gold/manpower to the building owner).
+# Building owner in allow = scope:actor. Icons: main_menu/gfx/interface/icons/buildings/<key>.dds (copies of vanilla icons).
+
+raider_hideout = {
+	audio_tier = 1
+	is_special = yes
+	is_foreign = yes
+	stronger_power_projection = no
+	need_good_relation = no
+	pop_type = soldiers
+	max_levels = 1
+
+	category = military_category
+	employment_size = 0.01
+
+	rural_settlement = yes
+	town = yes
+	city = yes
+	megalopolis = yes
+
+	country_potential = {
+		has_variable = fo_raider
+	}
+	# Only the spawn effect places it (the location gets fo_raider_spawn_site right before)
+	location_potential = {
+		has_variable = fo_raider_spawn_site
+	}
+
+	build_time = soldier_building
+
+	unique_production_methods = {
+		raider_hideout_upkeep = {
+			icon_type = building_type
+			icon = raider_hideout
+			tools = 0.005
+			category = building_maintenance
+		}
+	}
+
+	# The owner of the land loses control while the gang sits here (user: "verliert trotzdem die Kontrolle")
+	modifier = {
+		local_max_control = -0.5
+		local_monthly_control = -0.01
+		manpower_to_building_owner = 0.003
+		gold_to_building_owner = 1
+	}
+}
+
+scrap_armory = {
+	audio_tier = 1
+	is_foreign = yes
+	stronger_power_projection = no
+	need_good_relation = no
+	pop_type = soldiers
+	max_levels = 1
+
+	category = military_category
+	employment_size = 0.01
+
+	rural_settlement = yes
+	town = yes
+	city = yes
+	megalopolis = yes
+
+	country_potential = {
+		has_variable = fo_raider
+		country_type = building
+	}
+
+	allow = {
+		fo_raider_location_in_home_province = yes
+		custom_tooltip = {
+			text = fo_raider_needs_hideout_tt
+			scope:actor = { fo_raider_has_building = { type = raider_hideout } }
+		}
+	}
+
+	build_time = soldier_building
+
+	unique_production_methods = {
+		scrap_armory_upkeep = {
+			icon_type = building_type
+			icon = scrap_armory
+			tools = 0.01
+			category = building_maintenance
+		}
+	}
+
+	modifier = {
+		local_max_control = -0.1
+		manpower_to_building_owner = 0.005
+		gold_to_building_owner = 0.5
+	}
+}
+
+ambush_post = {
+	audio_tier = 1
+	is_foreign = yes
+	stronger_power_projection = no
+	need_good_relation = no
+	pop_type = soldiers
+	max_levels = 1
+
+	category = military_category
+	employment_size = 0.01
+
+	rural_settlement = yes
+	town = yes
+	city = yes
+	megalopolis = yes
+
+	country_potential = {
+		has_variable = fo_raider
+		country_type = building
+	}
+
+	allow = {
+		fo_raider_location_in_home_province = yes
+		custom_tooltip = {
+			text = fo_raider_needs_hideout_tt
+			scope:actor = { fo_raider_has_building = { type = raider_hideout } }
+		}
+	}
+
+	build_time = soldier_building
+
+	unique_production_methods = {
+		ambush_post_upkeep = {
+			icon_type = building_type
+			icon = ambush_post
+			tools = 0.005
+			category = building_maintenance
+		}
+	}
+
+	# Raids from here bring more loot (fo_raider_loot_value)
+	modifier = {
+		local_max_control = -0.1
+		local_defensive = 0.1
+		gold_to_building_owner = 1
+	}
+}
+
+raider_stockade = {
+	audio_tier = 2
+	is_foreign = yes
+	stronger_power_projection = no
+	need_good_relation = no
+	pop_type = soldiers
+	max_levels = 1
+
+	category = defense_category
+	employment_size = 0.01
+
+	rural_settlement = yes
+	town = yes
+	city = yes
+	megalopolis = yes
+
+	country_potential = {
+		has_variable = fo_raider
+		country_type = building
+	}
+
+	allow = {
+		fo_raider_location_in_home_province = yes
+		custom_tooltip = {
+			text = fo_raider_needs_armory_and_ambush_tt
+			scope:actor = {
+				fo_raider_has_building = { type = scrap_armory }
+				fo_raider_has_building = { type = ambush_post }
+			}
+		}
+	}
+
+	build_time = soldier_building
+
+	unique_production_methods = {
+		raider_stockade_upkeep = {
+			icon_type = building_type
+			icon = raider_stockade
+			tools = 0.01
+			category = building_maintenance
+		}
+	}
+
+	modifier = {
+		local_max_control = -0.2
+		local_defensive = 0.25
+		local_garrison_size = 0.1
+		manpower_to_building_owner = 0.005
+		gold_to_building_owner = 1
+	}
+}
+
+# v10 (user 2026-12-11): outside the home province a gang may only have ONE building per province - a small
+# forward camp. Only in a province next to the home province, at most 2 per gang (fo_raider_outpost_location_ok).
+# Raids also start from here (neighbouring provinces of an outpost are in raid range). Map model = camp stage 1.
+raider_outpost = {
+	audio_tier = 1
+	is_foreign = yes
+	stronger_power_projection = no
+	need_good_relation = no
+	pop_type = soldiers
+	max_levels = 1
+
+	category = military_category
+	employment_size = 0.01
+
+	rural_settlement = yes
+	town = yes
+	city = yes
+	megalopolis = yes
+
+	country_potential = {
+		has_variable = fo_raider
+		country_type = building
+	}
+
+	location_potential = {
+		NOT = { fo_is_vault_location = yes }
+	}
+
+	allow = {
+		fo_raider_outpost_location_ok = yes
+	}
+
+	build_time = soldier_building
+
+	unique_production_methods = {
+		raider_outpost_upkeep = {
+			icon_type = building_type
+			icon = raider_outpost
+			tools = 0.005
+			category = building_maintenance
+		}
+	}
+
+	modifier = {
+		local_max_control = -0.15
+		local_monthly_control = -0.005
+		gold_to_building_owner = 0.5
+	}
+}

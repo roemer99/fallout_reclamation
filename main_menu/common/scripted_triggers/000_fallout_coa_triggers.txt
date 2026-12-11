@@ -19,6 +19,7 @@
 
 coa_def_USA_stars_14 = {
 	scope:actor ?= {
+		scope_type = country	# dynasty CoAs pass a dynasty as actor -> 'tag' errors (2026-12-11)
 		fo_coa_is_vault = yes	# was culture = vaultian (2026-12-06)
 	}
 }

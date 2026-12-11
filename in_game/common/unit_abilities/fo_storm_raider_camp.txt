@@ -1,0 +1,55 @@
+# FALLOUT RECLAMATION - v10 2026-12-11 (user: "Armeen anderer Laender sollen, wenn diese auf einer Provinz mit einem
+# Lager stehen, dieses angreifen und zerstoeren koennen"). Template: vanilla unit_abilities/raid_clan_holdings.txt.
+# Button on every army that stands in a province with a raider camp (hideout or outpost of a gang that has not
+# settled). The fight is scripted (no war with the gang needed): scripted_effects/fallout_raider_effects.txt
+# fo_raider_storm_camp_effect. The AI uses it too (ai_will_do) when one of its armies stands there.
+# Icon: main_menu/gfx/interface/icons/unit_ability/fo_storm_raider_camp.dds (copy of vanilla raid_clan_holdings).
+
+fo_storm_raider_camp = {
+	toggle = no
+	army_only = yes
+	map = yes
+	duration = 30	# the army is busy for a month after the assault (morale malus below)
+	cancel_on_combat = yes
+
+	hidden = {
+		OR = {
+			owner = { fo_is_raider = yes }
+			NOT = { unit_location = { fo_raider_camp_in_province = yes } }
+		}
+	}
+
+	allow = {
+		is_army = yes
+		has_prisoners = no
+		in_combat = no
+		is_moving = no
+		is_exiled = no
+		in_siege = no
+		custom_tooltip = {
+			text = fo_storm_raider_camp_target_tt
+			unit_location = { fo_raider_camp_in_province = yes }
+		}
+	}
+
+	finished_when = {
+		OR = {
+			in_combat = yes
+			is_moving = yes
+			is_exiled = yes
+			in_siege = yes
+		}
+	}
+
+	modifier = {
+		land_morale_modifier = -0.25
+	}
+
+	start_effect = {
+		fo_raider_storm_camp_effect = yes
+	}
+
+	ai_will_do = {
+		add = 100
+	}
+}

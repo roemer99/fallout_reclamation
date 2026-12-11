@@ -1,0 +1,124 @@
+﻿# FALLOUT RECLAMATION - Raider gangs (2026-12-11, _docs/raiders.md)
+
+# Gold a gang has to pay to settle and found its country (decision fo_raider_settle_decision).
+# Income: hideout +1/month, armory +0.5, ambush post +1, stockade +1, raids 15-35 (x1.5 ambush post, x1.25 stockade)
+# every 6 months, start gold 30-60 -> v2 2026-12-11: 100 (was 250) so a gang settles after ~1 year (Commonwealths fall in ~3-5 years).
+fo_raider_settle_cost = {
+	value = 500	# v10 user 2026-12-11: 500 (was 100). Gangs first build up their camp, outposts and army.
+}
+
+# v10 (user 2026-12-11 "Bau KI"): what the AI gang pays for its buildings (fo_raider_ai_build_effect) and regiments.
+# Max. 2 outposts per gang: literal in scripted_triggers fo_raider_outpost_location_ok.
+fo_raider_cost_scrap_armory = { value = 40 }
+fo_raider_cost_ambush_post = { value = 40 }
+fo_raider_cost_raider_stockade = { value = 80 }
+fo_raider_cost_raider_outpost = { value = 30 }
+fo_raider_cost_regiment = { value = 15 }
+
+# v10 root = gang: how many regiments the gang wants: 2, +1 with a scrap armory, +1 with a stockade
+fo_raider_army_target = {
+	value = 2
+	if = {
+		limit = { fo_raider_has_building = { type = scrap_armory } }
+		add = 1
+	}
+	if = {
+		limit = { fo_raider_has_building = { type = raider_stockade } }
+		add = 1
+	}
+}
+
+# =============================================================================
+# v9 (user 2026-12-11): chance per MONTH that a new gang appears in THIS location (root = location), as a
+# fraction 0-1, for the situation map tooltip (common/situations/fo_raider_years.txt). Mirrors
+# fo_raider_spawn_pulse_effect: chance of the spawn x 1 / number of locations it picks from (global/country
+# variables counted by fo_raider_update_spawn_pools_effect).
+# =============================================================================
+# Commonwealth land, first 4 years: 70 % a month per Commonwealth, one of its eligible locations
+fo_raider_spawn_chance_cw = {
+	value = 0
+	if = {
+		limit = {
+			current_date < 2082.1.1
+			fo_raider_spawn_location_ok = yes
+			owner ?= { fo_raider_years_threatened = yes has_variable = fo_rsp_cw }
+		}
+		add = 0.7
+		divide = { value = owner.var:fo_rsp_cw min = 1 }
+	}
+}
+
+# Low control anywhere: 50 % a month, 80 % of the picks in America, 20 % anywhere in the world
+fo_raider_spawn_chance_low_control = {
+	value = 0
+	if = {
+		limit = {
+			fo_raider_spawn_location_ok = yes
+			has_global_variable = fo_rsp_world
+		}
+		add = {
+			value = 0.1
+			divide = { value = global_var:fo_rsp_world min = 1 }
+		}
+		if = {
+			limit = { continent = continent:america }
+			add = {
+				value = 0.4
+				divide = { value = global_var:fo_rsp_am min = 1 }
+			}
+		}
+	}
+}
+
+# Unowned land: one gang every month, 85 % of the picks in America, 15 % anywhere in the world
+fo_raider_spawn_chance_unowned = {
+	value = 0
+	if = {
+		limit = {
+			fo_raider_unowned_spawn_location_ok = yes
+			has_global_variable = fo_rsu_world
+		}
+		add = {
+			value = 0.15
+			divide = { value = global_var:fo_rsu_world min = 1 }
+		}
+		if = {
+			limit = { continent = continent:america }
+			add = {
+				value = 0.85
+				divide = { value = global_var:fo_rsu_am min = 1 }
+			}
+		}
+	}
+}
+
+fo_raider_spawn_chance_month = {
+	value = fo_raider_spawn_chance_cw
+	add = fo_raider_spawn_chance_low_control
+	add = fo_raider_spawn_chance_unowned
+	max = 1
+}
+
+# chance within a year = 1 - (1 - p)^12
+fo_raider_spawn_chance_no_month = {
+	value = 1
+	subtract = fo_raider_spawn_chance_month
+}
+fo_raider_spawn_chance_year = {
+	value = 1
+	subtract = {
+		value = fo_raider_spawn_chance_no_month
+		multiply = fo_raider_spawn_chance_no_month
+		multiply = fo_raider_spawn_chance_no_month
+		multiply = fo_raider_spawn_chance_no_month
+		multiply = fo_raider_spawn_chance_no_month
+		multiply = fo_raider_spawn_chance_no_month
+		multiply = fo_raider_spawn_chance_no_month
+		multiply = fo_raider_spawn_chance_no_month
+		multiply = fo_raider_spawn_chance_no_month
+		multiply = fo_raider_spawn_chance_no_month
+		multiply = fo_raider_spawn_chance_no_month
+		multiply = fo_raider_spawn_chance_no_month
+	}
+}
+

@@ -1,0 +1,1025 @@
+﻿# FALLOUT RECLAMATION - Raider gangs (building-based countries), 2026-12-11, _docs/raiders.md
+# User request:
+#  - gangs appear at random in places with little control, ONLY in the first 25 years (start 2078.1.1 -> until 2103.1.1)
+#  - building-based, limited to their own province; buildings raider_hideout (start), scrap_armory, ambush_post,
+#    raider_stockade (last) - building_types/zz_fallout_raiders.txt
+#  - enough wealth -> they settle and found the country in their province after paying the cost (decision)
+#  - appearing on owned land: the owner loses control anyway + gets an event (fo_raiders.1)
+#  - they can always raid neighbouring provinces for some money (decision)
+#  - name, flag, colour random (fo_raider_random_identity_effect, GENERATED: fallout_raider_identity_effects.txt)
+# Pattern for the country: vanilla qa_debug.29 (pirates at Tortuga) / flavor_GEN.46 (Bank of Saint George):
+# create_building_country_in_location + change_building_level_in_location with owner = the new country.
+
+# Global, monthly (on_action weather_monthly_pulse -> fallout_raider_spawn_pulse)
+fo_raider_spawn_pulse_effect = {
+	# v9: count the spawn pools first (situation map tooltip shows the chance per location from these numbers)
+	if = {
+		limit = { is_situation_active = situation:fo_raider_years }
+		fo_raider_update_spawn_pools_effect = yes
+	}
+	if = {
+		limit = {
+			# v8 (user 2026-12-11): raiders spawn only during the situation "The Raider Years" (25 years)
+			is_situation_active = situation:fo_raider_years
+			NOT = {
+				any_country = {
+					count >= 160	# max. active (unsettled) gangs at once (v7: 80 -> 160, spawns doubled)
+					fo_is_unsettled_raider = yes
+				}
+			}
+		}
+		# anywhere with low control
+		random = {
+			chance = 50	# % per month -> about 6 new gangs a year (v7 doubled, was 25)
+			fo_raider_spawn_effect = yes
+		}
+		# v3: unowned wasteland (mostly North America) - v7 doubled: one gang EVERY month (was 50 %)
+		fo_raider_unowned_spawn_effect = yes
+		# v2 (user 2026-12-11): the Commonwealths fall to raiders within ~3-5 years, only the capitals hold.
+		# First 4 years: each Commonwealth gets a new gang in one of its provinces with 35 % a month (~4 a year).
+		if = {
+			limit = { current_date < 2082.1.1 }
+			every_country = {
+				limit = { fo_raider_years_threatened = yes }	# v8: not once it secured its land
+				random = {
+					chance = 70	# v7 doubled (was 35)
+					clear_saved_scope = fo_raider_location
+					random_owned_location = {
+						limit = { fo_raider_spawn_location_ok = yes }
+						save_scope_as = fo_raider_location
+					}
+					if = {
+						limit = { exists = scope:fo_raider_location }
+						fo_raider_create_gang_effect = yes
+					}
+				}
+			}
+		}
+	}
+	# v7 (user 2026-12-11): a Commonwealth that has lost everything except its capital -> the raiders storm the capital
+	# (fo_raiders.10); if the capital falls the Commonwealth is dissolved (fo_raider_capital_falls_effect)
+	every_country = {
+		limit = {
+			fo_is_commonwealth = yes
+			num_locations = 1
+			NOT = { has_variable = fo_cw_storm }
+		}
+		set_variable = fo_cw_storm
+		capital = { save_scope_as = fo_cw_capital }
+		trigger_event_non_silently = fo_raiders.10
+	}
+	# v10: raid parties that were out for a month come back (loot or beaten off) - every unsettled gang, AI or not
+	every_country = {
+		limit = {
+			fo_is_unsettled_raider = yes
+			fo_raider_raid_underway = yes
+			NOT = { has_variable = fo_raid_party_out }
+		}
+		fo_raider_raid_resolve_effect = yes
+	}
+	# AI gangs act on their own every month (decision AI of building countries is not proven)
+	every_country = {
+		limit = {
+			fo_is_raider = yes
+			is_ai = yes
+		}
+		fo_raider_ai_act_effect = yes
+	}
+}
+
+# this = raider country (AI; root = none, global pulse).
+# v10 (user 2026-12-11 "Bau KI", settle 500): an unsettled gang keeps its army at the camp, settles once it has
+# 500 gold, else builds (armory -> ambush post -> stockade -> outposts), recruits up to its army size and sends the
+# army on a raid when the cooldown is over. A settled gang (normal country, normal AI army) still raids by script.
+fo_raider_ai_act_effect = {
+	save_scope_as = fo_raider	# for fo_raider_raid_target_ok (GANG), 2026-12-11
+	if = {
+		limit = { fo_is_unsettled_raider = yes }
+		if = {
+			limit = { fo_raider_raid_underway = no }
+			fo_raider_keep_army_home_effect = yes
+		}
+		if = {
+			limit = {
+				at_war = no
+				fo_raider_raid_underway = no
+				gold >= fo_raider_settle_cost
+			}
+			fo_raider_settle_effect = yes
+		}
+		else = {
+			fo_raider_ai_build_effect = yes
+			if = {
+				limit = { fo_raider_raid_underway = no }
+				fo_raider_ai_recruit_effect = yes
+			}
+			if = {
+				limit = {
+					NOT = { has_variable = fo_raid_cooldown }
+					at_war = no
+					fo_raider_raid_underway = no
+					fo_raider_has_army = yes
+					fo_raider_has_raid_target = { GANG = scope:fo_raider }
+				}
+				fo_raider_raid_start_effect = yes
+			}
+		}
+	}
+	else_if = {
+		limit = {
+			NOT = { has_variable = fo_raid_cooldown }
+			at_war = no
+			var:fo_raider_province = {
+				any_neighbor_province_definition = {
+					any_location_in_province_definition = { fo_raider_raid_target_ok = { GANG = scope:fo_raider } }
+				}
+			}
+		}
+		fo_raider_raid_effect = yes
+	}
+}
+
+# =============================================================================
+# v10 (user 2026-12-11): building AI, outposts, gang army, physical raids
+# =============================================================================
+
+# this = gang, scope:fo_raider = gang. One purchase a month, in this order: scrap armory, ambush post, stockade (all
+# in the home location = hideout), then outposts in neighbouring provinces (max. 2).
+fo_raider_ai_build_effect = {
+	save_scope_as = actor	# fo_raider_outpost_location_ok reads scope:actor (like the building's allow block)
+	if = {
+		limit = {
+			var:fo_raider_home ?= { has_building_with_at_least_one_level = raider_hideout }
+			NOT = { fo_raider_has_building = { type = scrap_armory } }
+			gold >= fo_raider_cost_scrap_armory
+		}
+		fo_raider_place_home_building_effect = { TYPE = scrap_armory }
+	}
+	else_if = {
+		limit = {
+			var:fo_raider_home ?= { has_building_with_at_least_one_level = raider_hideout }
+			NOT = { fo_raider_has_building = { type = ambush_post } }
+			gold >= fo_raider_cost_ambush_post
+		}
+		fo_raider_place_home_building_effect = { TYPE = ambush_post }
+	}
+	else_if = {
+		limit = {
+			var:fo_raider_home ?= { has_building_with_at_least_one_level = raider_hideout }
+			fo_raider_has_building = { type = scrap_armory }
+			fo_raider_has_building = { type = ambush_post }
+			NOT = { fo_raider_has_building = { type = raider_stockade } }
+			gold >= fo_raider_cost_raider_stockade
+		}
+		fo_raider_place_home_building_effect = { TYPE = raider_stockade }
+	}
+	else_if = {
+		limit = {
+			fo_raider_has_building = { type = raider_stockade }
+			gold >= fo_raider_cost_raider_outpost
+			var:fo_raider_province = {
+				any_neighbor_province_definition = {
+					any_location_in_province_definition = { fo_raider_outpost_location_ok = yes }
+				}
+			}
+		}
+		clear_saved_scope = fo_outpost_site
+		var:fo_raider_province = {
+			random_neighbor_province_definition = {
+				limit = {
+					any_location_in_province_definition = { fo_raider_outpost_location_ok = yes }
+				}
+				random_location_in_province_definition = {
+					limit = { fo_raider_outpost_location_ok = yes }
+					save_scope_as = fo_outpost_site
+				}
+			}
+		}
+		if = {
+			limit = { exists = scope:fo_outpost_site }
+			add_gold = {
+				value = fo_raider_cost_raider_outpost
+				multiply = -1
+			}
+			scope:fo_outpost_site = {
+				change_building_level_in_location = {
+					building = building_type:raider_outpost
+					value = 1
+					owner = scope:fo_raider
+				}
+			}
+			if = {
+				limit = {
+					scope:fo_outpost_site = {
+						NOT = { any_foreign_buildings_in_location = { owner = scope:fo_raider } }
+					}
+				}
+				add_gold = fo_raider_cost_raider_outpost	# refund
+				debug_log = "FALLOUT DEBUG: raider outpost could not be placed"
+			}
+			else = {
+				debug_log = "FALLOUT DEBUG: raider gang built an outpost"
+			}
+		}
+	}
+}
+
+# this = gang, scope:fo_raider = gang. Usage: fo_raider_place_home_building_effect = { TYPE = scrap_armory }
+fo_raider_place_home_building_effect = {
+	add_gold = {
+		value = fo_raider_cost_$TYPE$
+		multiply = -1
+	}
+	var:fo_raider_home = {
+		change_building_level_in_location = {
+			building = building_type:$TYPE$
+			value = 1
+			owner = scope:fo_raider
+		}
+	}
+	if = {
+		limit = { NOT = { fo_raider_has_building = { type = $TYPE$ } } }
+		add_gold = fo_raider_cost_$TYPE$	# refund
+		debug_log = "FALLOUT DEBUG: raider building $TYPE$ could not be placed"
+	}
+	else = {
+		debug_log = "FALLOUT DEBUG: raider gang built $TYPE$"
+	}
+}
+
+# this = gang, scope:fo_raider = gang -> variable fo_raider_regiments = number of its regiments
+fo_raider_count_regiments_effect = {
+	set_variable = { name = fo_raider_regiments value = 0 }
+	every_army = {
+		every_sub_unit = {
+			scope:fo_raider = { change_variable = { name = fo_raider_regiments add = 1 } }
+		}
+	}
+}
+
+# this = location, scope:fo_raider = gang: creates scope:fo_raider.var:fo_raider_spawn_n regiments here.
+# create_sub_unit_with_owner + explicit type a_fo_raiders (create_sub_unit_of_category spawned nothing, 2026-12-08)
+fo_raider_spawn_regiments_effect = {
+	save_scope_as = fo_raider_unit_site
+	while = {
+		limit = { scope:fo_raider.var:fo_raider_spawn_n > 0 }
+		create_sub_unit_with_owner = {
+			type = a_fo_raiders
+			owner = scope:fo_raider
+			origin = scope:fo_raider_unit_site
+		}
+		scope:fo_raider = { change_variable = { name = fo_raider_spawn_n subtract = 1 } }
+	}
+}
+
+# this = gang, scope:fo_raider = gang, scope:fo_raider_move_to = target location, variable fo_raider_spawn_n = how
+# many regiments arrive. EU5 script has NO effect that moves an army -> the army is taken off the map and set down
+# again at the target (same number of regiments, fresh), then locked so the AI does not walk it away.
+fo_raider_move_army_effect = {
+	every_army = { destroy_unit = yes }
+	scope:fo_raider_move_to = { fo_raider_spawn_regiments_effect = yes }
+	every_army = { lock_unit = 40 }
+}
+
+# this = gang, scope:fo_raider = gang (no raid underway): every month the army is locked at the camp; an army
+# that is somewhere else (walked off, exiled) is brought back to the hideout
+fo_raider_keep_army_home_effect = {
+	if = {
+		limit = {
+			exists = var:fo_raider_home
+			any_army = {
+				NOT = { unit_location = scope:fo_raider.var:fo_raider_home }
+			}
+		}
+		fo_raider_count_regiments_effect = yes
+		set_variable = { name = fo_raider_spawn_n value = var:fo_raider_regiments }
+		var:fo_raider_home = { save_scope_as = fo_raider_move_to }
+		fo_raider_move_army_effect = yes
+	}
+	else = {
+		every_army = { lock_unit = 40 }
+	}
+}
+
+# this = gang, scope:fo_raider = gang: one new regiment at the hideout when the army is below its size
+# (fo_raider_army_target: 2, +1 armory, +1 stockade), 15 gold, at most one every 3 months
+fo_raider_ai_recruit_effect = {
+	fo_raider_count_regiments_effect = yes
+	if = {
+		limit = {
+			exists = var:fo_raider_home
+			var:fo_raider_regiments < fo_raider_army_target
+			gold >= fo_raider_cost_regiment
+			NOT = { has_variable = fo_recruit_cooldown }
+		}
+		add_gold = {
+			value = fo_raider_cost_regiment
+			multiply = -1
+		}
+		set_variable = { name = fo_recruit_cooldown value = yes months = 3 }
+		set_variable = { name = fo_raider_spawn_n value = 1 }
+		var:fo_raider_home = { fo_raider_spawn_regiments_effect = yes }
+		every_army = { lock_unit = 40 }
+	}
+}
+
+# this = gang, scope:fo_raider = gang -> temporary list fo_raid_candidates: robbable locations in the provinces next
+# to the home province, and in / next to the provinces of its outposts
+fo_raider_collect_raid_targets_effect = {
+	var:fo_raider_province = {
+		every_neighbor_province_definition = {
+			every_location_in_province_definition = {
+				limit = { fo_raider_raid_target_ok = { GANG = scope:fo_raider } }
+				add_to_temporary_list = fo_raid_candidates
+			}
+		}
+	}
+	every_owned_foreign_building = {
+		limit = { building_type = building_type:raider_outpost }
+		location = {
+			province_definition = {
+				every_location_in_province_definition = {
+					limit = { fo_raider_raid_target_ok = { GANG = scope:fo_raider } }
+					add_to_temporary_list = fo_raid_candidates
+				}
+				every_neighbor_province_definition = {
+					every_location_in_province_definition = {
+						limit = { fo_raider_raid_target_ok = { GANG = scope:fo_raider } }
+						add_to_temporary_list = fo_raid_candidates
+					}
+				}
+			}
+		}
+	}
+}
+
+# this = gang (AI pulse or decision). User 2026-12-11 "Armee soll physisch raiden": the whole gang army goes to the
+# target location and stays there one month (fo_raid_party_out). The owner of the target is warned (fo_raiders.6) and
+# can send an army there. After the month fo_raider_raid_resolve_effect decides.
+fo_raider_raid_start_effect = {
+	save_scope_as = fo_raider
+	clear_saved_scope = fo_raid_target
+	clear_saved_scope = fo_raid_victim
+	fo_raider_collect_raid_targets_effect = yes
+	random_in_list = {
+		list = fo_raid_candidates
+		save_scope_as = fo_raid_target
+	}
+	if = {
+		limit = {
+			exists = scope:fo_raid_target
+			fo_raider_has_army = yes
+		}
+		set_variable = { name = fo_raid_cooldown value = yes months = 6 }
+		set_variable = { name = fo_raid_target value = scope:fo_raid_target }
+		set_variable = { name = fo_raid_party_out value = yes months = 1 }
+		fo_raider_count_regiments_effect = yes
+		set_variable = { name = fo_raider_spawn_n value = var:fo_raider_regiments }
+		scope:fo_raid_target = { save_scope_as = fo_raider_move_to }
+		fo_raider_move_army_effect = yes
+		scope:fo_raid_target = {
+			if = {
+				limit = { has_owner = yes }
+				owner = {
+					save_scope_as = fo_raid_victim
+					trigger_event_non_silently = fo_raiders.6
+				}
+			}
+		}
+		debug_log = "FALLOUT DEBUG: raider army set out on a raid"
+	}
+}
+
+# this = gang whose raid party has been out for a month. Regiments of OTHER countries in the target location defend
+# (no war needed - the fight is scripted): as many defenders as raiders or more -> beaten off, half the raiders die,
+# no loot; fewer defenders -> loot, the raiders lose one regiment, the defenders take damage; no defenders -> loot.
+# Then the party returns to the hideout.
+fo_raider_raid_resolve_effect = {
+	save_scope_as = fo_raider
+	clear_saved_scope = fo_raid_target
+	clear_saved_scope = fo_raid_victim
+	var:fo_raid_target = { save_scope_as = fo_raid_target }
+	remove_variable = fo_raid_target
+	fo_raider_count_regiments_effect = yes
+	set_variable = { name = fo_raid_defenders value = 0 }
+	set_variable = { name = fo_raid_losses value = 0 }
+	scope:fo_raid_target = {
+		every_unit_in_location = {
+			limit = {
+				is_army = yes
+				NOT = { owner = scope:fo_raider }
+			}
+			every_sub_unit = {
+				scope:fo_raider = { change_variable = { name = fo_raid_defenders add = 1 } }
+			}
+		}
+	}
+	if = {
+		limit = {
+			var:fo_raid_defenders > 0
+			var:fo_raid_defenders >= var:fo_raider_regiments
+		}
+		set_variable = {
+			name = fo_raid_losses
+			value = {
+				value = var:fo_raider_regiments
+				divide = 2
+				ceiling = yes
+			}
+		}
+		scope:fo_raid_target = {
+			every_unit_in_location = {
+				limit = {
+					is_army = yes
+					NOT = { owner = scope:fo_raider }
+				}
+				damage_unit_percent = 0.1
+			}
+			if = {
+				limit = { has_owner = yes }
+				owner = {
+					save_scope_as = fo_raid_victim
+					trigger_event_non_silently = fo_raiders.7
+				}
+			}
+		}
+		debug_log = "FALLOUT DEBUG: raider army beaten off"
+	}
+	else = {
+		if = {
+			limit = { var:fo_raid_defenders > 0 }
+			set_variable = { name = fo_raid_losses value = 1 }
+			scope:fo_raid_target = {
+				every_unit_in_location = {
+					limit = {
+						is_army = yes
+						NOT = { owner = scope:fo_raider }
+					}
+					damage_unit_percent = 0.25
+				}
+			}
+		}
+		fo_raider_raid_loot_effect = yes
+		debug_log = "FALLOUT DEBUG: raider army looted its target"
+	}
+	# back to the camp
+	set_variable = {
+		name = fo_raider_spawn_n
+		value = {
+			value = var:fo_raider_regiments
+			subtract = var:fo_raid_losses
+			min = 0
+		}
+	}
+	if = {
+		limit = { exists = var:fo_raider_home }
+		var:fo_raider_home = { save_scope_as = fo_raider_move_to }
+		fo_raider_move_army_effect = yes
+	}
+}
+
+# needs scope:fo_raider. Removes a gang for good: its armies, the home mark (no-spawn zone) and the country
+# with all its buildings.
+fo_raider_destroy_gang_effect = {
+	scope:fo_raider = {
+		every_army = { destroy_unit = yes }
+		var:fo_raider_home ?= { remove_variable = fo_raider_home_site }
+	}
+	destroy_building_country = scope:fo_raider
+}
+
+# v10 root = an army using the unit ability fo_storm_raider_camp (user 2026-12-11: armies of other countries that
+# stand in a province with a camp can attack and destroy it). Scripted fight:
+#   attackers = regiments of this army; defenders = 1 (the camp) + gang regiments in the province
+#   + 1 hideout, +1 ambush post, +2 stockade (home camp only).
+#   chance = 50 % + 15 % x (attackers - defenders), 5-95 %.
+# Success: home camp -> the gang is destroyed (30 gold loot); outpost -> the outpost burns and gang regiments in the
+# province die (10 gold loot); the army loses 10 % strength. Failure: the army loses 30 % strength and half its morale.
+fo_raider_storm_camp_effect = {
+	save_scope_as = fo_stormer
+	owner = { save_scope_as = fo_stormer_country }
+	clear_saved_scope = fo_camp_location
+	clear_saved_scope = fo_raider
+	# the camp in the army's own location first, else one in the province
+	unit_location = {
+		if = {
+			limit = { fo_raider_camp_here = yes }
+			save_scope_as = fo_camp_location
+		}
+		else = {
+			province_definition = {
+				random_location_in_province_definition = {
+					limit = { fo_raider_camp_here = yes }
+					save_scope_as = fo_camp_location
+				}
+			}
+		}
+	}
+	scope:fo_camp_location ?= {
+		random_foreign_building_countries_in_location = {
+			limit = { fo_is_unsettled_raider = yes }
+			save_scope_as = fo_raider
+		}
+	}
+	if = {
+		limit = { exists = scope:fo_raider }
+		scope:fo_stormer_country = {
+			set_variable = { name = fo_storm_att value = 0 }
+			set_variable = { name = fo_storm_def value = 1 }
+		}
+		every_sub_unit = {
+			scope:fo_stormer_country = { change_variable = { name = fo_storm_att add = 1 } }
+		}
+		scope:fo_raider = {
+			every_army = {
+				limit = {
+					unit_location = { province_definition = scope:fo_camp_location.province_definition }
+				}
+				every_sub_unit = {
+					scope:fo_stormer_country = { change_variable = { name = fo_storm_def add = 1 } }
+				}
+			}
+		}
+		scope:fo_camp_location = {
+			if = {
+				limit = { has_building_with_at_least_one_level = raider_hideout }
+				scope:fo_stormer_country = { change_variable = { name = fo_storm_def add = 1 } }
+			}
+			if = {
+				limit = { has_building_with_at_least_one_level = ambush_post }
+				scope:fo_stormer_country = { change_variable = { name = fo_storm_def add = 1 } }
+			}
+			if = {
+				limit = { has_building_with_at_least_one_level = raider_stockade }
+				scope:fo_stormer_country = { change_variable = { name = fo_storm_def add = 2 } }
+			}
+		}
+		scope:fo_stormer_country = {
+			set_variable = {
+				name = fo_storm_chance
+				value = {
+					value = var:fo_storm_att
+					subtract = var:fo_storm_def
+					multiply = 15
+					add = 50
+					min = 5
+					max = 95
+				}
+			}
+			set_variable = { name = fo_storm_roll value = { 1 100 } }
+		}
+		if = {
+			limit = { scope:fo_stormer_country.var:fo_storm_roll <= scope:fo_stormer_country.var:fo_storm_chance }
+			damage_unit_percent = 0.1
+			if = {
+				limit = { scope:fo_camp_location = { has_building_with_at_least_one_level = raider_hideout } }
+				scope:fo_stormer_country = {
+					add_gold = 30
+					if = {
+						limit = { is_ai = no }
+						trigger_event_non_silently = fo_raiders.30
+					}
+				}
+				debug_log = "FALLOUT DEBUG: raider home camp stormed - gang destroyed"
+				fo_raider_destroy_gang_effect = yes
+			}
+			else = {
+				scope:fo_camp_location = { destroy_all_buildings_of_type = building_type:raider_outpost }
+				scope:fo_raider = {
+					every_army = {
+						limit = {
+							unit_location = { province_definition = scope:fo_camp_location.province_definition }
+						}
+						destroy_unit = yes
+					}
+				}
+				scope:fo_stormer_country = {
+					add_gold = 10
+					if = {
+						limit = { is_ai = no }
+						trigger_event_non_silently = fo_raiders.31
+					}
+				}
+				debug_log = "FALLOUT DEBUG: raider outpost stormed and burned"
+			}
+		}
+		else = {
+			damage_unit_percent = 0.3
+			damage_unit_morale_percent = 0.5
+			scope:fo_stormer_country = {
+				if = {
+					limit = { is_ai = no }
+					trigger_event_non_silently = fo_raiders.32
+				}
+			}
+			debug_log = "FALLOUT DEBUG: storm on a raider camp failed"
+		}
+	}
+}
+
+# Picks a place with little control (mostly North America, the heart of the wasteland) and creates a gang there.
+fo_raider_spawn_effect = {
+	clear_saved_scope = fo_raider_location
+	random_list = {
+		80 = {
+			continent:america = {
+				random_location_in_continent = {
+					limit = { fo_raider_spawn_location_ok = yes }
+					save_scope_as = fo_raider_location
+				}
+			}
+		}
+		20 = {
+			random_location_in_the_world = {
+				limit = { fo_raider_spawn_location_ok = yes }
+				save_scope_as = fo_raider_location
+			}
+		}
+	}
+	if = {
+		limit = { exists = scope:fo_raider_location }
+		fo_raider_create_gang_effect = yes
+	}
+	else = {
+		debug_log = "FALLOUT DEBUG: raider spawn - no free low-control location found"
+	}
+}
+
+# v3: a gang on UNOWNED land (North America 85 %, rest of the world 15 %)
+fo_raider_unowned_spawn_effect = {
+	clear_saved_scope = fo_raider_location
+	random_list = {
+		85 = {
+			continent:america = {
+				random_location_in_continent = {
+					limit = { fo_raider_unowned_spawn_location_ok = yes }
+					save_scope_as = fo_raider_location
+				}
+			}
+		}
+		15 = {
+			random_location_in_the_world = {
+				limit = { fo_raider_unowned_spawn_location_ok = yes }
+				save_scope_as = fo_raider_location
+			}
+		}
+	}
+	if = {
+		limit = { exists = scope:fo_raider_location }
+		fo_raider_create_gang_effect = yes
+	}
+	else = {
+		debug_log = "FALLOUT DEBUG: raider spawn - no free unowned location found"
+	}
+}
+
+# root = the new gang, needs scope:fo_raider_location
+fo_raider_gang_setup_effect = {
+	set_variable = fo_raider
+	# reform only after the variable (its potential checks fo_raider)
+	add_reform = government_reform:fo_raider_gang
+	set_variable = { name = fo_raider_province value = scope:fo_raider_location.province_definition }
+	set_variable = { name = fo_raider_home value = scope:fo_raider_location }
+	set_capital = scope:fo_raider_location
+	# random name, flag and map colour (generated file)
+	fo_raider_random_identity_effect = yes
+	add_gold = { 30 60 }
+	# no raid in the first months
+	set_variable = { name = fo_raid_cooldown value = yes months = 6 }
+	# v10: the home location is a no-spawn zone for new gangs (with its neighbouring provinces) ...
+	scope:fo_raider_location = { set_variable = fo_raider_home_site }
+	# ... and the gang starts with an army of 2 regiments at its hideout (scope:fo_raider = this gang in both callers)
+	set_variable = { name = fo_raider_spawn_n value = 2 }
+	scope:fo_raider_location = { fo_raider_spawn_regiments_effect = yes }
+	every_army = { lock_unit = 40 }
+}
+
+# v7 root = a Commonwealth whose LAST location (the capital) falls (event fo_raiders.11).
+# A gang appears in the capital (owned land: no overlord needed, NO abandon - abandon_location deletes buildings) and
+# settles at once for free: fo_raider_settle_effect takes the capital (it has the gang's hideout) -> the Commonwealth
+# owns nothing any more and is dissolved.
+fo_raider_capital_falls_effect = {
+	save_scope_as = fo_fallen_cw
+	clear_saved_scope = fo_raider
+	capital = { save_scope_as = fo_raider_location }
+	scope:fo_raider_location = {
+		set_variable = fo_raider_spawn_site
+		create_building_country_in_location = {
+			name = {
+				name = fo_raider_default_name
+			}
+			save_scope_as = fo_raider
+
+			hidden_effect = {
+				change_government_type = government_type:tribe
+				change_heir_selection = heir_selection:tribal_oldest_male
+			}
+		}
+	}
+	if = {
+		limit = { exists = scope:fo_raider }
+		scope:fo_raider = { fo_raider_gang_setup_effect = yes }
+		scope:fo_raider_location = {
+			change_building_level_in_location = {
+				building = building_type:raider_hideout
+				value = 1
+				owner = scope:fo_raider
+			}
+		}
+		scope:fo_raider = {
+			add_gold = fo_raider_settle_cost	# the capital's treasury pays for it
+			fo_raider_settle_effect = yes
+		}
+		force_recalc_country_active_status = scope:fo_fallen_cw
+		debug_log = "FALLOUT DEBUG: Commonwealth capital fell to raiders - Commonwealth dissolved"
+	}
+	else = {
+		debug_log = "FALLOUT DEBUG: Commonwealth capital fell but no gang could be created"
+	}
+}
+
+# Needs scope:fo_raider_location
+# v6 (2026-12-11 in game: 19 of 22 gangs lost their hideout): abandon_location DELETES the buildings in the location ->
+# order is now: 1. split the land off (gang location + adjacent locations become unowned), 2. create the gang on the
+# now unowned location with a temporary overlord (worked in game), 3. place the hideout, 4. tell the former owner.
+fo_raider_create_gang_effect = {
+	clear_saved_scope = fo_raider	# several gangs per pulse: never reuse the last one
+	clear_saved_scope = fo_raider_sponsor
+	clear_saved_scope = fo_raider_victim
+	scope:fo_raider_location = {
+		# the hideout's location_potential needs this; the variable stays (also blocks a second spawn here)
+		set_variable = fo_raider_spawn_site
+		# 1a. user 2026-12-11 "Gang's location": the location splits off (unowned)
+		if = {
+			limit = { has_owner = yes }
+			owner = {
+				save_scope_as = fo_raider_victim
+				abandon_location = scope:fo_raider_location
+			}
+		}
+		# 1b. user 2026-12-11 "Adjacent locations": every bordering location splits off too - never a vault, never a
+		# capital (the Commonwealth capitals hold), never land of a vault country or another gang
+		every_neighbor_location = {
+			limit = {
+				has_owner = yes
+				is_capital = no
+				NOT = { fo_is_vault_location = yes }
+				owner = {
+					NOT = { is_vault_country = yes }
+					NOT = { has_variable = fo_raider }
+					NOT = { has_variable = fo_raider_years_secured }	# v8: secured Commonwealths keep their land
+				}
+			}
+			save_scope_as = fo_lost_neighbor
+			owner = { abandon_location = scope:fo_lost_neighbor }
+		}
+		# 2. the engine needs an owner OR an overlord -> the former owner (else a neighbour, a Commonwealth, any
+		# landed country) stands in as overlord for a moment (vanilla generic_actions/create_building_subject.txt)
+		if = {
+			limit = { scope:fo_raider_victim ?= { fo_raider_sponsor_ok = yes } }
+			scope:fo_raider_victim = { save_scope_as = fo_raider_sponsor }
+		}
+		if = {
+			limit = { NOT = { exists = scope:fo_raider_sponsor } }
+			random_neighbor_location = {
+				limit = { owner ?= { fo_raider_sponsor_ok = yes } }
+				owner = { save_scope_as = fo_raider_sponsor }
+			}
+		}
+		if = {
+			limit = { NOT = { exists = scope:fo_raider_sponsor } }
+			random_country = {
+				limit = { fo_is_commonwealth = yes fo_raider_sponsor_ok = yes }
+				save_scope_as = fo_raider_sponsor
+			}
+		}
+		if = {
+			limit = { NOT = { exists = scope:fo_raider_sponsor } }
+			random_country = {
+				limit = { fo_raider_sponsor_ok = yes any_owned_location = { is_capital = yes } }
+				save_scope_as = fo_raider_sponsor
+			}
+		}
+		if = {
+			limit = { exists = scope:fo_raider_sponsor }
+			create_building_country_in_location = {
+				name = {
+					name = fo_raider_default_name
+				}
+				overlord = scope:fo_raider_sponsor
+				subject_type = subject_type:vassal
+				save_scope_as = fo_raider
+
+				hidden_effect = {
+					change_government_type = government_type:tribe
+					change_heir_selection = heir_selection:tribal_oldest_male
+				}
+			}
+		}
+	}
+	if = {
+		limit = { exists = scope:fo_raider }
+		# release the gang from its temporary overlord at once
+		scope:fo_raider_sponsor = { cancel_subject = scope:fo_raider }
+		scope:fo_raider = { fo_raider_gang_setup_effect = yes }
+		# 3. hideout on the (now unowned) location
+		scope:fo_raider_location = {
+			change_building_level_in_location = {
+				building = building_type:raider_hideout
+				value = 1
+				owner = scope:fo_raider
+			}
+		}
+		if = {
+			limit = {
+				scope:fo_raider = { NOT = { fo_raider_has_building = { type = raider_hideout } } }
+			}
+			debug_log = "FALLOUT DEBUG: raider hideout could not be placed - gang removed"
+			fo_raider_destroy_gang_effect = yes	# v10: also its army + the home mark
+		}
+		else = {
+			debug_log = "FALLOUT DEBUG: raider gang spawned (hideout placed)"
+			# 4. the former owner is told and may send the militia to take the location back (fo_raiders.1)
+			if = {
+				limit = { exists = scope:fo_raider_victim }
+				scope:fo_raider_victim = { trigger_event_non_silently = fo_raiders.1 }
+			}
+		}
+	}
+	else = {
+		debug_log = "FALLOUT DEBUG: raider spawn - create_building_country_in_location made no country"
+	}
+}
+
+# root = raider country (decision fo_raider_raid_decision). Robs one location of a neighbouring province.
+fo_raider_raid_effect = {
+	save_scope_as = fo_raider
+	clear_saved_scope = fo_raid_target
+	var:fo_raider_province = {
+		random_neighbor_province_definition = {
+			limit = {
+				any_location_in_province_definition = { fo_raider_raid_target_ok = { GANG = scope:fo_raider } }
+			}
+			random_location_in_province_definition = {
+				limit = { fo_raider_raid_target_ok = { GANG = scope:fo_raider } }
+				save_scope_as = fo_raid_target
+			}
+		}
+	}
+	if = {
+		limit = { exists = scope:fo_raid_target }
+		set_variable = { name = fo_raid_cooldown value = yes months = 6 }
+		fo_raider_raid_loot_effect = yes
+	}
+}
+
+# this = gang, scope:fo_raider = gang, scope:fo_raid_target = robbed location (v10: split off fo_raider_raid_effect;
+# also used by the physical raid of fo_raider_raid_resolve_effect)
+fo_raider_raid_loot_effect = {
+	clear_saved_scope = fo_raid_victim
+	if = {
+		limit = { exists = scope:fo_raid_target }
+
+		set_local_variable = { name = fo_loot value = { 15 35 } }
+		if = {
+			limit = { fo_raider_has_building = { type = ambush_post } }
+			change_local_variable = { name = fo_loot multiply = 1.5 }
+		}
+		if = {
+			limit = { fo_raider_has_building = { type = raider_stockade } }
+			change_local_variable = { name = fo_loot multiply = 1.25 }
+		}
+		add_gold = local_var:fo_loot
+
+		scope:fo_raid_target = {
+			add_location_modifier = { modifier = fo_raided_location years = 1 mode = add }
+			change_prosperity = prosperity_weak_penalty
+			change_control = control_severe_penalty
+			if = {
+				limit = { has_owner = yes }
+				owner = {
+					save_scope_as = fo_raid_victim
+					if = {
+						limit = { gold >= local_var:fo_loot }
+						add_gold = {
+							value = local_var:fo_loot
+							multiply = -1
+						}
+					}
+					trigger_event_non_silently = fo_raiders.3
+				}
+			}
+		}
+		if = {
+			limit = { is_ai = no }
+			trigger_event_non_silently = fo_raiders.2
+		}
+	}
+}
+
+# root = raider country (decision fo_raider_settle_decision). Pays the cost, becomes a normal (location-based)
+# country and takes its province: every unowned location there + every location where it has a building.
+fo_raider_settle_effect = {
+	save_scope_as = fo_raider
+	add_gold = {
+		value = fo_raider_settle_cost
+		multiply = -1
+	}
+
+	# 1. Mark the land BEFORE the type change (the buildings still count as foreign buildings now)
+	var:fo_raider_province = {
+		every_location_in_province_definition = {
+			limit = {
+				is_ownable = yes
+				NOT = { fo_is_vault_location = yes }	# vaults never fall to raiders
+				OR = {
+					has_owner = no
+					any_foreign_buildings_in_location = { owner = scope:fo_raider }
+					# v2: Commonwealth land in the province falls completely - only the capital holds
+					AND = {
+						is_capital = no
+						owner = { fo_raider_years_threatened = yes }	# v8: not a secured Commonwealth
+					}
+				}
+			}
+			set_variable = fo_raider_settle_claim
+		}
+	}
+
+	# 2. Vanilla order (turn_japanese_clan_into_normal_tag): type change first, then the land
+	change_country_type = location
+	remove_reform = government_reform:fo_raider_gang
+	add_reform = government_reform:fo_raider_warlord
+
+	var:fo_raider_province = {
+		every_location_in_province_definition = {
+			limit = { has_variable = fo_raider_settle_claim }
+			remove_variable = fo_raider_settle_claim
+			if = {
+				limit = { has_owner = yes }
+				save_scope_as = fo_lost_location
+				owner = {
+					trigger_event_non_silently = fo_raiders.4
+				}
+			}
+			change_location_owner = scope:fo_raider
+			change_location_controller = scope:fo_raider
+			add_core = scope:fo_raider
+			change_integration_level = core
+		}
+	}
+	if = {
+		limit = { var:fo_raider_home ?= { owner ?= scope:fo_raider } }
+		set_capital = var:fo_raider_home
+	}
+	set_variable = fo_raider_settled
+	trigger_event_non_silently = fo_raiders.5
+	debug_log = "FALLOUT DEBUG: raider gang settled"
+}
+
+# v8 root = Commonwealth: the Raider Years are over for it (situation ended or land secured) -> weaker modifier, 5 years
+fo_raider_years_weaken_modifier_effect = {
+	remove_country_modifier = fo_raider_years_modifier
+	add_country_modifier = { modifier = fo_raider_years_aftermath_modifier years = 5 mode = replace }
+}
+
+# v9 global: how many locations each spawn draws from (the random_* pick is uniform among them). Used by the
+# script values fo_raider_spawn_chance_* (situation map tooltip). Called monthly by the pulse + at situation start.
+fo_raider_update_spawn_pools_effect = {
+	set_global_variable = { name = fo_rsp_am value = 0 }
+	set_global_variable = { name = fo_rsp_world value = 0 }
+	set_global_variable = { name = fo_rsu_am value = 0 }
+	set_global_variable = { name = fo_rsu_world value = 0 }
+	every_location_in_the_world = {
+		limit = {
+			OR = {
+				fo_raider_spawn_location_ok = yes
+				fo_raider_unowned_spawn_location_ok = yes
+			}
+		}
+		if = {
+			limit = { has_owner = yes }
+			change_global_variable = { name = fo_rsp_world add = 1 }
+			if = {
+				limit = { continent = continent:america }
+				change_global_variable = { name = fo_rsp_am add = 1 }
+			}
+		}
+		else = {
+			change_global_variable = { name = fo_rsu_world add = 1 }
+			if = {
+				limit = { continent = continent:america }
+				change_global_variable = { name = fo_rsu_am add = 1 }
+			}
+		}
+	}
+	every_country = {
+		limit = { fo_is_commonwealth = yes }
+		set_variable = { name = fo_rsp_cw value = 0 }
+		every_owned_location = {
+			limit = { fo_raider_spawn_location_ok = yes }
+			owner = { change_variable = { name = fo_rsp_cw add = 1 } }
+		}
+	}
+}
+

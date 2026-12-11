@@ -1,0 +1,15 @@
+# FALLOUT RECLAMATION - panel of the situation "The Raider Years" (common/situations/fo_raider_years.txt)
+# Default situation panel (vanilla common.gui) + one text block: years left and what ends it.
+situation_panel = {
+	blockoverride "situation_subheader_content" {}
+
+	blockoverride "situation_panel_main_content" {
+		text_multi = {
+			layoutpolicy_horizontal = expanding
+			autoresize = yes
+			max_width = 520
+			margin = { 15 10 }
+			text = "FO_RAIDER_YEARS_PANEL_TEXT"
+		}
+	}
+}

@@ -1,0 +1,142 @@
+# FALLOUT RECLAMATION - Raider gangs (2026-12-11, _docs/raiders.md)
+# Effects: scripted_effects/fallout_raider_effects.txt. Texts: localization/english/Fallout_raiders_l_english.yml
+
+# Raid a neighbouring province for loot - always possible for a gang (also after settling), every 6 months
+fo_raider_raid_decision = {
+	decision_category = country_specific_decisions
+
+	potential = {
+		fo_is_raider = yes
+	}
+
+	allow = {
+		custom_tooltip = {
+			text = fo_raider_raid_cooldown_tt
+			NOT = { has_variable = fo_raid_cooldown }
+		}
+		at_war = no
+		# v10: an unsettled gang raids with its army (and from its outposts)
+		trigger_if = {
+			limit = { fo_is_unsettled_raider = yes }
+			custom_tooltip = {
+				text = fo_raider_raid_party_home_tt
+				fo_raider_raid_underway = no
+				fo_raider_has_army = yes
+			}
+			custom_tooltip = {
+				text = fo_raider_raid_has_target_tt
+				fo_raider_has_raid_target = { GANG = root }
+			}
+		}
+		trigger_else = {
+			custom_tooltip = {
+				text = fo_raider_raid_has_target_tt
+				var:fo_raider_province = {
+					any_neighbor_province_definition = {
+						any_location_in_province_definition = { fo_raider_raid_target_ok = { GANG = root } }
+					}
+				}
+			}
+		}
+	}
+
+	ai_will_do = {
+		value = 100
+	}
+
+	illustration_tags = {
+		10 = exterior
+	}
+
+	option = {
+		name = fo_raider_raid_decision.a
+		ai_chance = { base = 100 }
+		effect = {
+			if = {
+				limit = { fo_is_unsettled_raider = yes }
+				custom_tooltip = fo_raider_raid_army_effect_tt
+				hidden_effect = {
+					fo_raider_raid_start_effect = yes
+				}
+			}
+			else = {
+				custom_tooltip = fo_raider_raid_effect_tt
+				hidden_effect = {
+					fo_raider_raid_effect = yes
+				}
+			}
+		}
+	}
+}
+
+# Settle down: pay the cost, become a normal country and take the home province
+fo_raider_settle_decision = {
+	decision_category = country_specific_decisions
+
+	potential = {
+		fo_is_unsettled_raider = yes
+	}
+
+	allow = {
+		at_war = no
+		custom_tooltip = {
+			text = fo_raider_settle_gold_tt
+			gold >= fo_raider_settle_cost
+		}
+	}
+
+	ai_will_do = {
+		value = 100
+	}
+
+	illustration_tags = {
+		10 = exterior
+	}
+
+	option = {
+		name = fo_raider_settle_decision.a
+		ai_chance = { base = 100 }
+		effect = {
+			custom_tooltip = fo_raider_settle_effect_tt
+			hidden_effect = {
+				fo_raider_settle_effect = yes
+			}
+		}
+	}
+}
+
+# Situation "The Raider Years": a Commonwealth with high control and no raider camp left ends it for itself
+fo_raider_years_secure_decision = {
+	decision_category = country_specific_decisions
+
+	potential = {
+		fo_is_commonwealth = yes
+		is_situation_active = situation:fo_raider_years
+		NOT = { has_variable = fo_raider_years_secured }
+	}
+
+	allow = {
+		fo_raider_years_can_secure = yes
+	}
+
+	ai_will_do = {
+		value = 100
+	}
+
+	illustration_tags = {
+		10 = exterior
+	}
+
+	option = {
+		name = fo_raider_years_secure_decision.a
+		ai_chance = { base = 100 }
+		effect = {
+			custom_tooltip = fo_raider_years_secure_effect_tt
+			hidden_effect = {
+				set_variable = fo_raider_years_secured
+				fo_raider_years_weaken_modifier_effect = yes
+				trigger_event_non_silently = fo_raiders.21
+			}
+		}
+	}
+}

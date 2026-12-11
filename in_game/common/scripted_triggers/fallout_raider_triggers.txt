@@ -1,0 +1,250 @@
+# FALLOUT RECLAMATION - Raider gangs, triggers (2026-12-11, _docs/raiders.md)
+
+# root = country: a raider gang (building-based or already settled)
+fo_is_raider = {
+	has_variable = fo_raider
+}
+
+# root = country: the gang still lives in its buildings (not settled yet)
+fo_is_unsettled_raider = {
+	has_variable = fo_raider
+	country_type = building
+}
+
+# root = country. Usage: fo_raider_has_building = { type = scrap_armory }
+fo_raider_has_building = {
+	any_owned_foreign_building = {
+		building_type = building_type:$type$
+	}
+}
+
+# root = location, scope:actor = the gang that wants to build here (building allow block)
+fo_raider_location_in_home_province = {
+	custom_tooltip = {
+		text = fo_raider_home_province_only_tt
+		scope:actor = { has_variable = fo_raider_province }
+		province_definition = scope:actor.var:fo_raider_province
+		NOT = { fo_is_vault_location = yes }
+	}
+}
+
+# root = country: one of the 13 Commonwealths (2026-12-11 v2: raiders overrun them within ~3-5 years)
+fo_is_commonwealth = {
+	OR = {
+		tag = NWC
+		tag = NOC
+		tag = MWC
+		tag = PLC
+		tag = FSC
+		tag = SWC
+		tag = TXC
+		tag = GCW
+		tag = SEC
+		tag = CLB
+		tag = EAC
+		tag = NEC
+		tag = CEG
+	}
+}
+
+# root = location: a place where a new gang may appear.
+# ENGINE (debug log 2026-12-11): create_building_country_in_location needs a location OWNER (or overlord) -
+# unowned land makes no country. So only owned land: low control anywhere, or any Commonwealth land.
+# Never a capital, never a Vault, never a province that already has a gang.
+fo_raider_spawn_location_ok = {
+	is_ownable = yes
+	population > 0
+	has_owner = yes
+	is_capital = no
+	NOT = { fo_is_vault_location = yes }	# user 2026-12-11: never in a vault, whoever owns it
+	owner = {
+		NOT = { is_vault_country = yes }
+		NOT = { has_variable = fo_raider }
+		NOT = { has_variable = fo_raider_years_secured }	# v8: a secured Commonwealth gets no new gangs
+	}
+	OR = {
+		local_control < 0.35
+		owner = { fo_is_commonwealth = yes }
+	}
+	NOT = {
+		province_definition = {
+			any_location_in_province_definition = {
+				any_foreign_building_countries_in_location = { has_variable = fo_raider }
+			}
+		}
+	}
+	NOT = { has_variable = fo_raider_spawn_site }
+	NOT = { fo_raider_near_gang_home = yes }	# v10: never in or next to a gang's home province
+}
+
+# v3 (user 2026-12-11: "provinzen ohne owner doch so etwas geben"): UNOWNED land. The gang is created with a
+# temporary overlord (create_building_country_in_location needs owner OR overlord), released right after.
+fo_raider_unowned_spawn_location_ok = {
+	is_ownable = yes
+	has_owner = no
+	NOT = { fo_is_vault_location = yes }
+	NOT = {
+		province_definition = {
+			any_location_in_province_definition = {
+				any_foreign_building_countries_in_location = { has_variable = fo_raider }
+			}
+		}
+	}
+	NOT = { has_variable = fo_raider_spawn_site }
+	NOT = { fo_raider_near_gang_home = yes }	# v10: never in or next to a gang's home province
+}
+
+# =============================================================================
+# v10 (user 2026-12-11): home province, outposts, army, storming camps
+# =============================================================================
+
+# root = location: the home of a gang (its hideout; a settled gang keeps the variable on its old hideout location)
+fo_raider_is_home_site = {
+	OR = {
+		has_building_with_at_least_one_level = raider_hideout
+		has_variable = fo_raider_home_site
+	}
+}
+
+# root = location: this province or a neighbouring one is the home province of a gang
+# (user: "Neue Raider duerfen nicht neben anderen Raider-Heimatprovinzen entstehen")
+fo_raider_near_gang_home = {
+	province_definition = {
+		OR = {
+			any_location_in_province_definition = { fo_raider_is_home_site = yes }
+			any_neighbor_province_definition = {
+				any_location_in_province_definition = { fo_raider_is_home_site = yes }
+			}
+		}
+	}
+}
+
+# root = location, scope:actor = the gang. Outpost (raider_outpost): user "andere Provinzen nur ein einziges
+# Gebaeude" -> one outpost per foreign province, only in a province next to the home province, at most 2 per gang.
+fo_raider_outpost_location_ok = {
+	custom_tooltip = {
+		text = fo_raider_outpost_place_tt
+		is_ownable = yes
+		is_capital = no
+		NOT = { fo_is_vault_location = yes }
+		scope:actor = { has_variable = fo_raider_province }
+		NOT = { province_definition = scope:actor.var:fo_raider_province }
+		province_definition = {
+			any_neighbor_province_definition = { this = scope:actor.var:fo_raider_province }
+			NOT = { any_location_in_province_definition = { fo_raider_is_home_site = yes } }
+		}
+	}
+	custom_tooltip = {
+		text = fo_raider_outpost_one_per_province_tt
+		NOT = {
+			province_definition = {
+				any_location_in_province_definition = {
+					any_foreign_building_countries_in_location = { has_variable = fo_raider }
+				}
+			}
+		}
+	}
+	custom_tooltip = {
+		text = fo_raider_outpost_limit_tt
+		scope:actor = {
+			NOT = {
+				any_owned_foreign_building = {
+					count >= 2	# max. outposts per gang
+					building_type = building_type:raider_outpost
+				}
+			}
+		}
+	}
+}
+
+# root = location: a camp of a (not settled) gang stands here - hideout or outpost
+fo_raider_camp_here = {
+	any_foreign_building_countries_in_location = { fo_is_unsettled_raider = yes }
+}
+
+# root = location: a gang camp stands somewhere in this province (unit ability fo_storm_raider_camp)
+fo_raider_camp_in_province = {
+	province_definition = {
+		any_location_in_province_definition = { fo_raider_camp_here = yes }
+	}
+}
+
+# root = country (gang): is the raid party out (between start and return)?
+fo_raider_raid_underway = {
+	has_variable = fo_raid_target
+}
+
+# root = country (gang): has at least one regiment
+fo_raider_has_army = {
+	any_army = { is_army = yes }
+}
+
+# root = country (gang), GANG = the same gang as a scope. A raid target exists: a location in a province next to the
+# home province, or in / next to the province of one of its outposts.
+fo_raider_has_raid_target = {
+	OR = {
+		var:fo_raider_province = {
+			any_neighbor_province_definition = {
+				any_location_in_province_definition = { fo_raider_raid_target_ok = { GANG = $GANG$ } }
+			}
+		}
+		any_owned_foreign_building = {
+			building_type = building_type:raider_outpost
+			location = {
+				province_definition = {
+					OR = {
+						any_location_in_province_definition = { fo_raider_raid_target_ok = { GANG = $GANG$ } }
+						any_neighbor_province_definition = {
+							any_location_in_province_definition = { fo_raider_raid_target_ok = { GANG = $GANG$ } }
+						}
+					}
+				}
+			}
+		}
+	}
+}
+
+# root = country: may stand in as the temporary overlord of a new gang on unowned land
+fo_raider_sponsor_ok = {
+	NOT = { is_vault_country = yes }
+	NOT = { has_variable = fo_raider }
+	is_subject = no
+}
+
+# this = location, GANG = the raiding gang: a target for a raid (people to rob, not ours, not robbed this year,
+# owner did not pay tribute). Usage: fo_raider_raid_target_ok = { GANG = root } (decision) or
+# GANG = scope:fo_raider (effects). 2026-12-11: was ROOT, but the AI path runs in the global monthly pulse
+# (root = none) -> 700 "Invalid right side" errors.
+fo_raider_raid_target_ok = {
+	population > 0
+	NOT = { province_definition = $GANG$.var:fo_raider_province }
+	NOT = { owner ?= $GANG$ }
+	NOT = { owner ?= { has_variable = fo_raider_tribute } }
+	NOT = { has_location_modifier = fo_raided_location }
+}
+
+# root = Commonwealth: may end the Raider Years for itself (decision fo_raider_years_secure_decision):
+# at least 75 % of its locations with 50 % control or more, and no raider camp in its land
+fo_raider_years_can_secure = {
+	custom_tooltip = {
+		text = fo_raider_years_control_tt
+		any_owned_location = {
+			percent >= 0.75
+			local_control >= 0.5
+		}
+	}
+	custom_tooltip = {
+		text = fo_raider_years_no_camps_tt
+		NOT = {
+			any_owned_location = {
+				any_foreign_building_countries_in_location = { fo_is_raider = yes }
+			}
+		}
+	}
+}
+
+# root = country: a Commonwealth still suffering the Raider Years (raiders may spawn in its land)
+fo_raider_years_threatened = {
+	fo_is_commonwealth = yes
+	NOT = { has_variable = fo_raider_years_secured }
+}

@@ -1,0 +1,220 @@
+# =============================================================================
+# FALLOUT RECLAMATION - The Raider Years (situation), 2026-12-11, _docs/raiders.md
+# =============================================================================
+# User 2026-12-11: every Commonwealth gets a situation that lasts 25 years and tells what happens; raiders spawn
+# only while it runs. The Commonwealths carry a negative modifier during it, weakened after it ends. A Commonwealth
+# can end it for itself early with high control and no raider camps left (decision fo_raider_years_secure_decision).
+# Activated in fallout_on_game_start (on_action/fallout_on_actions.txt).
+# Panel: in_game/gui/panels/situation/fo_raider_years.gui. Icon + illustration = vanilla piracy art (placeholder).
+# =============================================================================
+
+fo_raider_years = {
+	monthly_spawn_chance = { value = 1 }
+
+	can_start = {
+		any_country = { fo_is_commonwealth = yes }
+	}
+
+	# 25 years are over
+	outcome = {
+		name = "fo_raider_years_over"
+		desc = "fo_raider_years_over_desc"
+		trigger = {
+			situation:fo_raider_years = { years_since_situation_start >= 25 }
+		}
+	}
+	# every Commonwealth secured its land (or is gone)
+	outcome = {
+		name = "fo_raider_years_all_secured"
+		desc = "fo_raider_years_all_secured_desc"
+		trigger = {
+			custom_tooltip = {
+				text = fo_raider_years_all_secured_tt
+				NOT = {
+					any_country = {
+						fo_is_commonwealth = yes
+						NOT = { has_variable = fo_raider_years_secured }
+					}
+				}
+			}
+		}
+	}
+
+	# root = country: the Commonwealths and the gangs
+	visible = {
+		OR = {
+			fo_is_commonwealth = yes
+			fo_is_raider = yes
+		}
+	}
+
+	on_start = {
+		fo_raider_update_spawn_pools_effect = yes	# tooltip numbers from day one
+		every_country = {
+			limit = { fo_is_commonwealth = yes }
+			add_country_modifier = { modifier = fo_raider_years_modifier years = -1 mode = replace }
+			trigger_event_non_silently = fo_raiders.20
+		}
+		debug_log = "FALLOUT DEBUG: situation fo_raider_years started"
+	}
+
+	on_monthly = {
+	}
+
+	on_ended = {
+		set_global_variable = fo_raider_years_ended
+		every_country = {
+			limit = {
+				fo_is_commonwealth = yes
+				has_country_modifier = fo_raider_years_modifier
+			}
+			fo_raider_years_weaken_modifier_effect = yes
+			trigger_event_non_silently = fo_raiders.22
+		}
+		debug_log = "FALLOUT DEBUG: situation fo_raider_years ended"
+	}
+
+	is_data_map = yes
+
+	# root = location. v9 (user 2026-12-11 "alles anzeigen, mit welcher Wahrscheinlichkeit Raider wo spawnen und welche
+	# Auswirkungen"): status, chance per month/year with its sources, what happens when a gang appears, why not.
+	tooltip = {
+		# --- what is here
+		if = {
+			limit = { fo_is_vault_location = yes }
+			custom_tooltip = FO_RY_TT_VAULT
+		}
+		if = {
+			limit = { any_foreign_building_countries_in_location = { fo_is_raider = yes } }
+			custom_tooltip = FO_RY_TT_CAMP
+		}
+		if = {
+			limit = { owner ?= { fo_is_raider = yes } }
+			custom_tooltip = FO_RY_TT_RAIDER_LAND
+		}
+		if = {
+			limit = { owner ?= { fo_is_commonwealth = yes has_variable = fo_raider_years_secured } }
+			custom_tooltip = FO_RY_TT_SECURED
+		}
+		if = {
+			limit = { owner ?= { fo_raider_years_threatened = yes } }
+			custom_tooltip = FO_RY_TT_THREATENED
+		}
+		if = {
+			limit = {
+				is_capital = yes
+				owner ?= { fo_is_commonwealth = yes }
+			}
+			custom_tooltip = FO_RY_TT_CAPITAL
+		}
+		# --- chance of a new gang here
+		if = {
+			limit = { fo_raider_spawn_chance_month > 0 }
+			custom_tooltip = FO_RY_TT_CHANCE
+			if = {
+				limit = { fo_raider_spawn_chance_cw > 0 }
+				custom_tooltip = FO_RY_TT_CHANCE_CW
+			}
+			if = {
+				limit = { fo_raider_spawn_chance_low_control > 0 }
+				custom_tooltip = FO_RY_TT_CHANCE_LOW_CONTROL
+			}
+			if = {
+				limit = { fo_raider_spawn_chance_unowned > 0 }
+				custom_tooltip = FO_RY_TT_CHANCE_UNOWNED
+			}
+			# --- what happens then
+			if = {
+				limit = { has_owner = yes }
+				custom_tooltip = FO_RY_TT_EFFECT_OWNED
+			}
+			else = {
+				custom_tooltip = FO_RY_TT_EFFECT_UNOWNED
+			}
+			custom_tooltip = FO_RY_TT_EFFECT_GANG
+		}
+		# --- why no gang can appear here
+		else_if = {
+			limit = { fo_is_vault_location = yes }
+		}
+		else_if = {
+			limit = { is_ownable = no }
+			custom_tooltip = FO_RY_TT_NO_NOT_OWNABLE
+		}
+		else_if = {
+			limit = { is_capital = yes }
+			custom_tooltip = FO_RY_TT_NO_CAPITAL
+		}
+		else_if = {
+			limit = { owner ?= { has_variable = fo_raider_years_secured } }
+			custom_tooltip = FO_RY_TT_NO_SECURED
+		}
+		else_if = {
+			limit = {
+				province_definition = {
+					any_location_in_province_definition = {
+						any_foreign_building_countries_in_location = { fo_is_raider = yes }
+					}
+				}
+			}
+			custom_tooltip = FO_RY_TT_NO_GANG_IN_PROVINCE
+		}
+		else_if = {
+			limit = { fo_raider_near_gang_home = yes }	# v10
+			custom_tooltip = FO_RY_TT_NO_NEAR_GANG_HOME
+		}
+		else_if = {
+			limit = { has_owner = yes }
+			custom_tooltip = FO_RY_TT_NO_CONTROL
+		}
+		# --- the gang camp's effect on this location
+		if = {
+			limit = { any_foreign_building_countries_in_location = { fo_is_raider = yes } }
+			custom_tooltip = FO_RY_TT_CAMP_EFFECT
+		}
+		custom_tooltip = FO_RY_TT_FOOTER
+	}
+
+	map_color = {
+		if = {
+			limit = { any_foreign_building_countries_in_location = { fo_is_raider = yes } }
+			value = black
+		}
+		else_if = {
+			limit = { owner ?= { fo_is_raider = yes } }
+			value = red
+		}
+		else_if = {
+			limit = { owner ?= { fo_is_commonwealth = yes has_variable = fo_raider_years_secured } }
+			value = green
+		}
+		else_if = {
+			limit = { owner ?= { fo_is_commonwealth = yes } }
+			value = yellow
+		}
+		else = {
+			value = define:NMapColors|DEFAULT_COLOR
+		}
+	}
+
+	legend_key = {
+		desc = "FO_RAIDER_YEARS_LEGEND_CAMP"
+		color = black
+		require_color_on_map = yes
+	}
+	legend_key = {
+		desc = "FO_RAIDER_YEARS_LEGEND_RAIDER"
+		color = red
+		require_color_on_map = yes
+	}
+	legend_key = {
+		desc = "FO_RAIDER_YEARS_LEGEND_THREATENED"
+		color = yellow
+		require_color_on_map = yes
+	}
+	legend_key = {
+		desc = "FO_RAIDER_YEARS_LEGEND_SECURED"
+		color = green
+		require_color_on_map = yes
+	}
+}

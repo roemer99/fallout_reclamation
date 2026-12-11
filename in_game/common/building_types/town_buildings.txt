@@ -469,7 +469,7 @@ pest_house = {
 	build_time = super_fast_temporary_house
 
 	country_potential = {
-		is_situation_active = situation:black_death
+		always = no	# no Black Death (situation removed)
 		custom_tooltip = {
 				text = pest_house_tt
 				modifier:enable_pest_house = yes
@@ -478,7 +478,7 @@ pest_house = {
 	
 	remove_if = {
 		OR = {
-			NOT = { is_situation_active = situation:black_death }
+			always = yes	# no Black Death (situation removed)
 			owner = {
 				AND = {
 					modifier:enable_pest_house = no

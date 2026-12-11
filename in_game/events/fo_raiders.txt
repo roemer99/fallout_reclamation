@@ -1,0 +1,335 @@
+namespace = fo_raiders
+
+# FALLOUT RECLAMATION - Raider gang events (2026-12-11, _docs/raiders.md)
+# Fired by scripted_effects/fallout_raider_effects.txt. Saved scopes:
+#   scope:fo_raider          the gang
+#   scope:fo_raider_location where it appeared (fo_raiders.1)
+#   scope:fo_raid_target     the robbed location (fo_raiders.2 / .3), scope:fo_raid_victim its owner
+#   scope:fo_lost_location   a location the gang took when it settled (fo_raiders.4)
+
+# A gang appeared on our land - we lost control there
+fo_raiders.1 = {
+	type = country_event
+	title = fo_raiders.1.title
+	desc = fo_raiders.1.desc
+	outcome = negative
+	hide_portraits = yes
+
+	# Send the militia: 50 % chance to wipe them out
+	option = {
+		name = fo_raiders.1.a
+		trigger = { gold >= 25 }
+		add_gold = -25
+		random_list = {
+			50 = {
+				custom_tooltip = fo_raiders.1.a.success_tt
+				hidden_effect = {
+					fo_raider_destroy_gang_effect = yes	# v10: also the gang army + home mark
+					# v4: the location had split off (abandoned) -> take it back if nobody else did
+					if = {
+						limit = { scope:fo_raider_location = { has_owner = no } }
+						scope:fo_raider_location = {
+							change_location_owner = root
+							change_location_controller = root
+						}
+					}
+				}
+			}
+			50 = {
+				custom_tooltip = fo_raiders.1.a.fail_tt
+				add_stability = stability_weak_penalty
+			}
+		}
+		ai_chance = { base = 40 }
+	}
+
+	# Pay them to leave our other towns alone (no raids on us for 5 years; the gang gets richer)
+	option = {
+		name = fo_raiders.1.b
+		trigger = { gold >= 30 }
+		add_gold = -30
+		scope:fo_raider = { add_gold = 30 }
+		set_variable = { name = fo_raider_tribute value = yes years = 5 }
+		ai_chance = { base = 30 }
+	}
+
+	# Ignore them
+	option = {
+		name = fo_raiders.1.c
+		ai_chance = { base = 30 }
+	}
+}
+
+# We (the gang) raided a neighbour - player notification
+fo_raiders.2 = {
+	type = country_event
+	title = fo_raiders.2.title
+	desc = fo_raiders.2.desc
+	outcome = positive
+	hide_portraits = yes
+
+	option = {
+		name = fo_raiders.2.a
+	}
+}
+
+# Raiders robbed one of our locations
+fo_raiders.3 = {
+	type = country_event
+	title = fo_raiders.3.title
+	desc = fo_raiders.3.desc
+	outcome = negative
+	hide_portraits = yes
+
+	# Pay them off: no raids on us for 5 years
+	option = {
+		name = fo_raiders.3.a
+		trigger = { gold >= 30 }
+		add_gold = -30
+		scope:fo_raider = { add_gold = 30 }
+		set_variable = { name = fo_raider_tribute value = yes years = 5 }
+		ai_chance = { base = 30 }
+	}
+
+	# Endure it
+	option = {
+		name = fo_raiders.3.b
+		ai_chance = { base = 70 }
+	}
+}
+
+# The gang settled and took one of our locations
+fo_raiders.4 = {
+	type = country_event
+	title = fo_raiders.4.title
+	desc = fo_raiders.4.desc
+	outcome = negative
+	hide_portraits = yes
+
+	option = {
+		name = fo_raiders.4.a
+	}
+}
+
+# We (the gang) settled - our own country now
+fo_raiders.5 = {
+	type = country_event
+	title = fo_raiders.5.title
+	desc = fo_raiders.5.desc
+	outcome = positive
+	hide_portraits = yes
+
+	option = {
+		name = fo_raiders.5.a
+	}
+}
+
+# =============================================================================
+# v10 (user 2026-12-11): the gang army raids physically, armies storm camps.
+# scope:fo_raider = the gang, scope:fo_raid_target = raided location, scope:fo_camp_location = stormed camp
+# =============================================================================
+
+# A raider army has appeared in one of our locations - one month until it strikes (fo_raider_raid_start_effect)
+fo_raiders.6 = {
+	type = country_event
+	title = fo_raiders.6.title
+	desc = fo_raiders.6.desc
+	outcome = negative
+	hide_portraits = yes
+
+	option = {
+		name = fo_raiders.6.a
+	}
+}
+
+# Our troops beat off a raider army (fo_raider_raid_resolve_effect)
+fo_raiders.7 = {
+	type = country_event
+	title = fo_raiders.7.title
+	desc = fo_raiders.7.desc
+	outcome = positive
+	hide_portraits = yes
+
+	option = {
+		name = fo_raiders.7.a
+	}
+}
+
+# Our army stormed a gang's home camp - the gang is gone (fo_raider_storm_camp_effect)
+fo_raiders.30 = {
+	type = country_event
+	title = fo_raiders.30.title
+	desc = fo_raiders.30.desc
+	outcome = positive
+	hide_portraits = yes
+
+	option = {
+		name = fo_raiders.30.a
+	}
+}
+
+# Our army burned a raider outpost
+fo_raiders.31 = {
+	type = country_event
+	title = fo_raiders.31.title
+	desc = fo_raiders.31.desc
+	outcome = positive
+	hide_portraits = yes
+
+	option = {
+		name = fo_raiders.31.a
+	}
+}
+
+# The storm on a raider camp failed
+fo_raiders.32 = {
+	type = country_event
+	title = fo_raiders.32.title
+	desc = fo_raiders.32.desc
+	outcome = negative
+	hide_portraits = yes
+
+	option = {
+		name = fo_raiders.32.a
+	}
+}
+
+# =============================================================================
+# v7 (user 2026-12-11): the storm on a Commonwealth capital. Fired by fo_raider_spawn_pulse_effect when a
+# Commonwealth owns nothing but its capital. Saved scope: scope:fo_cw_capital.
+# =============================================================================
+fo_raiders.10 = {
+	type = country_event
+	title = fo_raiders.10.title
+	desc = fo_raiders.10.desc
+	outcome = negative
+	hide_portraits = yes
+
+	# Every gun to the walls: better odds
+	option = {
+		name = fo_raiders.10.a
+		trigger = { gold >= 50 }
+		add_gold = -50
+		custom_tooltip = fo_raiders.10.a.tt
+		hidden_effect = {
+			random_list = {
+				40 = { trigger_event_non_silently = { id = fo_raiders.11 days = { 60 120 } } }
+				60 = { trigger_event_non_silently = { id = fo_raiders.12 days = { 60 120 } } }
+			}
+		}
+		ai_chance = { base = 70 }
+	}
+
+	# Hold the gates with what we have
+	option = {
+		name = fo_raiders.10.b
+		custom_tooltip = fo_raiders.10.b.tt
+		hidden_effect = {
+			random_list = {
+				70 = { trigger_event_non_silently = { id = fo_raiders.11 days = { 60 120 } } }
+				30 = { trigger_event_non_silently = { id = fo_raiders.12 days = { 60 120 } } }
+			}
+		}
+		ai_chance = { base = 30 }
+	}
+}
+
+# The capital falls - the Commonwealth is dissolved
+fo_raiders.11 = {
+	type = country_event
+	title = fo_raiders.11.title
+	desc = fo_raiders.11.desc
+	outcome = negative
+	hide_portraits = yes
+
+	immediate = {
+		capital = { save_scope_as = fo_cw_capital }
+		save_scope_as = fo_fallen_cw_news
+		# tell every other player
+		every_country = {
+			limit = {
+				is_ai = no
+				NOT = { this = scope:fo_fallen_cw_news }
+			}
+			trigger_event_non_silently = fo_raiders.13
+		}
+	}
+
+	option = {
+		name = fo_raiders.11.a
+		custom_tooltip = fo_raiders.11.a.tt
+		hidden_effect = { fo_raider_capital_falls_effect = yes }
+	}
+}
+
+# The capital holds - the raiders may come back in two years
+fo_raiders.12 = {
+	type = country_event
+	title = fo_raiders.12.title
+	desc = fo_raiders.12.desc
+	outcome = positive
+	hide_portraits = yes
+
+	option = {
+		name = fo_raiders.12.a
+		hidden_effect = { remove_variable = fo_cw_storm }
+		set_variable = { name = fo_cw_storm value = yes years = 2 }
+	}
+}
+
+# News for the other players
+fo_raiders.13 = {
+	type = country_event
+	title = fo_raiders.13.title
+	desc = fo_raiders.13.desc
+	outcome = neutral
+	hide_portraits = yes
+
+	option = {
+		name = fo_raiders.13.a
+	}
+}
+
+# =============================================================================
+# v8 (user 2026-12-11): situation "The Raider Years" (common/situations/fo_raider_years.txt)
+# =============================================================================
+# Start: every Commonwealth
+fo_raiders.20 = {
+	type = country_event
+	title = fo_raiders.20.title
+	desc = fo_raiders.20.desc
+	outcome = negative
+	hide_portraits = yes
+
+	option = {
+		name = fo_raiders.20.a
+		custom_tooltip = fo_raiders.20.a.tt
+	}
+}
+
+# A Commonwealth secured its land (decision fo_raider_years_secure_decision)
+fo_raiders.21 = {
+	type = country_event
+	title = fo_raiders.21.title
+	desc = fo_raiders.21.desc
+	outcome = positive
+	hide_portraits = yes
+
+	option = {
+		name = fo_raiders.21.a
+	}
+}
+
+# The situation ended - for every Commonwealth that had not secured its land yet
+fo_raiders.22 = {
+	type = country_event
+	title = fo_raiders.22.title
+	desc = fo_raiders.22.desc
+	outcome = neutral
+	hide_portraits = yes
+
+	option = {
+		name = fo_raiders.22.a
+	}
+}
+

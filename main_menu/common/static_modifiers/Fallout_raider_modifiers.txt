@@ -1,0 +1,33 @@
+# =============================================================================
+# FALLOUT RECLAMATION - Raider gangs (2026-12-11, _docs/raiders.md)
+# =============================================================================
+
+# A location robbed by a raider gang (fo_raider_raid_effect), 1 year. Also stops the next raid on it.
+fo_raided_location = {
+	game_data = {
+		category = location
+	}
+	local_monthly_prosperity = -0.01
+	local_max_control = -0.1
+	local_unrest = 1
+}
+
+# Situation "The Raider Years" (common/situations/fo_raider_years.txt): every Commonwealth while it runs
+fo_raider_years_modifier = {
+	game_data = {
+		category = country
+	}
+	global_max_control = -0.15
+	tax_income_efficiency = -0.15
+	global_manpower_modifier = -0.15
+}
+
+# After the Raider Years (end of the situation, or the Commonwealth secured its land): weaker, 5 years
+fo_raider_years_aftermath_modifier = {
+	game_data = {
+		category = country
+	}
+	global_max_control = -0.05
+	tax_income_efficiency = -0.05
+	global_manpower_modifier = -0.05
+}

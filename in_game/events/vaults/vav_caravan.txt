@@ -30,17 +30,17 @@ vav_caravan.1 = {
 	option = {	# Caravan I
 		name = vav_caravan.1.a
 		historical_option = no
-		fallout_vav_cv_player_move_effect = { LANE = 1 }
+		fallout_vav_cv_player_move_effect = { SIDE = p LANE = 1 TGT = 1 LOGSIDE = 1 }
 	}
 	option = {	# Caravan II
 		name = vav_caravan.1.b
 		historical_option = no
-		fallout_vav_cv_player_move_effect = { LANE = 2 }
+		fallout_vav_cv_player_move_effect = { SIDE = p LANE = 2 TGT = 2 LOGSIDE = 1 }
 	}
 	option = {	# Caravan III
 		name = vav_caravan.1.c
 		historical_option = no
-		fallout_vav_cv_player_move_effect = { LANE = 3 }
+		fallout_vav_cv_player_move_effect = { SIDE = p LANE = 3 TGT = 3 LOGSIDE = 1 }
 	}
 	option = {	# Discard
 		name = vav_caravan.1.d

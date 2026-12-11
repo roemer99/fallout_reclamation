@@ -1,0 +1,36 @@
+# FALLOUT RECLAMATION - Raider gangs (2026-12-11, _docs/raiders.md)
+# Given by the spawn effect (create_building_country_in_location reforms = { fo_raider_gang }) and swapped for
+# fo_raider_warlord when the gang settles (fo_raider_settle_effect). Nobody else can pick them.
+
+# A wandering gang living from its hideouts
+fo_raider_gang = {
+	government = tribe
+	potential = {
+		has_variable = fo_raider
+	}
+	locked = {
+		always = yes
+	}
+	country_modifier = {
+		land_morale_modifier = 0.1
+		global_manpower_modifier = 0.25
+		a_fo_raiders_maintenance_cost_modifier = -1	# v10: the gang army costs no gold (engine-generated per unit type, like NVG robots; unverified)
+	}
+	years = 1
+}
+
+# The gang settled down and rules its province like a warlord
+fo_raider_warlord = {
+	government = tribe
+	potential = {
+		has_variable = fo_raider
+	}
+	locked = {
+		always = yes
+	}
+	country_modifier = {
+		land_morale_modifier = 0.05
+		global_manpower_modifier = 0.1
+	}
+	years = 1
+}
