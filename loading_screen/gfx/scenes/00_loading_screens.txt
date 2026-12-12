@@ -5,23 +5,33 @@
 
 loading_screen_scene_rossbach = {
 	ecs_illustration_image = {
+		list = "fallout_vault76_05"
+		pdxmesh = "layer_1_mesh"
+		name = "illustration_override_anims" #schematic
+	}
+	ecs_illustration_image = {
+		list = "fallout_vault76_04"
+		pdxmesh = "layer_2_mesh"
+		name = "illustration_override_anims" #schematic
+	}
+	ecs_illustration_image = {
 		list = "fallout_vault76_03"
-		pdxmesh = "fo_ls_layer_3_mesh"
+		pdxmesh = "layer_3_mesh"
 		name = "illustration_override_anims" #schematic
 	}
 	ecs_illustration_image = {
 		list = "fallout_vault76_02"
-		pdxmesh = "fo_ls_layer_5_mesh"
+		pdxmesh = "layer_5_mesh"
 		name = "illustration_override_anims" #schematic
 	}
 	ecs_illustration_image = {
 		list = "fallout_vault76_01"
-		pdxmesh = "fo_ls_layer_6_mesh"
+		pdxmesh = "layer_6_mesh"
 		name = "illustration_override_anims" #schematic
 	}
 	ecs_illustration_image = {
 		list = "fallout_vault76_00"
-		pdxmesh = "fo_ls_layer_8_mesh"
+		pdxmesh = "layer_8_mesh"
 		name = "illustration_override_anims" #schematic
 	}
 	gfx_environment_file = "gfx/illustrations/environment2.txt"
@@ -36,23 +46,33 @@ loading_screen_scene_rossbach = {
 
 loading_screen_scene_florence = {
 	ecs_illustration_image = {
+		list = "fallout_vault76_05"
+		pdxmesh = "layer_1_mesh"
+		name = "illustration_override_anims" #schematic
+	}
+	ecs_illustration_image = {
+		list = "fallout_vault76_04"
+		pdxmesh = "layer_2_mesh"
+		name = "illustration_override_anims" #schematic
+	}
+	ecs_illustration_image = {
 		list = "fallout_vault76_03"
-		pdxmesh = "fo_ls_layer_3_mesh"
+		pdxmesh = "layer_3_mesh"
 		name = "illustration_override_anims" #schematic
 	}
 	ecs_illustration_image = {
 		list = "fallout_vault76_02"
-		pdxmesh = "fo_ls_layer_5_mesh"
+		pdxmesh = "layer_5_mesh"
 		name = "illustration_override_anims" #schematic
 	}
 	ecs_illustration_image = {
 		list = "fallout_vault76_01"
-		pdxmesh = "fo_ls_layer_6_mesh"
+		pdxmesh = "layer_6_mesh"
 		name = "illustration_override_anims" #schematic
 	}
 	ecs_illustration_image = {
 		list = "fallout_vault76_00"
-		pdxmesh = "fo_ls_layer_8_mesh"
+		pdxmesh = "layer_8_mesh"
 		name = "illustration_override_anims" #schematic
 	}
 	gfx_environment_file = "gfx/illustrations/environment2.txt"
@@ -67,23 +87,33 @@ loading_screen_scene_florence = {
 
 loading_screen_scene_zheng_he = {
 	ecs_illustration_image = {
+		list = "fallout_vault76_05"
+		pdxmesh = "layer_1_mesh"
+		name = "illustration_override_anims" #schematic
+	}
+	ecs_illustration_image = {
+		list = "fallout_vault76_04"
+		pdxmesh = "layer_2_mesh"
+		name = "illustration_override_anims" #schematic
+	}
+	ecs_illustration_image = {
 		list = "fallout_vault76_03"
-		pdxmesh = "fo_ls_layer_3_mesh"
+		pdxmesh = "layer_3_mesh"
 		name = "illustration_override_anims" #schematic
 	}
 	ecs_illustration_image = {
 		list = "fallout_vault76_02"
-		pdxmesh = "fo_ls_layer_5_mesh"
+		pdxmesh = "layer_5_mesh"
 		name = "illustration_override_anims" #schematic
 	}
 	ecs_illustration_image = {
 		list = "fallout_vault76_01"
-		pdxmesh = "fo_ls_layer_6_mesh"
+		pdxmesh = "layer_6_mesh"
 		name = "illustration_override_anims" #schematic
 	}
 	ecs_illustration_image = {
 		list = "fallout_vault76_00"
-		pdxmesh = "fo_ls_layer_8_mesh"
+		pdxmesh = "layer_8_mesh"
 		name = "illustration_override_anims" #schematic
 	}
 	gfx_environment_file = "gfx/illustrations/environment2.txt"
@@ -98,23 +128,33 @@ loading_screen_scene_zheng_he = {
 
 loading_screen_scene_martin_luther = {
 	ecs_illustration_image = {
+		list = "fallout_vault76_05"
+		pdxmesh = "layer_1_mesh"
+		name = "illustration_override_anims" #schematic
+	}
+	ecs_illustration_image = {
+		list = "fallout_vault76_04"
+		pdxmesh = "layer_2_mesh"
+		name = "illustration_override_anims" #schematic
+	}
+	ecs_illustration_image = {
 		list = "fallout_vault76_03"
-		pdxmesh = "fo_ls_layer_3_mesh"
+		pdxmesh = "layer_3_mesh"
 		name = "illustration_override_anims" #schematic
 	}
 	ecs_illustration_image = {
 		list = "fallout_vault76_02"
-		pdxmesh = "fo_ls_layer_5_mesh"
+		pdxmesh = "layer_5_mesh"
 		name = "illustration_override_anims" #schematic
 	}
 	ecs_illustration_image = {
 		list = "fallout_vault76_01"
-		pdxmesh = "fo_ls_layer_6_mesh"
+		pdxmesh = "layer_6_mesh"
 		name = "illustration_override_anims" #schematic
 	}
 	ecs_illustration_image = {
 		list = "fallout_vault76_00"
-		pdxmesh = "fo_ls_layer_8_mesh"
+		pdxmesh = "layer_8_mesh"
 		name = "illustration_override_anims" #schematic
 	}
 	gfx_environment_file = "gfx/illustrations/environment2.txt"
@@ -129,23 +169,33 @@ loading_screen_scene_martin_luther = {
 
 loading_screen_scene_damascus_ambassadors = {
 	ecs_illustration_image = {
+		list = "fallout_vault76_05"
+		pdxmesh = "layer_1_mesh"
+		name = "illustration_override_anims" #schematic
+	}
+	ecs_illustration_image = {
+		list = "fallout_vault76_04"
+		pdxmesh = "layer_2_mesh"
+		name = "illustration_override_anims" #schematic
+	}
+	ecs_illustration_image = {
 		list = "fallout_vault76_03"
-		pdxmesh = "fo_ls_layer_3_mesh"
+		pdxmesh = "layer_3_mesh"
 		name = "illustration_override_anims" #schematic
 	}
 	ecs_illustration_image = {
 		list = "fallout_vault76_02"
-		pdxmesh = "fo_ls_layer_5_mesh"
+		pdxmesh = "layer_5_mesh"
 		name = "illustration_override_anims" #schematic
 	}
 	ecs_illustration_image = {
 		list = "fallout_vault76_01"
-		pdxmesh = "fo_ls_layer_6_mesh"
+		pdxmesh = "layer_6_mesh"
 		name = "illustration_override_anims" #schematic
 	}
 	ecs_illustration_image = {
 		list = "fallout_vault76_00"
-		pdxmesh = "fo_ls_layer_8_mesh"
+		pdxmesh = "layer_8_mesh"
 		name = "illustration_override_anims" #schematic
 	}
 	gfx_environment_file = "gfx/illustrations/environment2.txt"
@@ -160,23 +210,33 @@ loading_screen_scene_damascus_ambassadors = {
 
 loading_screen_scene_deccan = {
 	ecs_illustration_image = {
+		list = "fallout_vault76_05"
+		pdxmesh = "layer_1_mesh"
+		name = "illustration_override_anims" #schematic
+	}
+	ecs_illustration_image = {
+		list = "fallout_vault76_04"
+		pdxmesh = "layer_2_mesh"
+		name = "illustration_override_anims" #schematic
+	}
+	ecs_illustration_image = {
 		list = "fallout_vault76_03"
-		pdxmesh = "fo_ls_layer_3_mesh"
+		pdxmesh = "layer_3_mesh"
 		name = "illustration_override_anims" #schematic
 	}
 	ecs_illustration_image = {
 		list = "fallout_vault76_02"
-		pdxmesh = "fo_ls_layer_5_mesh"
+		pdxmesh = "layer_5_mesh"
 		name = "illustration_override_anims" #schematic
 	}
 	ecs_illustration_image = {
 		list = "fallout_vault76_01"
-		pdxmesh = "fo_ls_layer_6_mesh"
+		pdxmesh = "layer_6_mesh"
 		name = "illustration_override_anims" #schematic
 	}
 	ecs_illustration_image = {
 		list = "fallout_vault76_00"
-		pdxmesh = "fo_ls_layer_8_mesh"
+		pdxmesh = "layer_8_mesh"
 		name = "illustration_override_anims" #schematic
 	}
 	gfx_environment_file = "gfx/illustrations/environment2.txt"
@@ -191,23 +251,33 @@ loading_screen_scene_deccan = {
 
 loading_screen_scene_aztec = {
 	ecs_illustration_image = {
+		list = "fallout_vault76_05"
+		pdxmesh = "layer_1_mesh"
+		name = "illustration_override_anims" #schematic
+	}
+	ecs_illustration_image = {
+		list = "fallout_vault76_04"
+		pdxmesh = "layer_2_mesh"
+		name = "illustration_override_anims" #schematic
+	}
+	ecs_illustration_image = {
 		list = "fallout_vault76_03"
-		pdxmesh = "fo_ls_layer_3_mesh"
+		pdxmesh = "layer_3_mesh"
 		name = "illustration_override_anims" #schematic
 	}
 	ecs_illustration_image = {
 		list = "fallout_vault76_02"
-		pdxmesh = "fo_ls_layer_5_mesh"
+		pdxmesh = "layer_5_mesh"
 		name = "illustration_override_anims" #schematic
 	}
 	ecs_illustration_image = {
 		list = "fallout_vault76_01"
-		pdxmesh = "fo_ls_layer_6_mesh"
+		pdxmesh = "layer_6_mesh"
 		name = "illustration_override_anims" #schematic
 	}
 	ecs_illustration_image = {
 		list = "fallout_vault76_00"
-		pdxmesh = "fo_ls_layer_8_mesh"
+		pdxmesh = "layer_8_mesh"
 		name = "illustration_override_anims" #schematic
 	}
 	gfx_environment_file = "gfx/illustrations/environment2.txt"
@@ -222,23 +292,33 @@ loading_screen_scene_aztec = {
 
 loading_screen_scene_iroquois_ambush = {
 	ecs_illustration_image = {
+		list = "fallout_vault76_05"
+		pdxmesh = "layer_1_mesh"
+		name = "illustration_override_anims" #schematic
+	}
+	ecs_illustration_image = {
+		list = "fallout_vault76_04"
+		pdxmesh = "layer_2_mesh"
+		name = "illustration_override_anims" #schematic
+	}
+	ecs_illustration_image = {
 		list = "fallout_vault76_03"
-		pdxmesh = "fo_ls_layer_3_mesh"
+		pdxmesh = "layer_3_mesh"
 		name = "illustration_override_anims" #schematic
 	}
 	ecs_illustration_image = {
 		list = "fallout_vault76_02"
-		pdxmesh = "fo_ls_layer_5_mesh"
+		pdxmesh = "layer_5_mesh"
 		name = "illustration_override_anims" #schematic
 	}
 	ecs_illustration_image = {
 		list = "fallout_vault76_01"
-		pdxmesh = "fo_ls_layer_6_mesh"
+		pdxmesh = "layer_6_mesh"
 		name = "illustration_override_anims" #schematic
 	}
 	ecs_illustration_image = {
 		list = "fallout_vault76_00"
-		pdxmesh = "fo_ls_layer_8_mesh"
+		pdxmesh = "layer_8_mesh"
 		name = "illustration_override_anims" #schematic
 	}
 	gfx_environment_file = "gfx/illustrations/environment2.txt"
@@ -253,23 +333,33 @@ loading_screen_scene_iroquois_ambush = {
 
 loading_screen_scene_ashanti = {
 	ecs_illustration_image = {
+		list = "fallout_vault76_05"
+		pdxmesh = "layer_1_mesh"
+		name = "illustration_override_anims" #schematic
+	}
+	ecs_illustration_image = {
+		list = "fallout_vault76_04"
+		pdxmesh = "layer_2_mesh"
+		name = "illustration_override_anims" #schematic
+	}
+	ecs_illustration_image = {
 		list = "fallout_vault76_03"
-		pdxmesh = "fo_ls_layer_3_mesh"
+		pdxmesh = "layer_3_mesh"
 		name = "illustration_override_anims" #schematic
 	}
 	ecs_illustration_image = {
 		list = "fallout_vault76_02"
-		pdxmesh = "fo_ls_layer_5_mesh"
+		pdxmesh = "layer_5_mesh"
 		name = "illustration_override_anims" #schematic
 	}
 	ecs_illustration_image = {
 		list = "fallout_vault76_01"
-		pdxmesh = "fo_ls_layer_6_mesh"
+		pdxmesh = "layer_6_mesh"
 		name = "illustration_override_anims" #schematic
 	}
 	ecs_illustration_image = {
 		list = "fallout_vault76_00"
-		pdxmesh = "fo_ls_layer_8_mesh"
+		pdxmesh = "layer_8_mesh"
 		name = "illustration_override_anims" #schematic
 	}
 	gfx_environment_file = "gfx/illustrations/environment2.txt"
@@ -284,23 +374,33 @@ loading_screen_scene_ashanti = {
 
 loading_screen_scene_white_mountain = {
 	ecs_illustration_image = {
+		list = "fallout_vault76_05"
+		pdxmesh = "layer_1_mesh"
+		name = "illustration_override_anims" #schematic
+	}
+	ecs_illustration_image = {
+		list = "fallout_vault76_04"
+		pdxmesh = "layer_2_mesh"
+		name = "illustration_override_anims" #schematic
+	}
+	ecs_illustration_image = {
 		list = "fallout_vault76_03"
-		pdxmesh = "fo_ls_layer_3_mesh"
+		pdxmesh = "layer_3_mesh"
 		name = "illustration_override_anims" #schematic
 	}
 	ecs_illustration_image = {
 		list = "fallout_vault76_02"
-		pdxmesh = "fo_ls_layer_5_mesh"
+		pdxmesh = "layer_5_mesh"
 		name = "illustration_override_anims" #schematic
 	}
 	ecs_illustration_image = {
 		list = "fallout_vault76_01"
-		pdxmesh = "fo_ls_layer_6_mesh"
+		pdxmesh = "layer_6_mesh"
 		name = "illustration_override_anims" #schematic
 	}
 	ecs_illustration_image = {
 		list = "fallout_vault76_00"
-		pdxmesh = "fo_ls_layer_8_mesh"
+		pdxmesh = "layer_8_mesh"
 		name = "illustration_override_anims" #schematic
 	}
 	gfx_environment_file = "gfx/illustrations/environment2.txt"
@@ -315,23 +415,33 @@ loading_screen_scene_white_mountain = {
 
 loading_screen_scene_hansa = {
 	ecs_illustration_image = {
+		list = "fallout_vault76_05"
+		pdxmesh = "layer_1_mesh"
+		name = "illustration_override_anims" #schematic
+	}
+	ecs_illustration_image = {
+		list = "fallout_vault76_04"
+		pdxmesh = "layer_2_mesh"
+		name = "illustration_override_anims" #schematic
+	}
+	ecs_illustration_image = {
 		list = "fallout_vault76_03"
-		pdxmesh = "fo_ls_layer_3_mesh"
+		pdxmesh = "layer_3_mesh"
 		name = "illustration_override_anims" #schematic
 	}
 	ecs_illustration_image = {
 		list = "fallout_vault76_02"
-		pdxmesh = "fo_ls_layer_5_mesh"
+		pdxmesh = "layer_5_mesh"
 		name = "illustration_override_anims" #schematic
 	}
 	ecs_illustration_image = {
 		list = "fallout_vault76_01"
-		pdxmesh = "fo_ls_layer_6_mesh"
+		pdxmesh = "layer_6_mesh"
 		name = "illustration_override_anims" #schematic
 	}
 	ecs_illustration_image = {
 		list = "fallout_vault76_00"
-		pdxmesh = "fo_ls_layer_8_mesh"
+		pdxmesh = "layer_8_mesh"
 		name = "illustration_override_anims" #schematic
 	}
 	gfx_environment_file = "gfx/illustrations/environment2.txt"
